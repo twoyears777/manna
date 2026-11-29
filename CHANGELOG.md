@@ -1,5 +1,8 @@
 # Changelog – Manna
 
+## 1.34.3 – 29.11.2026
+- Designtechnische Anpassungen
+
 ## 1.34.2 – 27.11.2026
 - Stabilität verbessert
 
