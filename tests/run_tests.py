@@ -1808,10 +1808,17 @@ def schutz_checks(p):
     # 7. Einbetten in eine fremde Seite: Manna wird nicht im Rahmen angezeigt
     ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
     m = ctx.new_page()
-    m.route('http://fremd.test/', lambda route, req: route.fulfill(status=200, content_type='text/html', body=f'<iframe id="f" src="{URL}" width="800" height="600"></iframe>'))
+    # Beide Seiten unter erfundenen öffentlichen Adressen: Chromium blockiert Rahmen von außen auf localhost ohnehin
+    def manna_test(route, req):
+        pfad = os.path.join(ROOT, urlparse(req.url).path.lstrip('/') or 'index.html')
+        if not os.path.isfile(pfad): return route.fulfill(status=404, body='')
+        typ = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json'}.get(os.path.splitext(pfad)[1], 'application/octet-stream')
+        return route.fulfill(status=200, content_type=typ, body=open(pfad, 'rb').read())
+    m.route('http://manna.test/**', manna_test)
+    m.route('http://fremd.test/', lambda route, req: route.fulfill(status=200, content_type='text/html', body='<iframe id="f" src="http://manna.test/index.html" width="800" height="600"></iframe>'))
     m.goto('http://fremd.test/'); m.wait_for_timeout(1500)
     oben = m.url
-    fr = [f for f in m.frames if 'index.html' in f.url]
+    fr = [f for f in m.frames if 'manna.test' in f.url]
     versteckt = bool(fr) and fr[0].evaluate("document.documentElement.style.display==='none'")
     check('Einbetten: fremde Seite kann Manna nicht im Rahmen zeigen', 'index.html' in oben or versteckt, f'{oben} {versteckt}')
     ctx.close()
