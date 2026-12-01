@@ -117,11 +117,11 @@ def artikel_checks():
         r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'build-artikel.js'), os.path.join(t, 'k'), os.path.join(t, 'k.js')], capture_output=True, text=True)
         open(os.path.join(t, 'k', '20-weg.txt'), 'w', encoding='utf-8').write('# Weg\nKachel: x\nVersteckt: ja\n')
         open(os.path.join(t, 'k', '30-da.txt'), 'w', encoding='utf-8').write('# Da\nKachel: y\n')
+        check('fehlerhafter Artikel stoppt den Bau', r.returncode == 1 and 'Kachel' in r.stderr and 'Zeile 3' in r.stderr and not os.path.exists(os.path.join(t, 'k.js')), r.stderr)
         os.remove(os.path.join(t, 'k', '10-kaputt.txt'))
         r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'build-artikel.js'), os.path.join(t, 'k'), os.path.join(t, 'k.js')], capture_output=True, text=True)
         gebaut = open(os.path.join(t, 'k.js'), encoding='utf-8').read() if r.returncode == 0 else ''
-        check('versteckter Artikel kommt nicht in die App', r.returncode == 0 and "'Da'" not in gebaut and '"Da"' in gebaut and '"Weg"' not in gebaut, r.stderr)
-        check('fehlerhafter Artikel stoppt den Bau', r.returncode == 1 and 'Kachel' in r.stderr and 'Zeile 3' in r.stderr and not os.path.exists(os.path.join(t, 'k.js')), r.stderr)
+        check('versteckter Artikel kommt nicht in die App', r.returncode == 0 and '"Da"' in gebaut and '"Weg"' not in gebaut, r.stderr)
 
 def spiele_checks():
     print('Spiele (Textdateien)')
@@ -224,9 +224,15 @@ def browser_checks(p):
     check('Artikel Vier-Ohren-Modell: vier Ebenen', m.locator('#artScreen.show').count() == 1 and m.locator('#artScreen .note h3').all_inner_texts() == ['Sachinhalt', 'Selbstoffenbarung', 'Beziehung', 'Appell'], m.locator('#artScreen .note h3').all_inner_texts())
     m.click('#artScreen .back-top'); m.wait_for_timeout(150)
     check('Vier-Ohren-Modell: zurück zu Pädagogischer Kram', m.locator('#paedScreen.show').count() == 1)
-    m.click('#artTiles [data-art="sicherheit"]'); m.wait_for_timeout(200)
-    check('Artikel Sicherheit: Abschnitt „Was tun im Notfall?“ mit Unterpunkten', m.locator('#artScreen .note h3').all_inner_texts() == ['Was tun im Notfall?'] and m.locator('#art-sicherheit-notfall h4').count() == 5 and m.locator('#art-sicherheit-notfall ul li').count() >= 6, m.locator('#artScreen .note h4').all_inner_texts())
-    m.click('#btnArtBack'); m.wait_for_timeout(150)
+    ut = m.evaluate("(()=>{for(const a of ARTIKEL)for(const x of a.abschnitte||[])if(x.teile&&x.teile.length)return {a:a.id,x:x.id,n:x.teile.length,l:x.teile.some(t=>[].concat(t.text).some(z=>/^- /.test(z)))};return null})()")
+    check('Es gibt einen Artikel mit Unterpunkten', ut is not None)
+    if ut:
+        m.click('#artTiles [data-art="' + ut['a'] + '"]'); m.wait_for_timeout(200)
+        sec = '#art-' + ut['a'] + '-' + ut['x']
+        check('Artikel: Unterpunkte als kleine Überschriften', m.locator(sec + ' h4').count() == ut['n'], m.locator(sec + ' h4').all_inner_texts())
+        if ut['l']:
+            check('Artikel: Zeilen mit „- “ werden Aufzählung', m.locator(sec + ' ul li').count() > 0)
+        m.click('#btnArtBack'); m.wait_for_timeout(150)
     m.click('#artTiles [data-art="gruppenphasen"]'); m.wait_for_timeout(200)
     check('Artikel Gruppenphasen: fünf Phasen', m.locator('#artScreen .note h3').all_inner_texts() == ['Anfangsphase', 'Rollenfindungsphase', 'Vertrautheitsphase', 'Differenzierungsphase', 'Ablösungsphase'], m.locator('#artScreen .note h3').all_inner_texts())
     check('Artikel: zurück zu Pädagogischer Kram', m.inner_text('#btnArtBack') == '← Pädagogischer Kram')

@@ -13,7 +13,7 @@ const GAMESHOWS=GAMESHOWS_AN||(()=>{try{return localStorage.getItem('manna_games
 
 const APP_VERSION='1.35.0';
 const CHANGELOG=[
-  {v:'1.35.0',d:'noch nicht veröffentlicht',items:[
+  {v:'1.35.0',d:'01.12.2026',items:[
     'Überarbeitung Pädagogischer Kram'
   ]},
   {v:'1.34.3',d:'29.11.2026',items:[
