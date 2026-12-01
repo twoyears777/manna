@@ -33,6 +33,7 @@
 - Vor dem Einbauen: `python3 tests/run_tests.py` muss komplett grün sein.
   Ausnahme: Ändern sich nur Inhalte (`artikel/*.txt`, `spiele/*.txt`), reicht `python3 tests/run_tests.py --schnell` (wenige Sekunden).
   Die komplette Prüfung macht dann der GitHub-Lauf vor dem Veröffentlichen. Sobald Code, Tests oder Werkzeuge dabei sind, läuft alles.
+  Die Prüfungen der ausgeblendeten Gameshows laufen nur mit `--gameshows`. Wer an den Gameshows arbeitet oder sie wieder einschaltet, nimmt sie dazu.
 - **Einbauen ist erst fertig, wenn das Release-Plan-Doc stimmt (Regel!):** Nach Push und Datenbank-Änderungen im Doc der Version
   oben die Statuszeile auf „LIVE seit …“ setzen und am Ende einen Abschnitt „X.Y.Z Veröffentlicht“ (UMSETZUNG / GEPRÜFT / OFFEN)
   anhängen. Danach das Doc neu lesen und prüfen, dass es wirklich drinsteht: Die Statuszeile enthält geschützte Leerzeichen,
