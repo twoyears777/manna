@@ -1675,14 +1675,18 @@ if __name__ == '__main__':
         static_checks()
         spiele_checks()
         artikel_checks()
-        with sync_playwright() as p:
-            browser_checks(p)
-            gameshows_aus_checks(p)
-            mobile_checks(p)
-            editor_checks(p)
-            einreichen_checks(p)
-            konto_checks(p)
-            stabilitaet_checks(p)
+        # --schnell: nur Dateien, Spiele und Artikel (wenige Sekunden). Reicht, wenn sich nur artikel/*.txt oder spiele/*.txt geändert haben.
+        if '--schnell' in sys.argv:
+            print('\nSchnelltest: Browser-Prüfungen übersprungen (die macht der GitHub-Lauf vor dem Veröffentlichen).')
+        else:
+          with sync_playwright() as p:
+              browser_checks(p)
+              gameshows_aus_checks(p)
+              mobile_checks(p)
+              editor_checks(p)
+              einreichen_checks(p)
+              konto_checks(p)
+              stabilitaet_checks(p)
     except Exception:
         traceback.print_exc(); results.append(('Testlauf ohne Absturz', False, ''))
     finally:
