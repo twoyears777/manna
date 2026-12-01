@@ -1,0 +1,36 @@
+MANNA-SPIEL v1
+Name: Mäxchen
+Kurzbeschreibung: Ein Würfelspiel ums Bluffen: Wer verdeckt würfelt, muss mehr ansagen als der Vorgänger, ob es stimmt oder nicht.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: 3 bis 10
+Ort: drinnen, draußen
+Dauer: 15-30
+Gruppenphasen: Vertrautheitsphase, Differenzierungsphase
+Angelegt: 2026-12-01
+
+Material:
+- Zwei Würfel
+- Ein Würfelbecher
+- Ein Untersetzer oder Brettchen als Deckel
+- Pro Person drei Spielmarken (z. B. Streichhölzer, Bohnen)
+
+Ablauf:
+1. Alle sitzen im Kreis um einen Tisch. Gewertet wird immer die höhere Zahl als Zehner: Eine 5 und eine 3 sind „53“.
+2. Die Reihenfolge von niedrig nach hoch: 31, 32, 41, 42, 43, 51 … bis 65. Darüber kommen die Pasche von 11 bis 66. Ganz oben steht die 21, das „Mäxchen“.
+3. Die erste Person würfelt verdeckt unter dem Becher, schaut heimlich nach und sagt einen Wert an. Dann schiebt sie den Becher mit Deckel nach links weiter.
+4. Die nächste Person hat zwei Möglichkeiten: Sie glaubt die Ansage, würfelt selbst verdeckt neu und muss etwas Höheres ansagen, auch wenn sie es nicht gewürfelt hat. Oder sie zweifelt und deckt auf.
+5. Beim Aufdecken gilt: War die Ansage gelogen, gibt die ansagende Person eine Marke ab. Stimmte sie oder war der Wurf sogar höher, gibt die zweifelnde Person eine Marke ab. Danach beginnt eine neue Runde. Wer die Marke abgegeben hat, würfelt als Erstes und darf frei ansagen.
+6. Wird ein Mäxchen angesagt, kann niemand mehr überbieten. Die nächste Person entscheidet sofort: glauben und eine Marke abgeben, oder aufdecken. Liegt wirklich ein Mäxchen unter dem Becher, kostet das Aufdecken zwei Marken. War es gelogen, gibt die ansagende Person eine Marke ab.
+7. Wer keine Marken mehr hat, scheidet aus. Gewonnen hat, wer zuletzt übrig bleibt.
+
+Varianten:
+- Für Jüngere ohne Bluffen spielen, nur mit „höher würfeln“, und die Reihenfolge auf einen Zettel schreiben.
+- Statt Ausscheiden sammeln alle Minuspunkte, nach einer festen Zeit ist Schluss.
+
+Pädagogische Gedanken:
+Bluffen und Durchschauen machen den Reiz aus. Mit Bluffen klappt das Spiel ab etwa acht Jahren. Die Leitung kann im Gespräch danach gut auf Ehrlichkeit im Alltag kommen, ohne das Spiel schlechtzureden.
+
+Gefahren und Risiken:
+- Wer oft angezweifelt wird, kann sich angegriffen fühlen. Vorher klarstellen, dass Bluffen hier zum Spiel gehört und nichts über die Person aussagt.
+
+Tipp: Die Rangfolge groß auf ein Blatt schreiben und in die Tischmitte legen, dann wird weniger gestritten.

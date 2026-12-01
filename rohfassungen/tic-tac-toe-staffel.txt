@@ -1,0 +1,36 @@
+MANNA-SPIEL v1
+Name: Tic-Tac-Toe-Staffel
+Kurzbeschreibung: Zwei Teams spielen im Staffellauf Tic-Tac-Toe in einem Feld aus neun Reifen.
+Alter: Kinder (6–12), Jugendliche (13–17)
+Personen: 6 bis 20
+Ort: drinnen, draußen
+Dauer: 10-15
+Gruppenphasen: Anfangsphase, Rollenfindungsphase
+Angelegt: 2026-12-01
+
+Material:
+- Neun Reifen, alternativ ein Raster aus Kreppband oder Kreide
+- Pro Team drei Gegenstände in einer eigenen Farbe, z. B. Leibchen, Tücher oder Sandsäckchen
+- Eine Startlinie
+
+Ablauf:
+Die neun Reifen liegen als Quadrat mit drei mal drei Feldern etwa zehn bis fünfzehn Meter von der Startlinie entfernt.
+Zwei Teams stellen sich in je einer Reihe hinter der Startlinie auf. Die drei Gegenstände jedes Teams liegen bei der ersten Person.
+Auf Startsignal läuft die erste Person jedes Teams los und legt einen Gegenstand in einen freien Reifen. Dann läuft sie zurück und klatscht die nächste Person ab.
+Sind alle drei Gegenstände eines Teams gelegt, läuft die nächste Person ohne Gegenstand los und legt einen eigenen Gegenstand in einen anderen freien Reifen um.
+Gewonnen hat das Team, das zuerst drei Gegenstände in einer Reihe hat, waagerecht, senkrecht oder diagonal. Steht nach etwa zwei Minuten kein Sieger fest, wird abgebrochen und neu gestartet.
+Danach wird neu aufgestellt und eine weitere Runde gespielt.
+
+Varianten:
+- Für Ältere: Zum Raster wird im Slalom um Hütchen oder rückwärts gelaufen.
+- Mit vier mal vier Reifen und vier Gegenständen pro Team, dann müssen vier in einer Reihe liegen.
+- Mehrere Raster nebeneinander für ein Turnier mit mehreren Teams.
+
+Pädagogische Gedanken:
+Schnelles Laufen allein reicht nicht, das Team muss mitdenken. Oft entsteht spontan Absprache in der Reihe, wer welches Feld nehmen soll.
+
+Gefahren und Risiken:
+- Reifen nicht auf glattem Hallenboden betreten, man rutscht leicht darauf aus.
+- Am Raster können sich die beiden Laufenden in die Quere kommen: Auf Rempeln verzichten.
+
+Tipp: Wer am Raster ankommt, darf nicht lange überlegen. Eine Regel „höchstens drei Sekunden am Feld“ hält das Tempo hoch.

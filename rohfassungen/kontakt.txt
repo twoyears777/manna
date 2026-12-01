@@ -1,0 +1,32 @@
+MANNA-SPIEL v1
+Name: Kontakt
+Kurzbeschreibung: Eine Person verteidigt ein geheimes Wort, die anderen knacken es Buchstabe für Buchstabe mit versteckten Hinweisen.
+Alter: Jugendliche (13–17), Erwachsene (18+)
+Personen: 4 bis 15
+Ort: drinnen, draußen
+Dauer: 15-45
+Gruppenphasen: Rollenfindungsphase, Vertrautheitsphase
+Angelegt: 2026-12-01
+
+Material:
+- keins
+
+Ablauf:
+Eine Person denkt sich ein Wort aus, zum Beispiel „Kompass“, und verrät nur den ersten Buchstaben: „K“.
+Die anderen denken sich nun eigene Wörter mit diesem Anfang aus und geben dazu einen Hinweis, ohne das Wort zu nennen. Beispiel: „Rund, und beim Kegeln rollt sie.“ (gemeint ist „Kugel“) oder „Steht in jeder Küche und macht morgens wach.“ (gemeint ist „Kaffeemaschine“).
+Glaubt eine andere Person zu wissen, was gemeint ist, ruft sie „Kontakt!“. Beide zählen bis drei und sagen gleichzeitig ihr Wort.
+Bevor die beiden bis drei gezählt haben, darf die Person mit dem geheimen Wort versuchen, das gemeinte Wort zu erraten („Es ist nicht Kugel!“). Liegt sie richtig, ist der Hinweis verbrannt und jemand anderes gibt einen neuen.
+Sagen die beiden dasselbe Wort, ist Kontakt hergestellt. Die verteidigende Person muss den nächsten Buchstaben verraten: „Ko“. Ab jetzt müssen alle Hinweiswörter mit „Ko“ beginnen. Sagen die beiden verschiedene Wörter, passiert nichts, und es geht mit einem neuen Hinweis weiter.
+Das geht so weiter, bis das geheime Wort gefunden ist: Entweder gelingt ein Kontakt mit genau diesem Wort, oder jemand gibt einen Hinweis darauf, und die verteidigende Person muss es zugeben. Wer den entscheidenden Hinweis gegeben hat, verteidigt in der nächsten Runde ein eigenes Wort.
+
+Varianten:
+- Leichter: Die verteidigende Person darf keine Hinweise abfangen. Jeder gelungene Kontakt bringt sofort den nächsten Buchstaben.
+- Nur Wörter aus einem Themenfeld (Tiere, Bibel, Essen).
+
+Pädagogische Gedanken:
+Ein Denkspiel, bei dem viele gleichzeitig beteiligt sind und miteinander „auf einer Wellenlänge“ sein müssen. Neue Spielende erst eine Runde zuschauen lassen.
+
+Gefahren und Risiken:
+- keins
+
+Tipp: Lange Wörter verteidigen sich besser. Eigennamen vorher ausschließen, das vermeidet Streit.
