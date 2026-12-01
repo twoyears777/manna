@@ -6,6 +6,7 @@ Personen: 8 bis 25
 Ort: drinnen
 Dauer: 10-15
 Gruppenphasen: Vertrautheitsphase, Differenzierungsphase
+Angelegt: 2026-11-27
 
 Material:
 - keins

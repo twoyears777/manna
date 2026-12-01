@@ -6,6 +6,7 @@ Personen: 8 bis 30
 Ort: drinnen
 Dauer: 10-15
 Gruppenphasen: Anfangsphase, Vertrautheitsphase
+Angelegt: 2026-11-27
 
 Material:
 - Ein Stuhl

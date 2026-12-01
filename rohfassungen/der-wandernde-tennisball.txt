@@ -7,6 +7,7 @@ Ort: drinnen, draußen
 Dauer: 15-20
 Gruppenphasen: Rollenfindungsphase, Differenzierungsphase
 Erlebnispädagogik: ja
+Angelegt: 2026-11-27
 
 Material:
 - Ein Tennisball

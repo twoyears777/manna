@@ -6,6 +6,7 @@ Personen: ab 6
 Ort: drinnen, draußen
 Dauer: 15
 Gruppenphasen: Rollenfindungsphase, Vertrautheitsphase
+Angelegt: 2026-11-26
 
 Material:
 - Eine markierte Strecke von etwa zehn Metern

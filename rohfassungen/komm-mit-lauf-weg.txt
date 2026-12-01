@@ -6,6 +6,7 @@ Personen: ab 8
 Ort: drinnen, draußen
 Dauer: 10
 Gruppenphasen: Anfangsphase
+Angelegt: 2026-11-27
 
 Material:
 - keins

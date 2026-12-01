@@ -6,6 +6,7 @@ Personen: ab 6
 Ort: drinnen
 Dauer: 20-30
 Gruppenphasen: Anfangsphase
+Angelegt: 2026-11-26
 
 Material:
 - Luftballons

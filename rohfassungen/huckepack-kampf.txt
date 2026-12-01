@@ -6,6 +6,7 @@ Personen: ab 4
 Ort: draußen
 Dauer: 10
 Gruppenphasen: Rollenfindungsphase
+Angelegt: 2026-11-26
 
 Material:
 - Pro Reiter ein Tuch oder Band

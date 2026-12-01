@@ -6,6 +6,7 @@ Personen: 6 bis 20
 Ort: drinnen, draußen
 Dauer: 5-10
 Gruppenphasen: Anfangsphase, Vertrautheitsphase
+Angelegt: 2026-11-27
 
 Material:
 - keins

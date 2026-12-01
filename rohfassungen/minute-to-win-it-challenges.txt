@@ -6,6 +6,7 @@ Personen: ab 6
 Ort: drinnen
 Dauer: 20-45
 Gruppenphasen: Rollenfindungsphase, Vertrautheitsphase
+Angelegt: 2026-11-27
 
 Material:
 - Stoppuhr

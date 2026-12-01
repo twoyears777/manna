@@ -6,6 +6,7 @@ Personen: ab 4
 Ort: drinnen
 Dauer: 10
 Gruppenphasen: Vertrautheitsphase, Ablösungsphase
+Angelegt: 2026-11-27
 
 Material:
 - Matten oder Decken (optional)

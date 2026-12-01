@@ -6,6 +6,7 @@ Personen: 5 bis 20
 Ort: drinnen, draußen
 Dauer: 15-20
 Gruppenphasen: Anfangsphase, Vertrautheitsphase
+Angelegt: 2026-11-27
 
 Material:
 - Zettel und Stifte

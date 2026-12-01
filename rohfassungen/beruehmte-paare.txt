@@ -6,6 +6,7 @@ Personen: ab 10
 Ort: drinnen, draußen
 Dauer: 10-15
 Gruppenphasen: Anfangsphase
+Angelegt: 2026-11-27
 
 Material:
 - Vorbereitete Karten mit bekannten Paaren (Tom und Jerry, Salz und Pfeffer, Asterix und Obelix, Sonne und Mond)

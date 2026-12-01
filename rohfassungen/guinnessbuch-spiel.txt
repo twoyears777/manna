@@ -6,6 +6,7 @@ Personen: ab 8
 Ort: drinnen, draußen
 Dauer: 20-40
 Gruppenphasen: Anfangsphase, Rollenfindungsphase
+Angelegt: 2026-11-27
 
 Material:
 - Großes Plakat und Stifte für die Rekordliste

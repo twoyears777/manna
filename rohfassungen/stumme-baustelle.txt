@@ -6,6 +6,7 @@ Personen: ab 4
 Ort: drinnen, draußen
 Dauer: 20-30
 Gruppenphasen: Rollenfindungsphase, Differenzierungsphase
+Angelegt: 2026-11-26
 
 Material:
 - Baumaterial: Bauklötze, Becher, Spaghetti und Marshmallows, Zeitungen und Tesafilm

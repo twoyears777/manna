@@ -6,6 +6,7 @@ Personen: ab 10
 Ort: drinnen, draußen
 Dauer: 10
 Gruppenphasen: Anfangsphase, Rollenfindungsphase
+Angelegt: 2026-11-26
 
 Material:
 - Eine Mittellinie (Seil, Klebeband oder zwei Pullis)

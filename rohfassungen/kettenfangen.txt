@@ -6,6 +6,7 @@ Personen: 10 bis 40
 Ort: draußen
 Dauer: 10
 Gruppenphasen: Anfangsphase
+Angelegt: 2026-11-26
 
 Material:
 - Ein abgegrenztes Feld

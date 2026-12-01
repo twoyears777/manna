@@ -6,6 +6,7 @@ Personen: ab 8
 Ort: draußen
 Dauer: 20
 Gruppenphasen: Rollenfindungsphase
+Angelegt: 2026-11-26
 
 Material:
 - Eine Wassermelone

@@ -6,6 +6,7 @@ Personen: 8 bis 20
 Ort: drinnen
 Dauer: 15-30
 Gruppenphasen: Rollenfindungsphase, Differenzierungsphase
+Angelegt: 2026-11-26
 
 Material:
 - keins

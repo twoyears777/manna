@@ -6,6 +6,7 @@ Personen: 5 bis 12
 Ort: drinnen, draußen
 Dauer: 15-30
 Gruppenphasen: Rollenfindungsphase, Vertrautheitsphase
+Angelegt: 2026-11-27
 
 Material:
 - Ein gut springender Ball

@@ -40,7 +40,7 @@
   }
   // einzeilige Angaben „Schlüssel: Wert“
   const FELDER = { 'Name': 'name', 'Kurzbeschreibung': 'kurz', 'Alter': 'alter', 'Personen': 'personen',
-    'Ort': 'ort', 'Dauer': 'dauer', 'Gruppenphasen': 'phasen', 'Erlebnispädagogik': 'erlebnis', 'Veröffentlicht': 'veroeffentlicht', 'Rollen-Hinweis': 'rollenHinweis', 'Tipp': 'hinweis' };
+    'Ort': 'ort', 'Dauer': 'dauer', 'Gruppenphasen': 'phasen', 'Erlebnispädagogik': 'erlebnis', 'Veröffentlicht': 'veroeffentlicht', 'Angelegt': 'angelegt', 'Rollen-Hinweis': 'rollenHinweis', 'Tipp': 'hinweis' };
   // Listen „Überschrift:“ und darunter eine Zeile pro Eintrag
   const LISTEN = { 'Material': 'material', 'Ablauf': 'ablauf', 'Rollen': 'rollen', 'Rollen-Tabelle': 'tabelle',
     'Varianten': 'varianten', 'Pädagogische Gedanken': 'paedagogik', 'Fragen zum Nachgespräch': 'nachgespraech', 'Gefahren und Risiken': 'risiken' };
@@ -210,6 +210,12 @@
       if (/^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d + 'T12:00:00Z'))) g.veroeffentlicht = d;
       else err('Veröffentlicht: „' + d + '“ nicht verstanden (z. B. „2026-11-27“)');
     }
+    // Angelegt (optional, nur Rohfassungen): Tag, an dem die Rohfassung entstand. Der Editor sortiert danach („Neueste zuerst“).
+    if (clean(raw.angelegt)) {
+      const d = clean(raw.angelegt);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d + 'T12:00:00Z'))) g.angelegt = d;
+      else err('Angelegt: „' + d + '“ nicht verstanden (z. B. „2026-12-01“)');
+    }
     if ('erlebnis' in raw && parseJaNein('Erlebnispädagogik', raw.erlebnis, err)) g.erlebnis = true;
     pflicht(g).forEach(m => fehler.push('Es fehlt: ' + m));
     if (!g.spieler) g.spieler = { min: 1, max: OHNE_MAX };
@@ -242,6 +248,7 @@
     if (g.phasen && g.phasen.length) L.push('Gruppenphasen: ' + PHASEN.filter(x => g.phasen.includes(x.id)).map(x => x.label).join(', '));
     if (g.erlebnis) L.push('Erlebnispädagogik: ja');
     if (g.veroeffentlicht) L.push('Veröffentlicht: ' + one(g.veroeffentlicht));
+    if (g.angelegt) L.push('Angelegt: ' + one(g.angelegt));
     const block = (title, a, num, leer) => {
       a = (a || []).map(one).filter(Boolean);
       if (!a.length && !leer) return;

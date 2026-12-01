@@ -6,6 +6,7 @@ Personen: 6 bis 30
 Ort: drinnen, draußen
 Dauer: 15-20
 Gruppenphasen: Vertrautheitsphase, Ablösungsphase
+Angelegt: 2026-11-26
 
 Material:
 - Papier

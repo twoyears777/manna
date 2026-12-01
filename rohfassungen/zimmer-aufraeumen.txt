@@ -6,6 +6,7 @@ Personen: ab 6
 Ort: drinnen, draußen
 Dauer: 5-10
 Gruppenphasen: Anfangsphase, Rollenfindungsphase
+Angelegt: 2026-11-27
 
 Material:
 - Viele weiche Bälle oder Zeitungsknäuel (mindestens drei pro Person)

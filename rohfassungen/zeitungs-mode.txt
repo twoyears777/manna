@@ -6,6 +6,7 @@ Personen: ab 6
 Ort: drinnen
 Dauer: 30
 Gruppenphasen: Rollenfindungsphase
+Angelegt: 2026-11-26
 
 Material:
 - Viele Zeitungen
