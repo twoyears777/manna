@@ -95,6 +95,28 @@ def static_checks():
 def build(src, out):
     return subprocess.run(['node', os.path.join(ROOT, 'tools', 'build-spiele.js'), src, out], capture_output=True, text=True)
 
+def artikel_checks():
+    print('Artikel (Textdateien)')
+    alt = open(os.path.join(ROOT, 'js', 'artikel.js'), encoding='utf-8').read()
+    with tempfile.TemporaryDirectory() as t:
+        out = os.path.join(t, 'artikel.js')
+        r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'build-artikel.js'), os.path.join(ROOT, 'artikel'), out], capture_output=True, text=True)
+        check('echte Artikel bauen fehlerfrei', r.returncode == 0, (r.stdout + r.stderr).strip())
+        check('js/artikel.js ist aus artikel/*.txt gebaut (node tools/build-artikel.js)', r.returncode == 0 and open(out, encoding='utf-8').read() == alt)
+        js = ("const ARTIKEL=require(process.argv[1]).A,P=require(process.argv[2]).PHASEN;"
+              "const g=ARTIKEL.find(a=>a.id==='gruppenphasen');"
+              "console.log(JSON.stringify({ok:ARTIKEL.every(a=>a.titel&&a.kachel),phasen:!!g&&P.every(p=>g.abschnitte.some(x=>x.id===p.id))}))")
+        mod = os.path.join(t, 'a.js')
+        open(mod, 'w', encoding='utf-8').write(alt + '\nmodule.exports={A:ARTIKEL};\n')
+        r2 = subprocess.run(['node', '-e', js, mod, os.path.join(ROOT, 'js', 'spielformat.js')], capture_output=True, text=True)
+        d = json.loads(r2.stdout or '{}')
+        check('Artikel: Titel und Kachel-Text vorhanden', d.get('ok') is True, r2.stderr)
+        check('Artikel: jede Gruppenphase hat ihre Sprungmarke', d.get('phasen') is True, r2.stderr)
+        os.makedirs(os.path.join(t, 'k'))
+        open(os.path.join(t, 'k', '10-kaputt.txt'), 'w', encoding='utf-8').write('# Kaputt\n\n#### zu tief\n')
+        r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'build-artikel.js'), os.path.join(t, 'k'), os.path.join(t, 'k.js')], capture_output=True, text=True)
+        check('fehlerhafter Artikel stoppt den Bau', r.returncode == 1 and 'Kachel' in r.stderr and 'Zeile 3' in r.stderr and not os.path.exists(os.path.join(t, 'k.js')), r.stderr)
+
 def spiele_checks():
     print('Spiele (Textdateien)')
     r = build(os.path.join(ROOT, 'spiele'), os.path.join(ROOT, 'spiele', 'alle.json'))
@@ -186,7 +208,7 @@ def browser_checks(p):
     m.click('#btnShowsBack'); m.wait_for_timeout(150)
     check('Gameshows: zurück zur Startseite', m.locator('#home.show').count() == 1)
     m.click('#gcPaed'); m.wait_for_timeout(200)
-    check('Pädagogischer Kram: Seite mit Artikel Gruppenphasen', m.locator('#paedScreen.show').count() == 1 and m.locator('#paedScreen .gcard .wbar').all_inner_texts() == ['Gruppenphasen', 'Vier-Ohren-Modell – die vier Ebenen der Kommunikation', 'Sicherheit', 'Erlebnispädagogik'], m.locator('#paedScreen .gcard .wbar').all_inner_texts())
+    check('Pädagogischer Kram: Seite mit Artikel Gruppenphasen', m.locator('#paedScreen.show').count() == 1 and m.locator('#paedScreen .gcard .wbar').all_inner_texts() == m.evaluate("ARTIKEL.map(a=>a.kachelTitel||a.titel)") and m.locator('#paedScreen .gcard .wbar').first.inner_text() == 'Gruppenphasen', m.locator('#paedScreen .gcard .wbar').all_inner_texts())
     m.click('#artTiles [data-art="erlebnispaedagogik"]'); m.wait_for_timeout(200)
     check('Artikel Erlebnispädagogik: Platzhalter mit KI-Hinweis', m.locator('#artScreen.show').count() == 1 and m.locator('#artBody .ki-hinweis').count() == 1 and 'KI' in m.inner_text('#artBody .ki-hinweis'))
     m.click('#btnArtBack'); m.wait_for_timeout(150)
@@ -1635,6 +1657,7 @@ if __name__ == '__main__':
     try:
         static_checks()
         spiele_checks()
+        artikel_checks()
         with sync_playwright() as p:
             browser_checks(p)
             gameshows_aus_checks(p)
