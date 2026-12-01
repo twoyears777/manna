@@ -1,5 +1,5 @@
 /* Manna – „Der große Preis“: Spielbrett, Fragen, Wertung, Rückgängig, Spielende, Einstellungen, Tastatur
-   Teil von app.js, aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
+   Teil der App (Skripte in index.html), aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
    und teilen sich dieselben globalen Variablen. Reihenfolge nicht ändern. */
 /* ---------- Spielbrett ---------- */
 function renderScores(){
@@ -361,14 +361,14 @@ $('#btnEndMenu').onclick=()=>{clearEndTimers();$('#endScreen').classList.remove(
 function resetRound(){S.teams.forEach(t=>t.score=0);S.used={};S.history=[];S.turn=0;save();renderBoard();}
 
 function confetti(){
-  const cv=$('#confetti'),cx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+  const cv=$('#confetti'),cx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;konfettiLaeuft=true;
   const cols=(endTeams||(screenName==='ownplay'&&OR?OR.teams:S.teams)).map(t=>t.color).concat(['#ece6da','#c9a77c','#f2df6b','#e3b2ab','#d9ded0','#ffffff']);
   const P=Array.from({length:220},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,s:6+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.floor(Math.random()*cols.length)]}));
   let frames=0;
   (function loop(){
     cx.clearRect(0,0,cv.width,cv.height);
     P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.vy+=.03;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore();});
-    if(++frames<420)requestAnimationFrame(loop);else cx.clearRect(0,0,cv.width,cv.height);
+    if(++frames<420)requestAnimationFrame(loop);else{konfettiLaeuft=false;cv.width=0;cv.height=0;}
   })();
 }
 
@@ -396,10 +396,11 @@ function renderSettings(){
   $('#sSound').checked=!!S.settings.sound;
   const pg=$('#sPoints');pg.innerHTML='';
   S.points.forEach((p,i)=>{const inp=document.createElement('input');inp.className='inp';inp.type='number';inp.inputMode='numeric';inp.value=p;
-    inp.oninput=()=>{S.points[i]=Number(inp.value)||0;save();};pg.appendChild(inp);});
+    inp.oninput=()=>{S.points[i]=Number(inp.value)||0;saveBald();};pg.appendChild(inp);});
   renderTeams();renderCats();
 }
-$('#sTitle').oninput=e=>{S.title=e.target.value;save();};
+$('#sTitle').maxLength=LIM.title;   // Grenzen stehen zentral in LIM (js/kern.js)
+$('#sTitle').oninput=e=>{S.title=e.target.value;saveBald();};
 $('#sSound').onchange=e=>{S.settings.sound=e.target.checked;save();if(e.target.checked)sfx('win');};
 
 function renderTeams(){
@@ -407,12 +408,12 @@ function renderTeams(){
   if(!S.teams.length)box.innerHTML='<p class="hint" style="margin:0 0 12px">Noch keine Gruppen.</p>';
   S.teams.forEach((t,i)=>{
     const r=document.createElement('div');r.className='teamrow';
-    r.innerHTML=`<input type="color" value="${esc(t.color)}"><input class="inp nm" placeholder="Name der Gruppe" maxlength="30"><input class="inp sc" type="number" inputmode="numeric" title="Punktestand"><button class="btn danger small" title="Gruppe löschen">✕</button>`;
+    r.innerHTML=`<input type="color" value="${esc(t.color)}"><input class="inp nm" placeholder="Name der Gruppe" maxlength="${LIM.team}"><input class="inp sc" type="number" inputmode="numeric" title="Punktestand"><button class="btn danger small" title="Gruppe löschen">✕</button>`;
     const [col,nm,sc,del]=r.children;
     nm.value=t.name;sc.value=t.score;
-    col.oninput=()=>{t.color=col.value;save();};
-    nm.oninput=()=>{t.name=nm.value;save();};
-    sc.oninput=()=>{t.score=Number(sc.value)||0;save();};
+    col.oninput=()=>{t.color=col.value;saveBald();};
+    nm.oninput=()=>{t.name=nm.value;saveBald();};
+    sc.oninput=()=>{t.score=Number(sc.value)||0;saveBald();};
     del.onclick=()=>ask(`Gruppe „${t.name}“ löschen?`,'Löschen',()=>{
       S.teams.splice(i,1);
       // steht die gelöschte Gruppe vor der Gruppe am Zug, rückt der Zug mit (sonst wäre plötzlich die übernächste dran)
@@ -439,11 +440,11 @@ function renderCats(){
   const box=$('#sCat');box.innerHTML='';
   const c=S.categories[selCat];if(!c){box.innerHTML='<p class="hint">Lege eine Kategorie an.</p>';return;}
   const head=document.createElement('div');head.className='row';head.style.marginBottom='6px';
-  head.innerHTML=`<label class="f" style="flex:1;min-width:220px">Name der Kategorie<input class="inp" id="catName" maxlength="40"></label>
+  head.innerHTML=`<label class="f" style="flex:1;min-width:220px">Name der Kategorie<input class="inp" id="catName" maxlength="${LIM.cat}"></label>
     <div class="row" style="align-self:flex-end"><button class="btn small" id="catLeft" title="Nach links">◀</button><button class="btn small" id="catRight" title="Nach rechts">▶</button><button class="btn danger small" id="catDel">Kategorie löschen</button></div>`;
   box.appendChild(head);
   const cn=head.querySelector('#catName');cn.value=c.name;
-  cn.oninput=()=>{c.name=cn.value;save();const t=$('#sTabs').children[selCat];if(t)t.textContent=c.name||('Kategorie '+(selCat+1));};
+  cn.oninput=()=>{c.name=cn.value;saveBald();const t=$('#sTabs').children[selCat];if(t)t.textContent=c.name||('Kategorie '+(selCat+1));};
   head.querySelector('#catLeft').onclick=()=>moveCat(-1);
   head.querySelector('#catRight').onclick=()=>moveCat(1);
   head.querySelector('#catDel').onclick=()=>ask(`Kategorie „${c.name}“ mit allen Fragen löschen?`,'Löschen',()=>{
@@ -474,16 +475,16 @@ function renderCats(){
       estBox.style.display=it.type==='schaetz'?'':'none';
       tx.rows=it.type==='aufgabe'||it.type==='action'?4:2;};
     tx.value=it.text;an.value=it.answer;num.value=it.answer;unit.value=it.unit;
-    row.querySelectorAll('.opt').forEach((o,i)=>{o.value=it.options[i];o.oninput=()=>{it.options[i]=o.value;save();};});
+    row.querySelectorAll('.opt').forEach((o,i)=>{o.value=it.options[i];o.oninput=()=>{it.options[i]=o.value;saveBald();};});
     row.querySelectorAll('input[type=radio]').forEach((r,i)=>{r.checked=it.correct===i;r.onchange=()=>{it.correct=i;save();};});
     sync();
     segBtns.forEach(b=>b.onclick=()=>{const old=it.type;it.type=b.className.split(' ')[0];
       if(old!==it.type&&(old==='schaetz'||it.type==='schaetz')){an.value=it.answer;num.value=it.answer;}
       sync();save();});
-    tx.oninput=()=>{it.text=tx.value;save();};
-    an.oninput=()=>{it.answer=an.value;save();};
-    num.oninput=()=>{it.answer=num.value;save();};
-    unit.oninput=()=>{it.unit=unit.value;save();};
+    tx.oninput=()=>{it.text=tx.value;saveBald();};
+    an.oninput=()=>{it.answer=an.value;saveBald();};
+    num.oninput=()=>{it.answer=num.value;saveBald();};
+    unit.oninput=()=>{it.unit=unit.value;saveBald();};
     box.appendChild(row);
   });
 }
@@ -529,4 +530,6 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!VIEW&&screenName==='timer'&&!$('#dialog').classList.contains('show')){$('#btnTimerBack').click();return;}
   if(e.key==='Escape'&&!VIEW){if($('#clDialog').classList.contains('show'))$('#clDialog').classList.remove('show');else if($('#dialog').classList.contains('show'))$('#dialog').classList.remove('show');else if($('#qOverlay').classList.contains('show'))closeQ();else if($('#endScreen').classList.contains('show'))$('#btnEndMenu').click();}
 });
-addEventListener('resize',()=>{const cv=$('#confetti');cv.width=innerWidth;cv.height=innerHeight;});
+// Die Konfetti-Fläche hat nur während des Konfettis volle Größe (auf einem 4K-Beamer sonst dauerhaft ~33 MB Grafikspeicher)
+let konfettiLaeuft=false;
+addEventListener('resize',()=>{if(!konfettiLaeuft)return;const cv=$('#confetti');cv.width=innerWidth;cv.height=innerHeight;});

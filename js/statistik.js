@@ -1,5 +1,5 @@
 /* Manna – „zuletzt aktiv“ und Statistik für den Admin (ab Version 1.33.0)
-   Teil von app.js, wird NACH den Konto-Dateien geladen (braucht konto, kRest aus js/konto.js).
+   Teil der App (Skripte in index.html), wird NACH den Konto-Dateien geladen (braucht konto, kRest aus js/konto.js).
    1. Zuletzt aktiv: Wer angemeldet ist, meldet höchstens einmal pro Stunde „bin aktiv“ (Funktion bin_aktiv()).
       Gespeichert wird pro Konto nur ein Zeitpunkt. Ohne Konto wird nichts geschickt.
    2. Statistik: Auf der Konto-Seite sieht nur der Admin (Tabelle admins) einen Bereich mit Zahlen.

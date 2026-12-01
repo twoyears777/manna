@@ -1,5 +1,5 @@
 /* Manna – Seiten und Navigation, Menüs, Vorlagen, Sicherung, Pädagogischer Kram, Zurück-Knöpfe
-   Teil von app.js, aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
+   Teil der App (Skripte in index.html), aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
    und teilen sich dieselben globalen Variablen. Reihenfolge nicht ändern. */
 /* ---------- Menüs ---------- */
 const PREIS_SCREENS=['gmenu','tpl','set','help','settings','board'];
@@ -51,7 +51,6 @@ function applyTemplate(tp){
 }
 /* ---------- Eigene Vorlagen ---------- */
 const TPL_KEY='grosserPreis_templates',HID_KEY='grosserPreis_hiddenTpl';
-function jget(k,def){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?def:v;}catch(e){return def;}}
 function ownTpl(){const a=jget(TPL_KEY,[]);return Array.isArray(a)?a.filter(t=>t&&Array.isArray(t.cats)):[];}
 function hiddenTpl(){const a=jget(HID_KEY,[]);return Array.isArray(a)?a:[];}
 function allTemplates(){
@@ -133,7 +132,7 @@ function importTemplates(txt){
     const n=normalize({title:t.title||t.name,points:t.points,categories:cats,teams:[]});
     own.push({id:'own-'+uid(),name:String(t.name||t.title||'Importierte Vorlage').slice(0,60),title:n.title,points:n.points,
       desc:String(t.desc||n.categories.map(c=>c.name).join(', ')).slice(0,300),cats:n.categories});});
-  if(!lsSet(TPL_KEY,JSON.stringify(own))){toast('Speichern nicht möglich – der Speicher des Browsers ist voll.');return;}
+  if(!lsSet(TPL_KEY,JSON.stringify(own)))return;
   datenGeaendert();
   renderTpl();
   toast(`${arr.length} Vorlage${arr.length>1?'n':''} importiert.`+(d&&d.typ==='sicherung'?' Du findest sie unter „Vorlagen“.':'')+(nOwn?` Dazu ${nOwn} eigene${nOwn>1?' Spiele':'s Spiel'}.`:''));

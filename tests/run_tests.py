@@ -60,11 +60,17 @@ def go(m, card):
     if m.locator('#home.show').count(): m.click('#gcShows'); m.wait_for_timeout(150)
     m.click(card)
 
+def app_skripte():
+    # Die eine Liste aller App-Skripte steht in index.html (<script src=…>). Tests und Werkzeuge lesen sie von dort.
+    idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    return re.findall(r'<script src="([^"]+)"', idx)
+
 def static_checks():
     print('Statische Prüfungen')
+    JS = app_skripte()
     emoji = re.compile('[\U0001F000-\U0001FAFF☀-⛿✀-➿️]')
     allowed = set('✕✓★')
-    for f in ['index.html', 'rechtliches.html', 'css/app.css', 'js/kern.js', 'js/preis.js', 'js/system.js', 'js/menues.js', 'js/zuschauer.js', 'js/sammlung.js', 'js/countdown.js', 'js/eigenes-spiel.js', 'js/artikel.js', 'js/data.js', 'js/gameshow-vorlagen.js', 'js/spielformat.js', 'js/supabase.js', 'js/einreichen.js', 'js/konto.js', 'js/sync.js', 'js/konto-seite.js', 'js/daumen.js', 'js/klicks.js', 'js/statistik.js', 'editor/index.html', 'editor/editor.js', 'editor/editor.css']:
+    for f in ['index.html', 'rechtliches.html', 'css/farben.css', 'css/app.css'] + JS + ['editor/index.html', 'editor/editor.js', 'editor/editor.css']:
         txt = open(os.path.join(ROOT, f), encoding='utf-8').read()
         # Ausnahme: der traurige Smiley im Fortschritt des Editors („Wir brauchen Spiiiele“), auf Lukas' Wunsch
         found = sorted(set(c for c in emoji.findall(txt) if c not in allowed and not (f == 'editor/editor.js' and c == '😢')))
@@ -72,8 +78,7 @@ def static_checks():
         check(f'keine Schreibmaschinen-/Handschrift in {f}', not re.search('Courier|Typewriter|Marker Felt|Comic Sans', txt))
     idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     check('keine offenen Text-Platzhalter in index.html', '[[' not in idx, ', '.join(re.findall(r'\[\[([^\]]+)\]\]', idx)))
-    APP_JS = ['js/kern.js', 'js/preis.js', 'js/system.js', 'js/menues.js', 'js/zuschauer.js', 'js/sammlung.js', 'js/countdown.js', 'js/eigenes-spiel.js', 'js/artikel.js']
-    appjs = ''.join(open(os.path.join(ROOT, f), encoding='utf-8').read() for f in APP_JS)
+    appjs = ''.join(open(os.path.join(ROOT, f), encoding='utf-8').read() for f in JS)
     check('keine offenen Text-Platzhalter im JavaScript', not re.search(r'\[\[[A-ZÄÖÜ][^\]\[]*\]\]', appjs), ', '.join(re.findall(r'\[\[([^\]]+)\]\]', appjs)))
     legal = open(os.path.join(ROOT, 'rechtliches.html'), encoding='utf-8').read()
     offen = len(re.findall(r'class="ph"|\[\[', legal))
@@ -88,12 +93,16 @@ def static_checks():
     check('Version in data.js und sw.js gleich', v1 == v2, f'{v1} / {v2}')
     md = open(os.path.join(ROOT, 'CHANGELOG.md'), encoding='utf-8').read()
     check('CHANGELOG.md enthält aktuelle Version', f'## {v1}' in md)
-    for f in ['rechtliches.html', 'css/app.css', 'js/spielformat.js', 'js/artikel.js', 'js/data.js', 'js/gameshow-vorlagen.js', 'js/kern.js', 'js/preis.js', 'js/system.js', 'js/menues.js', 'js/zuschauer.js', 'js/sammlung.js', 'js/countdown.js', 'js/eigenes-spiel.js', 'js/konto.js', 'js/sync.js', 'js/konto-seite.js']:
+    for f in ['rechtliches.html', 'css/farben.css', 'css/app.css'] + JS:
         check(f'Service Worker cached {f}', f"'./{f}'" in sw)
         check(f'Datei vorhanden: {f}', os.path.exists(os.path.join(ROOT, f)))
-    # Jede Skriptdatei, die index.html lädt, muss der Service Worker kennen (sonst fehlt sie offline)
-    fehlt = [f for f in re.findall(r'<script src="([^"]+)"', idx) if f"'./{f}'" not in sw]
-    check('Service Worker cached alle Skripte aus index.html', not fehlt, ', '.join(fehlt))
+
+
+def texte_liste():
+    # TEXTE.md (alle sichtbaren Texte zum Nachlesen) wird bei jedem Testlauf neu erzeugt, damit sie nie veraltet
+    print('Texte-Liste')
+    r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'texte-liste.js')], capture_output=True, text=True)
+    check('TEXTE.md neu erzeugt (node tools/texte-liste.js)', r.returncode == 0, (r.stdout + r.stderr).strip())
 
 def build(src, out):
     return subprocess.run(['node', os.path.join(ROOT, 'tools', 'build-spiele.js'), src, out], capture_output=True, text=True)
@@ -339,7 +348,7 @@ def browser_checks(p):
 
     print('Suche')
     def suche(q):
-        m.fill('#collSearch', q); m.wait_for_timeout(80)
+        m.fill('#collSearch', q); m.wait_for_timeout(250)   # die Suche wartet 120 ms, bis man aufhört zu tippen
         return m.locator('.game-row .gname').all_inner_texts()
     check('Suche: Feld vorhanden, Filter bleiben', m.locator('#collSearch').count() == 1 and m.locator('#filters .fchip').count() > 5)
     r = [suche('zeitung'), suche('Zeitung schlagen'), suche('simon-says')]
@@ -1107,7 +1116,7 @@ def mobile_checks(p):
         check(f'{name}: Überschrift „Spielesammlung“ passt in die Breite', box[0] >= 0 and box[1] <= box[2], box)
         if name == 'iPhone':
             check('iPhone: Filter eingeklappt, Suchfeld oben', not m.locator('#filters').is_visible() and m.locator('#btnFilterToggle').is_visible() and m.locator('#collSearch').is_visible())
-            m.fill('#collSearch', 'Mafia'); m.wait_for_timeout(100)
+            m.fill('#collSearch', 'Mafia'); m.wait_for_timeout(250)
             top = m.evaluate("document.querySelector('.game-row').getBoundingClientRect().top")
             check('iPhone: Treffer direkt unter dem Suchfeld sichtbar', top < 500, top)
             m.click('#btnFilterToggle'); m.wait_for_timeout(100)
@@ -1469,6 +1478,9 @@ def konto_checks(p):
     s = sb.sitzung('anna@example.org')
     C.goto('about:blank'); C.goto(URL + f"#access_token={s['access_token']}&expires_in=3600&refresh_token={s['refresh_token']}&token_type=bearer&type=recovery"); C.wait_for_timeout(700)
     check('Konto: Link aus der Mail wird aus der Adresszeile entfernt', 'access_token' not in C.url)
+    # Ab 1.36.0 fragt jede Anmeldung über einen Link mit der E-Mail-Adresse nach
+    check('Konto: Link fragt mit E-Mail-Adresse nach', C.locator('#dialog.show').count() == 1 and 'anna@example.org' in C.inner_text('#dMsg'))
+    C.click('#dYes'); C.wait_for_timeout(300)
     check('Konto: nach „Passwort vergessen“ wird ein neues Passwort verlangt', C.locator('#kontoScreen.show').count() == 1 and C.locator('#kNeuForm').is_visible())
     C.fill('#kNeuPass', 'Ganz-neu-789'); C.click('#btnKNeu'); C.wait_for_timeout(300)
     check('Konto: neues Passwort gespeichert', sb.users['anna@example.org']['pw'] == 'Ganz-neu-789' and not C.locator('#kNeuForm').is_visible())
@@ -1507,11 +1519,13 @@ def konto_checks(p):
     check('Sicherheit: Abbrechen meldet ab, die eigenen Daten bleiben auf dem Gerät',
           E.evaluate("localStorage.getItem('manna_konto')") is None and E.evaluate("ownGames().length") == 1 and not [k for k in sb.eintraege if k[0] == cora])
     ctxE.close()
-    # Gerät ohne eigene Daten: Bestätigungslink meldet ohne Rückfrage an
+    # Gerät ohne eigene Daten: Bestätigungslink zeigt die E-Mail-Adresse, nach „Ja“ angemeldet (ab 1.36.0, vorher ohne Rückfrage)
     ctxF, Fp = geraet()
     s4 = sb.sitzung('cora@example.org')
     Fp.goto('about:blank'); Fp.goto(URL + f"#access_token={s4['access_token']}&expires_in=3600&refresh_token={s4['refresh_token']}&token_type=bearer&type=signup"); Fp.wait_for_timeout(800)
-    check('Konto: Bestätigungslink auf leerem Gerät meldet ohne Rückfrage an', Fp.locator('#dialog.show').count() == 0 and Fp.evaluate("JSON.parse(localStorage.getItem('manna_konto')||'{}').email") == 'cora@example.org')
+    check('Konto: Bestätigungslink auf leerem Gerät fragt mit E-Mail-Adresse nach', Fp.locator('#dialog.show').count() == 1 and 'cora@example.org' in Fp.inner_text('#dMsg') and Fp.evaluate("localStorage.getItem('manna_konto')") is None)
+    Fp.click('#dYes'); Fp.wait_for_timeout(500)
+    check('Konto: nach der Bestätigung angemeldet', Fp.evaluate("JSON.parse(localStorage.getItem('manna_konto')||'{}').email") == 'cora@example.org')
     ctxF.close()
 
     # Username & Daumen hoch
@@ -1570,9 +1584,9 @@ def konto_checks(p):
     nl = namen(G)
     check('Sortieren: Meiste Likes zuerst, bei Gleichstand alphabetisch', 'Palermo' in nl[0] and 'Simon' in nl[1] and 'Zeitung' in nl[2] and len(nl) == len(az), nl[:3])
     check('Sortieren: Auswahl wird gespeichert', G.evaluate("localStorage.getItem('manna_sortierung')") == '"likes"' and G.get_attribute('#collSort [data-sort="likes"]', 'aria-pressed') == 'true')
-    G.fill('#collSearch', 'zeitung'); G.wait_for_timeout(200)
+    G.fill('#collSearch', 'zeitung'); G.wait_for_timeout(300)
     check('Sortieren: bei der Suche ausgeblendet', not G.locator('#collSort').is_visible())
-    G.fill('#collSearch', ''); G.wait_for_timeout(200)
+    G.fill('#collSearch', ''); G.wait_for_timeout(300)
     G.click('#collSort [data-sort="az"]'); G.wait_for_timeout(150)
     check('Sortieren: zurück zu A–Z', namen(G) == az)
     gast.close()
@@ -1616,9 +1630,9 @@ def konto_checks(p):
     A.evaluate("showScreen('coll')"); A.wait_for_timeout(300)
     erste = A.locator('.game-row').first
     check('Empfehlung: meistgeöffnetes Spiel steht oben mit Hinweis', A.locator('.gempf').count() == 1 and 'Simon' in erste.inner_text() and erste.locator('.gempf').inner_text() == 'Empfehlung für dich')
-    A.fill('#collSearch', 'zeitung'); A.wait_for_timeout(200)
+    A.fill('#collSearch', 'zeitung'); A.wait_for_timeout(300)
     check('Empfehlung: bei der Suche nicht', A.locator('.gempf').count() == 0)
-    A.fill('#collSearch', ''); A.wait_for_timeout(200)
+    A.fill('#collSearch', ''); A.wait_for_timeout(300)
     spiel(B, 'nachts-in-palermo'); B.wait_for_timeout(200); B.evaluate("showScreen('coll')"); B.wait_for_timeout(300)
     check('Empfehlung: jedes Konto bekommt seine eigene', 'Palermo' in B.locator('.game-row.empf').inner_text() or 'Zeitung' in B.locator('.game-row.empf').inner_text())
 
@@ -1676,12 +1690,152 @@ def stabilitaet_checks(p):
     check('Stabilität: keine JavaScript-Fehler', not errs, '; '.join(errs[:3]))
     b.close()
 
+def sw_install_check():
+    """Ab 1.36.0: Fehlt beim Update eine Datei, scheitert die Installation (alte, vollständige Fassung bleibt aktiv)."""
+    print('Service Worker (Update-Absicherung)')
+    js = r"""
+const fs=require('fs'),vm=require('vm');
+const src=fs.readFileSync(process.argv[1],'utf8');
+function lauf(fehlt){
+  const L={};const puts=[];
+  const self={addEventListener:(t,f)=>{L[t]=f;},skipWaiting:()=>{},clients:{claim:()=>{}},registration:{scope:'http://x/'}};
+  const caches={open:()=>Promise.resolve({put:(k)=>{puts.push(k);return Promise.resolve();}}),keys:()=>Promise.resolve([])};
+  const fetch=req=>Promise.resolve({ok:!(req.url||req).includes(fehlt),status:(req.url||req).includes(fehlt)?404:200});
+  function Request(u){this.url=u;}
+  vm.runInNewContext(src,{self,caches,fetch,Request,location:{origin:'http://x'},URL,setTimeout,Promise,console});
+  let p;L.install({waitUntil:x=>{p=x;}});
+  return p.then(()=>({ok:true,puts:puts.length}),e=>({ok:false,msg:String(e&&e.message)}));
+}
+Promise.all([lauf('nichts-fehlt'),lauf('js/sync.js')]).then(r=>console.log(JSON.stringify(r)));
+"""
+    r = subprocess.run(['node', '-e', js, os.path.join(ROOT, 'sw.js')], capture_output=True, text=True)
+    try: a, b = json.loads(r.stdout)
+    except Exception: a, b = {}, {}
+    check('Service Worker: Update mit allen Dateien klappt', a.get('ok') is True and a.get('puts', 0) > 10, r.stdout + r.stderr)
+    check('Service Worker: fehlt eine Datei, scheitert das Update', b.get('ok') is False and 'sync.js' in b.get('msg', ''), r.stdout + r.stderr)
+
+def schutz_checks(p):
+    """Ab 1.36.0: voller Speicher, Hänger, zwei Geräte, Anmeldung per Link, Einbetten, Suche, Feldgrenzen."""
+    print('Schutz und Stabilität (1.36.0)')
+    b = p.chromium.launch(**({'executable_path': CHROME} if CHROME else {}), args=['--no-sandbox'])
+    errs = []
+    cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*'}
+    KONTO = "try{localStorage.setItem('manna_konto',JSON.stringify({access:'a1',refresh:'r1',exp:Math.floor(Date.now()/1000)+3600,id:'00000000-0000-4000-8000-0000000000aa',email:'test@example.org'}))}catch(e){}"
+
+    # 1. Voller Browser-Speicher: Hinweis statt stillem Datenverlust, nichts stürzt ab
+    ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
+    m = ctx.new_page(); m.on('pageerror', lambda e: errs.append(str(e)))
+    m.goto(URL); m.wait_for_timeout(300)
+    r = m.evaluate("""()=>{const alt=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw new DOMException('voll','QuotaExceededError');};
+      let wurf=false;try{save();}catch(e){wurf=true;}const own=storeOwnGames([]);Storage.prototype.setItem=alt;
+      return {wurf,own,toast:document.getElementById('toast').textContent};}""")
+    check('Speicher voll: Speichern stürzt nicht ab', r['wurf'] is False, str(r))
+    check('Speicher voll: Hinweis wird angezeigt', 'Speicher des Browsers ist voll' in r['toast'], str(r))
+    check('Speicher voll: eigene Spiele melden „nicht gespeichert“', r['own'] is False, str(r))
+
+    # 2. Bilderspeicher bricht ab (passiert bei vollem Speicher): darf nicht ewig hängen
+    r = m.evaluate("""()=>{idbP=Promise.resolve({transaction(){const tx={objectStore(){return {put(){return {};}};}};setTimeout(()=>tx.onabort&&tx.onabort(),20);return tx;}});
+      const t0=Date.now();return Promise.race([imgPut('img-test','data:image/png;base64,AAAA').then(()=>'fertig'),new Promise(r=>setTimeout(()=>r('haengt'),3000))]).then(x=>({x,ms:Date.now()-t0}));}""")
+    check('Bilderspeicher: abgebrochener Vorgang hängt nicht', r['x'] == 'fertig', str(r))
+
+    # 3. Suche: Tippen baut nur die Liste neu, Filter bleiben stehen
+    FIXTURE_ALT = FIXTURE['json']
+    m.evaluate("showScreen('coll')"); m.wait_for_timeout(300)
+    m.evaluate("window.__chip=document.querySelector('#filters .fchip')")
+    m.fill('#collSearch', 'zzzz-gibt-es-nicht'); m.wait_for_timeout(400)
+    r = m.evaluate("({gleich:window.__chip===document.querySelector('#filters .fchip'),leer:!!document.querySelector('#gameList .games-empty')})")
+    check('Suche: Filter werden beim Tippen nicht neu gebaut', r['gleich'], str(r))
+    check('Suche: Trefferliste reagiert nach kurzer Pause', r['leer'], str(r))
+    ctx.close()
+
+    # 4. Gemerkter Abgleich-Stand lässt sich nicht speichern: Abgleich bricht mit Meldung ab, statt Kopien zu erzeugen
+    ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block'); ctx.add_init_script(KONTO)
+    ctx.route('https://atdfiktajxmhjqrhwgbb.supabase.co/**', lambda route, req: route.fulfill(status=204, headers=cors) if req.method == 'OPTIONS' else route.fulfill(status=200, content_type='application/json', body='[]', headers=cors))
+    m = ctx.new_page(); m.on('pageerror', lambda e: errs.append(str(e)))
+    m.goto(URL); m.wait_for_timeout(300); m.wait_for_function("!syncLaeuft")
+    r = m.evaluate("""()=>{const alt=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='manna_sync')throw new DOMException('voll','QuotaExceededError');return alt.call(this,k,v);};
+      return kontoSync('test').then(()=>{Storage.prototype.setItem=alt;return {art:kStand.art,text:kStand.text,laeuft:syncLaeuft};});}""")
+    check('Abgleich: voller Speicher bricht sauber mit Meldung ab', r['art'] == 'fehler' and 'Speicher' in r['text'] and not r['laeuft'], str(r))
+    ctx.close()
+
+    # 5. Zwei Geräte gleichzeitig: Ändert ein anderes Gerät den Eintrag kurz vor dem Hochladen, wird er nicht überschrieben
+    ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block'); ctx.add_init_script(KONTO)
+    ctx.add_init_script("try{localStorage.setItem('grosserPreis_own',JSON.stringify([{id:'og-test1',name:'Hier geändert'}]))}catch(e){}")
+    st = {'meta': 0, 'posts': []}
+    fremd = {'schluessel': 'spiel:og-test1', 'geloescht': False, 'geaendert_am': '2026-12-01T10:00:00Z', 'daten': {'name': 'Dort geändert', 'rounds': [{'title': 'x'}]}}
+    def handle(route, req):
+        if req.method == 'OPTIONS': return route.fulfill(status=204, headers=cors)
+        u = urlparse(req.url); q = unquote(u.query)
+        body = []
+        if u.path == '/rest/v1/sync_eintraege' and req.method == 'GET':
+            if q.startswith('select=schluessel,geloescht,geaendert_am'):
+                st['meta'] += 1
+                body = [] if st['meta'] == 1 else [{k: fremd[k] for k in ('schluessel', 'geloescht', 'geaendert_am')}]
+            elif q.startswith('select=schluessel,geaendert_am'):
+                body = [{'schluessel': fremd['schluessel'], 'geaendert_am': fremd['geaendert_am']}]   # inzwischen von Gerät B angelegt
+            else:
+                body = [fremd]
+        elif u.path == '/rest/v1/sync_eintraege' and req.method == 'POST':
+            rows = json.loads(req.post_data or '[]'); st['posts'] += [r['schluessel'] for r in rows]
+            body = [{'schluessel': r['schluessel'], 'geaendert_am': '2026-12-01T10:05:00Z'} for r in rows]
+        return route.fulfill(status=200, content_type='application/json', body=json.dumps(body), headers=cors)
+    ctx.route('https://atdfiktajxmhjqrhwgbb.supabase.co/**', handle)
+    m = ctx.new_page(); m.on('pageerror', lambda e: errs.append(str(e)))
+    m.goto(URL); m.wait_for_timeout(2500); m.wait_for_function("!syncLaeuft&&!syncNochmal", timeout=10000); m.wait_for_timeout(800)
+    namen = m.evaluate("ownGames().map(g=>g.name).sort()")
+    erster = st['posts'][:1]
+    check('Zwei Geräte: fremde Änderung wird nicht überschrieben', 'Dort geändert' in namen, f'{namen} posts={st["posts"]}')
+    check('Zwei Geräte: eigene Fassung bleibt als Kopie erhalten', any('Hier geändert' in n and 'Kopie' in n for n in namen), f'{namen} posts={st["posts"]}')
+    ctx.close()
+
+    # 6. Anmeldung über einen Link ohne Daten auf dem Gerät: E-Mail-Adresse zeigen und erst nach Bestätigung anmelden
+    ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
+    def auth(route, req):
+        if req.method == 'OPTIONS': return route.fulfill(status=204, headers=cors)
+        if urlparse(req.url).path == '/auth/v1/user':
+            return route.fulfill(status=200, content_type='application/json', body=json.dumps({'id': '00000000-0000-4000-8000-0000000000bb', 'email': 'fremd@example.org'}), headers=cors)
+        return route.fulfill(status=200, content_type='application/json', body='[]', headers=cors)
+    ctx.route('https://atdfiktajxmhjqrhwgbb.supabase.co/**', auth)
+    m = ctx.new_page(); m.on('pageerror', lambda e: errs.append(str(e)))
+    m.goto(URL + '#access_token=x1&refresh_token=y1&expires_in=3600&type=signup'); m.wait_for_timeout(800)
+    r = m.evaluate("({dialog:document.getElementById('dialog').classList.contains('show'),text:document.getElementById('dMsg').textContent,an:!!localStorage.getItem('manna_konto')})")
+    check('Link-Anmeldung: fragt mit E-Mail-Adresse nach', r['dialog'] and 'fremd@example.org' in r['text'], str(r))
+    check('Link-Anmeldung: vor der Bestätigung nicht angemeldet', not r['an'], str(r))
+    m.click('#dNo'); m.wait_for_timeout(300)
+    check('Link-Anmeldung: „Nein“ meldet wieder ab', not m.evaluate("!!localStorage.getItem('manna_konto')"))
+    ctx.close()
+
+    # 7. Einbetten in eine fremde Seite: Manna wird nicht im Rahmen angezeigt
+    ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
+    m = ctx.new_page()
+    m.route('http://fremd.test/', lambda route, req: route.fulfill(status=200, content_type='text/html', body=f'<iframe id="f" src="{URL}" width="800" height="600"></iframe>'))
+    m.goto('http://fremd.test/'); m.wait_for_timeout(1500)
+    oben = m.url
+    fr = [f for f in m.frames if 'index.html' in f.url]
+    versteckt = bool(fr) and fr[0].evaluate("document.documentElement.style.display==='none'")
+    check('Einbetten: fremde Seite kann Manna nicht im Rahmen zeigen', 'index.html' in oben or versteckt, f'{oben} {versteckt}')
+    ctx.close()
+
+    # 8. Grenzen der Felder kommen aus js/spielformat.js (App und Editor)
+    ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
+    m = ctx.new_page(); m.goto(URL); m.wait_for_timeout(300)
+    r = m.evaluate("renderSubmit(),({name:document.getElementById('sName').maxLength,ablauf:document.getElementById('sAblauf').maxLength,soll:MannaSpiel.MAX})")
+    check('Feldgrenzen: Einreichen nutzt MAX aus spielformat.js', r['name'] == r['soll']['name'] and r['ablauf'] == r['soll']['ablauf'], str(r))
+    m.goto(EDITOR); m.wait_for_timeout(300)
+    check('Feldgrenzen: Editor nutzt MAX aus spielformat.js', m.evaluate("document.getElementById('fName').maxLength===MannaSpiel.MAX.name"))
+    ctx.close()
+
+    check('Schutz und Stabilität: keine JavaScript-Fehler', not errs, '; '.join(errs[:3]))
+    b.close()
+
 if __name__ == '__main__':
     httpd = serve()
     try:
         static_checks()
         spiele_checks()
         artikel_checks()
+        texte_liste()
+        sw_install_check()
         # --schnell: nur Dateien, Spiele und Artikel (wenige Sekunden). Reicht, wenn sich nur artikel/*.txt oder spiele/*.txt geändert haben.
         if '--schnell' in sys.argv:
             print('\nSchnelltest: Browser-Prüfungen übersprungen (die macht der GitHub-Lauf vor dem Veröffentlichen).')
@@ -1694,6 +1848,7 @@ if __name__ == '__main__':
               einreichen_checks(p)
               konto_checks(p)
               stabilitaet_checks(p)
+              schutz_checks(p)
     except Exception:
         traceback.print_exc(); results.append(('Testlauf ohne Absturz', False, ''))
     finally:

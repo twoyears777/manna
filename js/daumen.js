@@ -1,5 +1,5 @@
 /* Manna – Username und Daumen hoch (ab Version 1.30.0)
-   Teil von app.js, wird NACH den Konto-Dateien geladen (braucht konto, kRest, kErr aus js/konto.js).
+   Teil der App (Skripte in index.html), wird NACH den Konto-Dateien geladen (braucht konto, kRest, kErr aus js/konto.js).
    Username: steht in der Tabelle „profile“ (einer pro Konto, eindeutig). Wird bei der Registrierung gewählt
    (ab Version 1.31.0) und beim ersten Login angelegt; ändern auf der Konto-Seite. Ab Version 1.34.0 Pflicht:
    Konten ohne Username bekommen ein Fenster, das erst nach dem Festlegen (oder Abmelden) verschwindet.
@@ -39,9 +39,12 @@ const hatDaumen=id=>meineDaumen.has(id);
 const DAUMEN_SVG='<svg class="daumen-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3z"/><path d="M7 10l4-7c1.7 0 3 1.3 3 3v3h5.2a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 17.8 21H7"/></svg>';
 
 /* ---------- Anzahl pro Spiel (für alle) ---------- */
-let dZahlenLaden=null;
+// Höchstens einmal pro Minute nachfragen, auch wenn man die Spielesammlung öfter öffnet
+let dZahlenLaden=null,dZahlenZeit=0;
 function daumenZahlenLaden(){
   if(VIEW||dZahlenLaden)return dZahlenLaden;
+  if(Date.now()-dZahlenZeit<60e3)return Promise.resolve();
+  dZahlenZeit=Date.now();
   return dZahlenLaden=kFetch(K_DB.url+'/rest/v1/rpc/daumen_zahlen',{method:'POST',cache:'no-store',
     headers:{apikey:K_DB.key,'Content-Type':'application/json'},body:'{}'})
     .then(r=>r.ok?r.json():null).then(rows=>{

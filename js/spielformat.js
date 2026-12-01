@@ -23,6 +23,13 @@
     { id: 'abloesung', label: 'Ablösungsphase', wort: 'abl' }
   ];
   const OHNE_MAX = 9999;
+  // Höchstlängen der Textfelder beim Einreichen (App) und im Editor. NUR HIER ändern: App und Editor setzen
+  // die Grenzen ihrer Eingabefelder daraus. Die Datenbank hat eigene, großzügigere Grenzen (supabase/).
+  const MAX = { name: 60, kurz: 300, dauer: 40, ablauf: 3500, material: 800, varianten: 1200, paedagogik: 1200, nachgespraech: 800, risiken: 1200, tipp: 400 };
+  // Feld-Kennungen → Grenze setzen, z. B. grenzenSetzen({ sName: 'name' })
+  function grenzenSetzen(felder) {
+    Object.keys(felder).forEach(id => { const el = document.getElementById(id); if (el) el.maxLength = MAX[felder[id]]; });
+  }
   // Erlebnispädagogik (optional): „Erlebnispädagogik: ja“. Fehlt die Zeile, ist das Spiel nicht erlebnispädagogisch.
   function parseJaNein(feld, v, err) {
     const s = clean(v).toLowerCase();
@@ -268,7 +275,7 @@
     return L.join('\n') + '\n';
   }
 
-  const api = { HEADER, ALTER, ORTE, PHASEN, OHNE_MAX, slug, parse, serialize, pflicht, FREI, zeile, zeilenVon, ablaufZeilen, ablaufBloecke, zeilenHtml, listeHtml, ablaufHtml };
+  const api = { HEADER, ALTER, ORTE, PHASEN, OHNE_MAX, MAX, grenzenSetzen, slug, parse, serialize, pflicht, FREI, zeile, zeilenVon, ablaufZeilen, ablaufBloecke, zeilenHtml, listeHtml, ablaufHtml };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.MannaSpiel = api;
 })(typeof self !== 'undefined' ? self : this);

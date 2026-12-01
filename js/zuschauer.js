@@ -1,5 +1,5 @@
 /* Manna – Zuschaueransicht (Beamer) und Start der App
-   Teil von app.js, aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
+   Teil der App (Skripte in index.html), aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
    und teilen sich dieselben globalen Variablen. Reihenfolge nicht ändern. */
 /* ---------- Zuschaueransicht ---------- */
 let vLast=null,vKey=null,vFxUntil=0,vEnd=false,vT=null;
@@ -107,5 +107,7 @@ if(VIEW){
     if(screenName==='set')renderSettings();
   });
   applyMode();renderBoard();showScreen('home');
-  setInterval(updViewerStatus,2000);
+  // Alle 2 Sekunden prüfen, ob die Zuschaueransicht noch da ist; umgeschaltet wird nur, wenn sich das ändert
+  let vZuletzt=null;
+  setInterval(()=>{const v=viewerConnected();if(v!==vZuletzt){vZuletzt=v;updViewerStatus();}},2000);
 }

@@ -1,5 +1,5 @@
 /* Manna – Konto 3/3: die Konto-Seite (ab Version 1.29.0)
-   Teil von app.js, aufgeteilt nach Bereichen; Lade-Reihenfolge siehe js/konto.js.
+   Teil der App (Skripte in index.html), aufgeteilt nach Bereichen; Lade-Reihenfolge siehe js/konto.js.
    Knöpfe, Formulare und Anzeigen der Konto-Seite; alle Texte stehen in KT (js/konto.js) und index.html. */
 /* ================= KONTO: OBERFLÄCHE ================= */
 /* ---------- Oberfläche ---------- */

@@ -1,10 +1,6 @@
 /* Manna Editor – Aussehen (angelehnt an die App: Papier auf dunklem Grund) */
-:root{
-  --strong:Futura,"Futura Bold","Avenir Next","Arial Black","Helvetica Neue",Arial,sans-serif;
-  --sans:Futura,"Avenir Next","Gill Sans","Trebuchet MS",sans-serif;
-  --ground:#2b303c;--ground2:#232731;--paper:#ece6da;--paper2:#e4dccb;--ink:#1d1d1b;--ink2:#4a4842;
-  --marker:#f2df6b;--stamp:#b8432f;--sage:#b7c4a5;--line:#1d1d1b26;--muted:#c9c3b6;
-}
+/* Farben und Schriften kommen aus css/farben.css (zentral für App und Editor). Hier nur, was im Editor anders ist: */
+:root{--line:#1d1d1b26}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);font-size:16px;line-height:1.45;color:var(--paper);background:linear-gradient(180deg,var(--ground),var(--ground2)) fixed;min-height:100vh;
@@ -167,3 +163,5 @@ legend{font-family:var(--strong);font-weight:700;font-size:1.05rem;padding-right
 .fs-zahlen{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px;font-size:.78rem}
 .fs-balken{height:5px;border-radius:999px;background:#ffffff1a;overflow:hidden}
 .fs-balken i{display:block;height:100%;background:var(--marker);border-radius:999px;transition:width .4s}
+.check { display: flex; gap: .5rem; align-items: flex-start; margin: .6rem 0; font-size: .95rem; cursor: pointer; }
+.check input { margin-top: .2rem; }

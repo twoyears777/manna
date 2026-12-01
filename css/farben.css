@@ -1,0 +1,33 @@
+/* Manna – Farben und Schriften an EINER Stelle
+   Wird von der App (index.html), der Seite Rechtliches und dem Editor geladen.
+   Eine Farbe ändern = hier den Wert ändern. Im Code dann immer var(--name) benutzen, keine festen Farbwerte. */
+:root{
+  /* Schriften */
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:Futura,"Avenir Next","Gill Sans","Trebuchet MS",sans-serif;
+  --strong:Futura,"Futura Bold","Avenir Next","Arial Black","Helvetica Neue",Arial,sans-serif;
+
+  /* Grund (dunkler Hintergrund) und Text darauf */
+  --ground:#2b303c;--ground2:#232731;
+  --text-hell:#f1ede4;          /* normaler Text auf dunklem Grund */
+  --text-gedaempft:#d8d2c4;     /* Nebentext, Links auf dunklem Grund */
+  --muted:#c9c3b6;
+
+  /* Papier, Tinte und Akzente */
+  --paper:#ece6da;--paper2:#e4dccb;--papier-hell:#fbf8f1;--kraft:#c9a77c;
+  --ink:#1d1d1b;--ink2:#4a4842;
+  --marker:#f2df6b;--gold:var(--marker);--stamp:#b8432f;--sage:#b7c4a5;--rose:#e3b2ab;
+  --tape:rgba(232,222,196,.88);
+  --ok:#22c97a;
+}
+:root{
+  /* weitere Einstellungen der App (Ableitungen, Papier-Körnung) */
+  --type:var(--strong);
+  --hand:var(--strong);
+  --fd:var(--serif);
+  --fb:var(--sans);
+  --panel:#ffffff08;
+  --line:#ffffff1c;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --grain-soft:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .10 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")
+}

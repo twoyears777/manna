@@ -1,5 +1,10 @@
 # Changelog – Manna
 
+## 1.36.0 – 01.12.2026
+- Sicherheit verbessert
+- Stabilität verbessert
+- Technische Optimierung
+
 ## 1.35.0 – 01.12.2026
 - Überarbeitung Pädagogischer Kram
 

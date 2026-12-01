@@ -1,5 +1,5 @@
 /* Manna – Klicks pro Spiel und „Empfehlung für dich“ (ab Version 1.32.0)
-   Teil von app.js, wird NACH den Konto-Dateien geladen (braucht konto, kRest aus js/konto.js).
+   Teil der App (Skripte in index.html), wird NACH den Konto-Dateien geladen (braucht konto, kRest aus js/konto.js).
    Wer angemeldet ist und ein Spiel der Spielesammlung öffnet, zählt in der Tabelle „klicks“ seine Zahl für dieses
    Spiel um 1 hoch. In der Spielesammlung steht dann (ohne Suche) das Spiel ganz oben, das man selbst am häufigsten
    geöffnet hat, mit dem kleinen Hinweis „Empfehlung für dich“.

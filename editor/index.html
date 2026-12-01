@@ -14,6 +14,8 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="../img/manna-mark.svg">
 <title>Manna Editor</title>
+<script src="../js/schutz.js"></script>
+<link rel="stylesheet" href="../css/farben.css">
 <link rel="stylesheet" href="editor.css">
 </head>
 <body>
@@ -34,6 +36,7 @@
         <input type="password" id="inToken" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label>
       <label class="field"><span>Läuft ab am (optional, dann erinnert dich der Editor rechtzeitig)</span>
         <input type="date" id="inExpiry"></label>
+      <label class="check"><input type="checkbox" id="inMerken" checked> Auf diesem Gerät merken (ohne Haken nur, bis der Tab geschlossen wird)</label>
       <div class="row"><button class="primary" id="btnLogin">Anmelden</button></div>
       <p class="msg" id="loginMsg" role="alert"></p>
       <p class="hint">Wie du den Schlüssel anlegst, steht in der <a href="https://github.com/twoyears777/manna#spiele-pflegen" target="_blank" rel="noopener">Anleitung</a>.</p>
@@ -84,8 +87,8 @@
         <div class="draft roh-info" id="rohInfo" hidden><p>Das ist eine Rohfassung. Sie ist nur hier im Editor zu sehen. In die App kommt sie erst, wenn du sie veröffentlichst.</p></div>
 
         <fieldset><legend>Das Spiel</legend>
-          <label class="field" data-f="name"><span>Name</span><input id="fName" maxlength="60" placeholder="z. B. Zeitungsschlagen"></label>
-          <label class="field" data-f="kurz"><span>Kurzbeschreibung (ein Satz)</span><textarea id="fKurz" rows="2" maxlength="300" placeholder="Worum geht es?"></textarea></label>
+          <label class="field" data-f="name"><span>Name</span><input id="fName" placeholder="z. B. Zeitungsschlagen"></label>
+          <label class="field" data-f="kurz"><span>Kurzbeschreibung (ein Satz)</span><textarea id="fKurz" rows="2" placeholder="Worum geht es?"></textarea></label>
         </fieldset>
 
         <fieldset><legend>Für wen und wo</legend>
@@ -95,7 +98,7 @@
             <label class="field"><span>Personen höchstens (leer = egal)</span><input id="fMax" type="number" min="1" inputmode="numeric" placeholder="egal"></label>
           </div>
           <div class="field" data-f="ort"><span>Ort</span><div class="chips" id="fOrt" role="group" aria-label="Ort"></div></div>
-          <label class="field"><span>Dauer</span><input id="fDauer" maxlength="40" placeholder="z. B. ca. 15 Minuten"></label>
+          <label class="field"><span>Dauer</span><input id="fDauer" placeholder="z. B. ca. 15 Minuten"></label>
           <div class="field" data-f="phasen"><span>Gruppenphasen</span><div class="chips" id="fPhasen" role="group" aria-label="Gruppenphasen"></div></div>
           <div class="field" data-f="erlebnis"><span>Erlebnispädagogik</span><div class="chips" id="fErlebnis" role="group" aria-label="Erlebnispädagogik"></div></div>
         </fieldset>
