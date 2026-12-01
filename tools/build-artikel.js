@@ -13,6 +13,7 @@
      Kacheltitel: …          Titel auf der Kachel, wenn er anders sein soll als der Titel
      Untertitel: …           kleine Zeile unter dem Titel auf der Artikelseite
      KI-Hinweis: …           kursiver Hinweis ganz oben im Artikel
+     Versteckt: ja           Artikel bleibt als Datei liegen, erscheint aber nicht in der App
      Danach: Einleitung (jede Zeile ein Absatz, Zeilen mit „- “ werden Aufzählungspunkte)
      ## Abschnitt {id}       Abschnitt. {id} ist optional (Sprungmarke), sonst wird sie aus dem Titel gebildet.
      ### Unterpunkt          kleine Überschrift innerhalb eines Abschnitts
@@ -25,7 +26,7 @@ const out = path.resolve(process.argv[3] || path.join(root, 'js', 'artikel.js'))
 
 const slug = s => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const FELDER = { 'kachel': 'kachel', 'kacheltitel': 'kachelTitel', 'untertitel': 'untertitel', 'ki-hinweis': 'kiHinweis' };
+const FELDER = { 'kachel': 'kachel', 'kacheltitel': 'kachelTitel', 'untertitel': 'untertitel', 'ki-hinweis': 'kiHinweis', 'versteckt': 'versteckt' };
 // Ein Absatz allein bleibt Text, mehrere werden eine Liste (so wie die App es erwartet).
 const absaetze = a => a.length === 0 ? undefined : a.length === 1 ? a[0] : a;
 
@@ -57,6 +58,7 @@ function parse(txt, datei) {
     (teil ? teil.text : abschnitt ? abschnitt.text : einleitung).push(z);
   }
   if (!art.kachel) fehler.push('„Kachel:“ fehlt');
+  if (art.versteckt !== undefined && !/^(ja|nein)$/i.test(art.versteckt)) fehler.push('„Versteckt:“ muss „ja“ oder „nein“ sein');
   const ids = new Set();
   abschnitte.forEach(a => { if (ids.has(a.id)) fehler.push('Sprungmarke {' + a.id + '} kommt doppelt vor'); ids.add(a.id); });
   const e = absaetze(einleitung);
@@ -71,7 +73,7 @@ function parse(txt, datei) {
     if (a.teile.length) x.teile = a.teile.map(t => ({ titel: t.titel, text: absaetze(t.text) || '' }));
     return x;
   });
-  return { artikel: fertig, fehler };
+  return { artikel: fertig, versteckt: /^ja$/i.test(art.versteckt || ''), fehler };
 }
 
 function build() {
@@ -85,7 +87,7 @@ function build() {
     ids.set(id, f);
     const r = parse(fs.readFileSync(path.join(dir, f), 'utf8'), f);
     r.fehler.forEach(x => fehler.push(f + ': ' + x));
-    if (r.artikel) liste.push(Object.assign({ id }, r.artikel));
+    if (r.artikel && !r.versteckt) liste.push(Object.assign({ id }, r.artikel));
   }
   if (!liste.length && !fehler.length) fehler.push('keine Artikel gefunden');
   if (fehler.length) { console.error('Artikel fehlerhaft:\n  ' + fehler.join('\n  ')); process.exit(1); }
@@ -95,7 +97,7 @@ function build() {
     '   den Artikel \'gruppenphasen\' beim Abschnitt mit derselben id wie die Phase (siehe PHASEN in spielformat.js). */\n' +
     'const ARTIKEL=' + JSON.stringify(liste, null, 1) + ';\n';
   fs.writeFileSync(out, js);
-  console.log(liste.length + ' Artikel -> ' + path.relative(root, out));
+  console.log(liste.length + ' Artikel -> ' + path.relative(root, out) + (files.length > liste.length ? ' (' + (files.length - liste.length) + ' versteckt)' : ''));
 }
 
 if (require.main === module) build();

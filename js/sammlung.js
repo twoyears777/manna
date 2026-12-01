@@ -282,7 +282,7 @@ function openGame(id){
       <li><b>Ort</b>${esc(ortText(g))}</li>
       <li><b>Dauer</b>${esc(g.dauer||'keine Angabe')}</li>
     </ul>
-    ${(g.phasen&&g.phasen.length)||g.erlebnis?`<div class="game-phasen">${g.phasen&&g.phasen.length?`<span class="gp-label">${TXT_PHASEN}</span>${g.phasen.length>=MannaSpiel.PHASEN.length?'<button class="phase-chip" data-p="">Alle Gruppenphasen</button>':MannaSpiel.PHASEN.filter(x=>g.phasen.includes(x.id)).map(x=>`<button class="phase-chip" data-p="${x.id}">${esc(x.label)}</button>`).join('')}`:''}${g.erlebnis?'<button class="phase-chip ep-chip" id="btnEp">Erlebnispädagogik</button>':''}</div>`:''}
+    ${(g.phasen&&g.phasen.length)||g.erlebnis?`<div class="game-phasen">${g.phasen&&g.phasen.length?`<span class="gp-label">${TXT_PHASEN}</span>${g.phasen.length>=MannaSpiel.PHASEN.length?'<button class="phase-chip" data-p="">Alle Gruppenphasen</button>':MannaSpiel.PHASEN.filter(x=>g.phasen.includes(x.id)).map(x=>`<button class="phase-chip" data-p="${x.id}">${esc(x.label)}</button>`).join('')}`:''}${g.erlebnis?(ARTIKEL.some(a=>a.id==='erlebnispaedagogik')?'<button class="phase-chip ep-chip" id="btnEp">Erlebnispädagogik</button>':'<span class="phase-chip ep-chip">Erlebnispädagogik</span>'):''}</div>`:''}
     <div class="game-notes">
       ${sec('Material',g.material.length?MannaSpiel.listeHtml(g,'material',esc):'<p>Kein Material nötig.</p>')}
       ${g.rollen?sec('Rollen',rolesHtml(g.rollen)):''}
