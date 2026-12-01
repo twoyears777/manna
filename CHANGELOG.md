@@ -1,5 +1,8 @@
 # Changelog – Manna
 
+## 1.36.1 – 01.12.2026
+- Neues Feature implementiert
+
 ## 1.36.0 – 01.12.2026
 - Sicherheit verbessert
 - Stabilität verbessert
