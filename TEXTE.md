@@ -412,10 +412,10 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 
 ## js/data.js
 
-- Z. 19: Stabilität verbessert
-- Z. 23: Überarbeitung Pädagogischer Kram
-- Z. 29: Stabilität verbessert
-- Z. 139: Stabilität verbessert
+- Z. 22: Stabilität verbessert
+- Z. 26: Überarbeitung Pädagogischer Kram
+- Z. 32: Stabilität verbessert
+- Z. 142: Stabilität verbessert
 
 ## js/gameshows/vorlagen.js
 
