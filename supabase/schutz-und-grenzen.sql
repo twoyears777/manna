@@ -1,5 +1,5 @@
 -- Manna – Schutz und Grenzen (Migration „schutz_und_grenzen“, ab Version 1.36.0)
--- NOCH NICHT EINGESPIELT
+-- Eingespielt am 01.12.2026 (direkt nach dem Veröffentlichen von 1.36.0).
 --
 -- Reihenfolge: erst App 1.36.0 veröffentlichen, dann dieses SQL. Die App 1.36.0 kennt die neuen Grenzen
 -- (sie schickt höchstens 500 KB pro Eintrag). Ältere Apps funktionieren weiter, bekommen bei sehr großen Einträgen

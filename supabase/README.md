@@ -23,8 +23,7 @@ nicht von hier aus.
   zuletzt online; keine E-Mail-Adressen; nur für Admins, prüft die Datenbank selbst). Eingespielt am 27.11.2026.
 
 - `schutz-und-grenzen.sql` – Schutz und Grenzen (ab Version 1.36.0): Speichergrenzen pro Konto und für alle zusammen,
-  Sperre gegen gleichzeitige Anfragen, Notbremse beim Einreichen nur für neue Konten, Index. NOCH NICHT EINGESPIELT
-  (wird direkt nach dem Veröffentlichen von 1.36.0 eingespielt).
+  Sperre gegen gleichzeitige Anfragen, Notbremse beim Einreichen nur für neue Konten, Index. Eingespielt am 01.12.2026.
 
 ## Grenzen, Stand jetzt
 
