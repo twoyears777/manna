@@ -5,643 +5,415 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 ## index.html
 
 - Z. 16: Manna
-- Z. 26: (Attribut) Menü
-- Z. 26: (Attribut) Menü
-- Z. 27: (Attribut) Letzte Wertung rückgängig
-- Z. 27: (Attribut) Rückgängig
-- Z. 28: (Attribut) Spiel beenden und Siegerehrung zeigen
-- Z. 28: (Attribut) Spiel beenden
-- Z. 30: Der große Preis
-- Z. 32: (Attribut) Zuschaueransicht (Beamer)
-- Z. 32: (Attribut) Zuschaueransicht
-- Z. 33: (Attribut) Vollbild
-- Z. 33: (Attribut) Vollbild
-- Z. 34: (Attribut) Spielbrett bearbeiten
-- Z. 34: (Attribut) Spielbrett bearbeiten
-- Z. 45: (Attribut) Zur Übersicht
-- Z. 45: (Attribut) Zur Übersicht
-- Z. 46: (Attribut) Letzte Wertung rückgängig
-- Z. 46: (Attribut) Rückgängig
-- Z. 47: (Attribut) Spiel beenden und Siegerehrung zeigen
-- Z. 47: (Attribut) Spiel beenden
-- Z. 51: (Attribut) Zuschaueransicht (Beamer)
-- Z. 51: (Attribut) Zuschaueransicht
-- Z. 52: (Attribut) Vollbild
-- Z. 52: (Attribut) Vollbild
-- Z. 58: Zurück
-- Z. 60: Weiter
-- Z. 68: Anmelden
-- Z. 69: anna
-- Z. 69: (Attribut) Manna
-- Z. 70: Manna wird ein richtig starkes Tool für die Jugendarbeit! Zahlreiche Spiele mit Anleitungen spontan immer verfügbar, Spieleshows inklusive interaktiver Slides direkt im Browser und mehr! Warum es Manna gibt
-- Z. 73: Spielesammlung
-- Z. 74: Ganz viele Spiele und unsere Erfahrungen damit! Und, yes, werden immer mehr!
-- Z. 77: Pädagogischer Kram
-- Z. 78: So Zeugs, das man wissen sollte
-- Z. 81: Gameshows
-- Z. 82: Gameshow-Content und weitere hilfreiche Tools für Beamer-Connection
-- Z. 85: Mehr erfahren ↓
-- Z. 91: Spiele haben wir schon am Start
-- Z. 96: Wir wissen, was es in der Jugendarbeit braucht!
-- Z. 98: Eine starke Spielesammlung Spiele sind immer gut, wissen wir, also liefern wir. Aber mit Fokus auf Qualität, wir schreiben unsere Spiele alle selbst auf Basis eigener Erfahrungen und ordnen sie pädagogisch ein!
-- Z. 99: Fertige Gameshows für den Beamer Manchmal braucht man schnell ein Abendprogramm. Here we go. Ist noch in Arbeit, aber das soll mal richtig nice werden!
-- Z. 104: Was wollen wir?
-- Z. 106: Ey, ganz im Ernst: Soviel wir planen und machen und tun, sooft erleben wir es, dass wir spontan sein müssen . Spontan ein Icebreaker, spontan einen Abend füllen – das ist doch ehrlich Alltag in der Kinder- und Jugendarbeit. Es gibt viele Tools, die uns da helfen sollen. Doch so richtig hat uns nie eins überzeugt.
-- Z. 107: Wir wollten etwas, das uns verlässlich „versorgt“ , wo wir immer ein passendes Spiel bekommen. Das ist unser Ziel: Unser Retter in der Not – damit möglichst viele Jugendliche durch gute Erfahrungen in der Jugendarbeit Jesus kennenlernen dürfen, den echten Retter in der Not ! Am meisten hilfst du uns, wenn du Manna nutzt und uns deine Erfahrungen berichtest! Viel Spaß!
-- Z. 112: Impressum und Datenschutz
-- Z. 116: Pädagogischer Kram
-- Z. 118: ← Startseite
-- Z. 125: ← Pädagogischer Kram
-- Z. 129: Gameshows
-- Z. 132: Der große Preis
-- Z. 133: Der absolute Klassiker als interaktives Template!
-- Z. 136: Eigenes Spiel
-- Z. 137: Erstelle deine eigene Gameshow mit unserem Gameshow-Editor und präsentiere sie direkt über den Browser!
-- Z. 140: Countdown
-- Z. 141: Brauch man doch ständig so n Countdown. Schnell, einfach, riesig
-- Z. 144: ← Startseite
-- Z. 148: Der große Preis
-- Z. 150: ← Gameshows
-- Z. 156: Vorlagen
-- Z. 158: ← Zurück
-- Z. 162: Erklärung
-- Z. 165: Worum es geht
-- Z. 166: Mehrere Gruppen treten gegeneinander an. Auf dem Spielbrett gibt es Kategorien mit Feldern von 10 bis 100 Punkten. Je mehr Punkte, desto schwerer. Die Gruppen wählen abwechselnd Felder und müssen die entsprechende Frage beantworten oder Aufgabe lösen, um die Punkte zu bekommen. Wer am Ende die meisten Punkte hat, gewinnt.
-- Z. 169: So läuft eine Runde
-- Z. 171: Eine Gruppe wählt ein Feld. Zum Beispiel „Sport 40“.
-- Z. 172: Die Frage erscheint. Es könnte auch eine Aufgabe oder ein Actionspiel erscheinen. Dazu unten mehr.
-- Z. 173: Die Gruppe beantwortet die Frage. Ist die Antwort richtig, erhält die Gruppe die volle Punktzahl. Ist die Antwort falsch, hat eine andere, zufällig ausgewählte Gruppe die Möglichkeit, die Frage für die Hälfte der Punktzahl zu beantworten. Bei bestimmten Fragetypen (s. u.) antworten alle Gruppen.
-- Z. 174: Danach ist die nächste Gruppe dran. Gespielte Felder sind aus dem Spiel.
-- Z. 175: Wenn alle Felder gespielt sind, ist das Spiel vorbei.
-- Z. 179: Die Feldtypen
-- Z. 181: Frage Eine einfache Frage ohne sichtbare Antwortmöglichkeit. Es gibt richtig oder falsch.
-- Z. 182: Multiple Choice Vier Antwortmöglichkeiten. Die Gruppe kann eine einloggen.
-- Z. 183: Schätzfrage Alle Gruppen geben eine Zahl ab. Wer am nächsten dran ist, bekommt die Punkte.
-- Z. 184: Aufgabe Eine Spezialaufgabe! Hier gilt: Geschafft gibt Punkte, sonst gibts nichts.
-- Z. 185: ACTION Volle Action! Alle Gruppen spielen um die Punkte! Der Gewinner bekommt die volle Punktzahl! Wenn die Gruppe, die das Feld gezogen hat, das Spiel gewinnt, verdoppeln sich für sie die Punkte!
-- Z. 189: Sonderregeln
-- Z. 191: Gleichstand: Haben am Ende mehrere Gruppen gleich viele Punkte, teilen sie sich den Sieg.
-- Z. 195: Tipps für die Spielleitung
-- Z. 197: Die optimale Anzahl an Gruppen liegt erfahrungsgemäß bei drei bis – wirklich maximal – sechs. Die Gruppen sollten nicht allzu groß sein.
-- Z. 198: Es hilft, wenn jede Gruppe einen Gruppenleiter festlegt, der die Antworten der Gruppe übermittelt.
-- Z. 199: Bei Schätzfragen die Einheit klug wählen.
-- Z. 200: Nicht zu viele ACTION-Felder – das bremst erfahrungsgemäß das ganze Spiel.
-- Z. 201: Aufgaben wählen, bei denen am besten alle mal mitmachen können und niemand bloßgestellt wird.
-- Z. 202: Fragen auf 10 wirklich leicht wählen, auf 100 auch gerne wirklich richtig schwere Fragen.
-- Z. 206: ← Zurück
-- Z. 210: Spielesammlung
-- Z. 211: Alle Spiele und die dazugehörigen Erklärungen sind von Menschen geschrieben und praxiserprobt.
-- Z. 215: (Attribut) Spiel suchen, z. B. Zeitung oder Stuhlkreis
-- Z. 215: (Attribut) Spiele durchsuchen
-- Z. 216: (Attribut) Suche leeren
-- Z. 218: Filter
-- Z. 219: (Attribut) Filter
-- Z. 220: A–Z Meiste Likes Zufälliges Spiel Selbst ein Spiel einreichen Filter zurücksetzen
-- Z. 220: (Attribut) Sortieren
-- Z. 223: ← Startseite
-- Z. 227: Hilf uns beim Content!
-- Z. 230: Irgendwie hat doch jeder so eigene Perlen. Schick uns deine, damit viele andere davon profitieren können.
-- Z. 232: Das Spiel
-- Z. 233: Name
-- Z. 233: (Attribut) z. B. Zeitungsschlagen
-- Z. 234: Kurzbeschreibung (ein Satz)
-- Z. 234: (Attribut) Worum geht es?
-- Z. 237: Für wen und wo (optional)
-- Z. 238: Alter
-- Z. 238: (Attribut) Alter
-- Z. 240: Personen mindestens
-- Z. 241: Personen höchstens (leer = egal)
-- Z. 241: (Attribut) egal
-- Z. 243: Ort
-- Z. 243: (Attribut) Ort
-- Z. 244: Dauer
-- Z. 244: (Attribut) z. B. ca. 15 Minuten
-- Z. 247: Ablauf
-- Z. 248: Verwende „-“ für Aufzählungen und „1.“ ... für Nummerierungen etc.
-- Z. 249: So geht’s
-- Z. 250: Material (eins pro Zeile, leer = kein Material)
-- Z. 251: Varianten (optional, eine pro Zeile)
-- Z. 252: Pädagogische Gedanken (optional)
-- Z. 253: Fragen zum Nachgespräch (optional)
-- Z. 256: Sicherheit und Tipp
-- Z. 257: Gefahren und Risiken (eins pro Zeile)
-- Z. 257: (Attribut) Worauf muss die Spielleitung achten?
-- Z. 258: Tipp (optional)
-- Z. 261: Von dir
-- Z. 263: Website
-- Z. 264: Ich habe das Spiel selbst beschrieben oder darf es teilen. Das Manna-Team darf es bearbeiten und ggf. veröffentlichen.
-- Z. 265: Einreichen
-- Z. 269: Danke, dass du mithilfst, unsere Sammlung gigantisch zu machen. Liebe geht raus! &lt;3
-- Z. 270: ← Zur Spielesammlung
-- Z. 275: ← Zur Spielesammlung
-- Z. 279: Countdown
-- Z. 283: (Attribut) Zeit auswählen
-- Z. 284: (Attribut) Eigene Zeit
-- Z. 285: − 1 Min +
-- Z. 285: (Attribut) Eine Minute weniger
-- Z. 285: (Attribut) Eine Minute mehr
-- Z. 286: − 00 Sek +
-- Z. 286: (Attribut) Fünf Sekunden weniger
-- Z. 286: (Attribut) Fünf Sekunden mehr
-- Z. 289: Start
-- Z. 290: Pause
-- Z. 291: Zurücksetzen
-- Z. 293: Zuschaueransicht zeigen
-- Z. 296: ← Gameshows
-- Z. 300: Eigenes Spiel
-- Z. 302: ← Gameshows
-- Z. 307: Spiel einrichten
-- Z. 310: ← Zurück
-- Z. 312: Exportieren
-- Z. 313: Speichern
-- Z. 314: Spiel starten
-- Z. 320: Einstellungen
-- Z. 322: Spielbrett bearbeiten
-- Z. 323: Zuschaueransicht zeigen
-- Z. 324: Die Zuschaueransicht öffnet ein zweites Fenster. Dieses kannst du nun auf den Beamer ziehen (dort am besten einmal auf das Vollbild-Symbol klicken). Im ersten Fenster hast du jetzt eine Moderatorenansicht, mit so hilfreichem Kram, wie den Antworten, der Möglichkeit der Punktevergabe und mehr. Die Zuschauer sehen nur eine Zuschaueransicht, mit tollen Animationen, aber keine Insights.
-- Z. 327: Sicherung erstellen
-- Z. 328: Sicherung einspielen
-- Z. 330: Eine Sicherung enthält dein aktuelles Spielbrett, alle eigenen Vorlagen und deine eigenen Spiele. Beim Einspielen landen Spielbrett und Vorlagen unter „Vorlagen“, die eigenen Spiele unter „Eigenes Spiel“. Dein aktuelles Spielbrett bleibt unverändert.
-- Z. 332: ← Zurück
-- Z. 337: Konto
-- Z. 339: Mit einem Konto hast du deine eigenen Spiele, Vorlagen, Favoriten und dein Spielbrett auf jedem Gerät. Ohne Konto funktioniert Manna wie bisher.
-- Z. 341: E-Mail
-- Z. 342: Passwort
-- Z. 343: Anmelden
-- Z. 344: Passwort vergessen?
-- Z. 346: Noch kein Konto? Konto erstellen
-- Z. 347: Für ein Konto speichern wir deine E-Mail-Adresse und das, was du in Manna anlegst, auf Servern in Frankfurt. Mehr dazu im Datenschutz .
-- Z. 350: Konto erstellen
-- Z. 351: E-Mail
-- Z. 352: Username
-- Z. 353: Mit deinem Username kannst du Spiele mit Daumen hoch bewerten. Du kannst ihn später im Konto ändern.
-- Z. 354: Passwort (mindestens 8 Zeichen)
-- Z. 355: Konto erstellen
-- Z. 357: Ich habe schon ein Konto
-- Z. 358: Für ein Konto speichern wir deine E-Mail-Adresse, deinen Username und das, was du in Manna anlegst, auf Servern in Frankfurt. Mehr dazu im Datenschutz .
-- Z. 362: Code aus der E-Mail
-- Z. 363: Bestätigen
-- Z. 365: Code nochmal schicken
-- Z. 366: Zurück zur Anmeldung
-- Z. 371: Angemeldet als ( )
-- Z. 374: Jetzt abgleichen Passwort ändern
-- Z. 377: Username
-- Z. 378: Mit einem Username kannst du Spiele mit Daumen hoch bewerten. Andere sehen nur, wie viele Daumen ein Spiel hat, nicht von wem.
-- Z. 379: Username speichern
-- Z. 383: Spiele empfehlen: An
-- Z. 387: Abmelden
-- Z. 388: Abmelden und Daten von diesem Gerät entfernen Sinnvoll an fremden oder geteilten Geräten
-- Z. 389: Konto löschen
-- Z. 393: Neues Passwort (mindestens 8 Zeichen)
-- Z. 394: Passwort speichern
-- Z. 397: ← Zurück
-- Z. 402: anna Der große Preis Gleich geht's los
-- Z. 402: (Attribut) Manna
-- Z. 403: (Attribut) Vollbild
-- Z. 403: (Attribut) Vollbild
-- Z. 411: (Attribut) Schließen – Feld bleibt offen
-- Z. 411: (Attribut) Schließen
-- Z. 420: Lösung zeigen
-- Z. 425: Geschafft
-- Z. 426: Nicht geschafft
-- Z. 435: ACTION! SONDERFELD
-- Z. 440: (Attribut) Antippen zeigt sofort alles
-- Z. 441: Spiel beendet
-- Z. 446: Zurück zum Startmenü
-- Z. 454: Einstellungen
-- Z. 455: ▶ Zum Spiel
-- Z. 459: Allgemein
-- Z. 461: Titel der Show
-- Z. 466: Punktwerte der Zeilen
-- Z. 470: Soundeffekte
-- Z. 475: Gruppen
-- Z. 476: Farbe antippen zum Ändern. Den Punktestand kannst du hier auch von Hand korrigieren.
-- Z. 478: + Gruppe hinzufügen
-- Z. 482: Kategorien, Fragen &amp; Aufgaben
-- Z. 483: Klassisch: Die Lösung bleibt verdeckt, bis du auf „Lösung zeigen“ tippst. Multiple Choice: Antwort antippen zum Einloggen, dann auflösen. Bei beiden kann eine andere Gruppe die halbe Punktzahl bekommen. Schätzfrage: Jede Gruppe gibt eine Zahl ab, wer am nächsten dran ist, gewinnt. Aufgabe: Nur die Gruppe am Zug spielt. ACTION: Alle Gruppen spielen mit, du wählst den Gewinner. Auf dem Spielbrett sieht das Feld normal aus, erst beim Antippen gibt es die Überraschung.
-- Z. 489: Spiel &amp; Daten
-- Z. 490: Alles wird automatisch auf diesem Gerät gespeichert. Zum Sichern oder Übertragen auf ein anderes Gerät: Export kopieren und z. B. in eine Notiz einfügen.
-- Z. 492: Neue Runde (Punkte &amp; Felder zurücksetzen)
-- Z. 496: Export erzeugen &amp; kopieren
-- Z. 497: Text unten importieren
-- Z. 498: Datei importieren (.json)
-- Z. 500: (Attribut) Hier erscheint der Export – oder füge einen Export zum Importieren ein.
-- Z. 506: Version &amp; Updates
-- Z. 507: Ist das iPad im WLAN, lädt die App neue Versionen automatisch im Hintergrund. Ohne Internet läuft sie einfach mit der zuletzt geladenen Version weiter.
-- Z. 509: Changelog anzeigen
-- Z. 510: Jetzt nach Updates suchen
-- Z. 517: Manna Abbrechen OK
-- Z. 518: Username festlegen Abmelden Speichern
-- Z. 518: (Attribut) Username
-- Z. 519: Changelog ✕ Alles klar
-- Z. 519: (Attribut) Schließen
-- Z. 519: (Attribut) Schließen
-- Z. 520: Neue Version geladen! Jetzt aktualisieren ✕
-- Z. 520: (Attribut) Später
+- Z. 28: (Attribut) Menü
+- Z. 28: (Attribut) Menü
+- Z. 29: (Attribut) Letzte Wertung rückgängig
+- Z. 29: (Attribut) Rückgängig
+- Z. 30: (Attribut) Spiel beenden und Siegerehrung zeigen
+- Z. 30: (Attribut) Spiel beenden
+- Z. 32: Der große Preis
+- Z. 34: (Attribut) Zuschaueransicht (Beamer)
+- Z. 34: (Attribut) Zuschaueransicht
+- Z. 35: (Attribut) Vollbild
+- Z. 35: (Attribut) Vollbild
+- Z. 36: (Attribut) Spielbrett bearbeiten
+- Z. 36: (Attribut) Spielbrett bearbeiten
+- Z. 47: (Attribut) Zur Übersicht
+- Z. 47: (Attribut) Zur Übersicht
+- Z. 48: (Attribut) Letzte Wertung rückgängig
+- Z. 48: (Attribut) Rückgängig
+- Z. 49: (Attribut) Spiel beenden und Siegerehrung zeigen
+- Z. 49: (Attribut) Spiel beenden
+- Z. 53: (Attribut) Zuschaueransicht (Beamer)
+- Z. 53: (Attribut) Zuschaueransicht
+- Z. 54: (Attribut) Vollbild
+- Z. 54: (Attribut) Vollbild
+- Z. 60: Zurück
+- Z. 62: Weiter
+- Z. 70: Anmelden
+- Z. 71: (Attribut) Manna
+- Z. 72: Manna wird ein richtig starkes Tool für die Jugendarbeit! Zahlreiche Spiele mit Anleitungen spontan immer verfügbar, Spieleshows inklusive interaktiver Slides direkt im Browser und mehr! Warum es Manna gibt
+- Z. 75: Spielesammlung
+- Z. 76: Ganz viele Spiele und unsere Erfahrungen damit! Und, yes, werden immer mehr!
+- Z. 79: Pädagogischer Kram
+- Z. 80: So Zeugs, das man wissen sollte
+- Z. 83: Gameshows
+- Z. 84: Gameshow-Content und weitere hilfreiche Tools für Beamer-Connection
+- Z. 87: Mehr erfahren ↓
+- Z. 93: Spiele haben wir schon am Start
+- Z. 98: Wir wissen, was es in der Jugendarbeit braucht!
+- Z. 100: Eine starke Spielesammlung Spiele sind immer gut, wissen wir, also liefern wir. Aber mit Fokus auf Qualität, wir schreiben unsere Spiele alle selbst auf Basis eigener Erfahrungen und ordnen sie pädagogisch ein!
+- Z. 101: Fertige Gameshows für den Beamer Manchmal braucht man schnell ein Abendprogramm. Here we go. Ist noch in Arbeit, aber das soll mal richtig nice werden!
+- Z. 106: Was wollen wir?
+- Z. 108: Ey, ganz im Ernst: Soviel wir planen und machen und tun, sooft erleben wir es, dass wir spontan sein müssen . Spontan ein Icebreaker, spontan einen Abend füllen – das ist doch ehrlich Alltag in der Kinder- und Jugendarbeit. Es gibt viele Tools, die uns da helfen sollen. Doch so richtig hat uns nie eins überzeugt.
+- Z. 109: Wir wollten etwas, das uns verlässlich „versorgt“ , wo wir immer ein passendes Spiel bekommen. Das ist unser Ziel: Unser Retter in der Not – damit möglichst viele Jugendliche durch gute Erfahrungen in der Jugendarbeit Jesus kennenlernen dürfen, den echten Retter in der Not ! Am meisten hilfst du uns, wenn du Manna nutzt und uns deine Erfahrungen berichtest! Viel Spaß!
+- Z. 114: Impressum und Datenschutz
+- Z. 118: Pädagogischer Kram
+- Z. 120: ← Startseite
+- Z. 127: ← Pädagogischer Kram
+- Z. 131: Gameshows
+- Z. 134: Der große Preis
+- Z. 135: Der absolute Klassiker als interaktives Template!
+- Z. 138: Eigenes Spiel
+- Z. 139: Erstelle deine eigene Gameshow mit unserem Gameshow-Editor und präsentiere sie direkt über den Browser!
+- Z. 142: Countdown
+- Z. 143: Brauch man doch ständig so n Countdown. Schnell, einfach, riesig
+- Z. 146: ← Startseite
+- Z. 150: Der große Preis
+- Z. 152: ← Gameshows
+- Z. 158: Vorlagen
+- Z. 160: ← Zurück
+- Z. 164: Erklärung
+- Z. 167: Worum es geht
+- Z. 168: Mehrere Gruppen treten gegeneinander an. Auf dem Spielbrett gibt es Kategorien mit Feldern von 10 bis 100 Punkten. Je mehr Punkte, desto schwerer. Die Gruppen wählen abwechselnd Felder und müssen die entsprechende Frage beantworten oder Aufgabe lösen, um die Punkte zu bekommen. Wer am Ende die meisten Punkte hat, gewinnt.
+- Z. 171: So läuft eine Runde
+- Z. 173: Eine Gruppe wählt ein Feld. Zum Beispiel „Sport 40“.
+- Z. 174: Die Frage erscheint. Es könnte auch eine Aufgabe oder ein Actionspiel erscheinen. Dazu unten mehr.
+- Z. 175: Die Gruppe beantwortet die Frage. Ist die Antwort richtig, erhält die Gruppe die volle Punktzahl. Ist die Antwort falsch, hat eine andere, zufällig ausgewählte Gruppe die Möglichkeit, die Frage für die Hälfte der Punktzahl zu beantworten. Bei bestimmten Fragetypen (s. u.) antworten alle Gruppen.
+- Z. 176: Danach ist die nächste Gruppe dran. Gespielte Felder sind aus dem Spiel.
+- Z. 177: Wenn alle Felder gespielt sind, ist das Spiel vorbei.
+- Z. 181: Die Feldtypen
+- Z. 183: Frage Eine einfache Frage ohne sichtbare Antwortmöglichkeit. Es gibt richtig oder falsch.
+- Z. 184: Multiple Choice Vier Antwortmöglichkeiten. Die Gruppe kann eine einloggen.
+- Z. 185: Schätzfrage Alle Gruppen geben eine Zahl ab. Wer am nächsten dran ist, bekommt die Punkte.
+- Z. 186: Aufgabe Eine Spezialaufgabe! Hier gilt: Geschafft gibt Punkte, sonst gibts nichts.
+- Z. 187: ACTION Volle Action! Alle Gruppen spielen um die Punkte! Der Gewinner bekommt die volle Punktzahl! Wenn die Gruppe, die das Feld gezogen hat, das Spiel gewinnt, verdoppeln sich für sie die Punkte!
+- Z. 191: Sonderregeln
+- Z. 193: Gleichstand: Haben am Ende mehrere Gruppen gleich viele Punkte, teilen sie sich den Sieg.
+- Z. 197: Tipps für die Spielleitung
+- Z. 199: Die optimale Anzahl an Gruppen liegt erfahrungsgemäß bei drei bis – wirklich maximal – sechs. Die Gruppen sollten nicht allzu groß sein.
+- Z. 200: Es hilft, wenn jede Gruppe einen Gruppenleiter festlegt, der die Antworten der Gruppe übermittelt.
+- Z. 201: Bei Schätzfragen die Einheit klug wählen.
+- Z. 202: Nicht zu viele ACTION-Felder – das bremst erfahrungsgemäß das ganze Spiel.
+- Z. 203: Aufgaben wählen, bei denen am besten alle mal mitmachen können und niemand bloßgestellt wird.
+- Z. 204: Fragen auf 10 wirklich leicht wählen, auf 100 auch gerne wirklich richtig schwere Fragen.
+- Z. 208: ← Zurück
+- Z. 212: Spielesammlung
+- Z. 213: Alle Spiele und die dazugehörigen Erklärungen sind von Menschen geschrieben und praxiserprobt.
+- Z. 217: (Attribut) Spiel suchen, z. B. Zeitung oder Stuhlkreis
+- Z. 217: (Attribut) Spiele durchsuchen
+- Z. 218: (Attribut) Suche leeren
+- Z. 220: Filter
+- Z. 221: (Attribut) Filter
+- Z. 222: A–Z Meiste Likes Zufälliges Spiel Selbst ein Spiel einreichen Filter zurücksetzen
+- Z. 222: (Attribut) Sortieren
+- Z. 225: ← Startseite
+- Z. 229: Hilf uns beim Content!
+- Z. 232: Irgendwie hat doch jeder so eigene Perlen. Schick uns deine, damit viele andere davon profitieren können.
+- Z. 234: Das Spiel
+- Z. 235: Name
+- Z. 235: (Attribut) z. B. Zeitungsschlagen
+- Z. 236: Kurzbeschreibung (ein Satz)
+- Z. 236: (Attribut) Worum geht es?
+- Z. 239: Für wen und wo (optional)
+- Z. 240: Alter
+- Z. 240: (Attribut) Alter
+- Z. 242: Personen mindestens
+- Z. 243: Personen höchstens (leer = egal)
+- Z. 243: (Attribut) egal
+- Z. 245: Ort
+- Z. 245: (Attribut) Ort
+- Z. 246: Dauer
+- Z. 246: (Attribut) z. B. ca. 15 Minuten
+- Z. 249: Ablauf
+- Z. 250: Verwende „-“ für Aufzählungen und „1.“ ... für Nummerierungen etc.
+- Z. 251: So geht’s
+- Z. 252: Material (eins pro Zeile, leer = kein Material)
+- Z. 253: Varianten (optional, eine pro Zeile)
+- Z. 254: Pädagogische Gedanken (optional)
+- Z. 255: Fragen zum Nachgespräch (optional)
+- Z. 258: Sicherheit und Tipp
+- Z. 259: Gefahren und Risiken (eins pro Zeile)
+- Z. 259: (Attribut) Worauf muss die Spielleitung achten?
+- Z. 260: Tipp (optional)
+- Z. 263: Von dir
+- Z. 265: Website
+- Z. 266: Ich habe das Spiel selbst beschrieben oder darf es teilen. Das Manna-Team darf es bearbeiten und ggf. veröffentlichen.
+- Z. 267: Einreichen
+- Z. 271: Danke, dass du mithilfst, unsere Sammlung gigantisch zu machen. Liebe geht raus! &lt;3
+- Z. 272: ← Zur Spielesammlung
+- Z. 277: ← Zur Spielesammlung
+- Z. 281: Countdown
+- Z. 285: (Attribut) Zeit auswählen
+- Z. 286: (Attribut) Eigene Zeit
+- Z. 287: − 1 Min +
+- Z. 287: (Attribut) Eine Minute weniger
+- Z. 287: (Attribut) Eine Minute mehr
+- Z. 288: − 00 Sek +
+- Z. 288: (Attribut) Fünf Sekunden weniger
+- Z. 288: (Attribut) Fünf Sekunden mehr
+- Z. 291: Start
+- Z. 292: Pause
+- Z. 293: Zurücksetzen
+- Z. 295: Zuschaueransicht zeigen
+- Z. 298: ← Gameshows
+- Z. 302: Eigenes Spiel
+- Z. 304: ← Gameshows
+- Z. 309: Spiel einrichten
+- Z. 312: ← Zurück
+- Z. 314: Exportieren
+- Z. 315: Speichern
+- Z. 316: Spiel starten
+- Z. 322: Einstellungen
+- Z. 324: Spielbrett bearbeiten
+- Z. 325: Zuschaueransicht zeigen
+- Z. 326: Die Zuschaueransicht öffnet ein zweites Fenster. Dieses kannst du nun auf den Beamer ziehen (dort am besten einmal auf das Vollbild-Symbol klicken). Im ersten Fenster hast du jetzt eine Moderatorenansicht, mit so hilfreichem Kram, wie den Antworten, der Möglichkeit der Punktevergabe und mehr. Die Zuschauer sehen nur eine Zuschaueransicht, mit tollen Animationen, aber keine Insights.
+- Z. 329: Sicherung erstellen
+- Z. 330: Sicherung einspielen
+- Z. 332: Eine Sicherung enthält dein aktuelles Spielbrett, alle eigenen Vorlagen und deine eigenen Spiele. Beim Einspielen landen Spielbrett und Vorlagen unter „Vorlagen“, die eigenen Spiele unter „Eigenes Spiel“. Dein aktuelles Spielbrett bleibt unverändert.
+- Z. 334: ← Zurück
+- Z. 339: Konto
+- Z. 341: Mit einem Konto hast du deine eigenen Spiele, Vorlagen, Favoriten und dein Spielbrett auf jedem Gerät. Ohne Konto funktioniert Manna wie bisher.
+- Z. 343: E-Mail
+- Z. 344: Passwort
+- Z. 345: Anmelden
+- Z. 346: Passwort vergessen?
+- Z. 348: Noch kein Konto? Konto erstellen
+- Z. 349: Für ein Konto speichern wir deine E-Mail-Adresse und das, was du in Manna anlegst, auf Servern in Frankfurt. Mehr dazu im Datenschutz .
+- Z. 352: Konto erstellen
+- Z. 353: E-Mail
+- Z. 354: Username
+- Z. 355: Mit deinem Username kannst du Spiele mit Daumen hoch bewerten. Du kannst ihn später im Konto ändern.
+- Z. 356: Passwort (mindestens 8 Zeichen)
+- Z. 357: Konto erstellen
+- Z. 359: Ich habe schon ein Konto
+- Z. 360: Für ein Konto speichern wir deine E-Mail-Adresse, deinen Username und das, was du in Manna anlegst, auf Servern in Frankfurt. Mehr dazu im Datenschutz .
+- Z. 364: Code aus der E-Mail
+- Z. 365: Bestätigen
+- Z. 367: Code nochmal schicken
+- Z. 368: Zurück zur Anmeldung
+- Z. 373: Angemeldet als ( )
+- Z. 376: Jetzt abgleichen Passwort ändern
+- Z. 379: Username
+- Z. 380: Mit einem Username kannst du Spiele mit Daumen hoch bewerten. Andere sehen nur, wie viele Daumen ein Spiel hat, nicht von wem.
+- Z. 381: Username speichern
+- Z. 385: Spiele empfehlen: An
+- Z. 389: Abmelden
+- Z. 390: Abmelden und Daten von diesem Gerät entfernen Sinnvoll an fremden oder geteilten Geräten
+- Z. 391: Konto löschen
+- Z. 395: Neues Passwort (mindestens 8 Zeichen)
+- Z. 396: Passwort speichern
+- Z. 399: ← Zurück
+- Z. 404: Der große Preis Gleich geht's los
+- Z. 404: (Attribut) Manna
+- Z. 405: (Attribut) Vollbild
+- Z. 405: (Attribut) Vollbild
+- Z. 413: (Attribut) Schließen – Feld bleibt offen
+- Z. 413: (Attribut) Schließen
+- Z. 422: Lösung zeigen
+- Z. 427: Geschafft
+- Z. 428: Nicht geschafft
+- Z. 437: ACTION! SONDERFELD
+- Z. 442: (Attribut) Antippen zeigt sofort alles
+- Z. 443: Spiel beendet
+- Z. 448: Zurück zum Startmenü
+- Z. 456: Einstellungen
+- Z. 457: ▶ Zum Spiel
+- Z. 461: Allgemein
+- Z. 463: Titel der Show
+- Z. 468: Punktwerte der Zeilen
+- Z. 472: Soundeffekte
+- Z. 477: Gruppen
+- Z. 478: Farbe antippen zum Ändern. Den Punktestand kannst du hier auch von Hand korrigieren.
+- Z. 480: + Gruppe hinzufügen
+- Z. 484: Kategorien, Fragen &amp; Aufgaben
+- Z. 485: Klassisch: Die Lösung bleibt verdeckt, bis du auf „Lösung zeigen“ tippst. Multiple Choice: Antwort antippen zum Einloggen, dann auflösen. Bei beiden kann eine andere Gruppe die halbe Punktzahl bekommen. Schätzfrage: Jede Gruppe gibt eine Zahl ab, wer am nächsten dran ist, gewinnt. Aufgabe: Nur die Gruppe am Zug spielt. ACTION: Alle Gruppen spielen mit, du wählst den Gewinner. Auf dem Spielbrett sieht das Feld normal aus, erst beim Antippen gibt es die Überraschung.
+- Z. 491: Spiel &amp; Daten
+- Z. 492: Alles wird automatisch auf diesem Gerät gespeichert. Zum Sichern oder Übertragen auf ein anderes Gerät: Export kopieren und z. B. in eine Notiz einfügen.
+- Z. 494: Neue Runde (Punkte &amp; Felder zurücksetzen)
+- Z. 498: Export erzeugen &amp; kopieren
+- Z. 499: Text unten importieren
+- Z. 500: Datei importieren (.json)
+- Z. 502: (Attribut) Hier erscheint der Export – oder füge einen Export zum Importieren ein.
+- Z. 508: Version &amp; Updates
+- Z. 509: Ist das iPad im WLAN, lädt die App neue Versionen automatisch im Hintergrund. Ohne Internet läuft sie einfach mit der zuletzt geladenen Version weiter.
+- Z. 511: Changelog anzeigen
+- Z. 512: Jetzt nach Updates suchen
+- Z. 519: Manna Abbrechen OK
+- Z. 520: Username festlegen Abmelden Speichern
+- Z. 520: (Attribut) Username
+- Z. 521: Changelog ✕ Alles klar
+- Z. 521: (Attribut) Schließen
+- Z. 521: (Attribut) Schließen
+- Z. 522: Neue Version geladen! Jetzt aktualisieren ✕
+- Z. 522: (Attribut) Später
 
 ## rechtliches.html
 
 - Z. 9: Impressum und Datenschutz – Manna
-- Z. 16: ← Zurück zu Manna
-- Z. 17: Rechtliches
-- Z. 18: Stand: 27.11.2026
-- Z. 19: (Attribut) Inhalt
-- Z. 20: Impressum
-- Z. 21: Datenschutz
-- Z. 22: Weitere Hinweise
-- Z. 26: Impressum
-- Z. 27: Angaben gemäß § 5 DDG
-- Z. 29: Manna — Lukas Harder
-- Z. 30: c/o Online-Impressum 13408
-- Z. 31: Europaring 90
-- Z. 32: 53757 Sankt Augustin
-- Z. 33: Deutschland
-- Z. 35: E-Mail: kontakt@manna-games.de
-- Z. 36: Manna ist ein privates Projekt und kostenlos.
-- Z. 40: Datenschutz
-- Z. 42: Kurz gesagt
-- Z. 43: Für Manna brauchst du kein Konto, und Manna setzt keine Cookies. Damit wir sehen, wie viele Leute Manna nutzen, zählen wir Besuche mit dem Dienst GoatCounter. Dabei werden keine Cookies gesetzt und keine persönlichen Daten gespeichert. Erfasst werden nur anonyme Angaben, zum Beispiel welche Seite aufgerufen wurde, Browser und von welcher Seite jemand kam. Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Besucherstatistik (Art. 6 Abs. 1 lit. f DSGVO). Was du in Manna eingibst, also Spielbretter, Vorlagen, eigene Spiele und Spielstände, bleibt in deinem Browser auf deinem Gerät. Nur wenn du freiwillig ein Konto anlegst, speichern wir deine E-Mail-Adresse, deinen Username und deine Inhalte, damit du sie auf mehreren Geräten nutzen kannst. Dazu merken wir uns deine Daumen und welche Spiele du am liebsten öffnest (siehe „Konto“). Und wenn du ein Spiel einreichst, speichern wir, was du dort einträgst (siehe „Spiele einreichen“).
-- Z. 45: Verantwortlich
-- Z. 46: Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist die im Impressum genannte Person.
-- Z. 48: Bereitstellung der Seite (Hosting)
-- Z. 49: Manna wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten, die dein Browser automatisch mitschickt: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, Browser und Betriebssystem sowie die zuvor besuchte Seite. GitHub nutzt diese Daten, um die Seite auszuliefern und den Dienst abzusichern. Wir selbst haben keinen Zugriff auf diese Protokolle.
-- Z. 50: Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden. GitHub ist unter dem EU-US Data Privacy Framework zertifiziert, für das die EU-Kommission ein angemessenes Datenschutzniveau festgestellt hat (Art. 45 DSGVO). Mehr dazu in der Datenschutzerklärung von GitHub .
-- Z. 52: Besucherstatistik (GoatCounter)
-- Z. 53: Wir zählen Besuche mit GoatCounter, einem Dienst von Martin Tournoij (Irland). Die Server stehen bei der Hetzner Online GmbH in Deutschland und Finnland. Beim Aufruf einer Seite werden die aufgerufene Adresse, die zuvor besuchte Seite, Browser, Betriebssystem, Sprache und das Land (aus der IP-Adresse ermittelt) übermittelt und nur zusammengefasst gespeichert. IP-Adressen werden nicht gespeichert. Damit ein Besuch nicht doppelt gezählt wird, ordnet GoatCounter die Kombination aus IP-Adresse und Browser für höchstens 8 Stunden einer zufälligen Kennung zu, die nur im Arbeitsspeicher liegt. Es werden keine Cookies gesetzt und keine Daten auf deinem Gerät gespeichert.
-- Z. 54: Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Besucherstatistik (Art. 6 Abs. 1 lit. f DSGVO). Mehr dazu in der Datenschutzerklärung von GoatCounter .
-- Z. 56: Spiele einreichen
-- Z. 57: Du hast eine Perle für uns? Einreichen geht mit Konto. Schickst du über „Selbst ein Spiel einreichen“ ein Spiel, speichern wir das Spiel, das Datum und dein Konto mit Username. So wissen wir, von wem es kommt. Wir nutzen das, um das Spiel zu prüfen, zu bearbeiten und ggf. in die Spielesammlung aufzunehmen, und um dir bei Rückfragen zu schreiben. Gespeichert wird bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt am Main. Mit Supabase haben wir einen Vertrag zur Auftragsverarbeitung. Beim Absenden verarbeitet Supabase technisch bedingt auch deine IP-Adresse in Server-Protokollen. Da Supabase ein Unternehmen aus den USA ist, lässt sich ein Zugriff aus den USA nicht ganz ausschließen. Dafür gelten die EU-Standardvertragsklauseln (Art. 46 DSGVO), die Teil des Vertrags mit Supabase sind.
-- Z. 58: Rechtsgrundlage ist deine Einwilligung durch das Absenden (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit per E-Mail an kontakt@manna-games.de widerrufen. Was bis dahin passiert ist, bleibt davon unberührt. Einreichungen löschen wir, sobald wir entschieden haben, spätestens nach 6 Monaten. Löschst du dein Konto, verschwinden auch deine noch offenen Einreichungen. Nehmen wir dein Spiel auf, erscheint es ohne deinen Username und deine E-Mail-Adresse.
-- Z. 60: Konto
-- Z. 61: Ein Konto ist freiwillig. Legst du eines an, speichern wir deine E-Mail-Adresse, dein Passwort (nur als nicht lesbarer Prüfwert, niemand kann es im Klartext sehen), wann du dich registriert, zuletzt angemeldet hast und zuletzt in Manna aktiv warst und die Inhalte, die zwischen deinen Geräten abgeglichen werden: dein Spielbrett (ohne Spielstand), deine eigenen Vorlagen, deine eigenen Spiele mit Bildern, deine Favoriten und welche Standard-Vorlagen du ausgeblendet hast, jeweils mit dem Zeitpunkt der letzten Änderung. Wir nutzen das nur, damit du dich anmelden kannst und deine Inhalte auf allen deinen Geräten hast. Für die Bestätigung deiner E-Mail-Adresse und zum Zurücksetzen des Passworts bekommst du von uns E-Mails. Die verschicken wir über unser Postfach bei der Strato GmbH (Berlin).
-- Z. 62: Zum Konto gehört ein Username, den du dir selbst aussuchst. Gibst du einem Spiel einen Daumen hoch, merken wir uns das. Alle anderen sehen nur, wie viele Daumen ein Spiel gesammelt hat, nicht von wem. Außerdem zählen wir mit, welches Spiel du wie oft öffnest und wann zuletzt. So steht dein Lieblingsspiel als „Empfehlung für dich“ ganz oben in der Spielesammlung, und wir sehen, welche Spiele gut ankommen. Einsehen können das nur du und wir, sonst niemand. Werbung machen wir damit nicht.
-- Z. 63: Gespeichert wird bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt am Main. Mit Supabase haben wir einen Vertrag zur Auftragsverarbeitung. Bei der Anmeldung und beim Abgleich verarbeitet Supabase technisch bedingt auch deine IP-Adresse in Server-Protokollen. Da Supabase ein Unternehmen aus den USA ist, lässt sich ein Zugriff aus den USA nicht ganz ausschließen. Dafür gelten die EU-Standardvertragsklauseln (Art. 46 DSGVO), die Teil des Vertrags mit Supabase sind. Jedes Konto sieht nur seine eigenen Inhalte.
-- Z. 64: Rechtsgrundlage ist die Bereitstellung des Kontos, das du anlegst (Art. 6 Abs. 1 lit. b DSGVO). Wir speichern die Daten, solange du dein Konto hast. Du kannst es jederzeit in Manna unter „Konto“ selbst löschen. Dann werden deine E-Mail-Adresse, dein Username, deine Daumen, deine Klickzahlen und alle Inhalte im Konto sofort gelöscht. Auf deinem Gerät bleiben deine Inhalte erhalten, bis du sie dort löschst.
-- Z. 66: Speicherung auf deinem Gerät
-- Z. 67: Damit Manna funktioniert und auch offline läuft, speichert die App Daten im Speicher deines Browsers (Local Storage, IndexedDB und ein Offline-Speicher für die App-Dateien). Dazu gehören deine Spielbretter, Vorlagen, eigenen Spiele, Spielstände und Einstellungen. Ohne Konto verlassen diese Daten dein Gerät nicht und werden nicht an uns oder andere übertragen. Mit Konto werden die oben unter „Konto“ genannten Inhalte zusätzlich mit deinem Konto abgeglichen, und deine Klickzahlen liegen auch auf deinem Gerät, damit die Empfehlung sofort da ist. Solange du angemeldet bist, speichert Manna außerdem einen Zugangsschlüssel für dein Konto im Browser (nicht dein Passwort).
-- Z. 68: Diese Speicherung ist unbedingt erforderlich, damit wir dir die von dir gewünschten Funktionen bereitstellen können. Eine Einwilligung ist dafür nicht nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst alles jederzeit löschen, indem du die Websitedaten für manna-games.de in deinem Browser löschst. Damit sind deine Inhalte aber unwiderruflich weg. Sichere sie vorher über den Export in Manna.
-- Z. 70: Export, Sicherung und Teilen
-- Z. 71: Wenn du Inhalte exportierst, sicherst oder teilst, erzeugt Manna eine Datei oder kopiert den Inhalt in deine Zwischenablage. Das passiert nur, wenn du es selbst auslöst, und vollständig auf deinem Gerät. Wohin du die Datei danach schickst, entscheidest du.
-- Z. 73: Kontakt per E-Mail
-- Z. 74: Wenn du uns schreibst, verwenden wir deine Angaben nur, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen sie, sobald sie dafür nicht mehr gebraucht werden und keine gesetzlichen Aufbewahrungspflichten bestehen.
-- Z. 76: Bereich für die Pflege der Spielesammlung
-- Z. 77: Unter manna-games.de/editor/ liegt ein Werkzeug, mit dem wir die Spielesammlung pflegen. Es ist nur für uns bestimmt und verbindet sich mit GitHub und, für die eingereichten Spiele, mit Supabase. Beim normalen Benutzen von Manna wird es nicht verwendet.
-- Z. 79: Deine Rechte
-- Z. 80: Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Schreib uns dafür eine E-Mail. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der deines Bundeslandes.
-- Z. 82: Änderungen
-- Z. 83: Wenn Manna neue Funktionen bekommt, die Daten anders verarbeiten, passen wir diese Erklärung vorher an.
-- Z. 87: Weitere Hinweise
-- Z. 89: Urheberrecht
-- Z. 90: Die App, ihre Gestaltung und die Inhalte der Spielesammlung sind urheberrechtlich geschützt. © Lukas Harder. Alle Rechte vorbehalten. Der Quellcode ist öffentlich einsehbar, das ist aber keine Erlaubnis, ihn zu übernehmen oder weiterzuverbreiten.
-- Z. 91: Die Spiele aus der Spielesammlung darfst du für deine eigene Gruppen- und Jugendarbeit nutzen und dafür ausdrucken. Sie anderswo zu veröffentlichen oder weiterzuverbreiten, ist nur mit unserer Erlaubnis gestattet.
-- Z. 93: Deine eigenen Inhalte
-- Z. 94: Was du selbst in Manna erstellst, gehört dir. Wenn du fremde Texte, Bilder, Lieder oder andere Werke einbaust und vor einer Gruppe zeigst, achte bitte selbst auf die Rechte daran.
-- Z. 96: Spiele und Aufsicht
-- Z. 97: Die Spiele und Anleitungen sind sorgfältig zusammengestellt, aber ohne Gewähr. Für die Durchführung, die Sicherheit der Teilnehmenden und die Aufsichtspflicht ist die Leitung vor Ort verantwortlich. Passe Spiele an Alter, Gruppe und Raum an und achte darauf, dass niemand bloßgestellt wird.
-- Z. 99: Haftung
-- Z. 100: Wir stellen Manna sorgfältig und kostenlos zur Verfügung, können aber nicht garantieren, dass es jederzeit fehlerfrei und erreichbar ist. Für Inhalte externer Seiten, auf die wir verlinken, sind deren Betreiber verantwortlich.
-- Z. 103: ← Zurück zu Manna
+- Z. 18: ← Zurück zu Manna
+- Z. 19: Rechtliches
+- Z. 20: Stand: 27.11.2026
+- Z. 21: (Attribut) Inhalt
+- Z. 22: Impressum
+- Z. 23: Datenschutz
+- Z. 24: Weitere Hinweise
+- Z. 28: Impressum
+- Z. 29: Angaben gemäß § 5 DDG
+- Z. 31: Manna — Lukas Harder
+- Z. 32: c/o Online-Impressum 13408
+- Z. 33: Europaring 90
+- Z. 34: 53757 Sankt Augustin
+- Z. 35: Deutschland
+- Z. 37: E-Mail: kontakt@manna-games.de
+- Z. 38: Manna ist ein privates Projekt und kostenlos.
+- Z. 42: Datenschutz
+- Z. 44: Kurz gesagt
+- Z. 45: Für Manna brauchst du kein Konto, und Manna setzt keine Cookies. Damit wir sehen, wie viele Leute Manna nutzen, zählen wir Besuche mit dem Dienst GoatCounter. Dabei werden keine Cookies gesetzt und keine persönlichen Daten gespeichert. Erfasst werden nur anonyme Angaben, zum Beispiel welche Seite aufgerufen wurde, Browser und von welcher Seite jemand kam. Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Besucherstatistik (Art. 6 Abs. 1 lit. f DSGVO). Was du in Manna eingibst, also Spielbretter, Vorlagen, eigene Spiele und Spielstände, bleibt in deinem Browser auf deinem Gerät. Nur wenn du freiwillig ein Konto anlegst, speichern wir deine E-Mail-Adresse, deinen Username und deine Inhalte, damit du sie auf mehreren Geräten nutzen kannst. Dazu merken wir uns deine Daumen und welche Spiele du am liebsten öffnest (siehe „Konto“). Und wenn du ein Spiel einreichst, speichern wir, was du dort einträgst (siehe „Spiele einreichen“).
+- Z. 47: Verantwortlich
+- Z. 48: Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist die im Impressum genannte Person.
+- Z. 50: Bereitstellung der Seite (Hosting)
+- Z. 51: Manna wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten, die dein Browser automatisch mitschickt: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, Browser und Betriebssystem sowie die zuvor besuchte Seite. GitHub nutzt diese Daten, um die Seite auszuliefern und den Dienst abzusichern. Wir selbst haben keinen Zugriff auf diese Protokolle.
+- Z. 52: Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden. GitHub ist unter dem EU-US Data Privacy Framework zertifiziert, für das die EU-Kommission ein angemessenes Datenschutzniveau festgestellt hat (Art. 45 DSGVO). Mehr dazu in der Datenschutzerklärung von GitHub .
+- Z. 54: Besucherstatistik (GoatCounter)
+- Z. 55: Wir zählen Besuche mit GoatCounter, einem Dienst von Martin Tournoij (Irland). Die Server stehen bei der Hetzner Online GmbH in Deutschland und Finnland. Beim Aufruf einer Seite werden die aufgerufene Adresse, die zuvor besuchte Seite, Browser, Betriebssystem, Sprache und das Land (aus der IP-Adresse ermittelt) übermittelt und nur zusammengefasst gespeichert. IP-Adressen werden nicht gespeichert. Damit ein Besuch nicht doppelt gezählt wird, ordnet GoatCounter die Kombination aus IP-Adresse und Browser für höchstens 8 Stunden einer zufälligen Kennung zu, die nur im Arbeitsspeicher liegt. Es werden keine Cookies gesetzt und keine Daten auf deinem Gerät gespeichert.
+- Z. 56: Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Besucherstatistik (Art. 6 Abs. 1 lit. f DSGVO). Mehr dazu in der Datenschutzerklärung von GoatCounter .
+- Z. 58: Spiele einreichen
+- Z. 59: Du hast eine Perle für uns? Einreichen geht mit Konto. Schickst du über „Selbst ein Spiel einreichen“ ein Spiel, speichern wir das Spiel, das Datum und dein Konto mit Username. So wissen wir, von wem es kommt. Wir nutzen das, um das Spiel zu prüfen, zu bearbeiten und ggf. in die Spielesammlung aufzunehmen, und um dir bei Rückfragen zu schreiben. Gespeichert wird bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt am Main. Mit Supabase haben wir einen Vertrag zur Auftragsverarbeitung. Beim Absenden verarbeitet Supabase technisch bedingt auch deine IP-Adresse in Server-Protokollen. Da Supabase ein Unternehmen aus den USA ist, lässt sich ein Zugriff aus den USA nicht ganz ausschließen. Dafür gelten die EU-Standardvertragsklauseln (Art. 46 DSGVO), die Teil des Vertrags mit Supabase sind.
+- Z. 60: Rechtsgrundlage ist deine Einwilligung durch das Absenden (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit per E-Mail an kontakt@manna-games.de widerrufen. Was bis dahin passiert ist, bleibt davon unberührt. Einreichungen löschen wir, sobald wir entschieden haben, spätestens nach 6 Monaten. Löschst du dein Konto, verschwinden auch deine noch offenen Einreichungen. Nehmen wir dein Spiel auf, erscheint es ohne deinen Username und deine E-Mail-Adresse.
+- Z. 62: Konto
+- Z. 63: Ein Konto ist freiwillig. Legst du eines an, speichern wir deine E-Mail-Adresse, dein Passwort (nur als nicht lesbarer Prüfwert, niemand kann es im Klartext sehen), wann du dich registriert, zuletzt angemeldet hast und zuletzt in Manna aktiv warst und die Inhalte, die zwischen deinen Geräten abgeglichen werden: dein Spielbrett (ohne Spielstand), deine eigenen Vorlagen, deine eigenen Spiele mit Bildern, deine Favoriten und welche Standard-Vorlagen du ausgeblendet hast, jeweils mit dem Zeitpunkt der letzten Änderung. Wir nutzen das nur, damit du dich anmelden kannst und deine Inhalte auf allen deinen Geräten hast. Für die Bestätigung deiner E-Mail-Adresse und zum Zurücksetzen des Passworts bekommst du von uns E-Mails. Die verschicken wir über unser Postfach bei der Strato GmbH (Berlin).
+- Z. 64: Zum Konto gehört ein Username, den du dir selbst aussuchst. Gibst du einem Spiel einen Daumen hoch, merken wir uns das. Alle anderen sehen nur, wie viele Daumen ein Spiel gesammelt hat, nicht von wem. Außerdem zählen wir mit, welches Spiel du wie oft öffnest und wann zuletzt. So steht dein Lieblingsspiel als „Empfehlung für dich“ ganz oben in der Spielesammlung, und wir sehen, welche Spiele gut ankommen. Einsehen können das nur du und wir, sonst niemand. Werbung machen wir damit nicht.
+- Z. 65: Gespeichert wird bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt am Main. Mit Supabase haben wir einen Vertrag zur Auftragsverarbeitung. Bei der Anmeldung und beim Abgleich verarbeitet Supabase technisch bedingt auch deine IP-Adresse in Server-Protokollen. Da Supabase ein Unternehmen aus den USA ist, lässt sich ein Zugriff aus den USA nicht ganz ausschließen. Dafür gelten die EU-Standardvertragsklauseln (Art. 46 DSGVO), die Teil des Vertrags mit Supabase sind. Jedes Konto sieht nur seine eigenen Inhalte.
+- Z. 66: Rechtsgrundlage ist die Bereitstellung des Kontos, das du anlegst (Art. 6 Abs. 1 lit. b DSGVO). Wir speichern die Daten, solange du dein Konto hast. Du kannst es jederzeit in Manna unter „Konto“ selbst löschen. Dann werden deine E-Mail-Adresse, dein Username, deine Daumen, deine Klickzahlen und alle Inhalte im Konto sofort gelöscht. Auf deinem Gerät bleiben deine Inhalte erhalten, bis du sie dort löschst.
+- Z. 68: Speicherung auf deinem Gerät
+- Z. 69: Damit Manna funktioniert und auch offline läuft, speichert die App Daten im Speicher deines Browsers (Local Storage, IndexedDB und ein Offline-Speicher für die App-Dateien). Dazu gehören deine Spielbretter, Vorlagen, eigenen Spiele, Spielstände und Einstellungen. Ohne Konto verlassen diese Daten dein Gerät nicht und werden nicht an uns oder andere übertragen. Mit Konto werden die oben unter „Konto“ genannten Inhalte zusätzlich mit deinem Konto abgeglichen, und deine Klickzahlen liegen auch auf deinem Gerät, damit die Empfehlung sofort da ist. Solange du angemeldet bist, speichert Manna außerdem einen Zugangsschlüssel für dein Konto im Browser (nicht dein Passwort).
+- Z. 70: Diese Speicherung ist unbedingt erforderlich, damit wir dir die von dir gewünschten Funktionen bereitstellen können. Eine Einwilligung ist dafür nicht nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst alles jederzeit löschen, indem du die Websitedaten für manna-games.de in deinem Browser löschst. Damit sind deine Inhalte aber unwiderruflich weg. Sichere sie vorher über den Export in Manna.
+- Z. 72: Export, Sicherung und Teilen
+- Z. 73: Wenn du Inhalte exportierst, sicherst oder teilst, erzeugt Manna eine Datei oder kopiert den Inhalt in deine Zwischenablage. Das passiert nur, wenn du es selbst auslöst, und vollständig auf deinem Gerät. Wohin du die Datei danach schickst, entscheidest du.
+- Z. 75: Kontakt per E-Mail
+- Z. 76: Wenn du uns schreibst, verwenden wir deine Angaben nur, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen sie, sobald sie dafür nicht mehr gebraucht werden und keine gesetzlichen Aufbewahrungspflichten bestehen.
+- Z. 78: Bereich für die Pflege der Spielesammlung
+- Z. 79: Unter manna-games.de/editor/ liegt ein Werkzeug, mit dem wir die Spielesammlung pflegen. Es ist nur für uns bestimmt und verbindet sich mit GitHub und, für die eingereichten Spiele, mit Supabase. Beim normalen Benutzen von Manna wird es nicht verwendet.
+- Z. 81: Deine Rechte
+- Z. 82: Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Schreib uns dafür eine E-Mail. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der deines Bundeslandes.
+- Z. 84: Änderungen
+- Z. 85: Wenn Manna neue Funktionen bekommt, die Daten anders verarbeiten, passen wir diese Erklärung vorher an.
+- Z. 89: Weitere Hinweise
+- Z. 91: Urheberrecht
+- Z. 92: Die App, ihre Gestaltung und die Inhalte der Spielesammlung sind urheberrechtlich geschützt. © Lukas Harder. Alle Rechte vorbehalten. Der Quellcode ist öffentlich einsehbar, das ist aber keine Erlaubnis, ihn zu übernehmen oder weiterzuverbreiten.
+- Z. 93: Die Spiele aus der Spielesammlung darfst du für deine eigene Gruppen- und Jugendarbeit nutzen und dafür ausdrucken. Sie anderswo zu veröffentlichen oder weiterzuverbreiten, ist nur mit unserer Erlaubnis gestattet.
+- Z. 95: Deine eigenen Inhalte
+- Z. 96: Was du selbst in Manna erstellst, gehört dir. Wenn du fremde Texte, Bilder, Lieder oder andere Werke einbaust und vor einer Gruppe zeigst, achte bitte selbst auf die Rechte daran.
+- Z. 98: Spiele und Aufsicht
+- Z. 99: Die Spiele und Anleitungen sind sorgfältig zusammengestellt, aber ohne Gewähr. Für die Durchführung, die Sicherheit der Teilnehmenden und die Aufsichtspflicht ist die Leitung vor Ort verantwortlich. Passe Spiele an Alter, Gruppe und Raum an und achte darauf, dass niemand bloßgestellt wird.
+- Z. 101: Haftung
+- Z. 102: Wir stellen Manna sorgfältig und kostenlos zur Verfügung, können aber nicht garantieren, dass es jederzeit fehlerfrei und erreichbar ist. Für Inhalte externer Seiten, auf die wir verlinken, sind deren Betreiber verantwortlich.
+- Z. 105: ← Zurück zu Manna
 
 ## editor/index.html
 
 - Z. 16: Manna Editor
-- Z. 21: Manna Editor
-- Z. 21: (Attribut) Manna Editor
-- Z. 24: Abmelden
-- Z. 31: Anmelden
-- Z. 32: Der Editor veröffentlicht Spiele direkt in die Spielesammlung von Manna. Dafür braucht er einmal deinen GitHub-Zugangsschlüssel. Er bleibt nur auf diesem Gerät gespeichert.
-- Z. 33: Zugangsschlüssel
-- Z. 34: (Attribut) github_pat_…
-- Z. 35: Läuft ab am (optional, dann erinnert dich der Editor rechtzeitig)
-- Z. 37: Anmelden
-- Z. 39: Wie du den Schlüssel anlegst, steht in der Anleitung .
-- Z. 48: Eingereicht Neu laden Abmelden
-- Z. 50: Eingereichte Spiele liegen bei Supabase. Melde dich dort mit deinem Admin-Login an.
-- Z. 52: E-Mail
-- Z. 53: Passwort
-- Z. 55: Anmelden
-- Z. 61: Spielesammlung
-- Z. 63: Neues Spiel
-- Z. 66: (Attribut) Suchen …
-- Z. 66: (Attribut) Spiele durchsuchen
-- Z. 67: (Attribut) Welche Spiele anzeigen
-- Z. 68: Alle Spiele
-- Z. 69: Nur Rohfassungen
-- Z. 70: Nur veröffentlichte
-- Z. 81: Neues Spiel
-- Z. 84: Das ist eine Rohfassung. Sie ist nur hier im Editor zu sehen. In die App kommt sie erst, wenn du sie veröffentlichst.
-- Z. 86: Das Spiel
-- Z. 87: Name
-- Z. 87: (Attribut) z. B. Zeitungsschlagen
-- Z. 88: Kurzbeschreibung (ein Satz)
-- Z. 88: (Attribut) Worum geht es?
-- Z. 91: Für wen und wo
-- Z. 92: Alter
-- Z. 92: (Attribut) Alter
-- Z. 94: Personen mindestens
-- Z. 95: Personen höchstens (leer = egal)
-- Z. 95: (Attribut) egal
-- Z. 97: Ort
-- Z. 97: (Attribut) Ort
-- Z. 98: Dauer
-- Z. 98: (Attribut) z. B. ca. 15 Minuten
-- Z. 99: Gruppenphasen
-- Z. 99: (Attribut) Gruppenphasen
-- Z. 100: Erlebnispädagogik
-- Z. 100: (Attribut) Erlebnispädagogik
-- Z. 103: Ablauf
-- Z. 104: Verwende „-“ für Aufzählungen und „1.“ ... für Nummerierungen etc.
-- Z. 105: So geht’s
-- Z. 106: Material (eins pro Zeile, leer = kein Material)
-- Z. 107: Varianten (optional, eine pro Zeile)
-- Z. 108: Pädagogische Gedanken (optional)
-- Z. 109: Fragen zum Nachgespräch (optional)
-- Z. 112: Rollen (optional)
-- Z. 113: Rollen, eine pro Zeile: „Name: Beschreibung“
-- Z. 113: (Attribut) Mafia: Wacht nachts auf und wählt ein Opfer.
-- Z. 114: Verteilungstabelle, eine Zeile pro Reihe, Spalten mit | trennen. Erste Zeile = Überschriften.
-- Z. 114: (Attribut) Personen | Mafia | Arzt&#10;8–10 | 2 | –
-- Z. 115: Hinweis zu den Rollen
-- Z. 118: Sicherheit und Tipp
-- Z. 119: Gefahren und Risiken (eins pro Zeile)
-- Z. 119: (Attribut) Worauf muss die Spielleitung achten?
-- Z. 120: Tipp (optional)
-- Z. 126: Vorschau
-- Z. 127: Textdatei
-- Z. 135: ← Zur Liste
-- Z. 137: Löschen
-- Z. 138: Als Rohfassung speichern
-- Z. 139: Veröffentlichen
-- Z. 143: Wird geladen …
+- Z. 23: Manna Editor
+- Z. 23: (Attribut) Manna Editor
+- Z. 26: Abmelden
+- Z. 33: Anmelden
+- Z. 34: Der Editor veröffentlicht Spiele direkt in die Spielesammlung von Manna. Dafür braucht er einmal deinen GitHub-Zugangsschlüssel. Er bleibt nur auf diesem Gerät gespeichert.
+- Z. 35: Zugangsschlüssel
+- Z. 36: (Attribut) github_pat_…
+- Z. 37: Läuft ab am (optional, dann erinnert dich der Editor rechtzeitig)
+- Z. 39: Auf diesem Gerät merken (ohne Haken nur, bis der Tab geschlossen wird)
+- Z. 40: Anmelden
+- Z. 42: Wie du den Schlüssel anlegst, steht in der Anleitung .
+- Z. 51: Eingereicht Neu laden Abmelden
+- Z. 53: Eingereichte Spiele liegen bei Supabase. Melde dich dort mit deinem Admin-Login an.
+- Z. 55: E-Mail
+- Z. 56: Passwort
+- Z. 58: Anmelden
+- Z. 64: Spielesammlung
+- Z. 66: Neues Spiel
+- Z. 69: (Attribut) Suchen …
+- Z. 69: (Attribut) Spiele durchsuchen
+- Z. 70: (Attribut) Welche Spiele anzeigen
+- Z. 71: Alle Spiele
+- Z. 72: Nur Rohfassungen
+- Z. 73: Nur veröffentlichte
+- Z. 84: Neues Spiel
+- Z. 87: Das ist eine Rohfassung. Sie ist nur hier im Editor zu sehen. In die App kommt sie erst, wenn du sie veröffentlichst.
+- Z. 89: Das Spiel
+- Z. 90: Name
+- Z. 90: (Attribut) z. B. Zeitungsschlagen
+- Z. 91: Kurzbeschreibung (ein Satz)
+- Z. 91: (Attribut) Worum geht es?
+- Z. 94: Für wen und wo
+- Z. 95: Alter
+- Z. 95: (Attribut) Alter
+- Z. 97: Personen mindestens
+- Z. 98: Personen höchstens (leer = egal)
+- Z. 98: (Attribut) egal
+- Z. 100: Ort
+- Z. 100: (Attribut) Ort
+- Z. 101: Dauer
+- Z. 101: (Attribut) z. B. ca. 15 Minuten
+- Z. 102: Gruppenphasen
+- Z. 102: (Attribut) Gruppenphasen
+- Z. 103: Erlebnispädagogik
+- Z. 103: (Attribut) Erlebnispädagogik
+- Z. 106: Ablauf
+- Z. 107: Verwende „-“ für Aufzählungen und „1.“ ... für Nummerierungen etc.
+- Z. 108: So geht’s
+- Z. 109: Material (eins pro Zeile, leer = kein Material)
+- Z. 110: Varianten (optional, eine pro Zeile)
+- Z. 111: Pädagogische Gedanken (optional)
+- Z. 112: Fragen zum Nachgespräch (optional)
+- Z. 115: Rollen (optional)
+- Z. 116: Rollen, eine pro Zeile: „Name: Beschreibung“
+- Z. 116: (Attribut) Mafia: Wacht nachts auf und wählt ein Opfer.
+- Z. 117: Verteilungstabelle, eine Zeile pro Reihe, Spalten mit | trennen. Erste Zeile = Überschriften.
+- Z. 117: (Attribut) Personen | Mafia | Arzt&#10;8–10 | 2 | –
+- Z. 118: Hinweis zu den Rollen
+- Z. 121: Sicherheit und Tipp
+- Z. 122: Gefahren und Risiken (eins pro Zeile)
+- Z. 122: (Attribut) Worauf muss die Spielleitung achten?
+- Z. 123: Tipp (optional)
+- Z. 129: Vorschau
+- Z. 130: Textdatei
+- Z. 138: ← Zur Liste
+- Z. 140: Löschen
+- Z. 141: Als Rohfassung speichern
+- Z. 142: Veröffentlichen
+- Z. 146: Wird geladen …
 
-## js/kern.js
+## js/spielformat.js
 
-- Z. 28: rotate(…deg) translateY(…px)
-- Z. 39: Der große Preis
-- Z. 141: Diese Funktion ist aktuell nur auf einem Laptop oder PC verfügbar.
-
-## js/preis.js
-
-- Z. 7: Noch keine Gruppen – lege sie unter „Spielbrett bearbeiten“ an.
-- Z. 14: am Zug……
-- Z. 20: Der große Preis
-- Z. 21: Der große Preis
-- Z. 24: Noch keine Kategorien.Tippe oben rechts auf das Zahnrad
-- Z. 26: auto repeat(…,minmax(0,1fr))
-- Z. 34: …
-- Z. 35: ……
-- Z. 35: —
-- Z. 36: Feld schon gespielt. Mit dem Pfeil oben links machst du die letzte Wertung rückgängig.
-- Z. 87: (Für dieses Feld ist noch nichts hinterlegt.)
-- Z. 96: Lösung auf dem Beamer zeigen
-- Z. 96: Lösung zeigen
-- Z. 108: +… für …
-- Z. 108: Punkte für … Gruppen
-- Z. 116: ……
-- Z. 125: …
-- Z. 143: Jede Gruppe schätzt – wer am nächsten dran ist, bekommt … Punkte
-- Z. 148: Am Zug: …
-- Z. 148: · Antwort antippen zum Einloggen
-- Z. 149: Geschafft (+… für …)
-- Z. 160: Zurück, Feld bleibt offen
-- Z. 167: Andere Gruppe auslosen (halbe Punktzahl: …)
-- Z. 168: Zweite Chance: … – für die halbe Punktzahl (…)
-- Z. 169: Eure Antwort ist leider falsch!
-- Z. 170: Wer hat gewonnen? Jede Gewinner-Gruppe bekommt … Punkte
-- Z. 170: , … als ziehende Gruppe das Doppelte (…)
-- Z. 180: Geschafft (+… für …)
-- Z. 185: Lösung auf dem Beamer zeigen
-- Z. 185: Lösung zeigen
-- Z. 218: · Antwort antippen zum Einloggen
-- Z. 239: Am nächsten dran! (Zum Ändern eine Gruppe antippen)
-- Z. 260: … +…
-- Z. 260: LEIDER NICHT!
-- Z. 297: …… für …
-- Z. 298: Letzte Wertung rückgängig machen?\n… · … (…)
-- Z. 301: Rückgängig gemacht – Feld ist wieder offen.
-- Z. 380: Vollbild wird hier nicht unterstützt.
-- Z. 381: Vollbild wird hier nicht unterstützt.
-- Z. 407: Noch keine Gruppen.
-- Z. 410: ✕
-- Z. 416: Gruppe „…“ löschen?
-- Z. 437: + Kategorie
-- Z. 440: Lege eine Kategorie an.
-- Z. 449: Kategorie „…“ mit allen Fragen löschen?
-- Z. 458: …
-- Z. 464: Frage, z. B. „Wie viele Beine hat eine Spinne?“
-- Z. 465: Frage – unten 2–4 Antworten eintragen und die richtige mit dem Kreis markieren
-- Z. 466: Schätzfrage, z. B. „Wie viele Minuten hat ein Tag?“ – jede Gruppe schätzt, wer am nächsten dran ist, gewinnt
-- Z. 467: Aufgabe & Erklärung, z. B. „Eine Person macht 10 Liegestütze. Schafft sie es, gibt es die Punkte.“
-- Z. 468: ACTION-Spiel & Erklärung – alle Gruppen spielen mit, am Ende wählst du den Gewinner (erst nach der Animation sichtbar)
-- Z. 469: Lösung (verdeckt, wird auf Klick gezeigt)
-- Z. 502: Neue Runde starten? Alle Punkte gehen auf 0 und alle Felder werden wieder geöffnet. Fragen & Gruppen bleiben.
-- Z. 502: Neue Runde – alles auf 0.
-- Z. 508: Export erzeugt – bitte Text oben markieren und kopieren.
-- Z. 509: Export erzeugt – bitte Text oben markieren und kopieren.
-- Z. 516: Import übernehmen? Kategorien, Fragen und Gruppen werden ersetzt, die Punkte auf 0 gesetzt.
-- Z. 518: Das sieht nicht nach einem gültigen Export aus.
-
-## js/system.js
-
-- Z. 6: Version …${e.items.map(i=>
-- Z. 21: Version …
-- Z. 26: Erst die aktuelle Frage abschließen.
-- Z. 45: Kein Internet – Update-Suche nicht möglich.
-- Z. 46: suche …
-- Z. 48: Update wird geladen …
-- Z. 81: Lösung auf dem Beamer zeigen
-- Z. 81: Lösung zeigen
-- Z. 82: Zuschaueransicht verbunden – die Knöpfe siehst jetzt nur du.
-- Z. 82: Zuschaueransicht verbunden – Lösungen siehst jetzt nur du.
-- Z. 95: Das Fenster wurde blockiert – bitte Pop-ups für diese Seite erlauben.
-- Z. 96: Zuschaueransicht geöffnet – Fenster auf den Beamer ziehen.
-- Z. 97: Fenster konnte nicht geöffnet werden.
-
-## js/menues.js
-
-- Z. 12: Hilf uns beim Content!
-- Z. 13: Pädagogischer Kram
-- Z. 30: Der große Preis
-- Z. 68: Unter welchem Namen soll das aktuelle Spielbrett als Vorlage gespeichert werden?
-- Z. 70: Vorlage „…“ ist gespeichert. Willst du sie gleich auch als Datei sichern? Dann geht sie nicht verloren, falls der Browser-Speicher gelöscht wird.
-- Z. 96: Download nicht möglich – Sicherung in die Zwischenablage kopiert.
-- Z. 96: Sicherung nicht möglich.
-- Z. 112: … Vorlage… exportiert.
-- Z. 113: Download nicht möglich – Vorlagen in die Zwischenablage kopiert.
-- Z. 113: Export nicht möglich.
-- Z. 116: Die Datei ist keine gültige Vorlagen-Datei.
-- Z. 121: Der große Preis
-- Z. 129: … eigene… eingespielt.
-- Z. 136: Speichern nicht möglich – der Speicher des Browsers ist voll.
-- Z. 139: … Vorlage… importiert.
-- Z. 139: Du findest sie unter „Vorlagen“.
-- Z. 139: Dazu … eigene….
-- Z. 141: Die Datei ist keine gültige Vorlagen-Datei.
-- Z. 149: Du hast Änderungen, die noch nicht als Datei gesichert sind. Wenn der Browser-Speicher gelöscht wird, wären sie weg.
-- Z. 156: Der große Preis
-- Z. 163: Neues Spiel starten? Alle Punkte gehen auf 0 und alle Felder werden wieder geöffnet. Fragen & Gruppen bleiben.
-- Z. 183: Vorlage „
-- Z. 183: “ geladen.
-- Z. 184: Vorlage löschen
-- Z. 184: Vorlage „
-- Z. 184: “ löschen
-- Z. 185: Vorlage „…“ löschen?
-- Z. 185: Sie ist dann weg (außer du hast sie exportiert).
-- Z. 185: Du kannst Standard-Vorlagen später wiederherstellen.
-- Z. 185: Vorlage gelöscht.
-- Z. 196: Tipp: Speichere ein fertiges Spielbrett als Vorlage und exportiere es. Die Datei kannst du über „Vorlagen importieren“ wieder einfügen.
-- Z. 203: Achtung: Als Home-Bildschirm-App öffnet sich das zweite Fenster in Safari und ist dann nicht verbunden. Für die Zuschaueransicht die Seite direkt im Browser öffnen.
-- Z. 224: ……
-- Z. 236: ← Zurück zum Spiel
-- Z. 236: ← Pädagogischer Kram
-- Z. 238: …
-- Z. 238: …
-- Z. 239: ………
-- Z. 261: Spiel jetzt beenden? … … noch offen. Danach kommt die Siegerehrung.
-- Z. 261: Spiel beenden und Siegerehrung zeigen?
-
-## js/zuschauer.js
-
-- Z. 11: Der große Preis
-- Z. 44: ……
-- Z. 47: ……
-- Z. 67: Am nächsten dran:
-- Z. 67: Jede Gruppe schätzt – wer am nächsten dran ist, bekommt … Punkte
-- Z. 69: Alle Gruppen spielen mit – es geht um … Punkte
-- Z. 76: Am Zug: …
-- Z. 87: – was ist neu?
-- Z. 89: Manna – Zuschaueransicht
-- Z. 91: Der große Preis
-
-## js/sammlung.js
-
-- Z. 54: Nur Erlebnispädagogik
-- Z. 77: ab … Personen
-- Z. 77: …–… Personen
-- Z. 78: drinnen und draußen
-- Z. 92: …: …
-- Z. 93: So geht’s
-- Z. 95: Pädagogische Gedanken
-- Z. 96: Fragen zum Nachgespräch
-- Z. 179: …
-- Z. 179: …
-- Z. 218: Filter (… aktiv)
-- Z. 220: 1 ähnliches Spiel
-- Z. 220: ähnliche Spiele
-- Z. 225: Die Spiele konnten nicht geladen werden. Öffne die Spielesammlung noch einmal, sobald du Internet hast.
-- Z. 225: Spiele werden geladen …
-- Z. 226: Kein Spiel gefunden für „…“. Prüf die Schreibweise oder versuch ein anderes Wort.
-- Z. 227: Kein Spiel gefunden für „…“, solange die Filter aktiv sind.
-- Z. 235: ★
-- Z. 236: Gefunden in …: …
-- Z. 237: Erlebnispädagogik
-- Z. 245: …, wenn du die Filter zurücksetzt.
-- Z. 246: Filter zurücksetzen
-- Z. 264: …
-- Z. 265: …
-- Z. 274: ……
-- Z. 285: ${g.phasen&&g.phasen.length?
-- Z. 285: Alle Gruppenphasen
-- Z. 285: …
-- Z. 287: Kein Material nötig.
-- Z. 289: So geht’s
-- Z. 291: Pädagogische Gedanken…
-- Z. 292: Fragen zum Nachgespräch…
-- Z. 293: Gefahren und Risiken…
-- Z. 294: Tipp…
-
-## js/countdown.js
-
-- Z. 16: Zeit vorbei!
-- Z. 73: Der Countdown läuft noch. Trotzdem zurück? Der Countdown wird dabei beendet.
-
-## js/eigenes-spiel.js
-
-- Z. 27: Speichern nicht möglich – der Speicher des Browsers ist voll.
-- Z. 36: Der Sieger bekommt …
-- Z. 36: Platz …: …
-- Z. 37: für den Sieger
-- Z. 37: Punkte für Platz 1 bis
-- Z. 94: Export nicht möglich.
-- Z. 114: Die Datei ist kein gültiges Spiel.
-- Z. 115: Die Datei ist kein gültiges Spiel.
-- Z. 116: … Spiel… importiert.
-- Z. 129: Spiel löschen
-- Z. 129: Spiel „
-- Z. 129: “ löschen
-- Z. 131: Spiel „…“ löschen? Es ist dann weg (außer du hast es exportiert).
-- Z. 132: Spiel gelöscht.
-- Z. 182: Bild hinzufügen
-- Z. 188: Runde …: …
-- Z. 197: So heißt das Spiel auf dem Beamer
-- Z. 209: + Gruppe
-- Z. 216: Mehrere Plätze
-- Z. 217: Punkte für den Sieger
-- Z. 221: Platz …
-- Z. 223: + Platz
-- Z. 224: − Platz
-- Z. 234: Runde … hat schon Inhalt. Trotzdem entfernen?
-- Z. 237: Jede Runde beginnt mit einer Titelfolie. Danach kommt die Erklärung, und du kannst weitere Folien anhängen, zum Beispiel für Regeln oder ein Foto vom Aufbau.
-- Z. 242: So geht das Spiel …
-- Z. 250: + Weitere Folie
-- Z. 258: Bitte eine Bilddatei auswählen.
-- Z. 279: Es läuft noch „…“. Neues Spiel starten? Der alte Punktestand geht verloren.
-- Z. 283: Deine Änderungen sind noch nicht gespeichert. Trotzdem zurück?
-- Z. 303: ……
-- Z. 304: −+
-- Z. 313: Alle Runden gespielt
-- Z. 316: Runde … von ……
-- Z. 321: ……
-- Z. 322: ${t?
-- Z. 329: Wertung: …
-- Z. 330: Wer hat gewonnen? Die Gewinner bekommen …. Bei Gleichstand mehrere Gruppen antippen.
-- Z. 331: …
-- Z. 332: Tippe für jeden Platz eine Gruppe an.
-- Z. 332: Platz ……
-- Z. 333: …
-- Z. 334: Zurück zur FolieKeine PunktePunkte vergeben
-- Z. 377: Runde … von …, Folie … von …
-- Z. 401: +… für …
-- Z. 402: Wertung von Runde … rückgängig machen? (…)
-- Z. 405: Rückgängig gemacht – du kannst die Runde neu werten.
-- Z. 409: Siegerehrung zeigen?
-- Z. 409: Spiel jetzt beenden? Danach kommt die Siegerehrung.
-
-## js/konto.js
-
-- Z. 14: Keine Verbindung. Bist du online?
-- Z. 15: Da ist etwas schiefgelaufen. Versuch es bitte später noch einmal.
-- Z. 19: Bitte bestätige zuerst deine E-Mail-Adresse. Schau in dein Postfach.
-- Z. 24: Neue Konten können gerade nicht erstellt werden.
-- Z. 29: Fast geschafft! Wir haben dir eine E-Mail an {mail} geschickt. Gib den Code daraus hier ein oder klick auf den Link in der Mail.
-- Z. 30: Dein Konto ist noch nicht bestätigt. Gib den Code aus unserer E-Mail an {mail} ein. Keine Mail bekommen? Lass dir einen neuen Code schicken.
-- Z. 31: Falls es ein Konto mit {mail} gibt, haben wir dir eine E-Mail geschickt. Gib den Code daraus hier ein oder klick auf den Link in der Mail.
-- Z. 37: Deine E-Mail-Adresse ist bestätigt. Du bist jetzt angemeldet.
-- Z. 38: Der Link ist abgelaufen oder wurde schon benutzt. Hast du dein Konto schon bestätigt? Dann melde dich einfach an. Sonst fordere bitte einen neuen Code an.
-- Z. 39: Wähle jetzt ein neues Passwort.
-- Z. 41: Abmelden? Deine Spiele und Vorlagen bleiben auf diesem Gerät.
-- Z. 43: Abmelden und alle Spiele, Vorlagen, Favoriten und das Spielbrett von diesem Gerät entfernen? In deinem Konto bleibt alles erhalten.
-- Z. 46: Du bist abgemeldet. Die Daten wurden von diesem Gerät entfernt.
-- Z. 47: Konto wirklich löschen? Alle Daten in deinem Konto werden endgültig gelöscht. Das kann man nicht rückgängig machen. Auf diesem Gerät bleibt alles erhalten.
-- Z. 48: Konto endgültig löschen
-- Z. 49: Dein Konto wurde gelöscht.
-- Z. 50: Auf diesem Gerät liegen Spiele oder Vorlagen, die zuletzt mit einem anderen Konto abgeglichen wurden. Sollen sie in dein Konto übernommen werden?
-- Z. 52: Du wurdest wieder abgemeldet. Nutze im anderen Konto „Abmelden und Daten von diesem Gerät entfernen“, dann kannst du dich hier anmelden.
-- Z. 54: Du bist jetzt als {mail} angemeldet. Sollen die Spiele, Vorlagen und Favoriten auf diesem Gerät in dieses Konto übernommen werden?
-- Z. 55: Du wurdest wieder abgemeldet. Deine Daten bleiben nur auf diesem Gerät.
-- Z. 56: Wird abgeglichen …
-- Z. 61: Der Bilderspeicher deines Kontos ist voll. Neue Bilder bleiben nur auf diesem Gerät.
-- Z. 62: Ein Eintrag ist zu groß für den Abgleich und bleibt nur auf diesem Gerät:
-- Z. 64: Spielbrett von diesem Gerät
-- Z. 65: Auf einem anderen Gerät wurde das Spielbrett geändert.
-- Z. 66: Neues Spielbrett übernehmen
-- Z. 67: Neues Spielbrett übernehmen? Der aktuelle Spielstand wird dabei zurückgesetzt. Dein bisheriges Spielbrett wird als Vorlage gesichert.
+- Z. 9: Kinder (6–12)
+- Z. 10: Jugendliche (13–17)
+- Z. 11: Erwachsene (18+)
+- Z. 38: : „
+- Z. 38: “ nicht verstanden (ja oder nein)
+- Z. 46: Pädagogische Gedanken
+- Z. 46: Fragen zum Nachgespräch
+- Z. 62: Alter: „
+- Z. 62: “ ist unbekannt (Kinder, Jugendliche, Erwachsene)
+- Z. 70: Gruppenphasen: „
+- Z. 70: “ ist unbekannt (
+- Z. 79: Personen: „
+- Z. 79: “ nicht verstanden (z. B. „8 bis 15“ oder „ab 20“)
+- Z. 86: Ort: „
+- Z. 86: “ ist unbekannt (drinnen, draußen)
+- Z. 142: Die erste Zeile muss „
+- Z. 142: “ sein
+- Z. 153: : „
+- Z. 153: “ steht doppelt
+- Z. 160: : „
+- Z. 160: “ steht doppelt
+- Z. 170: nicht verstanden: „
+- Z. 197: Rollen-Tabelle: alle Zeilen brauchen gleich viele Spalten (getrennt mit |)
+- Z. 211: Veröffentlicht: „
+- Z. 211: “ nicht verstanden (z. B. „2026-11-27“)
+- Z. 243: Erlebnispädagogik: ja
+- Z. 244: Veröffentlicht:
+- Z. 271: Pädagogische Gedanken
+- Z. 272: Fragen zum Nachgespräch
 
 ## js/data.js
 
-- Z. 121: Stabilität verbessert
+- Z. 19: Stabilität verbessert
+- Z. 23: Überarbeitung Pädagogischer Kram
+- Z. 29: Stabilität verbessert
+- Z. 139: Stabilität verbessert
 
-## js/gameshow-vorlagen.js
+## js/gameshows/vorlagen.js
 
 - Z. 15: Der große Preis
 - Z. 15: Allgemeinwissen, Bibel, Sport, Schätzen, Natur & Tiere – mit allen Fragetypen
@@ -731,116 +503,384 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 111: Wie viele Kilometer sind es Luftlinie von Berlin nach Bethlehem?
 - Z. 112: Wie viele Sekunden hat der Heiligabend?
 
-## js/artikel.js
+## js/kern.js
 
-- Z. 7: Die klassischen Gruppenphasen. Absolutes Grundwissen!
-- Z. 8: Jede Gruppe durchläuft mehrere Phasen. Es ist wichtig, als Leitung zu wissen, wo die Gruppe grade steht und das Programm daran anzupassen!
-- Z. 10: Diese Phase beginnt mit einer neuen Gruppe, aber ebenso immer, wenn jemand Neues dazukommt. Die Gruppe tastet sich ab und ist vorsichtig. Es eignen sich gut Spiele zum Kennenlernen, bei denen niemand bloßgestellt wird. Die Leitung muss darauf achten, dass alle in den Gruppenfindungsprozess einbezogen sind und bleiben.
-- Z. 11: Das erste Kennenlernen ist vorbei. In dieser Phase finden sich die Rollen in der Gruppe. Es gibt Machtkämpfe, die am besten spielerisch mit klaren Regeln ausgetragen werden. Konflikte, aber auch Gruppenteilnehmende, die sich zurückziehen. Die Gruppenleitung muss sich bemühen, alle einzubeziehen und mit klaren Regeln Halt im Rollenfindungsprozess zu geben.
-- Z. 12: Die Rollen sind gefunden. Die Gruppe fühlt sich sicher. Ein Wir-Gefühl, ein starkes Vertrautheitsgefühl entsteht. Es funktionieren Spiele mit mehr Nähe, Vertrauen und Zusammenarbeit. Die Gruppe kann in dieser Phase sich „in sich selbst verlieren“. Gleichzeitig ist es die Phase, in der die Gruppe besonders leistungsfähig ist.
-- Z. 13: Die Gruppe ist stabil, und Einzelne zeigen wieder mehr eigene Interessen. Unterschiede dürfen sein, ohne dass die Gruppe zerfällt. Gut sind Spiele, bei denen man Verantwortung übernimmt oder sich in wechselnden Teams einbringt. Dies ist die Phase, in der die Gruppe am leistungsfähigsten ist. Punktuelle große Projekte können das Wir-Gefühl der Gruppe stark fördern.
-- Z. 14: Die gemeinsame Zeit geht zu Ende, zum Beispiel am Ende einer Freizeit oder wenn die Gruppe auseinandergeht. Gut sind Spiele und Rituale, die auf das Erlebte zurückschauen und einen guten Abschluss schaffen.
-- Z. 16: Vier-Ohren-Modell – die vier Ebenen der Kommunikation
-- Z. 17: Nach Friedemann Schulz von Thun hat jede Nachricht vier Seiten, und jeder hört mit vier „Ohren“. Missverständnisse entstehen oft, weil jemand auf einem anderen Ohr hört, als es gemeint war. In der Gruppenleitung hilft das Modell, Konflikte zu verstehen und klarer zu kommunizieren.
-- Z. 19: Worüber ich informiere: die reinen Fakten. Beispiel: „Die Tür ist offen.“ Wer auf diesem Ohr hört, prüft, ob die Information sachlich stimmt.
-- Z. 20: Was ich von mir zeige: Gefühle, Haltung, Befinden. Beim Satz „Die Tür ist offen.“ zum Beispiel: „Mir ist kalt.“ Wer auf diesem Ohr hört, fragt sich: Was ist mit der Person los?
-- Z. 21: Was ich von dir halte und wie wir zueinander stehen. Beim Satz „Die Tür ist offen.“ zum Beispiel: „Du denkst nie daran, sie zu schließen.“ Wer auf diesem Ohr hört, fühlt sich schnell angegriffen oder bestätigt.
-- Z. 22: Wozu ich dich bringen möchte. Beim Satz „Die Tür ist offen.“ zum Beispiel: „Mach sie bitte zu.“ Wer auf diesem Ohr hört, fragt sich: Was soll ich jetzt tun?
-- Z. 25: Praktisches Wissen für den Notfall
-- Z. 27: Wo Gruppen spielen, toben und unterwegs sind, kann immer etwas passieren. Gute Vorbereitung sorgt dafür, dass im Ernstfall niemand lange überlegen muss.
-- Z. 29: Was tun im Notfall?
-- Z. 29: Hier geht es um den Rahmen, den es für den Notfall braucht. Eine Anleitung zur Ersten Hilfe ersetzt das nicht, dafür gibt es Erste-Hilfe-Kurse.
-- Z. 31: Bei jeder Gruppenstunde und jeder Aktion sollte mindestens eine Person aus dem Team einen aktuellen Erste-Hilfe-Kurs haben. Für die Juleica muss der Kurs meist innerhalb der letzten zwei Jahre gemacht worden sein. Bei Kindergruppen ist ein Kurs „Erste Hilfe am Kind“ sinnvoll.
-- Z. 32: Welches Material sollte da sein?
-- Z. 32: - Ein vollständiger Verbandkasten, der regelmäßig geprüft wird (Ablaufdaten!)
-- Z. 32: - Kühlpacks
-- Z. 32: - Bei Ausflügen und Freizeiten: eine Erste-Hilfe-Tasche zum Mitnehmen
-- Z. 33: Wo ist das Material?
-- Z. 33: Alle im Team sollten wissen, wo Verbandkasten, Notfallnummern und Feuerlöscher sind, und wie man zur Not ins Gebäude und wieder hinaus kommt. Am besten zeigt man das jedem neuen Teammitglied einmal.
-- Z. 34: Wie reagiere ich im Notfall?
-- Z. 34: Ruhe bewahren und sich einen Überblick verschaffen. Die Unfallstelle absichern, sich selbst nicht in Gefahr bringen.
-- Z. 34: Eine Person kümmert sich um die verletzte Person, eine andere um den Rest der Gruppe. Die Gruppe wird beschäftigt und von der Unfallstelle weggebracht.
-- Z. 35: Wen kontaktiere ich?
-- Z. 35: - Notruf 112 bei allem, was ernst sein könnte. Wer anruft, beantwortet die Fragen der Leitstelle und legt nicht als Erstes auf.
-- Z. 35: - Ärztlicher Bereitschaftsdienst 116 117, wenn es nicht lebensbedrohlich ist, aber ein Arzt drauf schauen sollte.
-- Z. 35: - Die verantwortliche Person beim Träger, zum Beispiel Jugendreferent oder Gemeindeleitung.
-- Z. 35: Danach alles kurz aufschreiben: Was ist wann passiert, und was wurde gemacht? Das hilft, falls später Fragen kommen, zum Beispiel von der Versicherung.
-- Z. 42: Hier entsteht bald ein Artikel über Erlebnispädagogik. Bis dahin findest du in der Spielesammlung mit dem Filter „Erlebnispädagogik“ alle Spiele, die dazu passen.
+- Z. 28: rotate(…deg) translateY(…px)
+- Z. 39: Der große Preis
+- Z. 88: Speichern nicht möglich – der Speicher des Browsers ist voll.
+- Z. 158: Diese Funktion ist aktuell nur auf einem Laptop oder PC verfügbar.
+
+## js/gameshows/preis.js
+
+- Z. 7: Noch keine Gruppen – lege sie unter „Spielbrett bearbeiten“ an.
+- Z. 14: am Zug……
+- Z. 20: Der große Preis
+- Z. 21: Der große Preis
+- Z. 24: Noch keine Kategorien.Tippe oben rechts auf das Zahnrad
+- Z. 26: auto repeat(…,minmax(0,1fr))
+- Z. 34: …
+- Z. 35: ……
+- Z. 35: —
+- Z. 36: Feld schon gespielt. Mit dem Pfeil oben links machst du die letzte Wertung rückgängig.
+- Z. 87: (Für dieses Feld ist noch nichts hinterlegt.)
+- Z. 96: Lösung auf dem Beamer zeigen
+- Z. 96: Lösung zeigen
+- Z. 108: +… für …
+- Z. 108: Punkte für … Gruppen
+- Z. 116: ……
+- Z. 125: …
+- Z. 143: Jede Gruppe schätzt – wer am nächsten dran ist, bekommt … Punkte
+- Z. 148: Am Zug: …
+- Z. 148: · Antwort antippen zum Einloggen
+- Z. 149: Geschafft (+… für …)
+- Z. 160: Zurück, Feld bleibt offen
+- Z. 167: Andere Gruppe auslosen (halbe Punktzahl: …)
+- Z. 168: Zweite Chance: … – für die halbe Punktzahl (…)
+- Z. 169: Eure Antwort ist leider falsch!
+- Z. 170: Wer hat gewonnen? Jede Gewinner-Gruppe bekommt … Punkte
+- Z. 170: , … als ziehende Gruppe das Doppelte (…)
+- Z. 180: Geschafft (+… für …)
+- Z. 185: Lösung auf dem Beamer zeigen
+- Z. 185: Lösung zeigen
+- Z. 218: · Antwort antippen zum Einloggen
+- Z. 239: Am nächsten dran! (Zum Ändern eine Gruppe antippen)
+- Z. 260: … +…
+- Z. 260: LEIDER NICHT!
+- Z. 297: …… für …
+- Z. 298: Letzte Wertung rückgängig machen?\n… · … (…)
+- Z. 301: Rückgängig gemacht – Feld ist wieder offen.
+- Z. 380: Vollbild wird hier nicht unterstützt.
+- Z. 381: Vollbild wird hier nicht unterstützt.
+- Z. 408: Noch keine Gruppen.
+- Z. 411: ✕
+- Z. 417: Gruppe „…“ löschen?
+- Z. 438: + Kategorie
+- Z. 441: Lege eine Kategorie an.
+- Z. 450: Kategorie „…“ mit allen Fragen löschen?
+- Z. 459: …
+- Z. 465: Frage, z. B. „Wie viele Beine hat eine Spinne?“
+- Z. 466: Frage – unten 2–4 Antworten eintragen und die richtige mit dem Kreis markieren
+- Z. 467: Schätzfrage, z. B. „Wie viele Minuten hat ein Tag?“ – jede Gruppe schätzt, wer am nächsten dran ist, gewinnt
+- Z. 468: Aufgabe & Erklärung, z. B. „Eine Person macht 10 Liegestütze. Schafft sie es, gibt es die Punkte.“
+- Z. 469: ACTION-Spiel & Erklärung – alle Gruppen spielen mit, am Ende wählst du den Gewinner (erst nach der Animation sichtbar)
+- Z. 470: Lösung (verdeckt, wird auf Klick gezeigt)
+- Z. 503: Neue Runde starten? Alle Punkte gehen auf 0 und alle Felder werden wieder geöffnet. Fragen & Gruppen bleiben.
+- Z. 503: Neue Runde – alles auf 0.
+- Z. 509: Export erzeugt – bitte Text oben markieren und kopieren.
+- Z. 510: Export erzeugt – bitte Text oben markieren und kopieren.
+- Z. 517: Import übernehmen? Kategorien, Fragen und Gruppen werden ersetzt, die Punkte auf 0 gesetzt.
+- Z. 519: Das sieht nicht nach einem gültigen Export aus.
+
+## js/system.js
+
+- Z. 6: Version …${e.items.map(i=>
+- Z. 19: Version …
+- Z. 24: Erst die aktuelle Frage abschließen.
+- Z. 45: Kein Internet – Update-Suche nicht möglich.
+- Z. 46: suche …
+- Z. 48: Update wird geladen …
+- Z. 81: Lösung auf dem Beamer zeigen
+- Z. 81: Lösung zeigen
+- Z. 82: Zuschaueransicht verbunden – die Knöpfe siehst jetzt nur du.
+- Z. 82: Zuschaueransicht verbunden – Lösungen siehst jetzt nur du.
+- Z. 95: Das Fenster wurde blockiert – bitte Pop-ups für diese Seite erlauben.
+- Z. 96: Zuschaueransicht geöffnet – Fenster auf den Beamer ziehen.
+- Z. 97: Fenster konnte nicht geöffnet werden.
+
+## js/menues.js
+
+- Z. 12: Hilf uns beim Content!
+- Z. 13: Pädagogischer Kram
+- Z. 30: Der große Preis
+- Z. 67: Unter welchem Namen soll das aktuelle Spielbrett als Vorlage gespeichert werden?
+- Z. 69: Vorlage „…“ ist gespeichert. Willst du sie gleich auch als Datei sichern? Dann geht sie nicht verloren, falls der Browser-Speicher gelöscht wird.
+- Z. 95: Download nicht möglich – Sicherung in die Zwischenablage kopiert.
+- Z. 95: Sicherung nicht möglich.
+- Z. 111: … Vorlage… exportiert.
+- Z. 112: Download nicht möglich – Vorlagen in die Zwischenablage kopiert.
+- Z. 112: Export nicht möglich.
+- Z. 115: Die Datei ist keine gültige Vorlagen-Datei.
+- Z. 120: Der große Preis
+- Z. 128: … eigene… eingespielt.
+- Z. 138: … Vorlage… importiert.
+- Z. 138: Du findest sie unter „Vorlagen“.
+- Z. 138: Dazu … eigene….
+- Z. 140: Die Datei ist keine gültige Vorlagen-Datei.
+- Z. 148: Du hast Änderungen, die noch nicht als Datei gesichert sind. Wenn der Browser-Speicher gelöscht wird, wären sie weg.
+- Z. 155: Der große Preis
+- Z. 162: Neues Spiel starten? Alle Punkte gehen auf 0 und alle Felder werden wieder geöffnet. Fragen & Gruppen bleiben.
+- Z. 182: Vorlage „
+- Z. 182: “ geladen.
+- Z. 183: Vorlage löschen
+- Z. 183: Vorlage „
+- Z. 183: “ löschen
+- Z. 184: Vorlage „…“ löschen?
+- Z. 184: Sie ist dann weg (außer du hast sie exportiert).
+- Z. 184: Du kannst Standard-Vorlagen später wiederherstellen.
+- Z. 184: Vorlage gelöscht.
+- Z. 195: Tipp: Speichere ein fertiges Spielbrett als Vorlage und exportiere es. Die Datei kannst du über „Vorlagen importieren“ wieder einfügen.
+- Z. 202: Achtung: Als Home-Bildschirm-App öffnet sich das zweite Fenster in Safari und ist dann nicht verbunden. Für die Zuschaueransicht die Seite direkt im Browser öffnen.
+- Z. 223: ……
+- Z. 235: ← Zurück zum Spiel
+- Z. 235: ← Pädagogischer Kram
+- Z. 237: …
+- Z. 237: …
+- Z. 238: ………
+- Z. 260: Spiel jetzt beenden? … … noch offen. Danach kommt die Siegerehrung.
+- Z. 260: Spiel beenden und Siegerehrung zeigen?
+
+## js/zuschauer.js
+
+- Z. 11: Der große Preis
+- Z. 44: ……
+- Z. 47: ……
+- Z. 67: Am nächsten dran:
+- Z. 67: Jede Gruppe schätzt – wer am nächsten dran ist, bekommt … Punkte
+- Z. 69: Alle Gruppen spielen mit – es geht um … Punkte
+- Z. 76: Am Zug: …
+- Z. 87: – was ist neu?
+- Z. 89: Manna – Zuschaueransicht
+- Z. 91: Der große Preis
+
+## js/sammlung.js
+
+- Z. 56: Nur Erlebnispädagogik
+- Z. 79: ab … Personen
+- Z. 79: …–… Personen
+- Z. 80: drinnen und draußen
+- Z. 94: …: …
+- Z. 95: So geht’s
+- Z. 97: Pädagogische Gedanken
+- Z. 98: Fragen zum Nachgespräch
+- Z. 181: …
+- Z. 181: …
+- Z. 224: Filter (… aktiv)
+- Z. 226: 1 ähnliches Spiel
+- Z. 226: ähnliche Spiele
+- Z. 231: Die Spiele konnten nicht geladen werden. Öffne die Spielesammlung noch einmal, sobald du Internet hast.
+- Z. 231: Spiele werden geladen …
+- Z. 232: Kein Spiel gefunden für „…“. Prüf die Schreibweise oder versuch ein anderes Wort.
+- Z. 233: Kein Spiel gefunden für „…“, solange die Filter aktiv sind.
+- Z. 241: ★
+- Z. 242: Gefunden in …: …
+- Z. 243: Erlebnispädagogik
+- Z. 251: …, wenn du die Filter zurücksetzt.
+- Z. 252: Filter zurücksetzen
+- Z. 271: …
+- Z. 272: …
+- Z. 281: ……
+- Z. 292: ${g.phasen&&g.phasen.length?
+- Z. 292: Alle Gruppenphasen
+- Z. 292: …
+- Z. 294: Kein Material nötig.
+- Z. 296: So geht’s
+- Z. 298: Pädagogische Gedanken…
+- Z. 299: Fragen zum Nachgespräch…
+- Z. 300: Gefahren und Risiken…
+- Z. 301: Tipp…
+
+## js/einreichen.js
+
+- Z. 14: Du reichst ein als @
+- Z. 68: So geht’s
+- Z. 69: das Häkchen
+- Z. 72: Bitte noch ausfüllen:
+- Z. 83: Du bist gerade offline. Dein Spiel ist noch hier – schick es ab, sobald du wieder Internet hast.
+- Z. 86: Crazy. Aktuell bekommen wir wohl zu viele Einsendungen. Versuche es bitte später erneut!
+
+## js/gameshows/countdown.js
+
+- Z. 16: Zeit vorbei!
+- Z. 73: Der Countdown läuft noch. Trotzdem zurück? Der Countdown wird dabei beendet.
+
+## js/eigenes-spiel.js
+
+- Z. 36: Der Sieger bekommt …
+- Z. 36: Platz …: …
+- Z. 37: für den Sieger
+- Z. 37: Punkte für Platz 1 bis
+- Z. 96: Export nicht möglich.
+- Z. 116: Die Datei ist kein gültiges Spiel.
+- Z. 117: Die Datei ist kein gültiges Spiel.
+- Z. 118: … Spiel… importiert.
+- Z. 131: Spiel löschen
+- Z. 131: Spiel „
+- Z. 131: “ löschen
+- Z. 133: Spiel „…“ löschen? Es ist dann weg (außer du hast es exportiert).
+- Z. 134: Spiel gelöscht.
+- Z. 186: Bild hinzufügen
+- Z. 192: Runde …: …
+- Z. 201: So heißt das Spiel auf dem Beamer
+- Z. 213: + Gruppe
+- Z. 220: Mehrere Plätze
+- Z. 221: Punkte für den Sieger
+- Z. 225: Platz …
+- Z. 227: + Platz
+- Z. 228: − Platz
+- Z. 238: Runde … hat schon Inhalt. Trotzdem entfernen?
+- Z. 241: Jede Runde beginnt mit einer Titelfolie. Danach kommt die Erklärung, und du kannst weitere Folien anhängen, zum Beispiel für Regeln oder ein Foto vom Aufbau.
+- Z. 246: So geht das Spiel …
+- Z. 254: + Weitere Folie
+- Z. 262: Bitte eine Bilddatei auswählen.
+- Z. 283: Es läuft noch „…“. Neues Spiel starten? Der alte Punktestand geht verloren.
+- Z. 287: Deine Änderungen sind noch nicht gespeichert. Trotzdem zurück?
+- Z. 307: ……
+- Z. 308: −+
+- Z. 317: Alle Runden gespielt
+- Z. 320: Runde … von ……
+- Z. 325: ……
+- Z. 326: ${t?
+- Z. 333: Wertung: …
+- Z. 334: Wer hat gewonnen? Die Gewinner bekommen …. Bei Gleichstand mehrere Gruppen antippen.
+- Z. 335: …
+- Z. 336: Tippe für jeden Platz eine Gruppe an.
+- Z. 336: Platz ……
+- Z. 337: …
+- Z. 338: Zurück zur FolieKeine PunktePunkte vergeben
+- Z. 381: Runde … von …, Folie … von …
+- Z. 405: +… für …
+- Z. 406: Wertung von Runde … rückgängig machen? (…)
+- Z. 409: Rückgängig gemacht – du kannst die Runde neu werten.
+- Z. 413: Siegerehrung zeigen?
+- Z. 413: Spiel jetzt beenden? Danach kommt die Siegerehrung.
+
+## js/konto.js
+
+- Z. 14: Keine Verbindung. Bist du online?
+- Z. 15: Da ist etwas schiefgelaufen. Versuch es bitte später noch einmal.
+- Z. 19: Bitte bestätige zuerst deine E-Mail-Adresse. Schau in dein Postfach.
+- Z. 24: Neue Konten können gerade nicht erstellt werden.
+- Z. 29: Fast geschafft! Wir haben dir eine E-Mail an {mail} geschickt. Gib den Code daraus hier ein oder klick auf den Link in der Mail.
+- Z. 30: Dein Konto ist noch nicht bestätigt. Gib den Code aus unserer E-Mail an {mail} ein. Keine Mail bekommen? Lass dir einen neuen Code schicken.
+- Z. 31: Falls es ein Konto mit {mail} gibt, haben wir dir eine E-Mail geschickt. Gib den Code daraus hier ein oder klick auf den Link in der Mail.
+- Z. 37: Deine E-Mail-Adresse ist bestätigt. Du bist jetzt angemeldet.
+- Z. 38: Der Link ist abgelaufen oder wurde schon benutzt. Hast du dein Konto schon bestätigt? Dann melde dich einfach an. Sonst fordere bitte einen neuen Code an.
+- Z. 39: Wähle jetzt ein neues Passwort.
+- Z. 41: Abmelden? Deine Spiele und Vorlagen bleiben auf diesem Gerät.
+- Z. 43: Abmelden und alle Spiele, Vorlagen, Favoriten und das Spielbrett von diesem Gerät entfernen? In deinem Konto bleibt alles erhalten.
+- Z. 46: Du bist abgemeldet. Die Daten wurden von diesem Gerät entfernt.
+- Z. 47: Konto wirklich löschen? Alle Daten in deinem Konto werden endgültig gelöscht. Das kann man nicht rückgängig machen. Auf diesem Gerät bleibt alles erhalten.
+- Z. 48: Konto endgültig löschen
+- Z. 49: Dein Konto wurde gelöscht.
+- Z. 50: Auf diesem Gerät liegen Spiele oder Vorlagen, die zuletzt mit einem anderen Konto abgeglichen wurden. Sollen sie in dein Konto übernommen werden?
+- Z. 52: Du wurdest wieder abgemeldet. Nutze im anderen Konto „Abmelden und Daten von diesem Gerät entfernen“, dann kannst du dich hier anmelden.
+- Z. 54: Du bist jetzt als {mail} angemeldet. Sollen die Spiele, Vorlagen und Favoriten auf diesem Gerät in dieses Konto übernommen werden?
+- Z. 55: Du wurdest wieder abgemeldet. Deine Daten bleiben nur auf diesem Gerät.
+- Z. 57: Du bist jetzt als {mail} angemeldet. Ist das deine E-Mail-Adresse?
+- Z. 60: Wird abgeglichen …
+- Z. 65: Der Bilderspeicher deines Kontos ist voll. Neue Bilder bleiben nur auf diesem Gerät.
+- Z. 66: Ein Eintrag ist zu groß für den Abgleich und bleibt nur auf diesem Gerät:
+- Z. 68: Spielbrett von diesem Gerät
+- Z. 69: Auf einem anderen Gerät wurde das Spielbrett geändert.
+- Z. 70: Neues Spielbrett übernehmen
+- Z. 71: Neues Spielbrett übernehmen? Der aktuelle Spielstand wird dabei zurückgesetzt. Dein bisheriges Spielbrett wird als Vorlage gesichert.
+
+## js/daumen.js
+
+- Z. 13: Gefällt mir
+- Z. 14: Gefällt dir
+- Z. 15: Personen mögen dieses Spiel
+- Z. 23: Dieser Username ist leider nicht möglich. Such dir bitte einen anderen aus.
+- Z. 24: Bitte leg einen Username fest, damit du Manna mit deinem Konto nutzen kannst. Du kannst ihn später im Konto ändern.
+- Z. 26: Dein gewünschter Username „{name}“ ist inzwischen leider vergeben. Such dir im Konto bitte einen anderen aus.
+- Z. 150: ……
+
+## js/klicks.js
+
+- Z. 14: Empfehlung für dich
+- Z. 60: …
+
+## js/statistik.js
+
+- Z. 14: Zahlen werden geladen …
+- Z. 20: davon mit bestätigter E-Mail
+- Z. 26: Spiele geöffnet (nur mit Konto)
+- Z. 31: Liste wird geladen …
+- Z. 38: Am häufigsten geöffnet
+- Z. 61: …
+- Z. 61: ${z.map(x=>
+- Z. 61: …
+- Z. 68: … ›…
+- Z. 100: …
+- Z. 109: ………
+- Z. 113: …
+- Z. 122: ……
+- Z. 132: ………
 
 ## editor/editor.js
 
-- Z. 39: Entwurf konnte auf diesem Gerät nicht gespeichert werden (Speicher voll).
-- Z. 82: Keine Verbindung zu GitHub. Bist du online?
-- Z. 90: Der Zugangsschlüssel ist ungültig oder abgelaufen. Melde dich ab und trag einen neuen ein.
-- Z. 92: Der Zugangsschlüssel darf das nicht. Er braucht für dieses Repo „Contents: Read and write“ und „Actions: Read-only“.
-- Z. 93: Das Repo wurde nicht gefunden. Hat der Schlüssel Zugriff auf
-- Z. 119: Bitte den Zugangsschlüssel einfügen.
-- Z. 132: Abmelden? Der Zugangsschlüssel wird auf diesem Gerät gelöscht.
-- Z. 175: Rohfassung
-- Z. 176: Datei fehlerhaft:
-- Z. 199: Heute neue Spiele auf Manna:
-- Z. 199: 😢 Wir brauchen Spiiiele
-- Z. 200: Diese Woche:
-- Z. 200: Spiele
-- Z. 201: <div class="fs-balken" role="progressbar" aria-label="Spiele bis zum Ziel" aria-valuemin="0" aria-valuemax="
-- Z. 201: "><i style="width:
-- Z. 225: <div class="notice
-- Z. 226: Dein Zugangsschlüssel ist abgelaufen. Leg bei GitHub einen neuen an, melde dich ab und wieder an.
-- Z. 227: Dein Zugangsschlüssel läuft in
-- Z. 230: – wird geprüft und veröffentlicht …
-- Z. 231: – ist online. In der App erscheint es beim nächsten Öffnen der Spielesammlung.
-- Z. 232: – ob es online ist, kann der Editor nicht abfragen (dem Schlüssel fehlt „Actions: Read-only“). Bitte in der App nachsehen.
-- Z. 233: – Veröffentlichung fehlgeschlagen. Online bleibt die vorherige Fassung.
-- Z. 233: <a href="
-- Z. 233: " target="_blank" rel="noopener">Details
-- Z. 236: ✕
-- Z. 331: Personen (mindestens 1, höchstens nicht kleiner als mindestens)
-- Z. 337: ein anderer Name – „
-- Z. 337: “ gibt es schon
-- Z. 344: eine gültige Verteilungstabelle
-- Z. 367: drinnen und draußen
-- Z. 369: Personen
-- Z. 371: Gruppenphasen:
-- Z. 372: Erlebnispädagogik
-- Z. 373: Kein Material nötig.
-- Z. 381: So geht’s
-- Z. 383: Pädagogische Gedanken
-- Z. 384: Fragen zum Nachgespräch
-- Z. 385: Gefahren und Risiken
-- Z. 386: Tipp
-- Z. 409: Hier gibt es einen nicht veröffentlichten Entwurf vom
-- Z. 409: .Entwurf weiter bearbeitenVerwerfen
-- Z. 420: Deine Änderungen sind noch nicht veröffentlicht. Der Entwurf bleibt auf diesem Gerät gespeichert.
-- Z. 438: Bitte noch ergänzen:
-- Z. 443: Keine Änderungen zum Speichern.
-- Z. 443: Keine Änderungen zum Veröffentlichen.
-- Z. 447: Rohfassung überarbeitet:
-- Z. 449: Spiel überarbeitet:
-- Z. 451: Wird gespeichert …
-- Z. 451: Wird veröffentlicht …
-- Z. 458: Veröffentlicht. GitHub prüft das Spiel jetzt und stellt es online.
-- Z. 462: Nicht veröffentlicht
-- Z. 474: “ wurde inzwischen auf einem anderen Gerät gelöscht. Trotzdem wieder veröffentlichen?
-- Z. 478: “ wurde inzwischen auf einem anderen Gerät geändert. Wenn du jetzt veröffentlichst, wird diese Änderung überschrieben.
-- Z. 478: Trotzdem überschreiben
-- Z. 486: Ein Spiel mit diesem Namen gibt es inzwischen schon. Lade die Liste neu und wähle einen anderen Namen.
-- Z. 494: “ wirklich aus der Spielesammlung entfernen?\n\nIn der GitHub-Historie bleibt jede Fassung erhalten.
-- Z. 497: Spiel gelöscht:
-- Z. 499: schon gelöscht
-- Z. 500: “ wurde inzwischen auf einem anderen Gerät geändert. Trotzdem löschen?
-- Z. 504: “ gelöscht
-- Z. 505: Gelöscht. Die Spielesammlung wird jetzt aktualisiert.
-- Z. 508: Das Spiel war schon gelöscht.
-- Z. 509: Nicht gelöscht:
-- Z. 525: Keine Verbindung zu Supabase. Bist du online?
-- Z. 544: Keine Verbindung zu Supabase. Bist du online?
-- Z. 601: ÜbernehmenAblehnen
-- Z. 612: Einreichung übernehmen
-- Z. 616: . Ergänze, was fehlt, und speichere als Rohfassung oder veröffentliche direkt. Danach verschwindet die Einreichung aus der Liste.
-- Z. 624: Gespeichert, aber die Einreichung ist noch nicht gelöscht:
-- Z. 628: Einreichung „
-- Z. 628: “ ablehnen? Sie wird endgültig gelöscht.
-- Z. 629: Einreichung gelöscht.
-- Z. 630: Nicht gelöscht:
-- Z. 638: Erlebnispädagogisches Spiel
+- Z. 40: Entwurf konnte auf diesem Gerät nicht gespeichert werden (Speicher voll).
+- Z. 93: Keine Verbindung zu GitHub. Bist du online?
+- Z. 102: Der Zugangsschlüssel ist ungültig oder abgelaufen. Melde dich ab und trag einen neuen ein.
+- Z. 104: Der Zugangsschlüssel darf das nicht. Er braucht für dieses Repo „Contents: Read and write“ und „Actions: Read-only“.
+- Z. 105: Das Repo wurde nicht gefunden. Hat der Schlüssel Zugriff auf
+- Z. 131: Bitte den Zugangsschlüssel einfügen.
+- Z. 144: Abmelden? Der Zugangsschlüssel wird auf diesem Gerät gelöscht.
+- Z. 187: Rohfassung
+- Z. 188: Datei fehlerhaft:
+- Z. 211: Heute neue Spiele auf Manna:
+- Z. 211: 😢 Wir brauchen Spiiiele
+- Z. 212: Diese Woche:
+- Z. 212: Spiele
+- Z. 213: <div class="fs-balken" role="progressbar" aria-label="Spiele bis zum Ziel" aria-valuemin="0" aria-valuemax="
+- Z. 213: "><i style="width:
+- Z. 237: <div class="notice
+- Z. 238: Dein Zugangsschlüssel ist abgelaufen. Leg bei GitHub einen neuen an, melde dich ab und wieder an.
+- Z. 239: Dein Zugangsschlüssel läuft in
+- Z. 242: – wird geprüft und veröffentlicht …
+- Z. 243: – ist online. In der App erscheint es beim nächsten Öffnen der Spielesammlung.
+- Z. 244: – ob es online ist, kann der Editor nicht abfragen (dem Schlüssel fehlt „Actions: Read-only“). Bitte in der App nachsehen.
+- Z. 245: – Veröffentlichung fehlgeschlagen. Online bleibt die vorherige Fassung.
+- Z. 245: <a href="
+- Z. 245: " target="_blank" rel="noopener">Details
+- Z. 248: ✕
+- Z. 343: Personen (mindestens 1, höchstens nicht kleiner als mindestens)
+- Z. 349: ein anderer Name – „
+- Z. 349: “ gibt es schon
+- Z. 356: eine gültige Verteilungstabelle
+- Z. 379: drinnen und draußen
+- Z. 381: Personen
+- Z. 383: Gruppenphasen:
+- Z. 384: Erlebnispädagogik
+- Z. 385: Kein Material nötig.
+- Z. 393: So geht’s
+- Z. 395: Pädagogische Gedanken
+- Z. 396: Fragen zum Nachgespräch
+- Z. 397: Gefahren und Risiken
+- Z. 398: Tipp
+- Z. 421: Hier gibt es einen nicht veröffentlichten Entwurf vom
+- Z. 421: .Entwurf weiter bearbeitenVerwerfen
+- Z. 432: Deine Änderungen sind noch nicht veröffentlicht. Der Entwurf bleibt auf diesem Gerät gespeichert.
+- Z. 450: Bitte noch ergänzen:
+- Z. 455: Keine Änderungen zum Speichern.
+- Z. 455: Keine Änderungen zum Veröffentlichen.
+- Z. 459: Rohfassung überarbeitet:
+- Z. 461: Spiel überarbeitet:
+- Z. 463: Wird gespeichert …
+- Z. 463: Wird veröffentlicht …
+- Z. 470: Veröffentlicht. GitHub prüft das Spiel jetzt und stellt es online.
+- Z. 474: Nicht veröffentlicht
+- Z. 486: “ wurde inzwischen auf einem anderen Gerät gelöscht. Trotzdem wieder veröffentlichen?
+- Z. 490: “ wurde inzwischen auf einem anderen Gerät geändert. Wenn du jetzt veröffentlichst, wird diese Änderung überschrieben.
+- Z. 490: Trotzdem überschreiben
+- Z. 498: Ein Spiel mit diesem Namen gibt es inzwischen schon. Lade die Liste neu und wähle einen anderen Namen.
+- Z. 506: “ wirklich aus der Spielesammlung entfernen?\n\nIn der GitHub-Historie bleibt jede Fassung erhalten.
+- Z. 509: Spiel gelöscht:
+- Z. 511: schon gelöscht
+- Z. 512: “ wurde inzwischen auf einem anderen Gerät geändert. Trotzdem löschen?
+- Z. 516: “ gelöscht
+- Z. 517: Gelöscht. Die Spielesammlung wird jetzt aktualisiert.
+- Z. 520: Das Spiel war schon gelöscht.
+- Z. 521: Nicht gelöscht:
+- Z. 537: Keine Verbindung zu Supabase. Bist du online?
+- Z. 557: Keine Verbindung zu Supabase. Bist du online?
+- Z. 614: ÜbernehmenAblehnen
+- Z. 625: Einreichung übernehmen
+- Z. 629: . Ergänze, was fehlt, und speichere als Rohfassung oder veröffentliche direkt. Danach verschwindet die Einreichung aus der Liste.
+- Z. 637: Gespeichert, aber die Einreichung ist noch nicht gelöscht:
+- Z. 641: Einreichung „
+- Z. 641: “ ablehnen? Sie wird endgültig gelöscht.
+- Z. 642: Einreichung gelöscht.
+- Z. 643: Nicht gelöscht:
+- Z. 651: Erlebnispädagogisches Spiel
 

@@ -1,5 +1,5 @@
 /* Manna – Eigenes Spiel: Bilder, Export/Import, Übersicht, Einrichten, Spielen
-   Teil von app.js, aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
+   Teil der App (Skripte in index.html), aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
    und teilen sich dieselben globalen Variablen. Reihenfolge nicht ändern. */
 /* ================= EIGENES SPIEL ================= */
 const OWN_KEY='grosserPreis_own',OWN_RUN_KEY='grosserPreis_ownRun';
@@ -24,7 +24,7 @@ function normOwn(g){
   };
 }
 function ownGames(){const a=jget(OWN_KEY,[]);return Array.isArray(a)?a.map(normOwn):[];}
-function storeOwnGames(a){try{localStorage.setItem(OWN_KEY,JSON.stringify(a));}catch(e){toast('Speichern nicht möglich – der Speicher des Browsers ist voll.');return false;}datenGeaendert();return true;}
+function storeOwnGames(a){if(!lsSet(OWN_KEY,JSON.stringify(a)))return false;datenGeaendert();return true;}
 function ownImgRefs(g){const r=[];((g&&g.rounds)||[]).forEach(x=>{if(x.img)r.push(x.img);(x.extra||[]).forEach(e=>{if(e.img)r.push(e.img);});});return r;}
 // Punkte je Platz in Runde ri (Index 0 = Platz 1)
 function roundPts(g,ri){
@@ -49,7 +49,9 @@ function idb(){
   if(!idbP)idbP=new Promise((res,rej)=>{try{const r=indexedDB.open('grosserPreis',1);r.onupgradeneeded=()=>r.result.createObjectStore('bilder');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e);}});
   return idbP;
 }
-function idbDo(mode,fn){return idb().then(db=>new Promise((res,rej)=>{const tx=db.transaction('bilder',mode),rq=fn(tx.objectStore('bilder'));tx.oncomplete=()=>res(rq?rq.result:undefined);tx.onerror=()=>rej(tx.error);}));}
+function idbDo(mode,fn){return idb().then(db=>new Promise((res,rej)=>{const tx=db.transaction('bilder',mode),rq=fn(tx.objectStore('bilder'));tx.oncomplete=()=>res(rq?rq.result:undefined);tx.onerror=()=>rej(tx.error);
+  // Bei vollem Speicher bricht der Browser oft nur ab (ohne Fehler). Ohne onabort und Zeitlimit würde das hier ewig warten.
+  tx.onabort=()=>rej(tx.error||new Error('abgebrochen'));setTimeout(()=>rej(new Error('zeitlimit')),15e3);}));}
 // Neue Bilder sind 24 Stunden vor dem Aufräumen geschützt: Sonst könnte ein zweiter offener Manna-Tab
 // Bilder löschen, die hier gerade in ein noch nicht gespeichertes Spiel eingefügt wurden.
 const NEWIMG_KEY='grosserPreis_neueBilder',NEWIMG_MS=864e5;
@@ -145,6 +147,8 @@ $('#btnOwnBack').onclick=()=>showScreen('shows');
 /* ---------- Einrichten ---------- */
 let OE=null,oeImgTarget=null;
 const oeDirty=()=>!!OE&&JSON.stringify(OE.g)!==OE.sig;
+// Neu laden oder Tab schließen mit ungespeicherten Änderungen: Der Browser fragt nach (wie im Spiele-Editor)
+addEventListener('beforeunload',e=>{if(screenName==='ownedit'&&oeDirty()){e.preventDefault();e.returnValue='';}});
 function openOwnEditor(g){
   const isNew=!g;
   g=isNew?normOwn({name:'Mein Spiel',teams:defaultOwnTeams()}):normOwn(JSON.parse(JSON.stringify(g)));

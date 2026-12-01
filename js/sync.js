@@ -1,5 +1,5 @@
 /* Manna – Konto 2/3: Abgleich zwischen Geräten (ab Version 1.29.0)
-   Teil von app.js, aufgeteilt nach Bereichen; Lade-Reihenfolge siehe js/konto.js.
+   Teil der App (Skripte in index.html), aufgeteilt nach Bereichen; Lade-Reihenfolge siehe js/konto.js.
 
    Mit Login werden Spielbrett, eigene Vorlagen, eigene Spiele (mit Bildern), Favoriten und ausgeblendete
    Standard-Vorlagen mit Supabase abgeglichen (Tabellen sync_eintraege und sync_bilder, siehe supabase/).
@@ -17,7 +17,7 @@ const SYNC_KEY='manna_sync';
 const K_KEY_RE=/^(brett|favoriten|ausgeblendet|(vorlage|spiel):[A-Za-z0-9_-]{1,60})$/;
 const K_BILD_RE=/^img-[a-z0-9]{1,40}$/;
 const K_IMG_RE=/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/;
-const K_MAX_EINTRAG=1e6,K_MAX_BILD=3e6;
+const K_MAX_EINTRAG=5e5,K_MAX_BILD=3e6;   // wie in supabase/schutz-und-grenzen.sql
 // Antwort der Datenbank als Liste; alles andere zählt als leer (ab 1.34.2, vorher konnte der Abgleich hier abstürzen)
 const kListe=v=>Array.isArray(v)?v:[];
 
@@ -43,6 +43,7 @@ function istStandardBrett(d){if(!kStdHash)kStdHash=kHash(brettDaten(sample()));r
 function lokaleEintraege(){
   const m={};
   // aus dem Browser-Speicher lesen, nicht aus dem Arbeitsspeicher: Eine andere Registerkarte kann ihn geändert haben
+  if(saveT)save();   // noch nicht gespeichertes Tippen im Spielbrett-Editor zuerst sichern
   m.brett=brettDaten(load());
   const f=jget(FAV_KEY,[]);const fv=Array.isArray(f)?f.filter(x=>typeof x==='string'):[];
   if(fv.length)m.favoriten=[...new Set(fv)].sort();
@@ -57,7 +58,9 @@ function syncState(){
   const s=jget(SYNC_KEY,null);
   return s&&typeof s==='object'&&s.base&&typeof s.base==='object'?s:{user:'',base:{},zuletzt:0};
 }
-function syncStateSave(s){lsSet(SYNC_KEY,JSON.stringify(s));}
+// Ohne gemerkten Stand sähe beim nächsten Abgleich alles wie ein Konflikt aus (lauter „(Kopie)“-Einträge).
+// Lässt er sich nicht speichern (Speicher voll), bricht der Abgleich deshalb ab, statt weiterzumachen.
+function syncStateSave(s){if(!lsSet(SYNC_KEY,JSON.stringify(s)))throw kErr(SPEICHER_VOLL,-1);}
 
 /* Eigene Schreibvorgänge dürfen keinen neuen Abgleich auslösen */
 let kStillN=0;
@@ -237,11 +240,22 @@ async function syncLauf(){
 
   // 5. Geänderte Einträge hochladen (in Paketen, damit keine Anfrage zu groß wird)
   const zuGross=[];
-  const lieferung=push.filter(p=>{
+  let lieferung=push.filter(p=>{
     if(p.daten===null)return true;
     if(kBytes(p.daten)>K_MAX_EINTRAG*0.95){zuGross.push(p.daten.name||p.daten.title||p.key);return false;}
     return true;
   });
+  // Zwei Geräte gleichzeitig: Hat ein anderes Gerät einen dieser Einträge seit Schritt 1 geändert, wird er hier nicht
+  // überschrieben. Der nächste Durchgang (gleich danach) sieht dann beide Änderungen und behält beide Fassungen.
+  const vorher={};lieferung.forEach(p=>{vorher[p.key]=R[p.key]?R[p.key].geaendert_am:null;});
+  for(let i=0;i<lieferung.length;i+=40){
+    const teil=lieferung.slice(i,i+40).map(p=>encodeURIComponent('"'+p.key+'"')).join(',');
+    kListe(await kRest('/rest/v1/sync_eintraege?select=schluessel,geaendert_am&schluessel=in.('+teil+')')).forEach(r=>{
+      if(r&&r.schluessel in vorher&&r.geaendert_am!==vorher[r.schluessel])vorher[r.schluessel]=false;
+    });
+    if(!noch())return;
+  }
+  lieferung=lieferung.filter(p=>{if(vorher[p.key]===false){syncNochmal=true;return false;}return true;});
   let paket=[],groesse=0;
   const senden=async()=>{
     if(!paket.length)return;

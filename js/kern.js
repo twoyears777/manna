@@ -1,5 +1,5 @@
 /* Manna – Grundlagen: Hilfsfunktionen, Papierbuchstaben, Spielstand von „Der große Preis“, Sound, Hinweise und Dialoge, Handy/Tablet-Erkennung
-   Teil von app.js, aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
+   Teil der App (Skripte in index.html), aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
    und teilen sich dieselben globalen Variablen. Reihenfolge nicht ändern. */
 /* Speichernamen: Viele Schlüssel im Browser-Speicher beginnen noch mit „grosserPreis_“ (aus der Zeit vor Manna),
    ebenso Cache- und Dateinamen mit „grosser-preis“. Bitte NICHT umbenennen: Sonst wären bei allen Nutzern
@@ -82,8 +82,25 @@ function normalize(d){
 const APP_HOOKS={aenderung:[],seite:[]};
 function datenGeaendert(){APP_HOOKS.aenderung.forEach(f=>{try{f();}catch(e){}});}
 function seiteGewechselt(n){APP_HOOKS.seite.forEach(f=>{try{f(n);}catch(e){}});}
+/* ---------- Browser-Speicher (zentral) ----------
+   Alles Speichern läuft über lsSet: Ist der Speicher voll (oder im privaten Modus gesperrt), gibt es einen Hinweis
+   statt still Daten zu verlieren. Der Hinweis kommt höchstens alle 10 Sekunden. */
+const SPEICHER_VOLL='Speichern nicht möglich – der Speicher des Browsers ist voll.';
+let speicherVollZeit=0;
+function lsSet(k,v){
+  try{localStorage.setItem(k,v);return true;}
+  catch(e){if(Date.now()-speicherVollZeit>1e4){speicherVollZeit=Date.now();try{toast(SPEICHER_VOLL);}catch(_){}}return false;}
+}
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function jget(k,def){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?def:v;}catch(e){return def;}}
 function load(){try{const r=localStorage.getItem(KEY);if(r)return normalize(JSON.parse(r));}catch(e){}return sample();}
-function save(){if(VIEW)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}datenGeaendert();}
+// Speichern sofort; saveBald() sammelt schnelle Änderungen (Tippen im Spielbrett-Editor) und speichert nach 300 ms.
+// Beim Verlassen der Seite wird Ausstehendes sofort gespeichert.
+let saveT=null;
+function save(){if(VIEW)return;clearTimeout(saveT);saveT=null;lsSet(KEY,JSON.stringify(S));datenGeaendert();}
+function saveBald(){if(VIEW)return;clearTimeout(saveT);saveT=setTimeout(save,300);}
+addEventListener('pagehide',()=>{if(saveT)save();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&saveT)save();});
 let S=load();
 
 /* ---------- Sound ---------- */

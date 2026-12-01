@@ -1,5 +1,5 @@
 /* Manna – Countdown
-   Teil von app.js, aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
+   Teil der App (Skripte in index.html), aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
    und teilen sich dieselben globalen Variablen. Reihenfolge nicht ändern. */
 /* ================= COUNTDOWN ================= */
 const TM_KEY='grosserPreis_timer';

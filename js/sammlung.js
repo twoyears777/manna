@@ -1,5 +1,5 @@
 /* Manna – Spielesammlung: Laden, Filter, Favoriten, Detailseite
-   Teil von app.js, aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
+   Teil der App (Skripte in index.html), aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
    und teilen sich dieselben globalen Variablen. Reihenfolge nicht ändern. */
 /* ================= SPIELESAMMLUNG ================= */
 /* Die Spiele kommen aus spiele/alle.json (gebaut aus spiele/*.txt).
@@ -15,7 +15,9 @@ let gamesLoading=null;
 function loadGames(){
   if(gamesLoading)return gamesLoading;
   if(!GAMES.length)gamesState='laden';
-  return gamesLoading=fetch('spiele/alle.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
+  // Zeitlimit 20 s: Im schlechten WLAN lieber die bisherige Liste behalten als ewig „lädt“ zeigen
+  let c=null;try{c=new AbortController();setTimeout(()=>c.abort(),2e4);}catch(e){}
+  return gamesLoading=fetch('spiele/alle.json',{cache:'no-cache',signal:c?c.signal:undefined}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
     GAMES=(d&&Array.isArray(d.spiele)?d.spiele:[]).filter(validGame).map(g=>Object.assign({risiken:[]},g));gamesState='ok';
   }).catch(()=>{if(!GAMES.length)gamesState='fehler';}).then(()=>{gamesLoading=null;showGameCount();if(screenName==='coll')renderColl();});
 }
@@ -181,9 +183,12 @@ function ausschnitt(text,query,unscharf){
 let collQuery='';
 /* Auf schmalen Bildschirmen sind die Filter eingeklappt, damit die Treffer direkt unter dem Suchfeld stehen */
 let filterOffen=false;
-let collHits=[];
+let collHits=[],collT=null;
 function randomGame(){if(collHits.length)openGame(collHits[Math.floor(Math.random()*collHits.length)].id);}
-function renderColl(){
+// nurListe: beim Tippen im Suchfeld nur die Trefferliste neu bauen (Titel und Filter bleiben), das hält das Tippen flüssig
+function renderColl(nurListe){
+  clearTimeout(collT);collT=null;
+  if(!nurListe){
   ransom($('#collTitle'),'Spielesammlung');
   const box=$('#filters');box.innerHTML='';
   FILTER_DEFS.forEach(def=>{
@@ -198,6 +203,7 @@ function renderColl(){
     });
     grp.appendChild(wrap);box.appendChild(grp);
   });
+  }
   const list=$('#gameList');list.innerHTML='';
   const active=Object.values(filter).some(a=>a.length);
   const sucht=!!normTxt(collQuery);
@@ -251,9 +257,10 @@ function verstecktHinweis(n){
   // Auf schmalen Bildschirmen passt das Beispiel nicht ins Feld
   const langerText=inp.placeholder,mq=matchMedia('(max-width:520px)');
   const ph=()=>{inp.placeholder=mq.matches?'Spiel suchen':langerText;};ph();mq.addEventListener&&mq.addEventListener('change',ph);
-  inp.addEventListener('input',()=>{collQuery=inp.value;renderColl();});
+  // kurz warten, bis man aufhört zu tippen (120 ms), dann nur die Liste neu bauen
+  inp.addEventListener('input',()=>{collQuery=inp.value;clearTimeout(collT);collT=setTimeout(()=>renderColl(true),120);});
   inp.addEventListener('keydown',e=>{if(e.key==='Escape'&&inp.value){e.preventDefault();e.stopPropagation();inp.value='';collQuery='';renderColl();}
-    else if(e.key==='Enter'){e.preventDefault();if(collHits.length===1)openGame(collHits[0].id);else inp.blur();}});
+    else if(e.key==='Enter'){e.preventDefault();if(collT)renderColl(true);if(collHits.length===1)openGame(collHits[0].id);else inp.blur();}});
   $('#btnFilterToggle').onclick=()=>{filterOffen=!filterOffen;renderColl();};
   $('#collSearchClear').onclick=()=>{inp.value='';collQuery='';renderColl();inp.focus();};
   document.addEventListener('keydown',e=>{if(e.key==='/'&&screenName==='coll'&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();inp.focus();}});

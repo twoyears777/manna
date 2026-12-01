@@ -1,7 +1,8 @@
 /* Manna – Einstellungen der App
    Version und Changelog, Schalter für die Gameshows, Filter der Spielesammlung.
-   Changelog-Einträge nur hier eintragen. Gameshow-Vorlagen stehen in js/gameshow-vorlagen.js,
-   die Spiele selbst in spiele/*.txt, die Artikel in js/artikel.js. */
+   Neue Version: node tools/neue-version.js X.Y.Z "Zeile" (trägt Version und Changelog hier, in sw.js und CHANGELOG.md ein).
+   Gameshow-Vorlagen stehen in js/gameshows/vorlagen.js, die Spiele in spiele/*.txt, die Artikel in artikel/*.txt
+   (js/artikel.js wird daraus gebaut). Farben: css/farben.css. Grenzen für Textfelder: js/spielformat.js (MAX) und js/kern.js (LIM). */
 
 /* ---------- Version & Changelog ---------- */
 /* ---------- Gameshows an/aus ----------
@@ -11,8 +12,13 @@
 const GAMESHOWS_AN=false;
 const GAMESHOWS=GAMESHOWS_AN||(()=>{try{return localStorage.getItem('manna_gameshows')==='1';}catch(e){return false;}})();
 
-const APP_VERSION='1.35.0';
+const APP_VERSION='1.36.0';
 const CHANGELOG=[
+  {v:'1.36.0',d:'01.12.2026',items:[
+    'Sicherheit verbessert',
+    'Stabilität verbessert',
+    'Technische Optimierung'
+  ]},
   {v:'1.35.0',d:'01.12.2026',items:[
     'Überarbeitung Pädagogischer Kram'
   ]},

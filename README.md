@@ -40,27 +40,36 @@ Logik, Inhalte und Einstellungen liegen getrennt:
 
 **Einstellungen**
 - `js/data.js` – Versionsnummer, Changelog, Schalter für die Gameshows, Filter der Spielesammlung
+  (neue Version: `node tools/neue-version.js 1.36.0 "Zeile"`, trägt alles an allen Stellen ein)
+- `css/farben.css` – alle Farben und Schriften (App, Rechtliches und Editor)
+- Grenzen für Textfelder: `MAX` in `js/spielformat.js` (Einreichen und Editor), `LIM` in `js/kern.js` (Spielbrett)
 - `js/supabase.js` – Adresse und öffentlicher Schlüssel der Datenbank, Schalter „Konten für alle“
 
 **Inhalte**
 - `spiele/*.txt` – die Spiele der Spielesammlung (`spiele/alle.json` wird beim Veröffentlichen daraus gebaut)
 - `rohfassungen/*.txt` – Spiele in Arbeit, nur im Editor sichtbar (im öffentlichen Repo aber lesbar)
-- `js/artikel.js` – Artikel für „Pädagogischer Kram“ (neuer Artikel = neuer Eintrag)
-- `js/gameshow-vorlagen.js` – fertige Vorlagen für „Der große Preis“
+- `artikel/*.txt` – Artikel für „Pädagogischer Kram“ (`js/artikel.js` wird mit `node tools/build-artikel.js` daraus gebaut)
+- `js/gameshows/vorlagen.js` – fertige Vorlagen für „Der große Preis“
 - Texte, die Nutzer sehen: in `index.html` und je Bereich gesammelt oben in der Datei (z. B. `KT` in `js/konto.js`);
-  Übersicht aller Texte in `TEXTE.md` (wird mit `node tools/texte-liste.js` erzeugt)
+  Übersicht aller Texte in `TEXTE.md` (wird bei jedem Testlauf neu erzeugt)
 
 **App-Logik** (in `index.html` in fester Reihenfolge geladen, die Dateien teilen sich globale Variablen)
+
+Neue Skript-Datei: in `index.html` eintragen und in `sw.js` (Liste `FILES`). Mehr nicht, die Tests lesen die Liste aus
+`index.html` und melden, wenn `sw.js` sie nicht kennt.
+
 - `js/spielformat.js` – liest und schreibt das Textformat der Spiele (App, Editor und Bau-Schritt)
 - `js/kern.js` – Grundlagen: Speichern, Spielbrett-Modell, Dialoge, Änderungs-Meldungen
 - `js/system.js` – Changelog, Offline-Betrieb und Updates
 - `js/menues.js` – Seiten und Navigation, Menüs, Vorlagen, Sicherung, Pädagogischer Kram
 - `js/sammlung.js` – Spielesammlung (Suche, Filter, Spielseite)
 - `js/einreichen.js` – Spiel einreichen
-- `js/preis.js`, `js/zuschauer.js`, `js/countdown.js`, `js/eigenes-spiel.js` – Gameshows (vorerst ausgeblendet)
+- `js/gameshows/` – Der große Preis, seine Vorlagen und der Countdown (vorerst ausgeblendet)
+- `js/zuschauer.js`, `js/eigenes-spiel.js` – Zuschaueransicht und Eigenes Spiel (ausgeblendet; `eigenes-spiel.js` enthält auch den Bilderspeicher, den der Abgleich braucht)
 - `js/konto.js`, `js/sync.js`, `js/konto-seite.js` – Konto: Anmeldung, Abgleich zwischen Geräten, Konto-Seite
 - `js/daumen.js`, `js/klicks.js` – Username und Daumen hoch, Klicks pro Spiel und „Empfehlung für dich“
 - `js/zaehler.js` – Besucherzähler (GoatCounter)
+- `js/schutz.js` – verhindert, dass fremde Seiten Manna einbetten (in allen Seiten ganz oben)
 - `css/app.css` – Aussehen
 - `sw.js` – Offline-Modus und automatische Updates
 
@@ -70,6 +79,7 @@ Logik, Inhalte und Einstellungen liegen getrennt:
 - `tools/build-spiele.js` – baut `spiele/alle.json` und prüft alle Spieldateien
 - `tools/neue-spiele.py` – listet die Spiele, die seit der letzten Version dazugekommen sind
 - `tools/texte-liste.js` – erzeugt `TEXTE.md`
+- `tools/neue-version.js` – neue Versionsnummer in einem Schritt
 - `img/` – Logo
 - `tests/run_tests.py` – automatische Tests (laufen bei jedem Push auf GitHub, mit festen Testspielen aus `tests/testspiele/`)
 

@@ -1,5 +1,5 @@
 /* Manna – Changelog, Offline-Betrieb und Updates, Abgleich mit der Zuschaueransicht
-   Teil von app.js, aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
+   Teil der App (Skripte in index.html), aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
    und teilen sich dieselben globalen Variablen. Reihenfolge nicht ändern. */
 /* ---------- Changelog ---------- */
 function showChangelog(){
@@ -9,8 +9,6 @@ function showChangelog(){
 $('#clClose').onclick=$('#clX').onclick=()=>$('#clDialog').classList.remove('show');
 $('#clDialog').onclick=e=>{if(e.target.id==='clDialog')$('#clDialog').classList.remove('show');};
 $('#btnChangelog').onclick=()=>showChangelog();
-function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
-function lsSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
 // Früher ging nach einem Update der Changelog von selbst auf. Das gibt es nicht mehr (ab 1.32.1); den alten Merker räumen wir weg.
 try{localStorage.removeItem('grosserPreis_seenVersion');}catch(e){}
 
@@ -36,7 +34,9 @@ try{
       if(reg.installing&&navigator.serviceWorker.controller)watch(reg.installing);
       reg.addEventListener('updatefound',()=>{if(navigator.serviceWorker.controller)watch(reg.installing);});
       setInterval(()=>reg.update().catch(()=>{}),30*60*1000);
-      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});});
+      // Beim Zurückkommen in die App nachsehen, aber höchstens alle 5 Minuten
+      let updZeit=Date.now();
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-updZeit>3e5){updZeit=Date.now();reg.update().catch(()=>{});}});
     }).catch(()=>{});
   }
 }catch(e){}

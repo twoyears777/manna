@@ -2,7 +2,7 @@
    Macht die App offline-fähig und lädt Updates automatisch.
    WICHTIG: Bei jedem Update VERSION hochzählen (gleiche Nummer wie APP_VERSION in js/data.js).
    Die Spiele (spiele/alle.json) brauchen kein Update: Sie werden immer zuerst frisch geladen. */
-const VERSION = '1.35.0';
+const VERSION = '1.36.0';
 const CACHE = 'grosser-preis-' + VERSION;
 const GAMES_CACHE = 'manna-spiele';
 const GAMES_FILE = './spiele/alle.json';
@@ -10,20 +10,21 @@ const FILES = [
   './',
   './index.html',
   './rechtliches.html',
+  './css/farben.css',
   './css/app.css',
   './js/spielformat.js',
   './js/artikel.js',
   './js/data.js',
-  './js/gameshow-vorlagen.js',
+  './js/gameshows/vorlagen.js',
   './js/kern.js',
-  './js/preis.js',
+  './js/gameshows/preis.js',
   './js/system.js',
   './js/menues.js',
   './js/zuschauer.js',
   './js/sammlung.js',
   './js/supabase.js',
   './js/einreichen.js',
-  './js/countdown.js',
+  './js/gameshows/countdown.js',
   './js/eigenes-spiel.js',
   './js/konto.js',
   './js/sync.js',
@@ -32,6 +33,7 @@ const FILES = [
   './js/klicks.js',
   './js/statistik.js',
   './js/zaehler.js',
+  './js/schutz.js',
   './img/manna-mark.svg',
   './img/manna-wordmark.svg',
   './manifest.webmanifest',
@@ -43,8 +45,14 @@ const FILES = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
+      // Fehlt eine Datei (404/500), scheitert das ganze Update: Dann bleibt die alte, vollständige Fassung aktiv,
+      // statt offline mit einer Lücke dazustehen. „?v=VERSION“ umgeht Zwischenspeicher von GitHub, damit keine
+      // Mischung aus alten und neuen Dateien unter der neuen Versionsnummer landet.
       .then(cache => Promise.all(FILES.map(f =>
-        fetch(new Request(f, { cache: 'reload' })).then(r => { if (r.ok) return cache.put(f, r); })
+        fetch(new Request(f + (f.includes('?') ? '&' : '?') + 'v=' + VERSION, { cache: 'reload' })).then(r => {
+          if (!r.ok) throw new Error('Datei fehlt: ' + f);
+          return cache.put(f, r);
+        })
       )))
       .then(() => caches.open(GAMES_CACHE).then(c => fetch(new Request(GAMES_FILE, { cache: 'no-cache' }))
         .then(r => { if (r.ok) return c.put(GAMES_FILE, r); }).catch(() => {})))
@@ -76,14 +84,21 @@ self.addEventListener('fetch', event => {
   // damit der Editor nie mit einer älteren Fassung aus dem Offline-Speicher speichert.
   try { if (req.referrer && new URL(req.referrer).pathname.startsWith(scope.pathname + 'editor')) return; } catch (e) {}
 
-  // Spiele: zuerst frisch aus dem Netz, offline die zuletzt geladene Fassung
+  // Spiele: zuerst frisch aus dem Netz, offline die zuletzt geladene Fassung.
+  // Braucht das Netz länger als 4 Sekunden (schlechtes WLAN), kommt sofort die gespeicherte Fassung;
+  // die frische wird im Hintergrund trotzdem noch gespeichert und ist beim nächsten Öffnen da.
   if (url.pathname === scope.pathname + 'spiele/alle.json') {
-    event.respondWith(caches.open(GAMES_CACHE).then(cache =>
-      fetch(new Request(GAMES_FILE, { cache: 'no-cache' })).then(r => {
+    event.respondWith(caches.open(GAMES_CACHE).then(cache => {
+      const netz = fetch(new Request(GAMES_FILE, { cache: 'no-cache' })).then(r => {
         if (r.ok) cache.put(GAMES_FILE, r.clone()).catch(() => {});
-        return r.ok ? r : cache.match(GAMES_FILE).then(hit => hit || r);
-      }).catch(() => cache.match(GAMES_FILE).then(hit => hit || Response.error()))
-    ));
+        return r;
+      });
+      event.waitUntil(netz.catch(() => {}));
+      const langsam = new Promise(res => setTimeout(res, 4000)).then(() => cache.match(GAMES_FILE)).then(hit => hit || netz);
+      return Promise.race([netz, langsam])
+        .then(r => r.ok ? r : cache.match(GAMES_FILE).then(hit => hit || r))
+        .catch(() => cache.match(GAMES_FILE).then(hit => hit || Response.error()));
+    }));
     return;
   }
 

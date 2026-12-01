@@ -1,5 +1,5 @@
 /* Manna – Spiel einreichen
-   Teil von app.js, aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
+   Teil der App (Skripte in index.html), aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
    und teilen sich dieselben globalen Variablen. Reihenfolge nicht ändern.
    Angemeldete Nutzer mit Username schicken ein Spiel an Supabase (Tabelle „einreichungen“, ab Version 1.32.0 nur mit Konto).
    Lesen dürfen sie dort nichts, nur einreichen. Konto und Username („eingereicht von …“) setzt die Datenbank selbst
@@ -39,6 +39,7 @@ function buildSubChips(id,opts){
   });
 }
 function renderSubmit(){
+  MannaSpiel.grenzenSetzen({sName:'name',sKurz:'kurz',sDauer:'dauer',sAblauf:'ablauf',sMaterial:'material',sVarianten:'varianten',sPaed:'paedagogik',sNach:'nachgespraech',sRisiken:'risiken',sTipp:'tipp'});
   buildSubChips('sAlter',MannaSpiel.ALTER.map(a=>({id:a.id,label:a.label})));
   buildSubChips('sOrt',[{id:'drinnen',label:'Drinnen'},{id:'draussen',label:'Draußen'}]);
   subOpened=Date.now();

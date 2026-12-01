@@ -5,6 +5,7 @@
 (function () {
   'use strict';
   const F = window.MannaSpiel;
+  F.grenzenSetzen({ fName: 'name', fKurz: 'kurz', fDauer: 'dauer' });   // Höchstlängen stehen zentral in js/spielformat.js
   // Repo aus der Adresse ablesen (<owner>.github.io/<repo>/editor/), so übersteht der Editor ein Umbenennen.
   // Bei einer eigenen Domain oder lokal gelten die festen Werte.
   const GH_PAGES = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
@@ -41,7 +42,15 @@
     set(k, v) { const d = this.all(); d[k] = { v, t: Date.now() }; this.write(d); },
     del(k) { const d = this.all(); delete d[k]; this.write(d); }
   };
-  let token = store.get(K_TOKEN) || '';
+  // Der Schlüssel darf auf main veröffentlichen. Wer ihn nicht dauerhaft auf dem Gerät lassen will, merkt ihn nur
+  // für diesen Tab (sessionStorage, weg beim Schließen).
+  const sess = {
+    get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
+    del(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
+  };
+  const tokenWeg = () => { token = ''; store.del(K_TOKEN); sess.del(K_TOKEN); };
+  let token = store.get(K_TOKEN) || sess.get(K_TOKEN) || '';
   let games = [];          // {id, path, sha, text, spiel, fehler}
   let ED = null;           // aktuelles Formular: {orig, sig}
 
@@ -71,9 +80,11 @@
 
   async function gh(path, opts) {
     opts = opts || {};
-    let r;
+    let r, c = null;
+    try { c = new AbortController(); setTimeout(() => c.abort(), 30000); } catch (e) {}
     try {
       r = await fetch(API + path, {
+        signal: c ? c.signal : undefined,
         method: opts.method || 'GET', cache: 'no-store',
         headers: Object.assign({ Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
           opts.body ? { 'Content-Type': 'application/json' } : {}),
@@ -122,7 +133,7 @@
     token = t;
     try {
       await gh(R);
-      store.set(K_TOKEN, t);
+      if ($('#inMerken').checked) { store.set(K_TOKEN, t); sess.del(K_TOKEN); } else { sess.set(K_TOKEN, t); store.del(K_TOKEN); }
       const exp = $('#inExpiry').value; if (exp) store.set(K_EXP, exp); else store.del(K_EXP);
       $('#inToken').value = '';
       start();
@@ -131,7 +142,7 @@
   }
   async function logout() {
     if (!(await confirmBox('Abmelden? Der Zugangsschlüssel wird auf diesem Gerät gelöscht.', 'Abmelden'))) return;
-    token = ''; store.del(K_TOKEN); store.del(K_EXP); store.del(K_CACHE); games = []; sbLogout();
+    tokenWeg(); store.del(K_EXP); store.del(K_CACHE); games = []; sbLogout();
     updateTop(); show('vLogin');
   }
   function updateTop() {
@@ -208,7 +219,7 @@
     show('vLoading');
     try { await loadGames(); }
     catch (e) {
-      if (e.status === 401) { token = ''; store.del(K_TOKEN); updateTop(); show('vLogin'); $('#loginMsg').textContent = explain(e); return; }
+      if (e.status === 401) { tokenWeg(); updateTop(); show('vLogin'); $('#loginMsg').textContent = explain(e); return; }
       show('vList'); games = []; renderList(); toast(explain(e)); return;
     }
     show('vList'); renderList(); pollRuns(); loadEinr();
@@ -580,10 +591,10 @@
     const w = (e.spiel && typeof e.spiel === 'object' && e.spiel.werte && typeof e.spiel.werte === 'object') ? e.spiel.werte : {};
     const nur = (a, ids) => Array.isArray(a) ? ids.filter(id => a.includes(id)) : [];
     return {
-      name: str(w.name || e.titel, 60), kurz: str(w.kurz, 300), alter: nur(w.alter, F.ALTER.map(a => a.id)), min: zahl(w.min), max: zahl(w.max),
-      ort: nur(w.ort, F.ORTE.map(o => o.id)), phasen: [], erlebnis: false, dauer: str(w.dauer, 40), ablauf: str(w.ablauf, 4000), material: str(w.material, 1000),
-      varianten: str(w.varianten, 1500), paedagogik: str(w.paedagogik, 1500), nachgespraech: str(w.nachgespraech, 1000), rollen: '', tabelle: '', rollenHinweis: '',
-      risiken: str(w.risiken, 1500), tipp: str(w.tipp, 500)
+      name: str(w.name || e.titel, F.MAX.name), kurz: str(w.kurz, F.MAX.kurz), alter: nur(w.alter, F.ALTER.map(a => a.id)), min: zahl(w.min), max: zahl(w.max),
+      ort: nur(w.ort, F.ORTE.map(o => o.id)), phasen: [], erlebnis: false, dauer: str(w.dauer, F.MAX.dauer), ablauf: str(w.ablauf, F.MAX.ablauf), material: str(w.material, F.MAX.material),
+      varianten: str(w.varianten, F.MAX.varianten), paedagogik: str(w.paedagogik, F.MAX.paedagogik), nachgespraech: str(w.nachgespraech, F.MAX.nachgespraech), rollen: '', tabelle: '', rollenHinweis: '',
+      risiken: str(w.risiken, F.MAX.risiken), tipp: str(w.tipp, F.MAX.tipp)
     };
   }
   const datum = t => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }); };

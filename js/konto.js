@@ -1,5 +1,5 @@
 /* Manna – Konto 1/3: Anmeldung und Sitzung (ab Version 1.29.0)
-   Teil von app.js, aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
+   Teil der App (Skripte in index.html), aufgeteilt nach Bereichen. Die Dateien werden in index.html in fester Reihenfolge geladen
    und teilen sich dieselben globalen Variablen. Reihenfolge nicht ändern: js/konto.js (diese Datei: Texte,
    Anmeldung, Sitzung), dann js/sync.js (Abgleich), dann js/konto-seite.js (Oberfläche) – alle drei als LETZTE,
    nach den Bereichen, deren Daten abgeglichen werden.
@@ -53,6 +53,10 @@ const KT={
   // ENTWURF (neu, Lukas formuliert noch): Anmeldung über einen Link aus einer E-Mail, auf dem Gerät liegen schon Daten
   linkFrage:'Du bist jetzt als {mail} angemeldet. Sollen die Spiele, Vorlagen und Favoriten auf diesem Gerät in dieses Konto übernommen werden?',
   linkNein:'Du wurdest wieder abgemeldet. Deine Daten bleiben nur auf diesem Gerät.',
+  // ENTWURF (neu in 1.36.0, Lukas formuliert noch): Anmeldung über einen Link, auf dem Gerät liegen noch keine Daten
+  linkWer:'Du bist jetzt als {mail} angemeldet. Ist das deine E-Mail-Adresse?',
+  linkWerJa:'Ja, das bin ich',
+  linkWerNein:'Du wurdest wieder abgemeldet. Wenn du den Link nicht selbst angefordert hast, ignoriere ihn einfach.',
   standLaeuft:'Wird abgeglichen …',
   standOk:'Alles abgeglichen',
   standOffline:'Offline. Der Abgleich wird nachgeholt, sobald du wieder Internet hast.',
@@ -74,10 +78,16 @@ const K_FUER_ALLE=!!(window.MannaDB&&window.MannaDB.kontenFuerAlle);   // siehe 
 const K_DB=window.MannaDB;
 const kErr=(m,status,code)=>Object.assign(new Error(m),{status,code});
 // Wie fetch, aber mit Zeitlimit: Nach 45 Sekunden wird abgebrochen, damit Anmeldung und Abgleich nie hängen bleiben
-function kFetch(url,opt){
+// Das Zeitlimit (45 s) gilt bis die ganze Antwort gelesen ist, nicht nur bis zu ihrem Anfang:
+// Sonst hängt der Abgleich, wenn die Daten im schlechten WLAN nur tröpfeln.
+async function kFetch(url,opt){
   let c=null;try{c=new AbortController();}catch(e){}
   const t=c?setTimeout(()=>c.abort(),45e3):null;
-  return fetch(url,c?Object.assign({},opt,{signal:c.signal}):opt).finally(()=>{if(t)clearTimeout(t);});
+  try{
+    const r=await fetch(url,c?Object.assign({},opt,{signal:c.signal}):opt);
+    const body=await r.text();
+    return new Response([101,204,205,304].includes(r.status)?null:body,{status:r.status,statusText:r.statusText,headers:r.headers});
+  }finally{if(t)clearTimeout(t);}
 }
 
 /* ---------- Sitzung (im Browser gespeichert) ---------- */
@@ -232,15 +242,18 @@ function kontoNachLogin(k,msg,dann,ausLink){
   const st=syncState();
   const fremd=st.user!==k.id&&(!!st.user||!!ausLink)&&hatLokaleDaten();
   const weiter=()=>{kontoSave(k);kMsg('');kontoUI();toast(msg);if(dann)dann();kontoSync('login');};
-  if(!fremd){weiter();return;}
-  // Erst nach „Übernehmen“ speichern: Wird die App geschlossen, während die Frage offen ist, ist man danach nicht angemeldet
+  // Auch ohne Daten auf dem Gerät nach einem Link immer die E-Mail-Adresse zeigen und bestätigen lassen (ab 1.36.0):
+  // Sonst landet alles, was man danach anlegt, unbemerkt im Konto dessen, der den Link gebaut hat.
+  if(!fremd&&!ausLink){weiter();return;}
+  // Erst nach der Bestätigung speichern: Wird die App geschlossen, während die Frage offen ist, ist man danach nicht angemeldet
   kFrage=true;kMsg('');
-  const frage=st.user?KT.fremdeDaten:KT.linkFrage.replace('{mail}',k.email||'?');
-  ask(frage,KT.fremdeJa,()=>{kFrage=false;weiter();});
+  const mail=k.email||'?';
+  const frage=!fremd?KT.linkWer.replace('{mail}',mail):st.user?KT.fremdeDaten:KT.linkFrage.replace('{mail}',mail);
+  ask(frage,fremd?KT.fremdeJa:KT.linkWerJa,()=>{kFrage=false;weiter();});
   $('#dNo').onclick=()=>{
     $('#dialog').classList.remove('show');kFrage=false;
     fetch(K_DB.url+'/auth/v1/logout',{method:'POST',headers:{apikey:K_DB.key,Authorization:'Bearer '+k.access}}).catch(()=>{});
-    kontoUI();notice(st.user?KT.fremdeNein:KT.linkNein);
+    kontoUI();notice(!fremd?KT.linkWerNein:st.user?KT.fremdeNein:KT.linkNein);
   };
 }
 function kontoAbmelden(entfernen,leise){
