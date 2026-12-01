@@ -1724,6 +1724,7 @@ def schutz_checks(p):
 
     # 1. Voller Browser-Speicher: Hinweis statt stillem Datenverlust, nichts stürzt ab
     ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
+    ctx.route('https://atdfiktajxmhjqrhwgbb.supabase.co/**', lambda route, req: route.fulfill(status=204, headers=cors) if req.method == 'OPTIONS' else route.fulfill(status=200, content_type='application/json', body='[]', headers=cors))
     m = ctx.new_page(); m.on('pageerror', lambda e: errs.append(str(e)))
     m.goto(URL); m.wait_for_timeout(300)
     r = m.evaluate("""()=>{const alt=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw new DOMException('voll','QuotaExceededError');};
@@ -1740,7 +1741,8 @@ def schutz_checks(p):
 
     # 3. Suche: Tippen baut nur die Liste neu, Filter bleiben stehen
     FIXTURE_ALT = FIXTURE['json']
-    m.evaluate("showScreen('coll')"); m.wait_for_timeout(300)
+    # Erst warten, bis Spiele (und ggf. Daumen-Zahlen) geladen sind: Neue Daten bauen die Seite zu Recht komplett neu
+    m.evaluate("showScreen('coll')"); m.wait_for_function("gamesState==='ok'&&!gamesLoading", timeout=10000); m.wait_for_timeout(1500)
     m.evaluate("window.__chip=document.querySelector('#filters .fchip')")
     m.fill('#collSearch', 'zzzz-gibt-es-nicht'); m.wait_for_timeout(400)
     r = m.evaluate("({gleich:window.__chip===document.querySelector('#filters .fchip'),leer:!!document.querySelector('#gameList .games-empty')})")
