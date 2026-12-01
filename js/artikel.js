@@ -100,6 +100,70 @@ const ARTIKEL=[
       "text": "Jeder kann mit jedem reden. Für Gespräche und schwierige Fragen ist das am besten, braucht aber eine Leitung, die das Gespräch verteilt, statt es an sich zu ziehen."
      }
     ]
+   },
+   {
+    "id": "tools-und-tipps",
+    "titel": "Tools und Tipps",
+    "text": "",
+    "teile": [
+     {
+      "titel": "Nicht werten",
+      "text": "Wenn wir wollen, dass Leute antworten, müssen wir ihre Antworten wertschätzen. Also nicht bewerten!"
+     },
+     {
+      "titel": "Verständnis zeigen",
+      "text": "Zeig im Gespräch klar, dass du dein Gegenüber verstehst. Menschen öffnen sich da, wo sie sich verstanden fühlen."
+     },
+     {
+      "titel": "Störungen haben Vorrang",
+      "text": "Wenn etwas stört, kümmer dich zuerst darum, aber ohne zu schimpfen! Wenn du Störungen übergehst, hast du sie die ganze Zeit mit im Raum."
+     },
+     {
+      "titel": "Fragen richtig stellen",
+      "text": [
+       "- Stell offene Fragen.",
+       "- Lies Fragen nicht vor, sag sie immer in deinen eigenen Worten.",
+       "- Bau eigene Fragen mit ein, wenn dir gute einfallen.",
+       "- Wenn keiner was sagt, nicht einfach weitermachen. Frag dich: Ist die Frage zu schwer? Dann formulier sie um."
+      ]
+     },
+     {
+      "titel": "Ruhig bleiben",
+      "text": "Nie schreien oder lauter werden."
+     },
+     {
+      "titel": "Leitungsstil klug wählen",
+      "text": "Wähle deinen Leitungsstil sinnvoll und passend zur Gruppe!"
+     },
+     {
+      "titel": "Der äußere Rahmen",
+      "text": "Raum, Wärme, Ablenkung: Das alles hat Einfluss auf das Gespräch. Achte auch darauf, wie ihr als Gruppe sitzt. Ein echter Kreis macht einen riesen Unterschied!"
+     },
+     {
+      "titel": "Du musst nicht alles wissen",
+      "text": "Als Leitung musst du nicht auf alles eine Antwort haben. Oft ist es sogar klüger, eine Frage zurück in die Gruppe zu geben."
+     },
+     {
+      "titel": "Transparenz",
+      "text": "Sag offen, was ansteht, zum Beispiel wie viel Zeit ihr noch habt."
+     },
+     {
+      "titel": "Blitzlicht",
+      "text": "Jeder sagt kurz etwas. Wer einmal was gesagt hat, sagt wahrscheinlich auch nochmal was."
+     },
+     {
+      "titel": "Think-Pair-Share",
+      "text": "Erst denkt jeder kurz allein nach, dann tauscht ihr euch zu zweit aus, dann geht's zurück in die Gruppe. Klappt auch super in Kleingruppen und holt die Stilleren mit ins Gespräch."
+     },
+     {
+      "titel": "Redegegenstand",
+      "text": "Der Klassiker: Nur wer den Gegenstand in der Hand hat, redet. Damit kannst du auch Leise gezielt zum Reden bringen."
+     },
+     {
+      "titel": "Reflexion",
+      "text": "Nimm dir nach der Gruppe kurz Zeit und schau zurück: Was lief gut, was willst du nächstes Mal anders machen?"
+     }
+    ]
    }
   ]
  },
