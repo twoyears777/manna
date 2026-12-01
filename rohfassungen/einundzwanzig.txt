@@ -1,0 +1,36 @@
+MANNA-SPIEL v1
+Name: Einundzwanzig
+Kurzbeschreibung: Reihum wird laut gezählt, jede Person sagt eine bis drei Zahlen. Wer die 21 sagen muss, verliert.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: 2 bis 10
+Ort: drinnen, draußen
+Dauer: 5-15
+Gruppenphasen: Anfangsphase, Rollenfindungsphase, Vertrautheitsphase
+Angelegt: 2026-12-01
+
+Material:
+- keins
+
+Ablauf:
+Ein Zählspiel für die Warteschlange, den Bahnsteig oder den Weg zum Essen. Es kann im Stehen, im Sitzen und sogar beim Wandern gespielt werden.
+
+1. Die Gruppe legt eine Reihenfolge fest, im Kreis oder in der Reihe.
+2. Die erste Person beginnt bei 1 und sagt eine, zwei oder drei Zahlen in Folge: „1“ oder „1, 2“ oder „1, 2, 3“.
+3. Die nächste Person zählt dort weiter und sagt wieder eine, zwei oder drei Zahlen.
+4. So geht es reihum. Niemand darf aussetzen, und niemand darf mehr als drei Zahlen sagen.
+5. Wer die 21 sagen muss, hat die Runde verloren. Diese Person beginnt die nächste Runde.
+
+Zu zweit steckt eine Strategie dahinter: Wer mit 4, 8, 12, 16 oder 20 aufhört, kann nicht mehr verlieren. Danach ergänzt man die Zahlen des Gegenübers immer auf vier: Sagt es eine Zahl, sagt man selbst drei. Sagt es zwei, sagt man zwei. Sagt es drei, sagt man eine. So landet man bei 20, und das Gegenüber muss die 21 sagen. Wer anfängt, kommt nicht auf die 4. Deshalb gewinnt bei fehlerfreiem Spiel immer die zweite Person. Die Leitung verrät den Trick nicht, sondern lässt die Gruppe selbst darauf kommen.
+
+Varianten:
+- Mit Aufgabe: Wer die 21 sagt, erfindet eine neue Regel für eine Zahl, zum Beispiel „statt 7 wird geklatscht“. Wer eine Regel vergisst, verliert ebenfalls. Nach jeder Runde kommt eine Regel dazu.
+- Andere Zielzahl: Gespielt wird bis 30 oder 50, oder es dürfen bis zu vier Zahlen genannt werden. Die Strategie muss dann neu gefunden werden. Bei 30 und ein bis drei Zahlen gewinnt zum Beispiel, wer mit der 1 anfängt und danach bei 5, 9, 13, 17, 21, 25 und 29 aufhört.
+- Mit Material: 21 Steine, Zapfen oder Streichhölzer liegen in der Mitte. Abwechselnd werden ein bis drei weggenommen. Wer den letzten nehmen muss, verliert.
+
+Pädagogische Gedanken:
+In der großen Runde lässt sich nichts sicher planen, zu zweit ist es ein kleines Logikrätsel. Die Leitung achtet darauf, dass sich nicht mehrere absprechen, um immer dieselbe Person verlieren zu lassen.
+
+Gefahren und Risiken:
+- Keine Strafen oder peinlichen Aufgaben für Verlierende.
+
+Tipp: Wer den Trick durchschaut hat, bekommt die Aufgabe, ihn für sich zu behalten und zu testen, ob er auch bei anderer Zielzahl funktioniert.

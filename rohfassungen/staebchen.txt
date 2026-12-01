@@ -1,0 +1,38 @@
+MANNA-SPIEL v1
+Name: Stäbchen
+Kurzbeschreibung: Ein Fingerspiel für zwei: Durch Antippen wandern Finger von Hand zu Hand. Wer beide Hände verliert, hat verloren.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: 2 bis 5
+Ort: drinnen, draußen
+Dauer: 5-10
+Gruppenphasen: Rollenfindungsphase, Vertrautheitsphase
+Angelegt: 2026-12-01
+
+Material:
+- keins
+
+Ablauf:
+Das Spiel ist international als „Chopsticks“ bekannt. Es braucht nur die eigenen Hände und passt an jede Haltestelle.
+
+1. Zwei Personen sitzen oder stehen sich gegenüber. Beide strecken an jeder Hand einen Finger aus. Jede Hand hat also den Wert 1.
+2. Abwechselnd wird gezogen. Wer am Zug ist, tippt mit einer eigenen Hand eine Hand des Gegenübers an.
+3. Die angetippte Hand bekommt so viele Finger dazu, wie die tippende Hand zeigt. Beispiel: Eine Hand mit 2 Fingern tippt eine Hand mit 1 Finger an. Die angetippte Hand zeigt danach 3 Finger. Die tippende Hand bleibt unverändert.
+4. Erreicht eine Hand 5 oder mehr Finger, ist sie „tot“. Sie wird zur Faust geschlossen und hinter den Rücken genommen. Mit ihr kann man nicht mehr tippen, und sie kann nicht mehr angetippt werden.
+5. Statt anzutippen, darf man seine Finger neu verteilen. Das ist dann der ganze Zug. Dazu klopft man die eigenen Hände aneinander und zeigt die neue Verteilung. Beispiel: Aus 4 und 0 wird 2 und 2 oder 3 und 1. So kommt auch eine tote Hand zurück ins Spiel. Die Summe bleibt gleich, keine Hand zeigt danach 5 Finger, und die Verteilung muss sich wirklich ändern. Bloßes Tauschen (aus 1 und 3 wird 3 und 1) gilt nicht.
+6. Wer keine lebende Hand mehr hat, verliert.
+
+Mit drei bis fünf Personen im Kreis geht es reihum. Wer am Zug ist, darf jede beliebige Hand im Kreis antippen. Wer beide Hände verloren hat, scheidet aus. Die letzte Person mit einer lebenden Hand gewinnt.
+
+Varianten:
+- Mit Überlauf: Eine Hand ist nur bei genau 5 Fingern tot. Bei mehr als 5 werden 5 abgezogen. Aus 4 plus 3 wird also eine Hand mit 2 Fingern. Diese Regel ist ebenfalls weit verbreitet. Die Partien dauern damit länger.
+- Strenger verteilen: Verteilt werden darf nur eine gerade Zahl auf zwei gleiche Hände, also aus 4 und 0 wird 2 und 2, aus 2 und 0 wird 1 und 1.
+- Ohne Verteilen: Für Jüngere wird Schritt 5 weggelassen. Das Spiel ist dann kürzer und leichter zu durchschauen.
+- Turnier: Wer verliert, rückt einen Platz weiter. So spielen bei einer Wartezeit alle gegen wechselnde Gegenüber.
+
+Pädagogische Gedanken:
+Nebenbei wird Kopfrechnen und Vorausdenken geübt. Das Spiel verbreitet sich in einer Gruppe meist von selbst, wenn zwei es einmal vorgemacht haben.
+
+Gefahren und Risiken:
+- Antippen heißt leicht berühren. Schlagen auf Finger oder Handrücken wird sofort gestoppt.
+
+Tipp: Die Regeln nicht lange erklären, sondern eine Runde langsam vorspielen und dabei laut mitrechnen. Vor dem Start klären, ob mit oder ohne Überlauf gespielt wird. Viele kennen das Spiel mit anderen Regeln.
