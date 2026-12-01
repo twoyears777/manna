@@ -6,6 +6,7 @@ Personen: ab 2
 Ort: drinnen, draußen
 Dauer: 10
 Gruppenphasen: Anfangsphase, Vertrautheitsphase
+Angelegt: 2026-11-26
 
 Material:
 - Ruhige Musik (optional)

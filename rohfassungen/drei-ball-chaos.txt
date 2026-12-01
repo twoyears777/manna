@@ -6,6 +6,7 @@ Personen: 8 bis 30
 Ort: drinnen, draußen
 Dauer: 10
 Gruppenphasen: Rollenfindungsphase
+Angelegt: 2026-11-26
 
 Material:
 - Drei unterschiedliche Bälle

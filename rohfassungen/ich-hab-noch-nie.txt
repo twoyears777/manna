@@ -6,6 +6,7 @@ Personen: 6 bis 40
 Ort: drinnen, draußen
 Dauer: 10-20
 Gruppenphasen: Anfangsphase, Rollenfindungsphase, Vertrautheitsphase
+Angelegt: 2026-11-26
 
 Material:
 - Stühle im Kreis (optional)

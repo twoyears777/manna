@@ -6,6 +6,7 @@ Personen: 4 bis 25
 Ort: drinnen, draußen
 Dauer: 15-30
 Gruppenphasen: Anfangsphase, Rollenfindungsphase
+Angelegt: 2026-11-26
 
 Material:
 - Zettel und Stifte (optional)

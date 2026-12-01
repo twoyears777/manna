@@ -7,6 +7,7 @@ Ort: drinnen
 Dauer: 30-45
 Gruppenphasen: Rollenfindungsphase, Differenzierungsphase
 Erlebnispädagogik: ja
+Angelegt: 2026-11-27
 
 Material:
 - Pro Team: ein Stapel Zeitung, eine Rolle Klebeband, eine Schere, eine Murmel

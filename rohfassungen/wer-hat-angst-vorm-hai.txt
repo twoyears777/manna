@@ -6,6 +6,7 @@ Personen: 10 bis 40
 Ort: drinnen, draußen
 Dauer: 10-15
 Gruppenphasen: Anfangsphase
+Angelegt: 2026-11-26
 
 Material:
 - Zwei Linien (Ufer)

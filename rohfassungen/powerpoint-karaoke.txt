@@ -6,6 +6,7 @@ Personen: ab 6
 Ort: drinnen
 Dauer: 20-40
 Gruppenphasen: Vertrautheitsphase, Differenzierungsphase
+Angelegt: 2026-11-27
 
 Material:
 - Beamer oder großer Bildschirm

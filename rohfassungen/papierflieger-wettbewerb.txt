@@ -6,6 +6,7 @@ Personen: ab 2
 Ort: drinnen, draußen
 Dauer: 20-30
 Gruppenphasen: Anfangsphase
+Angelegt: 2026-11-26
 
 Material:
 - Papier (gleiches Format für alle)

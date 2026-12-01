@@ -63,6 +63,7 @@ legend{font-family:var(--strong);font-weight:700;font-size:1.05rem;padding-right
 .game b{display:block;font-family:var(--strong);font-size:1.1rem;margin-bottom:4px}
 .game span{display:block;font-size:.9rem;color:var(--ink2)}
 .game .bad{color:var(--stamp);font-weight:700;margin-top:6px}
+.game .datum{font-size:.8rem;margin-top:4px;opacity:.85}
 .empty{color:var(--muted)}
 
 .notices{display:grid;gap:10px;margin-top:6px}

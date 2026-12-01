@@ -6,6 +6,7 @@ Personen: ab 6
 Ort: drinnen, draußen
 Dauer: 45
 Gruppenphasen: Rollenfindungsphase, Differenzierungsphase
+Angelegt: 2026-11-26
 
 Material:
 - Pro Team ein rohes Ei

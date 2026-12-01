@@ -15,7 +15,7 @@
   // Rohfassungen: liegen nur im Repo, nicht in der App und nicht auf der Website. Erst „Veröffentlichen“ verschiebt sie nach spiele/.
   const ROH = 'rohfassungen';
   const API = 'https://api.github.com', R = '/repos/' + OWNER + '/' + REPO;
-  const K_TOKEN = 'manna-editor-token', K_EXP = 'manna-editor-ablauf', K_DRAFT = 'manna-editor-entwurf', K_RUNS = 'manna-editor-laeufe', K_CACHE = 'manna-editor-dateien';
+  const K_TOKEN = 'manna-editor-token', K_EXP = 'manna-editor-ablauf', K_DRAFT = 'manna-editor-entwurf', K_RUNS = 'manna-editor-laeufe', K_CACHE = 'manna-editor-dateien', K_SORT = 'manna-editor-sortierung';
 
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -175,8 +175,10 @@
   }
   function renderList() {
     const q = $('#inSearch').value.trim().toLowerCase();
-    const art = $('#inArt').value, nRoh = games.filter(g => g.roh).length;
+    const art = $('#inArt').value, nRoh = games.filter(g => g.roh).length, neu = $('#inSort').value === 'neu';
     const hits = games.filter(g => (art === 'alle' || (art === 'roh') === g.roh) && (!q || (g.spiel.name + ' ' + g.spiel.kurz).toLowerCase().includes(q)));
+    // „Neueste zuerst“: Rohfassungen nach „Angelegt“, veröffentlichte nach „Veröffentlicht“. Ohne Datum ganz unten, sonst A–Z (wie geladen).
+    if (neu) hits.sort((a, b) => sortDatum(b).localeCompare(sortDatum(a)));
     $('#listCount').textContent = (games.length === 1 ? '1 Spiel' : games.length + ' Spiele') + (nRoh ? ', davon ' + nRoh + (nRoh === 1 ? ' Rohfassung' : ' Rohfassungen') : '') +
       (q || art !== 'alle' ? ', ' + hits.length + ' angezeigt' : '');
     const ul = $('#gameList'); ul.innerHTML = '';
@@ -185,12 +187,16 @@
       const li = document.createElement('li'), b = document.createElement('button');
       b.className = 'game' + (g.roh ? ' roh' : '');
       b.innerHTML = '<b>' + esc(g.spiel.name || g.id) + (g.roh ? ' <em class="tag">Rohfassung</em>' : '') + '</b><span>' + esc(g.spiel.kurz) + '</span>' +
+        (neu && sortDatum(g) ? '<span class="datum">' + (g.roh ? 'angelegt am ' : 'veröffentlicht am ') + esc(datumDe(sortDatum(g))) + '</span>' : '') +
         (g.fehler.length ? '<span class="bad">Datei fehlerhaft: ' + esc(g.fehler[0]) + '</span>' : '');
       b.onclick = () => openEdit(g);
       li.appendChild(b); ul.appendChild(li);
     });
     renderNotices(); renderFortschritt();
   }
+
+  const sortDatum = g => (g.roh ? g.spiel.angelegt : g.spiel.veroeffentlicht) || '';
+  const datumDe = d => d.split('-').reverse().join('.');
 
   /* ---------- Fortschritt: neue Spiele heute / diese Woche, Zähler bis zum nächsten Ziel ---------- */
   // Datum als JJJJ-MM-TT in deutscher Zeit (so steht es auch in „Veröffentlicht:“)
@@ -347,8 +353,9 @@
     if (g.name && !id) miss.push(['name', 'ein Name mit Buchstaben oder Zahlen']);
     const other = games.find(x => x.id === id && (!ED.orig || x.id !== ED.orig.id));
     if (id && other) miss.push(['name', 'ein anderer Name – „' + (other.spiel.name || other.id) + '“ gibt es schon']);
-    // Veröffentlicht-Datum bleibt beim Bearbeiten und Umbenennen erhalten
+    // Veröffentlicht- und Angelegt-Datum bleiben beim Bearbeiten und Umbenennen erhalten
     if (ED.orig && ED.orig.spiel.veroeffentlicht) g.veroeffentlicht = ED.orig.spiel.veroeffentlicht;
+    if (ED.orig && ED.orig.spiel.angelegt) g.angelegt = ED.orig.spiel.angelegt;
     let text = '', fehler = [];
     if (!miss.length) {
       text = F.serialize(g);
@@ -452,6 +459,9 @@
     const orig = ED.orig, path = (alsRoh ? ROH : DIR) + '/' + res.id + '.txt';
     // Kommt ein Spiel neu in die Spielesammlung (neu oder aus Rohfassung), bekommt es das heutige Datum
     if (!alsRoh && !res.g.veroeffentlicht && (!orig || orig.roh)) { res.g.veroeffentlicht = heute(); res.text = F.serialize(res.g); }
+    // Rohfassungen merken sich, wann sie angelegt wurden („Neueste zuerst“). In der Spielesammlung zählt nur „Veröffentlicht“.
+    if (alsRoh && !res.g.angelegt) { res.g.angelegt = heute(); res.text = F.serialize(res.g); }
+    if (!alsRoh && res.g.angelegt) { delete res.g.angelegt; res.text = F.serialize(res.g); }
     if (orig && orig.text === res.text && orig.path === path) { toast(alsRoh ? 'Keine Änderungen zum Speichern.' : 'Keine Änderungen zum Veröffentlichen.'); return; }
     const changes = [{ path, content: res.text }];
     if (orig && orig.path !== path) changes.push({ path: orig.path, del: true });
@@ -660,6 +670,8 @@
   $('#btnPublish').onclick = () => publish(false);
   $('#btnRoh').onclick = () => publish(true);
   $('#inArt').addEventListener('change', renderList);
+  if (store.get(K_SORT) === 'neu') $('#inSort').value = 'neu';
+  $('#inSort').addEventListener('change', () => { if ($('#inSort').value === 'neu') store.set(K_SORT, 'neu'); else store.del(K_SORT); renderList(); });
   $('#btnDelete').onclick = remove;
   $('#einrLogin').addEventListener('submit', sbLogin);
   $('#btnSbLogout').onclick = sbLogout;

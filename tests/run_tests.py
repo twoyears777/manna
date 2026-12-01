@@ -184,6 +184,8 @@ def format_checks(m):
         vd:(()=>{const q=F.parse(t.replace('Dauer: -','Dauer: -\nVeröffentlicht: 2026-11-27'));return {f:q.fehler,d:q.spiel.veroeffentlicht,txt:F.serialize(q.spiel)};})(),
         vdOhne:'veroeffentlicht' in p.spiel,
         vdErr:F.parse(t.replace('Dauer: -','Dauer: -\nVeröffentlicht: gestern')).fehler,
+        ad:(()=>{const q=F.parse(t.replace('Dauer: -','Dauer: -\nAngelegt: 2026-12-01'));return {f:q.fehler,d:q.spiel.angelegt,txt:F.serialize(q.spiel)};})(),
+        adErr:F.parse(t.replace('Dauer: -','Dauer: -\nAngelegt: heute')).fehler,
         freiRisk:F.serialize(F.parse(t.replace('- Nicht rennen.','Nicht rennen.')).spiel).includes('Gefahren und Risiken:\nNicht rennen.\n')}})()""")
     g = res['g']
     check('Format: lesen ohne Fehler', res['fehler'] == [], res['fehler'])
@@ -203,6 +205,8 @@ def format_checks(m):
     check('Format: Veröffentlicht-Datum lesen und schreiben', res['vd']['f'] == [] and res['vd']['d'] == '2026-11-27' and 'Dauer: -\nVeröffentlicht: 2026-11-27\n\n' in res['vd']['txt'], res['vd'])
     check('Format: ohne Veröffentlicht-Datum kein Feld', not res['vdOhne'])
     check('Format: falsches Veröffentlicht-Datum meldet Fehler', any('Veröffentlicht' in f for f in res['vdErr']), res['vdErr'])
+    check('Format: Angelegt-Datum lesen und schreiben', res['ad']['f'] == [] and res['ad']['d'] == '2026-12-01' and 'Dauer: -\nAngelegt: 2026-12-01\n' in res['ad']['txt'], res['ad'])
+    check('Format: falsches Angelegt-Datum meldet Fehler', any('Angelegt' in f for f in res['adErr']), res['adErr'])
     check('Format: Rollen-Tabelle', res['palermo'] == {'liste': [], 'tabelle': {'kopf': ['A', 'B'], 'zeilen': [['1', '2']]}}, res['palermo'])
     check('Format: Dateiname aus Namen', res['slug'] == 'aechz-uebung-gross', res['slug'])
     check('Format: Pflichtangaben werden geprüft', res['bad'] >= 5)
@@ -1030,12 +1034,14 @@ def editor_checks(p):
     check('Editor: Rohfassung speichern bleibt im Ordner rohfassungen', len(gh.log) == n + 1 and gh.log[-1] == 'Rohfassung überarbeitet: Rohes Spiel'
           and 'Geht auch zu zweit.' in gh.files['rohfassungen/rohes-spiel.txt'] and 'spiele/rohes-spiel.txt' not in gh.files, gh.log)
     check('Editor: Rohfassung bekommt kein Veröffentlicht-Datum', 'Veröffentlicht:' not in gh.files['rohfassungen/rohes-spiel.txt'])
+    check('Editor: Rohfassung bekommt ein Angelegt-Datum', 'Angelegt: ' + heute + '\n' in gh.files['rohfassungen/rohes-spiel.txt'])
     check('Editor: Rohfassung speichern meldet nichts als veröffentlicht', 'Rohfassung' in toast() and 'Rohes Spiel' not in e.inner_text('#notices'), toast())
     e.locator('.game', has_text='Rohes Spiel').click(); e.wait_for_timeout(200)
     e.click('#btnPublish'); e.wait_for_timeout(800)
     check('Editor: Rohfassung veröffentlichen verschiebt nach spiele/ in einem Commit', len(gh.log) == n + 2 and gh.log[-1] == 'Neues Spiel aus Rohfassung: Rohes Spiel'
           and 'spiele/rohes-spiel.txt' in gh.files and 'rohfassungen/rohes-spiel.txt' not in gh.files, gh.log)
     check('Editor: Rohfassung veröffentlichen setzt das heutige Datum', 'Veröffentlicht: ' + heute + '\n' in gh.files['spiele/rohes-spiel.txt'])
+    check('Editor: veröffentlichtes Spiel ohne Angelegt-Datum', 'Angelegt:' not in gh.files['spiele/rohes-spiel.txt'])
     check('Editor: Fortschritt zählt nur veröffentlichte Spiele', 'Heute neue Spiele auf Manna: Rohes Spiel' in fs() and '4 / 100 Spiele' in fs(), fs())
     check('Editor: veröffentlichtes Spiel ohne Rohfassungs-Knopf', (e.locator('.game', has_text='Rohes Spiel').click() or e.wait_for_timeout(200) or True) and not e.is_visible('#btnRoh') and not e.is_visible('#rohInfo'))
     e.click('#btnBack'); e.wait_for_timeout(200)
@@ -1049,6 +1055,20 @@ def editor_checks(p):
     e.fill('#fName', 'Nachts in Palermo'); e.click('#btnRoh'); e.wait_for_timeout(500)
     check('Editor: Namensprüfung beim Speichern über beide Ordner', 'gibt es' in toast() and 'rohfassungen/ganz-neu.txt' in gh.files, toast())
     e.click('#btnBack'); e.locator('#mBtns button', has_text='Entwurf verwerfen').click(); e.wait_for_timeout(200)
+    # Sortierung „Neueste zuerst“: Rohfassungen nach Angelegt, veröffentlichte nach Veröffentlicht, ohne Datum unten
+    alt = roh.replace('Name: Rohes Spiel', 'Name: Aaa Alte Rohfassung').replace('\n\n', '\nAngelegt: 2020-01-02\n\n', 1)
+    gh.change_elsewhere('rohfassungen/aaa-alte-rohfassung.txt', alt)
+    e.reload(); e.wait_for_timeout(700)
+    namen = lambda: e.locator('.game b').all_inner_texts()
+    check('Editor: Sortierung A–Z ist voreingestellt', e.input_value('#inSort') == 'az' and namen()[0].startswith('Aaa Alte Rohfassung'), namen())
+    e.select_option('#inSort', 'neu'); e.wait_for_timeout(100)
+    nn = e.eval_on_selector_all('.game b', 'els => els.map(x => x.firstChild.textContent.trim())')
+    check('Editor: „Neueste zuerst“ sortiert nach Datum', nn.index('Ganz neu') < nn.index('Aaa Alte Rohfassung') and nn.index('Rohes Spiel') < nn.index('Aaa Alte Rohfassung')
+          and nn.index('Aaa Alte Rohfassung') < nn.index('Simon Says'), nn)
+    check('Editor: „Neueste zuerst“ zeigt das Datum', 'angelegt am 02.01.2020' in e.inner_text('.game:has-text("Aaa Alte")'), e.inner_text('.game:has-text("Aaa Alte")'))
+    e.reload(); e.wait_for_timeout(700)
+    check('Editor: Sortierung bleibt nach Neuladen', e.input_value('#inSort') == 'neu')
+    e.select_option('#inSort', 'az'); e.wait_for_timeout(100)
 
     e.set_viewport_size({'width': 390, 'height': 844}); e.click('#btnNew'); e.wait_for_timeout(200)
     check('Editor: Handy ohne seitliches Scrollen', e.evaluate("document.documentElement.scrollWidth<=window.innerWidth"))

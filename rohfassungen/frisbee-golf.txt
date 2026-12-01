@@ -6,6 +6,7 @@ Personen: 2 bis 20
 Ort: draußen
 Dauer: 30-60
 Gruppenphasen: Anfangsphase
+Angelegt: 2026-11-26
 
 Material:
 - Pro Person oder Team eine Frisbee

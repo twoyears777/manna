@@ -6,6 +6,7 @@ Personen: 10 bis 40
 Ort: drinnen
 Dauer: 10
 Gruppenphasen: Anfangsphase
+Angelegt: 2026-11-26
 
 Material:
 - Stühle, einer weniger als Mitspielende

@@ -6,6 +6,7 @@ Personen: ab 4
 Ort: drinnen, draußen
 Dauer: 5-10
 Gruppenphasen: Anfangsphase
+Angelegt: 2026-11-27
 
 Material:
 - Ein Plastikbecher pro Paar

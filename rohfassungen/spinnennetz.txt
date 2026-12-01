@@ -6,6 +6,7 @@ Personen: 8 bis 15
 Ort: draußen
 Dauer: 30-45
 Gruppenphasen: Rollenfindungsphase, Vertrautheitsphase, Differenzierungsphase
+Angelegt: 2026-11-26
 
 Material:
 - Ein Seilnetz zwischen zwei Bäumen oder Pfosten mit so vielen Löchern wie Personen

@@ -6,6 +6,7 @@ Personen: 10 bis 60
 Ort: drinnen, draußen
 Dauer: 15
 Gruppenphasen: Anfangsphase
+Angelegt: 2026-11-26
 
 Material:
 - Bingo-Zettel (vier mal vier Felder mit Eigenschaften)

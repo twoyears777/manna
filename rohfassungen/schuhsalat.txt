@@ -6,6 +6,7 @@ Personen: ab 10
 Ort: drinnen
 Dauer: 10
 Gruppenphasen: Anfangsphase
+Angelegt: 2026-11-27
 
 Material:
 - Die Schuhe der Gruppe

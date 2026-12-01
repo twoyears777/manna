@@ -6,6 +6,7 @@ Personen: 10 bis 40
 Ort: drinnen
 Dauer: 15
 Gruppenphasen: Anfangsphase
+Angelegt: 2026-11-26
 
 Material:
 - Eine große, blickdichte Decke oder ein Bettlaken

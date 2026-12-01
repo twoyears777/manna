@@ -6,6 +6,7 @@ Personen: 10 bis 25
 Ort: drinnen
 Dauer: 15
 Gruppenphasen: Anfangsphase, Rollenfindungsphase
+Angelegt: 2026-11-26
 
 Material:
 - Luftballons
