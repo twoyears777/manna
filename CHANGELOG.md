@@ -1,5 +1,8 @@
 # Changelog – Manna
 
+## 1.35.0 – noch nicht veröffentlicht
+- Überarbeitung Pädagogischer Kram
+
 ## 1.34.3 – 29.11.2026
 - Designtechnische Anpassungen
 

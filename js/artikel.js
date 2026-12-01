@@ -21,6 +21,18 @@ const ARTIKEL=[
     {id:'beziehung',titel:'Beziehung',text:'Was ich von dir halte und wie wir zueinander stehen. Beim Satz „Die Tür ist offen.“ zum Beispiel: „Du denkst nie daran, sie zu schließen.“ Wer auf diesem Ohr hört, fühlt sich schnell angegriffen oder bestätigt.'},
     {id:'appell',titel:'Appell',text:'Wozu ich dich bringen möchte. Beim Satz „Die Tür ist offen.“ zum Beispiel: „Mach sie bitte zu.“ Wer auf diesem Ohr hört, fragt sich: Was soll ich jetzt tun?'}
   ]},
+  {id:'kleingruppen',titel:'Kleingruppen leiten',kachelTitel:'Kleingruppen leiten',kachel:'Wie leite ich Kleingruppen?',
+   einleitung:'Kleingruppen leiten? Das ist gar nicht so leicht, oder? Hier haben wir für dich ein paar Background-Infos zum Thema Kleingruppen und hilfreiche Tools und Tipps, die du ausprobieren kannst!',
+   abschnitte:[
+    {id:'communication-patterns',titel:'Communication Patterns',text:'',
+     teile:[
+      {titel:'Kreis',text:'Jeder redet nur mit seinen Nachbarn, es gibt keine Mitte. Das ist langsam, aber alle sind gleich beteiligt und am zufriedensten.'},
+      {titel:'Kette',text:'Die Information wird der Reihe nach weitergegeben wie bei Stille Post. Dabei geht unterwegs etwas verloren, und die Enden bekommen am wenigsten mit.'},
+      {titel:'Y',text:'Eine Kette mit Gabelung. Wer an der Gabelung sitzt, wird automatisch zur Schaltstelle, die anderen hängen an ihm.'},
+      {titel:'Stern',text:'Alles läuft über eine Person in der Mitte. Bei einfachen Aufgaben ist das schnell und klar, aber die am Rand verlieren die Lust, und die Mitte wird zum Flaschenhals.'},
+      {titel:'Netz',text:'Jeder kann mit jedem reden. Für Gespräche und schwierige Fragen ist das am besten, braucht aber eine Leitung, die das Gespräch verteilt, statt es an sich zu ziehen.'}
+     ]}
+  ]},
   /* ENTWURF: Texte sind Vorschläge von Claude und werden durch Lukas' Fassung ersetzt. */
   {id:'sicherheit',titel:'Sicherheit',kachelTitel:'Sicherheit',kachel:'Praktisches Wissen für den Notfall',
    kiHinweis:'Dieser Artikel ist aktuell noch mit KI generiert.',
