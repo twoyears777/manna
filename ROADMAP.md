@@ -35,6 +35,7 @@ Leitgedanke (siehe „Unsere Vision“ auf der Startseite): Ehrenamtliche sollen
 - Hinweise zu Sicherheit und Körperkontakt, niemand wird bloßgestellt
 - ✔ Artikel „Sicherheit“ (Version 1.25.0, Texte folgen) bei „Pädagogischer Kram“, erster Abschnitt „Was tun im Notfall?“ (Rahmen: Erste-Hilfe-Schein, Material, wo es liegt, Ablauf im Notfall, wen man kontaktiert)
 - Idee für später: Anleitung zur Ersten Hilfe im Artikel „Sicherheit“
+- **Lukas schreibt neu:** Artikel „Sicherheit“ und „Erlebnispädagogik“ (bisher KI-Entwürfe). Seit 1.35.0 in der App versteckt (`Versteckt: ja` in `artikel/40-sicherheit.txt` und `artikel/50-erlebnispaedagogik.txt`). Wenn die neuen Texte da sind: Text ersetzen, KI-Hinweis und `Versteckt: ja` entfernen.
 - Ziel: im Alltag schneller ein passendes Spiel finden als bisher
 
 ### Nebenbei – praktische Werkzeuge für den Alltag

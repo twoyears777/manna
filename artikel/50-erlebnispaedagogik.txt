@@ -1,6 +1,8 @@
 # Erlebnispädagogik
 // PLATZHALTER: Text ist ein Vorschlag von Claude und wird durch Lukas’ Fassung ersetzt.
 // Spiele mit „Erlebnispädagogik: ja“ verlinken über ihr Schild auf diesen Artikel.
+// Versteckt, bis Lukas den Text neu geschrieben hat (KI-Entwurf). Steht in ROADMAP.md und Todoist.
+Versteckt: ja
 Kachel: Lernen durch gemeinsames Erleben
 KI-Hinweis: Dieser Artikel ist aktuell noch mit KI generiert.
 

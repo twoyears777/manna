@@ -14,6 +14,7 @@ Kachel: Text auf der Kachel (Pflicht)
 Kacheltitel: nur wenn auf der Kachel ein anderer Titel stehen soll
 Untertitel: kleine Zeile unter dem Titel (optional)
 KI-Hinweis: kursiver Hinweis oben im Artikel (optional)
+Versteckt: ja  (optional: Datei bleibt, Artikel erscheint nicht in der App)
 
 Einleitung. Jede Zeile ist ein Absatz.
 - Zeilen mit Bindestrich werden Aufzählungspunkte

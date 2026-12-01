@@ -115,6 +115,12 @@ def artikel_checks():
         os.makedirs(os.path.join(t, 'k'))
         open(os.path.join(t, 'k', '10-kaputt.txt'), 'w', encoding='utf-8').write('# Kaputt\n\n#### zu tief\n')
         r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'build-artikel.js'), os.path.join(t, 'k'), os.path.join(t, 'k.js')], capture_output=True, text=True)
+        open(os.path.join(t, 'k', '20-weg.txt'), 'w', encoding='utf-8').write('# Weg\nKachel: x\nVersteckt: ja\n')
+        open(os.path.join(t, 'k', '30-da.txt'), 'w', encoding='utf-8').write('# Da\nKachel: y\n')
+        os.remove(os.path.join(t, 'k', '10-kaputt.txt'))
+        r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'build-artikel.js'), os.path.join(t, 'k'), os.path.join(t, 'k.js')], capture_output=True, text=True)
+        gebaut = open(os.path.join(t, 'k.js'), encoding='utf-8').read() if r.returncode == 0 else ''
+        check('versteckter Artikel kommt nicht in die App', r.returncode == 0 and "'Da'" not in gebaut and '"Da"' in gebaut and '"Weg"' not in gebaut, r.stderr)
         check('fehlerhafter Artikel stoppt den Bau', r.returncode == 1 and 'Kachel' in r.stderr and 'Zeile 3' in r.stderr and not os.path.exists(os.path.join(t, 'k.js')), r.stderr)
 
 def spiele_checks():
@@ -209,9 +215,11 @@ def browser_checks(p):
     check('Gameshows: zurück zur Startseite', m.locator('#home.show').count() == 1)
     m.click('#gcPaed'); m.wait_for_timeout(200)
     check('Pädagogischer Kram: Seite mit Artikel Gruppenphasen', m.locator('#paedScreen.show').count() == 1 and m.locator('#paedScreen .gcard .wbar').all_inner_texts() == m.evaluate("ARTIKEL.map(a=>a.kachelTitel||a.titel)") and m.locator('#paedScreen .gcard .wbar').first.inner_text() == 'Gruppenphasen', m.locator('#paedScreen .gcard .wbar').all_inner_texts())
-    m.click('#artTiles [data-art="erlebnispaedagogik"]'); m.wait_for_timeout(200)
-    check('Artikel Erlebnispädagogik: Platzhalter mit KI-Hinweis', m.locator('#artScreen.show').count() == 1 and m.locator('#artBody .ki-hinweis').count() == 1 and 'KI' in m.inner_text('#artBody .ki-hinweis'))
-    m.click('#btnArtBack'); m.wait_for_timeout(150)
+    kia = m.evaluate("(ARTIKEL.find(a=>a.kiHinweis)||{}).id||''")
+    if kia:
+        m.click('#artTiles [data-art="' + kia + '"]'); m.wait_for_timeout(200)
+        check('Artikel mit KI-Hinweis zeigt den Hinweis', m.locator('#artScreen.show').count() == 1 and m.locator('#artBody .ki-hinweis').count() == 1)
+        m.click('#btnArtBack'); m.wait_for_timeout(150)
     m.click('#artTiles [data-art="vier-ohren"]'); m.wait_for_timeout(200)
     check('Artikel Vier-Ohren-Modell: vier Ebenen', m.locator('#artScreen.show').count() == 1 and m.locator('#artScreen .note h3').all_inner_texts() == ['Sachinhalt', 'Selbstoffenbarung', 'Beziehung', 'Appell'], m.locator('#artScreen .note h3').all_inner_texts())
     m.click('#artScreen .back-top'); m.wait_for_timeout(150)
@@ -311,8 +319,11 @@ def browser_checks(p):
     check('Palermo: Rollen mit Verteilungstabelle', m.locator('.role-table tbody tr').count() == 4 and 'Kommissar' in m.inner_text('#gameSheet'))
     check('Detailseite: Schild Erlebnispädagogik', m.locator('#gameSheet .ep-chip').all_inner_texts() == ['Erlebnispädagogik'], m.locator('#gameSheet .phase-chip').all_inner_texts())
     m.click('#gameSheet .ep-chip'); m.wait_for_timeout(300)
-    check('Schild Erlebnispädagogik führt zum Artikel', m.locator('#artScreen.show').count() == 1 and m.locator('#artBody .ki-hinweis').count() == 1 and m.inner_text('#btnArtBack') == '← Zurück zum Spiel')
-    m.click('#btnArtBack'); m.wait_for_timeout(200)
+    if m.evaluate("ARTIKEL.some(a=>a.id==='erlebnispaedagogik')"):
+        check('Schild Erlebnispädagogik führt zum Artikel', m.locator('#artScreen.show').count() == 1 and m.locator('#artBody h3, #artBody p').count() > 0 and m.inner_text('#btnArtBack') == '← Zurück zum Spiel')
+        m.click('#btnArtBack'); m.wait_for_timeout(200)
+    else:
+        check('Artikel Erlebnispädagogik versteckt: Schild ist kein Link', m.locator('#gameSheet #btnEp').count() == 0 and m.locator('#gameScreen.show').count() == 1)
     check('Vom Artikel zurück zu Palermo', m.locator('#gameScreen.show').count() == 1 and 'Kommissar' in m.inner_text('#gameSheet'))
     check('Ohne Erlebnispädagogik kein Schild', m.evaluate("(()=>{openGame('simon-says');return document.querySelectorAll('#gameSheet .ep-chip').length})()") == 0)
     m.click('#btnGameBack'); m.wait_for_timeout(200)
