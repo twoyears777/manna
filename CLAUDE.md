@@ -38,3 +38,9 @@
   oben die Statuszeile auf „LIVE seit …“ setzen und am Ende einen Abschnitt „X.Y.Z Veröffentlicht“ (UMSETZUNG / GEPRÜFT / OFFEN)
   anhängen. Danach das Doc neu lesen und prüfen, dass es wirklich drinsteht: Die Statuszeile enthält geschützte Leerzeichen,
   daran scheitert „Text ersetzen“ ohne Fehlermeldung. Erst dann Lukas Bescheid geben.
+- **Release-Log (Regel!):** Das Release-Log aller Projekte ist das Google Doc **„twoyears Studio“** (Titel „Release-Log“). Sagt Lukas
+  „Release-Log“, ist dieses Doc gemeint. Beim Einbauen nach dem Live-Gang dort eintragen: oben in der aktuellen Kalenderwoche
+  (neueste zuerst) „Manna X.Y.Z  ·  Kurztitel  ·  N Änderungen  ·  kleines/mittleres/großes Update“, die Version verlinkt auf das
+  Release-Plan-Doc, darunter Wochentag, Datum und Uhrzeit des Deployments. N = Abschnitte im Release-Plan ohne „Veröffentlicht“
+  und „Später“ (1–2 klein, 3–5 mittel, ab 6 groß). Dazu Tabelle „Projekte“, Zählzeile der Woche und „Stand“ anpassen,
+  Formatierung von vorhandenen Einträgen übernehmen und das Doc danach neu lesen. Einbauen ist erst fertig, wenn der Eintrag steht.
