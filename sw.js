@@ -1,11 +1,13 @@
 /* Manna – Service Worker
    Macht die App offline-fähig und lädt Updates automatisch.
    WICHTIG: Bei jedem Update VERSION hochzählen (gleiche Nummer wie APP_VERSION in js/data.js).
-   Die Spiele (spiele/alle.json) brauchen kein Update: Sie werden immer zuerst frisch geladen. */
-const VERSION = '1.36.1';
+   Die Spiele (spiele/alle.json) brauchen kein Update: Sie werden immer zuerst frisch geladen.
+   Die Artikel (js/artikel.js) auch nicht: Sie werden bei jedem Öffnen im Hintergrund erneuert. */
+const VERSION = '1.37.0';
 const CACHE = 'grosser-preis-' + VERSION;
 const GAMES_CACHE = 'manna-spiele';
 const GAMES_FILE = './spiele/alle.json';
+const ARTIKEL_FILE = './js/artikel.js';
 const FILES = [
   './',
   './index.html',
@@ -70,6 +72,28 @@ self.addEventListener('activate', event => {
   );
 });
 
+// Holt js/artikel.js frisch und legt es in den Offline-Speicher dieser Version. Gibt die Antwort zurück.
+function artikelErneuern() {
+  return fetch(new Request(ARTIKEL_FILE, { cache: 'no-cache' })).then(r => {
+    if (!r.ok || r.status !== 200) return r;
+    return caches.open(CACHE).then(c => c.put(ARTIKEL_FILE, r.clone())).catch(() => {}).then(() => r);
+  });
+}
+
+function frischZuerst(event, file, cacheName) {
+  event.respondWith(caches.open(cacheName).then(cache => {
+    const netz = fetch(new Request(file, { cache: 'no-cache' })).then(r => {
+      if (r.ok) cache.put(file, r.clone()).catch(() => {});
+      return r;
+    });
+    event.waitUntil(netz.catch(() => {}));
+    const langsam = new Promise(res => setTimeout(res, 4000)).then(() => cache.match(file)).then(hit => hit || netz);
+    return Promise.race([netz, langsam])
+      .then(r => r.ok ? r : cache.match(file).then(hit => hit || r))
+      .catch(() => cache.match(file).then(hit => hit || Response.error()));
+  }));
+}
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -87,17 +111,14 @@ self.addEventListener('fetch', event => {
   // Spiele: zuerst frisch aus dem Netz, offline die zuletzt geladene Fassung.
   // Braucht das Netz länger als 4 Sekunden (schlechtes WLAN), kommt sofort die gespeicherte Fassung;
   // die frische wird im Hintergrund trotzdem noch gespeichert und ist beim nächsten Öffnen da.
-  if (url.pathname === scope.pathname + 'spiele/alle.json') {
-    event.respondWith(caches.open(GAMES_CACHE).then(cache => {
-      const netz = fetch(new Request(GAMES_FILE, { cache: 'no-cache' })).then(r => {
-        if (r.ok) cache.put(GAMES_FILE, r.clone()).catch(() => {});
-        return r;
-      });
+  if (url.pathname === scope.pathname + 'spiele/alle.json') { frischZuerst(event, GAMES_FILE, GAMES_CACHE); return; }
+  // Artikel: sofort die gespeicherte Fassung (die App startet damit, darf also nicht warten), im Hintergrund die
+  // frische holen und speichern. So kommen im Editor geänderte Artikel ohne neue Version an, beim nächsten Öffnen (ab 1.37.0).
+  if (url.pathname === scope.pathname + 'js/artikel.js') {
+    event.respondWith(caches.match(ARTIKEL_FILE, { cacheName: CACHE }).then(hit => {
+      const netz = artikelErneuern();
       event.waitUntil(netz.catch(() => {}));
-      const langsam = new Promise(res => setTimeout(res, 4000)).then(() => cache.match(GAMES_FILE)).then(hit => hit || netz);
-      return Promise.race([netz, langsam])
-        .then(r => r.ok ? r : cache.match(GAMES_FILE).then(hit => hit || r))
-        .catch(() => cache.match(GAMES_FILE).then(hit => hit || Response.error()));
+      return hit || netz;
     }));
     return;
   }
@@ -107,6 +128,8 @@ self.addEventListener('fetch', event => {
   // andere Seiten wie rechtliches.html werden als sie selbst ausgeliefert.
   const isApp = url.pathname === scope.pathname || url.pathname === scope.pathname + 'index.html';
   if (req.mode === 'navigate' && isApp) {
+    // Beim Öffnen der App die Artikel im Hintergrund erneuern (das Skript selbst kommt teils aus dem Speicher des Browsers)
+    event.waitUntil(artikelErneuern().catch(() => {}));
     event.respondWith(
       caches.match('./index.html', { cacheName: CACHE })
         .then(hit => hit || fetch(req))

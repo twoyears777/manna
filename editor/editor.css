@@ -131,10 +131,10 @@ legend{font-family:var(--strong);font-weight:700;font-size:1.05rem;padding-right
   .bar .top-gap{display:none}
   .bar .link{grid-row:1;grid-column:1;justify-self:start}
   .bar .danger{grid-row:1;grid-column:2;justify-self:end;min-height:36px;padding:.4em 1em;font-size:.9rem}
-  .bar #btnRoh,.bar #btnPublish{grid-row:2;align-self:stretch;min-width:0;white-space:normal;text-align:center;padding-left:.8em;padding-right:.8em}
-  .bar #btnRoh{grid-column:1}
-  .bar #btnPublish{grid-column:2}
-  #vEdit{padding-bottom:70px}
+  .bar #btnRoh,.bar #btnPublish,.bar #btnArtHide,.bar #btnArtPublish{grid-row:2;align-self:stretch;min-width:0;white-space:normal;text-align:center;padding-left:.8em;padding-right:.8em}
+  .bar #btnRoh,.bar #btnArtHide{grid-column:1}
+  .bar #btnPublish,.bar #btnArtPublish{grid-column:2}
+  #vEdit,#vArt{padding-bottom:70px}
 }
 /* Rohfassungen: nur im Editor sichtbar */
 .list-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -166,3 +166,14 @@ legend{font-family:var(--strong);font-weight:700;font-size:1.05rem;padding-right
 .fs-balken i{display:block;height:100%;background:var(--marker);border-radius:999px;transition:width .4s}
 .check { display: flex; gap: .5rem; align-items: flex-start; margin: .6rem 0; font-size: .95rem; cursor: pointer; }
 .check input { margin-top: .2rem; }
+
+/* Pädagogischer Kram (Artikel) */
+.arts{margin-top:34px;padding-top:22px;border-top:1px solid #ffffff1f}
+.art-card .kachel-vorschau{display:block;max-width:300px;border:1.5px solid var(--line);border-radius:3px;margin-bottom:20px;overflow:hidden;background:#fffdf7}
+.art-card .kachel-vorschau .wbar{display:block;background:var(--ink);color:var(--paper);font-family:var(--strong);font-weight:700;padding:8px 12px;font-size:.95rem}
+.art-card .kachel-vorschau .gbody{display:block;padding:10px 12px;font-size:.9rem;color:var(--ink2)}
+.art-card .note{margin-bottom:14px}
+.art-card .note p{margin-bottom:8px}
+.art-card h4{font-family:var(--strong);font-size:.95rem;margin:12px 0 4px}
+.art-card .ki-hinweis{color:var(--ink2);font-size:.92rem}
+.art-card .bad-box{background:#f3d9d2;color:var(--stamp);font-weight:700;padding:10px 14px;border-radius:3px;margin-bottom:14px}

@@ -1,5 +1,5 @@
 /* Manna – Artikel für „Pädagogischer Kram“
-   NICHT VON HAND ÄNDERN: Diese Datei wird aus artikel/*.txt gebaut (node tools/build-artikel.js).
+   NICHT VON HAND ÄNDERN: Diese Datei wird aus artikel/*.txt gebaut (node tools/build-artikel.js oder Editor).
    Kacheln und Artikelseiten entstehen daraus automatisch. Die Gruppenphasen-Schilder an den Spielen öffnen
    den Artikel 'gruppenphasen' beim Abschnitt mit derselben id wie die Phase (siehe PHASEN in spielformat.js). */
 const ARTIKEL=[

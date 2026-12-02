@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8799
 URL = f'http://localhost:{PORT}/index.html'
 EDITOR = f'http://localhost:{PORT}/editor/'
-FIXTURE = {'json': b''}   # was der Testserver als spiele/alle.json ausliefert
+FIXTURE = {'json': b'', 'artikel': None}   # was der Testserver als spiele/alle.json (und auf Wunsch als js/artikel.js) ausliefert
 CHROME = os.environ.get('CHROME_PATH')  # optional: eigener Browser
 
 results = []
@@ -42,6 +42,9 @@ def serve():
             if self.path.split('?')[0] == '/spiele/alle.json':
                 self.send_response(200); self.send_header('Content-Type', 'application/json')
                 self.send_header('Cache-Control', 'no-cache'); self.end_headers(); self.wfile.write(FIXTURE['json']); return
+            if self.path.split('?')[0] == '/js/artikel.js' and FIXTURE['artikel'] is not None:
+                self.send_response(200); self.send_header('Content-Type', 'text/javascript; charset=utf-8')
+                self.send_header('Cache-Control', 'no-cache'); self.end_headers(); self.wfile.write(FIXTURE['artikel']); return
             return super().do_GET()
     handler = functools.partial(Quiet, directory=ROOT)
     socketserver.TCPServer.allow_reuse_address = True
@@ -418,6 +421,16 @@ def browser_checks(p):
     check('neues Spiel erscheint beim Öffnen der Sammlung, ohne Neuladen', 'Noch ein Spiel' in m.locator('.game-row .gname').all_inner_texts())
     check('Spiele für offline zwischengespeichert', m.evaluate("caches.open('manna-spiele').then(c=>c.match('spiele/alle.json')).then(r=>r?r.json():null).then(j=>!!j&&j.spiele.some(g=>g.name==='Neues Testspiel'))"))
     FIXTURE['json'] = orig
+    # Artikel: im Editor geändert, kommen ohne neue Version an (gespeicherte Fassung sofort, frische im Hintergrund)
+    alt_art = open(os.path.join(ROOT, 'js', 'artikel.js'), encoding='utf-8').read()
+    FIXTURE['artikel'] = alt_art.replace('"kachel": "Die klassischen Gruppenphasen.', '"kachel": "NEU IM EDITOR Die klassischen Gruppenphasen.').encode()
+    m.reload(); m.wait_for_timeout(800)
+    check('Artikel: App startet mit der gespeicherten Fassung (wartet nicht aufs Netz)', 'NEU IM EDITOR' not in m.evaluate("ARTIKEL[0].kachel"))
+    # Neu öffnen (neuer Tab): Beim Neuladen im selben Tab nimmt Chromium das Skript teils aus dem eigenen Speicher
+    n2 = ctx.new_page(); n2.goto(URL); n2.wait_for_timeout(800)
+    check('Artikel: geänderter Artikel erscheint beim nächsten Öffnen ohne neue Version', 'NEU IM EDITOR' in n2.evaluate("ARTIKEL[0].kachel"), n2.evaluate("ARTIKEL[0].kachel"))
+    n2.close(); FIXTURE['artikel'] = None
+    n2 = ctx.new_page(); n2.goto(URL); n2.wait_for_timeout(600); n2.close()
     ed = ctx.new_page(); ed.goto(EDITOR); ed.wait_for_timeout(400)
     check('Editor öffnet trotz Service Worker (nicht die App)', ed.title() == 'Manna Editor', ed.title())
     check('Editor lädt das aktuelle Spieleformat (nicht aus dem Offline-Speicher)', ed.evaluate("typeof MannaSpiel.zeilenVon") == 'function'); ed.close()
@@ -879,7 +892,7 @@ class FakeGitHub:
         rest = path[len(base):]
         ref = (q.get('ref') or ['main'])[0]
         files = self.commits[self.head if ref == 'main' else ref]['files'] if (ref == 'main' or ref in self.commits) else self.files
-        if rest in ('/contents/spiele', '/contents/rohfassungen'):
+        if rest in ('/contents/spiele', '/contents/rohfassungen', '/contents/artikel'):
             d = rest[len('/contents/'):] + '/'
             hits = [{'name': k.split('/')[-1], 'path': k, 'sha': self.blob(v), 'type': 'file'} for k, v in sorted(files.items()) if k.startswith(d)]
             return js(200, hits) if hits else js(404, {'message': 'Not Found'})
@@ -1076,6 +1089,108 @@ def editor_checks(p):
     e.click('#btnLogout'); e.locator('#mBtns button', has_text='Abmelden').click(); e.wait_for_timeout(200)
     check('Editor: Abmelden löscht den Schlüssel', e.evaluate("localStorage.getItem('manna-editor-token')") is None and e.locator('#vLogin:not([hidden])').count() == 1)
     check('Editor: keine JavaScript-Fehler (auch keine CSP-Verstöße)', not errs, '; '.join(errs))
+    b.close()
+
+def editor_artikel_checks(p):
+    print('Editor: Pädagogischer Kram')
+    errs = []
+    d = os.path.join(ROOT, 'artikel')
+    start = {'artikel/' + f: open(os.path.join(d, f), encoding='utf-8').read() for f in os.listdir(d) if f.endswith('.txt')}
+    start['js/artikel.js'] = open(os.path.join(ROOT, 'js', 'artikel.js'), encoding='utf-8').read()
+    start['spiele/simon-says.txt'] = open(os.path.join(ROOT, 'tests', 'testspiele', 'simon-says.txt'), encoding='utf-8').read()
+    gh = FakeGitHub(start)
+    def gebaut():
+        # js/artikel.js muss genau das sein, was der Bau-Schritt aus den Artikeln im (nachgebauten) Repo macht
+        with tempfile.TemporaryDirectory() as t:
+            for k, v in gh.files.items():
+                if k.startswith('artikel/'): open(os.path.join(t, k.split('/')[-1]), 'w', encoding='utf-8').write(v)
+            r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'build-artikel.js'), t, os.path.join(t, 'a.js')], capture_output=True, text=True)
+            return r.returncode == 0 and open(os.path.join(t, 'a.js'), encoding='utf-8').read() == gh.files.get('js/artikel.js')
+    b = p.chromium.launch(**({'executable_path': CHROME} if CHROME else {}), args=['--no-sandbox'])
+    ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
+    ctx.route('https://api.github.com/**', gh.handle)
+    ctx.add_init_script("try{localStorage.setItem('manna-editor-token','testtoken')}catch(e){}")
+    e = ctx.new_page(); e.on('pageerror', lambda x: errs.append(str(x))); e.on('console', (lambda c: errs.append('CSP: ' + c.text) if 'Content Security Policy' in c.text else None))
+    toast = lambda: e.inner_text('#toast')
+    art = lambda t: e.locator('#artList .game', has_text=t)
+    e.goto(EDITOR); e.wait_for_timeout(700)
+    titel = e.locator('#artList .game b').all_inner_texts()
+    check('Artikel: Liste in der Reihenfolge der Kacheln', [t.replace('VERSTECKT', '').strip() for t in titel] == ['Gruppenphasen', 'Vier-Ohren-Modell', 'Kleingruppen leiten', 'Sicherheit', 'Erlebnispädagogik'], titel)
+    check('Artikel: versteckte markiert und gezählt', e.locator('#artList .game.roh').count() == 2 and '2 versteckt' in e.inner_text('#artCount'), e.inner_text('#artCount'))
+
+    art('Gruppenphasen').click(); e.wait_for_timeout(200)
+    check('Artikel: Formular gefüllt', e.input_value('#aTitel') == 'Gruppenphasen' and 'Grundwissen' in e.input_value('#aKachel') and '## Anfangsphase {anfang}' in e.input_value('#aText'))
+    check('Artikel: Notiz aus dem Kopf bleibt sichtbar', e.input_value('#aText').startswith('// Die Sprungmarken'))
+    check('Artikel: Vorschau zeigt Kachel und Abschnitte', 'Grundwissen' in e.inner_text('#aPrevCard .kachel-vorschau') and e.locator('#aPrevCard h3', has_text='Anfangsphase').count() == 1)
+    check('Artikel: Adresse für Links wird angezeigt', 'gruppenphasen' in e.inner_text('#artIdInfo'))
+    e.click('#btnArtPublish'); e.wait_for_timeout(300)
+    check('Artikel: unverändert, nichts gespeichert', 'Keine Änderungen' in toast() and gh.log == [], toast())
+    e.fill('#aText', e.input_value('#aText').replace(' {anfang}', '')); e.click('#btnArtPublish'); e.wait_for_timeout(300)
+    check('Artikel: Gruppenphasen behalten ihre Sprungmarken', '{anfang}' in toast() and gh.log == [], toast())
+    e.fill('#aText', e.input_value('#aText').replace('## Anfangsphase', '## Anfangsphase {anfang}')); e.click('#btnArtHide'); e.wait_for_timeout(300)
+    check('Artikel: Gruppenphasen lassen sich nicht verstecken', 'nicht versteckt' in toast() and gh.log == [], toast())
+    e.click('#btnArtBack'); e.wait_for_timeout(200)
+    if e.locator('#modal:not([hidden])').count(): e.locator('#mBtns button', has_text='Entwurf verwerfen').click(); e.wait_for_timeout(200)
+
+    art('Kleingruppen').click(); e.wait_for_timeout(200)
+    e.fill('#aKachel', 'Tipps für deine Kleingruppe.'); e.fill('#aTitel', 'Kleingruppen gut leiten')
+    e.click('#btnArtPublish'); e.wait_for_timeout(800)
+    k = gh.files.get('artikel/30-kleingruppen.txt', '')
+    check('Artikel: bearbeitet, Datei und Platz bleiben', gh.log == ['Artikel überarbeitet: Kleingruppen leiten → Kleingruppen gut leiten'] and k.startswith('# Kleingruppen gut leiten\nKachel: Tipps für deine Kleingruppe.\n'), gh.log)
+    check('Artikel: js/artikel.js im selben Commit neu gebaut (wie der Bau-Schritt)', gebaut() and '"Tipps für deine Kleingruppe."' in gh.files['js/artikel.js'])
+    check('Artikel: zurück in der Liste, Hinweis „ist online“', art('Kleingruppen gut leiten').count() == 1 and 'Artikel „Kleingruppen gut leiten“ – ist online' in e.inner_text('#notices'), e.inner_text('#notices'))
+
+    e.click('#btnArtNew'); e.wait_for_timeout(200)
+    e.fill('#aTitel', 'Andachten vorbereiten'); e.click('#btnArtPublish'); e.wait_for_timeout(300)
+    check('Artikel: Pflichtfeld Kachel fehlt', 'Text auf der Kachel' in toast() and len(gh.log) == 1 and e.locator('[data-a="kachel"].bad').count() == 1, toast())
+    e.fill('#aKachel', 'So wird eine Andacht lebendig.')
+    e.fill('#aText', 'Eine Andacht muss nicht lang sein.\n\n## Vorbereitung\n- Bibeltext aussuchen\n- Frage überlegen\n### Zeit\nFünf Minuten reichen.\n// Notiz nur für mich')
+    check('Artikel: Vorschau mit Abschnitt, Aufzählung und Unterpunkt', e.locator('#aPrevCard h3', has_text='Vorbereitung').count() == 1 and e.locator('#aPrevCard li', has_text='Frage').count() == 1 and e.locator('#aPrevCard h4', has_text='Zeit').count() == 1 and 'Notiz nur für mich' not in e.inner_text('#aPrevCard'))
+    e.click('#aTabTxt'); check('Artikel: Textdatei-Ansicht', e.inner_text('#aPrevTxt').startswith('# Andachten vorbereiten\nKachel: So wird')); e.click('#aTabPrev')
+    check('Artikel: Entwurf gespeichert', 'Andachten vorbereiten' in (e.evaluate("localStorage.getItem('manna-editor-entwurf')") or ''))
+    e.fill('#aText', e.input_value('#aText') + '\n#### zu tief'); e.click('#btnArtPublish'); e.wait_for_timeout(300)
+    check('Artikel: Formatfehler wird gemeldet, nichts gespeichert', 'unbekannte Überschrift' in toast() and len(gh.log) == 1, toast())
+    e.fill('#aText', e.input_value('#aText').replace('\n#### zu tief', '')); e.click('#btnArtPublish'); e.wait_for_timeout(800)
+    n = gh.files.get('artikel/60-andachten-vorbereiten.txt', '')
+    check('Artikel: neuer Artikel ans Ende (nächste Zehnernummer)', gh.log[-1] == 'Neuer Artikel: Andachten vorbereiten' and n.startswith('# Andachten vorbereiten\nKachel: So wird eine Andacht lebendig.\n\nEine Andacht'), (gh.log, n[:80]))
+    check('Artikel: neuer Artikel ist in js/artikel.js', gebaut() and '"id": "andachten-vorbereiten"' in gh.files['js/artikel.js'])
+    check('Artikel: Entwurf nach Veröffentlichen gelöscht', 'Andachten' not in (e.evaluate("localStorage.getItem('manna-editor-entwurf')") or ''))
+    e.click('#btnArtNew'); e.fill('#aTitel', 'Kleingruppen'); e.fill('#aKachel', 'x'); e.click('#btnArtPublish'); e.wait_for_timeout(300)
+    check('Artikel: vorhandene Adresse abgelehnt', 'gibt es schon' in toast() and len(gh.log) == 2, toast())
+    e.fill('#aTitel', 'Geheim'); e.click('#btnArtHide'); e.wait_for_timeout(800)
+    check('Artikel: neuer Artikel direkt versteckt', gh.log[-1] == 'Neuer versteckter Artikel: Geheim' and 'Versteckt: ja' in gh.files.get('artikel/70-geheim.txt', '') and '"Geheim"' not in gh.files['js/artikel.js'] and gebaut(), gh.log)
+
+    art('Sicherheit').click(); e.wait_for_timeout(200)
+    check('Artikel: versteckter Artikel zeigt Hinweis', e.is_visible('#artHiddenInfo'))
+    e.click('#btnArtPublish'); e.wait_for_timeout(800)
+    s2 = gh.files['artikel/40-sicherheit.txt']
+    check('Artikel: versteckten Artikel veröffentlichen', gh.log[-1] == 'Artikel veröffentlicht: Sicherheit' and 'Versteckt: ja' not in s2 and '// ENTWURF' in s2 and '"id": "sicherheit"' in gh.files['js/artikel.js'] and gebaut(), gh.log)
+    art('Sicherheit').click(); e.wait_for_timeout(200); e.click('#btnArtHide'); e.wait_for_timeout(800)
+    check('Artikel: wieder verstecken nimmt ihn aus der App', gh.log[-1] == 'Artikel versteckt: Sicherheit' and '"id": "sicherheit"' not in gh.files['js/artikel.js'] and gebaut(), gh.log)
+
+    art('Vier-Ohren').click(); e.wait_for_timeout(200)
+    nlog = len(gh.log)
+    gh.change_elsewhere('artikel/20-vier-ohren.txt', gh.files['artikel/20-vier-ohren.txt'].replace('Missverständnisse', 'Viele Missverständnisse'))
+    e.fill('#aUntertitel', 'Vier Seiten einer Nachricht'); e.click('#btnArtPublish'); e.wait_for_timeout(500)
+    check('Artikel: Warnung bei Änderung auf anderem Gerät', 'anderen Gerät geändert' in e.inner_text('#mMsg'))
+    e.locator('#mBtns button', has_text='Abbrechen').click(); e.wait_for_timeout(300)
+    check('Artikel: abgebrochen, nichts überschrieben', 'Viele Missverständnisse' in gh.files['artikel/20-vier-ohren.txt'] and len(gh.log) == nlog)
+    e.click('#btnArtBack'); e.wait_for_timeout(200); e.locator('#mBtns button', has_text='Zur Liste').click(); e.wait_for_timeout(200)
+    art('Erlebnis').click(); e.wait_for_timeout(200)
+    e.fill('#aKachel', 'Gemeinsam erleben'); e.click('#btnArtHide'); e.wait_for_timeout(500)
+    check('Artikel: anderer Artikel geändert, erst neu laden (js/artikel.js bliebe sonst veraltet)', 'anderer Artikel' in toast() and len(gh.log) == nlog, toast())
+    e.click('#btnArtBack'); e.wait_for_timeout(200); e.locator('#mBtns button', has_text='Zur Liste').click(); e.wait_for_timeout(200)
+    e.reload(); e.wait_for_timeout(700)
+    art('Erlebnis').click(); e.wait_for_timeout(200)
+    check('Artikel: Entwurf je Artikel wird angeboten', e.is_visible('#artDraftBox'))
+    e.click('#aRestore'); e.click('#btnArtHide'); e.wait_for_timeout(800)
+    check('Artikel: nach Neuladen gespeichert', gh.log[-1] == 'Versteckter Artikel überarbeitet: Erlebnispädagogik' and 'Kachel: Gemeinsam erleben' in gh.files['artikel/50-erlebnispaedagogik.txt'] and 'Viele Missverständnisse' in gh.files['js/artikel.js'] and gebaut(), gh.log)
+    check('Artikel: Spiele bleiben unberührt', e.locator('#gameList .game').count() == 1)
+
+    e.set_viewport_size({'width': 390, 'height': 844}); e.click('#btnArtNew'); e.wait_for_timeout(200)
+    check('Artikel: Handy ohne seitliches Scrollen', e.evaluate("document.documentElement.scrollWidth<=window.innerWidth"))
+    check('Artikel: Handy, beide Knöpfe sichtbar', e.is_visible('#btnArtHide') and e.is_visible('#btnArtPublish'))
+    check('Artikel: keine JavaScript-Fehler (auch keine CSP-Verstöße)', not errs, '; '.join(errs))
     b.close()
 
 def build_text(txt):
@@ -1874,6 +1989,7 @@ if __name__ == '__main__':
               gameshows_aus_checks(p)
               mobile_checks(p)
               editor_checks(p)
+              editor_artikel_checks(p)
               einreichen_checks(p)
               konto_checks(p)
               stabilitaet_checks(p)
