@@ -1,10 +1,12 @@
 /* Manna Editor
    Legt Spiele als Textdateien (spiele/<id>.txt, Format MANNA-SPIEL v1) direkt im
    GitHub-Repo an, ändert und löscht sie. GitHub baut, testet und veröffentlicht danach
-   selbst (.github/workflows/tests.yml). Der Zugangsschlüssel bleibt im Browser. */
+   selbst (.github/workflows/tests.yml). Der Zugangsschlüssel bleibt im Browser.
+   Dazu die Artikel für „Pädagogischer Kram“ (artikel/<Nummer>-<id>.txt, Format in js/artikelformat.js):
+   Beim Speichern wird js/artikel.js im selben Commit mit neu gebaut. */
 (function () {
   'use strict';
-  const F = window.MannaSpiel;
+  const F = window.MannaSpiel, A = window.MannaArtikel;
   F.grenzenSetzen({ fName: 'name', fKurz: 'kurz', fDauer: 'dauer' });   // Höchstlängen stehen zentral in js/spielformat.js
   // Repo aus der Adresse ablesen (<owner>.github.io/<repo>/editor/), so übersteht der Editor ein Umbenennen.
   // Bei einer eigenen Domain oder lokal gelten die festen Werte.
@@ -15,7 +17,8 @@
   // Rohfassungen: liegen nur im Repo, nicht in der App und nicht auf der Website. Erst „Veröffentlichen“ verschiebt sie nach spiele/.
   const ROH = 'rohfassungen';
   const API = 'https://api.github.com', R = '/repos/' + OWNER + '/' + REPO;
-  const K_TOKEN = 'manna-editor-token', K_EXP = 'manna-editor-ablauf', K_DRAFT = 'manna-editor-entwurf', K_RUNS = 'manna-editor-laeufe', K_CACHE = 'manna-editor-dateien', K_SORT = 'manna-editor-sortierung';
+  const K_TOKEN = 'manna-editor-token', K_EXP = 'manna-editor-ablauf', K_DRAFT = 'manna-editor-entwurf', K_RUNS = 'manna-editor-laeufe', K_CACHE = 'manna-editor-dateien', K_SORT = 'manna-editor-sortierung', K_ACACHE = 'manna-editor-artikel';
+  const ADIR = 'artikel', AJS = 'js/artikel.js';
 
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -53,6 +56,8 @@
   let token = store.get(K_TOKEN) || sess.get(K_TOKEN) || '';
   let games = [];          // {id, path, sha, text, spiel, fehler}
   let ED = null;           // aktuelles Formular: {orig, sig}
+  let arts = [];           // Artikel: {name, id, nr, path, sha, text, werte, artikel, versteckt, fehler}
+  let AED = null;          // aktuelles Artikel-Formular: {orig, sig, key}
 
   /* ---------- Anzeige ---------- */
   function show(id) { document.querySelectorAll('.view').forEach(v => { v.hidden = v.id !== id; }); window.scrollTo(0, 0); }
@@ -142,7 +147,7 @@
   }
   async function logout() {
     if (!(await confirmBox('Abmelden? Der Zugangsschlüssel wird auf diesem Gerät gelöscht.', 'Abmelden'))) return;
-    tokenWeg(); store.del(K_EXP); store.del(K_CACHE); games = []; sbLogout();
+    tokenWeg(); store.del(K_EXP); store.del(K_CACHE); store.del(K_ACACHE); games = []; arts = []; sbLogout();
     updateTop(); show('vLogin');
   }
   function updateTop() {
@@ -223,18 +228,22 @@
     updateTop();
     if (!token) { show('vLogin'); return; }
     show('vLoading');
+    let artFehler = null;
+    const artLaden = loadArts().catch(e => { artFehler = e; });
     try { await loadGames(); }
     catch (e) {
       if (e.status === 401) { tokenWeg(); updateTop(); show('vLogin'); $('#loginMsg').textContent = explain(e); return; }
-      show('vList'); games = []; renderList(); toast(explain(e)); return;
+      await artLaden; show('vList'); games = []; renderList(); renderArtList(); toast(explain(e)); return;
     }
-    show('vList'); renderList(); pollRuns(); loadEinr();
+    await artLaden;
+    show('vList'); renderList(); renderArtList(); pollRuns(); loadEinr();
+    if (artFehler) toast('Artikel nicht geladen: ' + explain(artFehler));
   }
 
   /* ---------- Hinweise: Ablauf des Schlüssels, Veröffentlichungen ---------- */
   function runs() { return store.json(K_RUNS, []).filter(r => Date.now() - r.t < 3 * 864e5); }
   function saveRuns(a) { store.set(K_RUNS, JSON.stringify(a.slice(0, 6))); }
-  function addRun(sha, text) { const a = runs(); a.unshift({ sha, text, t: Date.now(), state: 'run' }); saveRuns(a); renderNotices(); pollRuns(); }
+  function addRun(sha, text, okText) { const a = runs(); a.unshift(Object.assign({ sha, text, t: Date.now(), state: 'run' }, okText ? { okText } : {})); saveRuns(a); renderNotices(); pollRuns(); }
   function renderNotices() {
     const box = $('#notices'); if (!box) return; box.innerHTML = '';
     const exp = store.get(K_EXP);
@@ -246,7 +255,7 @@
     }
     runs().forEach((r, i) => {
       const txt = r.state === 'run' ? esc(r.text) + ' – wird geprüft und veröffentlicht …'
-        : r.state === 'ok' ? esc(r.text) + ' – ist online. In der App erscheint es beim nächsten Öffnen der Spielesammlung.'
+        : r.state === 'ok' ? esc(r.text) + ' – ' + esc(r.okText || 'ist online. In der App erscheint es beim nächsten Öffnen der Spielesammlung.')
         : r.state === 'unklar' ? esc(r.text) + ' – ob es online ist, kann der Editor nicht abfragen (dem Schlüssel fehlt „Actions: Read-only“). Bitte in der App nachsehen.'
         : esc(r.text) + ' – Veröffentlichung fehlgeschlagen. Online bleibt die vorherige Fassung.' + (r.url ? ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener">Details</a>' : '');
       const el = document.createElement('div');
@@ -654,6 +663,200 @@
     await loadEinr();
   }
 
+  /* ---------- Pädagogischer Kram (Artikel) ----------
+     Jeder Artikel ist eine Textdatei artikel/<Nummer>-<id>.txt (Format: js/artikelformat.js, artikel/LIESMICH.md).
+     Die Nummer legt die Reihenfolge der Kacheln fest, die id wird für Links gebraucht. Beides bleibt beim Bearbeiten
+     gleich, auch wenn sich der Titel ändert. Neue Artikel kommen ans Ende (nächste Zehnernummer).
+     Gespeichert wird in einem Commit zusammen mit dem neu gebauten js/artikel.js, so wie es der Bau-Schritt auch täte.
+     Löschen gibt es nicht, nur Verstecken (Spiele verlinken auf Artikel). */
+  async function loadArts() {
+    const list = await gh(fileUrl(ADIR)).catch(e => { if (e.status === 404) return []; throw e; });
+    const files = list.filter(f => f.type === 'file' && /\.txt$/.test(f.name));
+    const cache = store.json(K_ACACHE, {}), keep = {};
+    const out = await Promise.all(files.map(async f => {
+      let text = typeof cache[f.sha] === 'string' ? cache[f.sha] : null, sha = f.sha;
+      if (text === null) { const d = await gh(fileUrl(f.path)); text = b64decode(d.content); sha = d.sha; }
+      keep[sha] = text;
+      return artAus(f.name, f.path, sha, text);
+    }));
+    if (!store.set(K_ACACHE, JSON.stringify(keep))) store.del(K_ACACHE);
+    arts = out.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+  }
+  function artAus(name, path, sha, text) {
+    const m = A.DATEI.exec(name), p = A.parse(text);
+    return { name, path, sha, text, id: m ? m[2] : name.replace(/\.txt$/, ''), nr: m ? parseInt(m[1], 10) : 0,
+      werte: A.zerlegen(text), artikel: p.artikel || null, versteckt: !!p.versteckt,
+      fehler: (m ? [] : ['Dateiname muss „<Nummer>-<id>.txt“ sein']).concat(p.fehler) };
+  }
+  function renderArtList() {
+    const ul = $('#artList'); if (!ul) return; ul.innerHTML = '';
+    const nV = arts.filter(a => a.versteckt).length;
+    $('#artCount').textContent = (arts.length === 1 ? '1 Artikel' : arts.length + ' Artikel') + (nV ? ', davon ' + nV + ' versteckt' : '');
+    if (!arts.length) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'Noch keine Artikel.'; ul.appendChild(li); }
+    arts.forEach(a => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.className = 'game art' + (a.versteckt ? ' roh' : '');
+      b.innerHTML = '<b>' + esc(a.werte.titel || a.id) + (a.versteckt ? ' <em class="tag">Versteckt</em>' : '') + '</b><span>' + esc(a.werte.kachel) + '</span>' +
+        (a.fehler.length ? '<span class="bad">Datei fehlerhaft: ' + esc(a.fehler[0]) + '</span>' : '');
+      b.onclick = () => openArt(a);
+      li.appendChild(b); ul.appendChild(li);
+    });
+  }
+
+  function artWerte() {
+    return { titel: $('#aTitel').value, untertitel: $('#aUntertitel').value, kiHinweis: $('#aKi').value,
+      kachel: $('#aKachel').value, kachelTitel: $('#aKachelTitel').value, text: $('#aText').value };
+  }
+  function setArtForm(w) {
+    $('#aTitel').value = w.titel || ''; $('#aUntertitel').value = w.untertitel || ''; $('#aKi').value = w.kiHinweis || '';
+    $('#aKachel').value = w.kachel || ''; $('#aKachelTitel').value = w.kachelTitel || ''; $('#aText').value = w.text || '';
+  }
+  const artGrowAll = () => document.querySelectorAll('#artForm textarea').forEach(grow);
+  // nächste freie Zehnernummer für neue Artikel (ans Ende der Kacheln)
+  const naechsteNr = () => Math.floor(arts.reduce((m, a) => Math.max(m, a.nr), 0) / 10) * 10 + 10;
+  const artId = w => AED && AED.orig ? AED.orig.id : A.slug(String(w.titel || '').trim());
+
+  /* Prüft wie der Bau-Schritt: Datei lesbar, alle Artikel zusammen bauen fehlerfrei. */
+  function artPruefen(w, versteckt) {
+    const miss = [], orig = AED.orig;
+    if (!w.titel.trim()) miss.push(['titel', 'Titel']);
+    if (!w.kachel.trim()) miss.push(['kachel', 'Text auf der Kachel']);
+    const id = artId(w);
+    if (!orig && w.titel.trim() && !id) miss.push(['titel', 'ein Titel mit Buchstaben oder Zahlen']);
+    const other = !orig && id && arts.find(a => a.id === id);
+    if (other) miss.push(['titel', 'ein anderer Titel – „' + (other.werte.titel || other.id) + '“ gibt es schon']);
+    const text = A.zusammensetzen(Object.assign({}, w, { versteckt }));
+    const name = orig ? orig.name : String(naechsteNr()).padStart(2, '0') + '-' + id + '.txt';
+    let fehler = [], js = '';
+    if (!miss.length) {
+      const p = A.parse(text);
+      fehler = p.fehler.slice();
+      // Die Gruppenphasen-Schilder an den Spielen springen in diesen Artikel (siehe PHASEN in js/spielformat.js)
+      if (id === 'gruppenphasen') {
+        const ids = ((p.artikel && p.artikel.abschnitte) || []).map(x => x.id);
+        const fehlt = F.PHASEN.filter(x => !ids.includes(x.id)).map(x => '{' + x.id + '}');
+        if (fehlt.length) fehler.push('Die Spiele verlinken auf die Abschnitte der Gruppenphasen. Es fehlt: ' + fehlt.join(', '));
+        if (versteckt) fehler.push('Die Gruppenphasen können nicht versteckt werden, die Spiele verlinken darauf');
+      }
+      if (!fehler.length) {
+        const r = A.bauen(arts.filter(a => !orig || a.path !== orig.path).map(a => ({ name: a.name, text: a.text })).concat([{ name, text }]));
+        if (r.fehler.length) fehler = r.fehler; else js = r.js;
+      }
+    }
+    return { id, name, path: orig ? orig.path : ADIR + '/' + name, text, js, miss, fehler };
+  }
+  function artChanged(ev) {
+    if (ev && ev.target && ev.target.tagName === 'TEXTAREA') grow(ev.target);
+    if (!AED) return;
+    const w = artWerte();
+    if (JSON.stringify(w) !== AED.sig) drafts.set(AED.key, w); else drafts.del(AED.key);
+    document.querySelectorAll('#artForm .bad').forEach(el => el.classList.remove('bad'));
+    renderArtPreview(w);
+  }
+  function renderArtPreview(w) {
+    const ph = s => '<span class="ph">' + s + '</span>';
+    const versteckt = !!(AED && AED.orig && AED.orig.versteckt);
+    const p = A.parse(A.zusammensetzen(Object.assign({}, w, { titel: w.titel.trim() || ' ', kachel: w.kachel.trim() || ' ', versteckt })));
+    const a = p.artikel || {};
+    let h = '<div class="kachel-vorschau"><span class="wbar">' + (w.kachelTitel.trim() || w.titel.trim() ? esc((w.kachelTitel.trim() || w.titel.trim())) : ph('Titel')) + '</span>' +
+      '<span class="gbody">' + (w.kachel.trim() ? esc(w.kachel.trim()) : ph('Text auf der Kachel')) + '</span></div>';
+    h += '<h2>' + (w.titel.trim() ? esc(w.titel.trim()) : ph('Titel')) + '</h2>' + (a.untertitel ? '<p class="lead">' + esc(a.untertitel) + '</p>' : '');
+    h += A.html(a, esc) || '<p>' + ph('Noch kein Text') + '</p>';
+    if (p.fehler.length) h = '<p class="bad-box">' + p.fehler.map(esc).join('<br>') + '</p>' + h;
+    $('#aPrevCard').innerHTML = h;
+    $('#aPrevTxt').textContent = A.zusammensetzen(Object.assign({}, w, { versteckt }));
+  }
+  function setArtTab(txt) {
+    $('#aTabPrev').classList.toggle('on', !txt); $('#aTabTxt').classList.toggle('on', txt);
+    $('#aTabPrev').setAttribute('aria-selected', !txt); $('#aTabTxt').setAttribute('aria-selected', txt);
+    $('#aPrevCard').hidden = txt; $('#aPrevTxt').hidden = !txt;
+  }
+  function openArt(orig) {
+    AED = { orig: orig || null, sig: '', key: 'art:' + (orig ? orig.id : '') };
+    setArtForm(orig ? orig.werte : {}); AED.sig = JSON.stringify(artWerte());
+    $('#artEditTitle').textContent = orig ? 'Artikel bearbeiten' : 'Neuer Artikel';
+    $('#artHiddenInfo').hidden = !(orig && orig.versteckt);
+    const info = $('#artIdInfo');
+    info.textContent = orig ? 'Adresse für Links: ' + orig.id + ' (bleibt gleich, auch wenn du den Titel änderst)' : '';
+    info.hidden = !orig;
+    const box = $('#artDraftBox'), d = drafts.get(AED.key);
+    box.hidden = true;
+    if (d && JSON.stringify(d.v) !== AED.sig) {
+      const when = new Date(d.t).toLocaleString('de-DE', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+      box.innerHTML = '<p>Hier gibt es einen nicht veröffentlichten Entwurf vom ' + esc(when) + '.</p><div class="row"><button type="button" class="primary" id="aRestore">Entwurf weiter bearbeiten</button><button type="button" class="btn" id="aDrop">Verwerfen</button></div>';
+      box.hidden = false;
+      $('#aRestore').onclick = () => { setArtForm(d.v); box.hidden = true; artChanged(); artGrowAll(); };
+      $('#aDrop').onclick = () => { drafts.del(AED.key); box.hidden = true; };
+    }
+    if (orig && orig.fehler.length) toast('Die Datei hat Fehler: ' + orig.fehler.join('; '));
+    setArtTab(false); renderArtPreview(artWerte()); show('vArt'); artGrowAll();
+    if (!orig) $('#aTitel').focus();
+  }
+  async function leaveArt() {
+    if (AED && JSON.stringify(artWerte()) !== AED.sig) {
+      const a = await dialog('Deine Änderungen sind noch nicht veröffentlicht. Der Entwurf bleibt auf diesem Gerät gespeichert.', [
+        { label: 'Weiter bearbeiten', value: 'stay' }, { label: 'Entwurf verwerfen', value: 'drop' }, { label: 'Zur Liste', value: 'keep', cls: 'primary' }]);
+      if (a === 'stay') return;
+      if (a === 'drop') drafts.del(AED.key);
+    }
+    AED = null; show('vList'); renderList(); renderArtList();
+    const box = $('#artBox'); if (box) box.scrollIntoView({ block: 'start' });
+  }
+  async function publishArt(versteckt) {
+    if (busy || !AED) return;
+    versteckt = versteckt === true;
+    const w = artWerte(), res = artPruefen(w, versteckt), orig = AED.orig;
+    if (res.miss.length) {
+      toast('Bitte noch ergänzen: ' + res.miss.map(m => m[1]).join(', ') + '.');
+      res.miss.forEach(m => { const el = document.querySelector('[data-a="' + m[0] + '"]'); if (el) el.classList.add('bad'); });
+      const first = document.querySelector('[data-a="' + res.miss[0][0] + '"] input, [data-a="' + res.miss[0][0] + '"] textarea'); if (first) first.focus();
+      return;
+    }
+    if (res.fehler.length) { toast('Der Artikel passt nicht ins Format: ' + res.fehler.join('; ')); return; }
+    if (orig && A.zusammensetzen(Object.assign({}, orig.werte, { versteckt: orig.versteckt })) === res.text) {
+      toast(versteckt ? 'Keine Änderungen zum Speichern.' : 'Keine Änderungen zum Veröffentlichen.'); return;
+    }
+    const titel = w.titel.replace(/\s+/g, ' ').trim();
+    const umben = orig && orig.werte.titel !== titel ? orig.werte.titel + ' → ' + titel : titel;
+    const label = versteckt ? (orig ? (orig.versteckt ? 'Versteckter Artikel überarbeitet: ' : 'Artikel versteckt: ') + umben : 'Neuer versteckter Artikel: ' + titel)
+      : orig ? (orig.versteckt ? 'Artikel veröffentlicht: ' : 'Artikel überarbeitet: ') + umben : 'Neuer Artikel: ' + titel;
+    const btn = versteckt ? $('#btnArtHide') : $('#btnArtPublish'), btnText = btn.textContent;
+    busy = true; $('#btnArtPublish').disabled = true; $('#btnArtHide').disabled = true; btn.textContent = versteckt ? 'Wird gespeichert …' : 'Wird veröffentlicht …';
+    let force = false;
+    try {
+      const sha = await commit([{ path: res.path, content: res.text }, { path: AJS, content: res.js }], label, async head => {
+        // js/artikel.js wird aus ALLEN Artikeln gebaut: Hat sich inzwischen ein anderer geändert, erst neu laden
+        const jetzt = await gh(fileUrl(ADIR, head)).catch(e => { if (e.status === 404) return []; throw e; });
+        const shas = {}; jetzt.filter(f => f.type === 'file' && /\.txt$/.test(f.name)).forEach(f => { shas[f.path] = f.sha; });
+        const andere = arts.filter(a => !orig || a.path !== orig.path);
+        if (andere.some(a => shas[a.path] !== a.sha) || Object.keys(shas).some(p => p !== res.path && !arts.some(a => a.path === p)))
+          throw new Error('Ein anderer Artikel wurde inzwischen geändert. Geh zur Liste, lade die Seite neu und versuch es noch einmal.');
+        if (!orig && shas[res.path]) throw new Error('Einen Artikel mit dieser Datei gibt es inzwischen schon. Lade die Seite neu.');
+        if (orig && !force) {
+          if (!shas[orig.path]) {
+            if (!(await confirmBox('„' + orig.werte.titel + '“ wurde inzwischen auf einem anderen Gerät gelöscht. Trotzdem wieder speichern?', 'Speichern'))) throw Object.assign(new Error(''), { abgebrochen: true });
+            force = true;
+          } else if (shas[orig.path] !== orig.sha) {
+            if (!(await confirmBox('„' + orig.werte.titel + '“ wurde inzwischen auf einem anderen Gerät geändert. Wenn du jetzt speicherst, wird diese Änderung überschrieben.', 'Trotzdem überschreiben', 'danger'))) throw Object.assign(new Error(''), { abgebrochen: true });
+            force = true;
+          }
+        }
+      });
+      drafts.del(AED.key);
+      if (!versteckt) { addRun(sha, 'Artikel „' + titel + '“', 'ist online. In der App ist er spätestens beim zweiten Öffnen von Manna zu sehen.'); toast('Veröffentlicht. GitHub prüft den Artikel jetzt und stellt ihn online.'); }
+      else if (orig && !orig.versteckt) { addRun(sha, 'Artikel „' + titel + '“ versteckt', 'ist nicht mehr in der App.'); toast('Versteckt gespeichert. Der Artikel verschwindet aus der App.'); }
+      else toast('Versteckt gespeichert. In der App ist der Artikel nicht zu sehen.');
+      try { await loadArts(); } catch (e) {}
+      AED = null; show('vList'); renderList(); renderArtList();
+    } catch (e) {
+      const nicht = versteckt ? 'Nicht gespeichert' : 'Nicht veröffentlicht';
+      if (e.abgebrochen) toast(nicht + '. Dein Entwurf bleibt gespeichert.');
+      else toast(nicht + ': ' + explain(e) + ' Dein Entwurf bleibt gespeichert.');
+    } finally {
+      busy = false; $('#btnArtPublish').disabled = false; $('#btnArtHide').disabled = false; btn.textContent = btnText;
+    }
+  }
+
   /* ---------- Start ---------- */
   buildChips('fAlter', F.ALTER.map(a => ({ id: a.id, label: a.label })));
   buildChips('fOrt', [{ id: 'drinnen', label: 'Drinnen' }, { id: 'draussen', label: 'Draußen' }]);
@@ -678,7 +881,15 @@
   $('#btnEinrReload').onclick = loadEinr;
   $('#tabPrev').onclick = () => setTab(false);
   $('#tabTxt').onclick = () => setTab(true);
-  window.addEventListener('beforeunload', e => { if (ED && JSON.stringify(formValues()) !== ED.sig) { e.preventDefault(); e.returnValue = ''; } });
+  $('#artForm').addEventListener('input', artChanged);
+  $('#artForm').addEventListener('submit', e => e.preventDefault());
+  $('#btnArtNew').onclick = () => openArt(null);
+  $('#btnArtBack').onclick = leaveArt;
+  $('#btnArtPublish').onclick = () => publishArt(false);
+  $('#btnArtHide').onclick = () => publishArt(true);
+  $('#aTabPrev').onclick = () => setArtTab(false);
+  $('#aTabTxt').onclick = () => setArtTab(true);
+  window.addEventListener('beforeunload', e => { if ((ED && JSON.stringify(formValues()) !== ED.sig) || (AED && JSON.stringify(artWerte()) !== AED.sig)) { e.preventDefault(); e.returnValue = ''; } });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) pollRuns(); });
   start();
 })();

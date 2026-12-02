@@ -19,6 +19,9 @@ Die Spiele der Spielesammlung liegen als Textdateien in `spiele/` (eine Datei pr
 - Danach baut GitHub die Spieleliste, lässt alle Tests laufen und stellt die Seite nur online, wenn alles grün ist. Der Editor zeigt an, ob es geklappt hat.
 - Neue, geänderte oder gelöschte Spiele ändern **keine** Versionsnummer und stehen nicht im Changelog. Die App lädt die Spiele bei jedem Öffnen frisch (offline: zuletzt geladener Stand).
 - Der Text wird genau so übernommen, wie er eingegeben wird. Nur Aufzählungszeichen und Nummern am Zeilenanfang fallen weg.
+- Unter der Spielesammlung stehen die Artikel für „Pädagogischer Kram“: bearbeiten, neu anlegen, veröffentlichen oder versteckt speichern (Löschen gibt es nicht, nur Verstecken).
+  Der Editor baut `js/artikel.js` im selben Schritt mit. Neue Artikel kommen ans Ende der Kacheln. Nummer und id einer Datei bleiben beim Bearbeiten gleich, auch wenn sich der Titel ändert.
+  Die App erneuert die Artikel bei jedem Öffnen im Hintergrund, sie sind also spätestens beim zweiten Öffnen da.
 
 ### Zugangsschlüssel anlegen (einmal pro Jahr)
 1. Auf GitHub: Profilbild → **Settings** → ganz unten **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
@@ -59,6 +62,7 @@ Neue Skript-Datei: in `index.html` eintragen und in `sw.js` (Liste `FILES`). Meh
 `index.html` und melden, wenn `sw.js` sie nicht kennt.
 
 - `js/spielformat.js` – liest und schreibt das Textformat der Spiele (App, Editor und Bau-Schritt)
+- `js/artikelformat.js` – liest und schreibt das Textformat der Artikel und baut `js/artikel.js` (Editor und Bau-Schritt)
 - `js/kern.js` – Grundlagen: Speichern, Spielbrett-Modell, Dialoge, Änderungs-Meldungen
 - `js/system.js` – Changelog, Offline-Betrieb und Updates
 - `js/menues.js` – Seiten und Navigation, Menüs, Vorlagen, Sicherung, Pädagogischer Kram
@@ -74,7 +78,7 @@ Neue Skript-Datei: in `index.html` eintragen und in `sw.js` (Liste `FILES`). Meh
 - `sw.js` – Offline-Modus und automatische Updates
 
 **Sonstiges**
-- `editor/` – Editor für die Spiele (eigene Seite, ohne Service Worker)
+- `editor/` – Editor für Spiele und Artikel (eigene Seite, ohne Service Worker)
 - `supabase/` – alles, was in der Datenbank eingerichtet ist, zum Nachlesen (siehe `supabase/README.md`)
 - `tools/build-spiele.js` – baut `spiele/alle.json` und prüft alle Spieldateien
 - `tools/neue-spiele.py` – listet die Spiele, die seit der letzten Version dazugekommen sind

@@ -31,7 +31,7 @@
   <section class="view" id="vLogin" hidden>
     <div class="sheet narrow">
       <h1>Anmelden</h1>
-      <p>Der Editor veröffentlicht Spiele direkt in die Spielesammlung von Manna. Dafür braucht er einmal deinen GitHub-Zugangsschlüssel. Er bleibt nur auf diesem Gerät gespeichert.</p>
+      <p>Der Editor veröffentlicht Spiele und Artikel direkt in Manna. Dafür braucht er einmal deinen GitHub-Zugangsschlüssel. Er bleibt nur auf diesem Gerät gespeichert.</p>
       <label class="field"><span>Zugangsschlüssel</span>
         <input type="password" id="inToken" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label>
       <label class="field"><span>Läuft ab am (optional, dann erinnert dich der Editor rechtzeitig)</span>
@@ -79,6 +79,60 @@
     </div>
     <p class="count" id="listCount"></p>
     <ul class="games" id="gameList"></ul>
+
+    <section class="arts" id="artBox">
+      <div class="list-head">
+        <h1>Pädagogischer Kram</h1>
+        <span class="top-gap"></span>
+        <button class="primary" id="btnArtNew">Neuer Artikel</button>
+      </div>
+      <p class="count" id="artCount"></p>
+      <ul class="games" id="artList"></ul>
+    </section>
+  </section>
+
+  <!-- Artikel bearbeiten -->
+  <section class="view" id="vArt" hidden>
+    <div class="edit-grid">
+      <form class="sheet form" id="artForm" autocomplete="off" novalidate>
+        <h1 id="artEditTitle">Neuer Artikel</h1>
+        <div class="draft" id="artDraftBox" hidden></div>
+        <div class="draft roh-info" id="artHiddenInfo" hidden><p>Dieser Artikel ist versteckt. Er ist nur hier im Editor zu sehen. In die App kommt er erst, wenn du ihn veröffentlichst.</p></div>
+
+        <fieldset><legend>Der Artikel</legend>
+          <label class="field" data-a="titel"><span>Titel</span><input id="aTitel" maxlength="120" placeholder="z. B. Kleingruppen leiten"></label>
+          <p class="hint" id="artIdInfo" hidden></p>
+          <label class="field"><span>Untertitel (optional, kleine Zeile unter dem Titel)</span><input id="aUntertitel" maxlength="200"></label>
+          <label class="field"><span>KI-Hinweis (optional, steht kursiv ganz oben)</span><input id="aKi" maxlength="300" placeholder="z. B. Dieser Artikel ist aktuell noch mit KI generiert."></label>
+        </fieldset>
+
+        <fieldset><legend>Kachel</legend>
+          <label class="field" data-a="kachel"><span>Text auf der Kachel</span><textarea id="aKachel" rows="2" maxlength="300" placeholder="Worum geht es?"></textarea></label>
+          <label class="field"><span>Anderer Titel auf der Kachel (optional, leer = Titel)</span><input id="aKachelTitel" maxlength="160"></label>
+        </fieldset>
+
+        <fieldset><legend>Text</legend>
+          <p class="hint">Jede Zeile ist ein Absatz. „- “ am Zeilenanfang ergibt einen Aufzählungspunkt. „## Überschrift“ beginnt einen Abschnitt, „### Überschrift“ einen Unterpunkt darin. Zeilen mit „//“ sind Notizen und erscheinen nicht in der App.</p>
+          <label class="field" data-a="text"><span>Artikeltext</span><textarea id="aText" rows="18" class="mono"></textarea></label>
+        </fieldset>
+      </form>
+
+      <aside class="preview">
+        <div class="tabs" role="tablist">
+          <button class="tab on" id="aTabPrev" role="tab" aria-selected="true">Vorschau</button>
+          <button class="tab" id="aTabTxt" role="tab" aria-selected="false">Textdatei</button>
+        </div>
+        <article class="sheet card art-card" id="aPrevCard"></article>
+        <pre class="sheet txt" id="aPrevTxt" hidden></pre>
+      </aside>
+    </div>
+
+    <div class="bar">
+      <button class="link" id="btnArtBack">← Zur Liste</button>
+      <span class="top-gap"></span>
+      <button class="btn" id="btnArtHide">Versteckt speichern</button>
+      <button class="primary" id="btnArtPublish">Veröffentlichen</button>
+    </div>
   </section>
 
   <!-- Bearbeiten -->
@@ -155,6 +209,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="../js/spielformat.js"></script>
+<script src="../js/artikelformat.js"></script>
 <script src="../js/supabase.js"></script>
 <script src="editor.js"></script>
 </body>
