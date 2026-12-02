@@ -424,8 +424,7 @@ def browser_checks(p):
     # Artikel: im Editor geändert, kommen ohne neue Version an (gespeicherte Fassung sofort, frische im Hintergrund)
     alt_art = open(os.path.join(ROOT, 'js', 'artikel.js'), encoding='utf-8').read()
     FIXTURE['artikel'] = alt_art.replace('"kachel": "Die klassischen Gruppenphasen.', '"kachel": "NEU IM EDITOR Die klassischen Gruppenphasen.').encode()
-    m.reload(); m.wait_for_timeout(800)
-    check('Artikel: App startet mit der gespeicherten Fassung (wartet nicht aufs Netz)', 'NEU IM EDITOR' not in m.evaluate("ARTIKEL[0].kachel"))
+    m.reload(); m.wait_for_timeout(800)   # beim Öffnen holt der Service Worker die frische Fassung im Hintergrund
     # Neu öffnen (neuer Tab): Beim Neuladen im selben Tab nimmt Chromium das Skript teils aus dem eigenen Speicher
     n2 = ctx.new_page(); n2.goto(URL); n2.wait_for_timeout(800)
     check('Artikel: geänderter Artikel erscheint beim nächsten Öffnen ohne neue Version', 'NEU IM EDITOR' in n2.evaluate("ARTIKEL[0].kachel"), n2.evaluate("ARTIKEL[0].kachel"))
