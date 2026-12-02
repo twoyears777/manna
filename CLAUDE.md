@@ -46,6 +46,7 @@
   darunter Wochentag, Datum und Uhrzeit des Deployments. N = Abschnitte im Release-Plan ohne „Veröffentlicht“ und „Später“
   (1–2 klein, 3–5 mittel, ab 6 groß). Dazu Tabelle „Projekte“, Zählzeile des Tages und „Stand“ anpassen, Formatierung von
   vorhandenen Einträgen übernehmen und das Doc danach neu lesen. Einbauen ist erst fertig, wenn der Eintrag steht.
-  Im selben Doc die Tabelle „Arbeitszeit (geschätzt)“ mitpflegen: Zeile des Tages (fehlt sie, oben anlegen), Spalte „Manna“ =
+  Im selben Doc die Arbeitszeit mitpflegen: in der Zählzeile des Tages „ca. X h Arbeit“ und in der Tabelle „Arbeitszeit (geschätzt)“
+  die Zeile der Kalenderwoche (fehlt sie, oben anlegen): Spalte „Manna“, „Arbeitszeit“, „Releases“ und die Zeile „Summe“.
   Lukas' Zeit aus den Prompts dieser Sitzung (Aktivitäten mit unter 30 Minuten Abstand = ein Block, je Block 15 Minuten Vorlauf
-  und 5 Minuten Nachlauf; Editor-Commits von Lukas zählen mit), dann „Gesamt“ (parallele Arbeit nur einmal) und „Summe“ neu rechnen.
+  und 5 Minuten Nachlauf; Editor-Commits von Lukas zählen mit; parallele Arbeit an mehreren Projekten nur einmal).
