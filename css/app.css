@@ -517,7 +517,7 @@ body.mod .mcopt.hint-right:not(.right):not(.locked)::after{content:"richtig (nur
 .hblock{margin-bottom:9vh}
 .hblock h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.5rem,4vh,2.2rem);color:var(--text-hell);text-align:center;margin-bottom:12px}
 .lead{font-family:var(--serif);font-style:italic;color:var(--text-gedaempft);text-align:center;max-width:60ch;margin:0 auto 30px;line-height:1.5}
-.hblock h2+.perks,.hblock h2+.note{margin-top:28px}
+.hblock h2+.note{margin-top:28px}
 .note{position:relative;background:var(--grain-soft),var(--paper);color:var(--ink);border-radius:2px;box-shadow:0 6px 16px #0006;padding:28px 24px 22px}
 .note::before{content:"";position:absolute;top:-11px;left:50%;width:96px;height:22px;transform:translateX(-50%) rotate(-3deg);background:var(--tape);clip-path:polygon(0 12%,4% 0,96% 8%,100% 0,98% 50%,100% 100%,3% 92%,0 100%,2% 50%)}
 .note h3{font-family:var(--serif);font-weight:700;font-size:1.2rem;margin:0 0 10px;line-height:1.25}
@@ -531,10 +531,6 @@ body.mod .mcopt.hint-right:not(.right):not(.locked)::after{content:"richtig (nur
 .note dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px}
 .note dt{font-family:var(--strong);font-weight:700;white-space:nowrap}
 .note dd{margin:0}
-.perks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:34px 24px;max-width:820px;margin-left:auto;margin-right:auto}
-.perks .note:nth-child(3n+1){transform:rotate(-.8deg)}
-.perks .note:nth-child(3n+2){transform:rotate(.6deg);background:var(--grain-soft),#e6d6bc}
-.perks .note:nth-child(3n){transform:rotate(-.4deg);background:var(--grain-soft),#d9ded0}
 .note.vision{max-width:720px;margin:0 auto;transform:rotate(-.6deg);padding:34px 34px 30px}
 .note.vision p{font-family:var(--serif);font-size:1.12rem;line-height:1.65;color:var(--ink)}
 .note.vision mark{color:inherit;font-weight:700;padding:0 .12em;margin:0 -.04em;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(transparent 60%,rgba(242,223,107,.6) 60%,rgba(242,223,107,.6) 92%,transparent 92%)}
@@ -544,9 +540,6 @@ body.mod .mcopt.hint-right:not(.right):not(.locked)::after{content:"richtig (nur
 .help .note:nth-child(even){transform:rotate(.4deg);background:var(--grain-soft),#e6d6bc}
 .help .note.tip{background:var(--grain-soft),var(--marker)}
 .help .note li b{font-family:var(--strong)}
-@media (max-width:820px){
-  .perks{grid-template-columns:1fr}
-}
 @media (max-width:720px){
   .note dl{grid-template-columns:1fr;gap:2px}
   .note dd{margin-bottom:8px}
@@ -629,9 +622,8 @@ body.viewer .end-actions{display:none}
 #collSearchClear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:none;border-radius:50%;background:transparent;color:var(--ink2);font-size:1.6rem;line-height:1;cursor:pointer}
 #collSearchClear:hover{background:#0000000f}
 #collSearchClear[hidden]{display:none}
-#gcShows[hidden],#perkShows[hidden]{display:none}
+#gcShows[hidden]{display:none}
 /* Solange die Gameshows aus sind, steht unter „Wir wissen …“ nur eine Kachel: dann mittig */
-.perks:has(#perkShows[hidden]){grid-template-columns:minmax(0,400px);justify-content:center}
 .game-row mark{background:#f3d36b;color:inherit;padding:0 1px;border-radius:2px}
 .gfund{font-family:var(--sans);font-size:.9rem;color:var(--ink2);line-height:1.45;border-left:3px solid #e2c76a;padding-left:9px}
 .gfund b{font-family:var(--strong);font-weight:700;color:var(--ink)}

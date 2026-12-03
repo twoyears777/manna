@@ -2,6 +2,8 @@
 
 ## 1.44.0 – 03.12.2026
 - Neues Feature implementiert
+- Technische Optimierung
+- Design angepasst
 
 ## 1.43.1 – 03.12.2026
 - Bug-Fix
