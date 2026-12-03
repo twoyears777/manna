@@ -1,0 +1,22 @@
+MANNA-SPIEL v1
+Name: Schuhfußball
+Kurzbeschreibung: Fußball, bei dem jede Person einen Schuh in der Hand hält und damit den Ball spielt.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 6
+Ort: drinnen, draußen
+Dauer: 15-20
+Gruppenphasen: Rollenfindungsphase, Vertrautheitsphase, Differenzierungsphase, Ablösungsphase
+Veröffentlicht: 2026-12-03
+
+Material:
+- Ein passender Ball (Fußball ist zu schwer)
+- Zwei Tore (Stühle? Tische?)
+
+Ablauf:
+Zwei Teams spielen gegeneinander. Alle ziehen einen Schuh aus und nehmen ihn in die Hand. Der Ball darf nur mit dem in der Hand gehaltenen Schuh gespielt werden. Wer ein Tor schießt, holt damit einen Punkt für sein Team.
+
+Varianten:
+- Auf Knien
+
+Gefahren und Risiken:
+- keins
