@@ -420,6 +420,10 @@ body.mod .mcopt.hint-right:not(.right):not(.locked)::after{content:"richtig (nur
 .gcard .wbar{background:var(--tape);color:var(--ink);font-family:var(--type);font-style:normal;text-shadow:none;border:none;width:max-content;max-width:80%;margin:-12px auto 0;padding:.35em 1.2em;transform:rotate(-2deg);clip-path:polygon(0 12%,4% 0,96% 8%,100% 0,98% 50%,100% 100%,3% 92%,0 100%,2% 50%)}
 .gcard .gbody{display:flex;gap:16px;align-items:center;color:var(--ink);font-family:var(--serif);line-height:1.45}
 .gcard:not(.soon):hover{transform:rotate(0) translateY(-3px)}
+/* Startseite: Kacheln als gestaltete Bild-Buttons (img/btn-*.webp). Der Titel bleibt für Screenreader und Tests im Button. */
+.gcard.gbild{background:none;box-shadow:none;border-radius:0}
+.gcard.gbild img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 14px #0007)}
+.gcard.gbild .wbar{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 
 .mbtn{background:var(--paper);color:var(--ink);border:none;border-radius:2px;box-shadow:0 2px 6px #0005}
 .mbtn small{color:var(--ink2)}
