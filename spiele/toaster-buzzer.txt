@@ -1,0 +1,22 @@
+MANNA-SPIEL v1
+Name: Toaster-Buzzer
+Kurzbeschreibung: Wann springt der Toast raus?
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 4
+Ort: drinnen
+Dauer: 5-10
+Veröffentlicht: 2026-12-03
+
+Material:
+- Ein Toaster
+- Toastscheiben
+- Buzzer (Irgendwas als Buzzer halt .. Jetzt rufen geht sonst auch.
+
+Ablauf:
+Der Toaster wird gestartet, die Teams wissen nicht, wie lange er eingestellt ist. Glaubt ein Team, dass der Toast gleich herausspringt, buzzert es. Springt der Toast innerhalb von fünf Sekunden nach dem Buzzern heraus, gewinnt das Team. Springt er nicht, ist das Team raus.
+
+Varianten:
+- Der getoastete Toast ist der Preis grrr
+
+Gefahren und Risiken:
+- keins
