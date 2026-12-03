@@ -6,6 +6,7 @@ Personen: 8 bis 40
 Ort: draußen
 Dauer: 10-15
 Gruppenphasen: Anfangsphase, Rollenfindungsphase, Vertrautheitsphase, Differenzierungsphase
+Mini-Spiel: ja
 Veröffentlicht: 2026-12-02
 
 Material:
