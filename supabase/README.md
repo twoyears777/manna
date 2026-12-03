@@ -26,7 +26,7 @@ nicht von hier aus.
   Sperre gegen gleichzeitige Anfragen, Notbremse beim Einreichen nur für neue Konten, Index. Eingespielt am 01.12.2026.
 - `material.sql` – Material-PDFs zu Spielen (ab Version 1.39.0): öffentlicher Speicherbereich `material` (nur PDF, 20 MB pro Datei),
   Hochladen/Löschen nur für Admins (Editor), Freigaben für Claude (`privat.material_freigaben`, `material_freigabe_pruefen()`).
-  Dazu die Funktion `functions/material/` (Claude-Zugang). NOCH NICHT EINGESPIELT.
+  Dazu die Funktion `functions/material/` (Claude-Zugang). Eingespielt am 03.12.2026.
 
 ## Material-PDFs: so lädt Claude hoch
 
@@ -39,6 +39,9 @@ Die PDFs liegen nicht im Repo, sondern im Speicherbereich `material`. Im Spiel s
 3. In `spiele/<spiel-id>.txt` die Downloads-Zeile eintragen bzw. ändern (Veröffentlichen wie jede Spieländerung, also nur mit Okay).
 4. Beim Ersetzen die alte Datei erst löschen, wenn das Spiel mit der neuen Zeile live ist: `curl -X DELETE -H "x-material-freigabe: <token>" "…/functions/v1/material?pfad=<alter-pfad>"`
 5. Auflisten (z. B. zum Aufräumen verwaister Dateien): `curl -H "x-material-freigabe: <token>" "…/functions/v1/material?ordner=<spiel-id>"`
+
+Gut zu wissen: Die öffentliche Adresse wird bis zu 1 Stunde zwischengespeichert (CDN). Eine gelöschte oder ersetzte Datei kann
+also noch kurz abrufbar sein. Deshalb bekommt jede neue Fassung einen neuen Dateinamen.
 
 Lesen geht ohne alles über die öffentliche Adresse `https://atdfiktajxmhjqrhwgbb.supabase.co/storage/v1/object/public/material/<pfad>`.
 

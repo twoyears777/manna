@@ -1,5 +1,5 @@
 -- Manna – Material-PDFs zu Spielen (Migration „material_pdfs“, ab Version 1.39.0)
--- NOCH NICHT EINGESPIELT
+-- Eingespielt am 03.12.2026 (direkt nach dem Veröffentlichen von 1.39.0), Funktion „material“ ebenso.
 --
 -- Reihenfolge: erst App 1.39.0 veröffentlichen, dann dieses SQL, dann die Funktion „material“ (supabase/functions/material/).
 -- Ältere Apps zeigen die Downloads einfach nicht an.
