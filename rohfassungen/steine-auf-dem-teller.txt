@@ -1,0 +1,25 @@
+MANNA-SPIEL v1
+Name: Steine auf dem Teller
+Kurzbeschreibung: Ein Teller schwimmt auf einem Eimer Wasser. Wie viele Steine trägt er, bevor er sinkt?
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 4
+Ort: drinnen, draußen
+Dauer: 10
+Angelegt: 2026-12-03
+
+Material:
+- Pro Team ein Eimer mit Wasser und ein flacher Teller
+- Viele kleine Steine
+
+Ablauf:
+1. Jedes Team legt einen Teller auf die Wasseroberfläche.
+2. Reihum legt jede Person einen Stein auf den Teller.
+3. Das Team schätzt vorher, wie viele Steine es schafft.
+4. Sinkt der Teller, wird gezählt. Das Team mit den meisten Steinen oder der genauesten Schätzung gewinnt.
+
+Varianten:
+- Als Duell: Zwei Teams legen abwechselnd auf denselben Teller. Wer ihn versenkt, verliert.
+
+Gefahren und Risiken:
+- Keine Porzellanteller, sondern Plastik oder Pappe.
+- Draußen spielen oder Handtücher bereitlegen.
