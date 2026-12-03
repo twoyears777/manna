@@ -329,81 +329,84 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 71: Alle Spiele
 - Z. 72: Nur Rohfassungen
 - Z. 73: Nur veröffentlichte
-- Z. 75: (Attribut) Sortierung
-- Z. 77: Neueste zuerst
-- Z. 85: Pädagogischer Kram
-- Z. 87: Neuer Artikel
-- Z. 98: Neuer Artikel
-- Z. 100: Dieser Artikel ist versteckt. Er ist nur hier im Editor zu sehen. In die App kommt er erst, wenn du ihn veröffentlichst.
-- Z. 102: Der Artikel
-- Z. 103: Titel
-- Z. 103: (Attribut) z. B. Kleingruppen leiten
-- Z. 105: Untertitel (optional, kleine Zeile unter dem Titel)
-- Z. 106: KI-Hinweis (optional, steht kursiv ganz oben)
-- Z. 106: (Attribut) z. B. Dieser Artikel ist aktuell noch mit KI generiert.
-- Z. 109: Kachel
-- Z. 110: Text auf der Kachel
-- Z. 110: (Attribut) Worum geht es?
-- Z. 111: Anderer Titel auf der Kachel (optional, leer = Titel)
-- Z. 114: Text
-- Z. 115: Jede Zeile ist ein Absatz. „- “ am Zeilenanfang ergibt einen Aufzählungspunkt. „## Überschrift“ beginnt einen Abschnitt, „### Überschrift“ einen Unterpunkt darin. Zeilen mit „//“ sind Notizen und erscheinen nicht in der App.
-- Z. 116: Artikeltext
-- Z. 122: Vorschau
-- Z. 123: Textdatei
-- Z. 131: ← Zur Liste
-- Z. 133: Versteckt speichern
-- Z. 134: Veröffentlichen
-- Z. 142: Neues Spiel
-- Z. 145: Das ist eine Rohfassung. Sie ist nur hier im Editor zu sehen. In die App kommt sie erst, wenn du sie veröffentlichst.
-- Z. 147: Das Spiel
-- Z. 148: Name
-- Z. 148: (Attribut) z. B. Zeitungsschlagen
-- Z. 149: Kurzbeschreibung (ein Satz)
-- Z. 149: (Attribut) Worum geht es?
-- Z. 152: Für wen und wo
-- Z. 153: Alter
-- Z. 153: (Attribut) Alter
-- Z. 155: Personen mindestens
-- Z. 156: Personen höchstens (leer = egal)
-- Z. 156: (Attribut) egal
-- Z. 158: Ort
-- Z. 158: (Attribut) Ort
-- Z. 159: Dauer
-- Z. 159: (Attribut) z. B. ca. 15 Minuten
-- Z. 160: Gruppenphasen
-- Z. 160: (Attribut) Gruppenphasen
-- Z. 161: Erlebnispädagogik
-- Z. 161: (Attribut) Erlebnispädagogik
-- Z. 162: Methode
-- Z. 162: (Attribut) Methode
-- Z. 163: Mini-Spiel
-- Z. 163: (Attribut) Mini-Spiel
-- Z. 166: Ablauf
-- Z. 167: Verwende „-“ für Aufzählungen und „1.“ ... für Nummerierungen etc.
-- Z. 168: So geht’s
-- Z. 169: Material (eins pro Zeile, leer = kein Material)
-- Z. 170: Varianten (optional, eine pro Zeile)
-- Z. 171: Pädagogische Gedanken (optional)
-- Z. 172: Fragen zum Nachgespräch (optional)
-- Z. 175: Material zum Herunterladen (optional)
-- Z. 178: PDF hochladen
-- Z. 182: Rollen (optional)
-- Z. 183: Rollen, eine pro Zeile: „Name: Beschreibung“
-- Z. 183: (Attribut) Mafia: Wacht nachts auf und wählt ein Opfer.
-- Z. 184: Verteilungstabelle, eine Zeile pro Reihe, Spalten mit | trennen. Erste Zeile = Überschriften.
-- Z. 184: (Attribut) Personen | Mafia | Arzt&#10;8–10 | 2 | –
-- Z. 185: Hinweis zu den Rollen
-- Z. 188: Sicherheit und Tipp
-- Z. 189: Gefahren und Risiken (eins pro Zeile)
-- Z. 189: (Attribut) Worauf muss die Spielleitung achten?
-- Z. 190: Tipp (optional)
-- Z. 196: Vorschau
-- Z. 197: Textdatei
-- Z. 205: ← Zur Liste
-- Z. 207: Löschen
-- Z. 208: Als Rohfassung speichern
-- Z. 209: Veröffentlichen
-- Z. 213: Wird geladen …
+- Z. 74: Gelände-/Stadtspiele
+- Z. 76: (Attribut) Sortierung
+- Z. 78: Neueste zuerst
+- Z. 86: Pädagogischer Kram
+- Z. 88: Neuer Artikel
+- Z. 99: Neuer Artikel
+- Z. 101: Dieser Artikel ist versteckt. Er ist nur hier im Editor zu sehen. In die App kommt er erst, wenn du ihn veröffentlichst.
+- Z. 103: Der Artikel
+- Z. 104: Titel
+- Z. 104: (Attribut) z. B. Kleingruppen leiten
+- Z. 106: Untertitel (optional, kleine Zeile unter dem Titel)
+- Z. 107: KI-Hinweis (optional, steht kursiv ganz oben)
+- Z. 107: (Attribut) z. B. Dieser Artikel ist aktuell noch mit KI generiert.
+- Z. 110: Kachel
+- Z. 111: Text auf der Kachel
+- Z. 111: (Attribut) Worum geht es?
+- Z. 112: Anderer Titel auf der Kachel (optional, leer = Titel)
+- Z. 115: Text
+- Z. 116: Jede Zeile ist ein Absatz. „- “ am Zeilenanfang ergibt einen Aufzählungspunkt. „## Überschrift“ beginnt einen Abschnitt, „### Überschrift“ einen Unterpunkt darin. Zeilen mit „//“ sind Notizen und erscheinen nicht in der App.
+- Z. 117: Artikeltext
+- Z. 123: Vorschau
+- Z. 124: Textdatei
+- Z. 132: ← Zur Liste
+- Z. 134: Versteckt speichern
+- Z. 135: Veröffentlichen
+- Z. 143: Neues Spiel
+- Z. 146: Das ist ein abgelegtes Gelände-/Stadtspiel. Es ist nicht in der App und nicht in der normalen Liste. Mit „Veröffentlichen“ holst du es zurück.
+- Z. 147: Das ist eine Rohfassung. Sie ist nur hier im Editor zu sehen. In die App kommt sie erst, wenn du sie veröffentlichst.
+- Z. 149: Das Spiel
+- Z. 150: Name
+- Z. 150: (Attribut) z. B. Zeitungsschlagen
+- Z. 151: Kurzbeschreibung (ein Satz)
+- Z. 151: (Attribut) Worum geht es?
+- Z. 154: Für wen und wo
+- Z. 155: Alter
+- Z. 155: (Attribut) Alter
+- Z. 157: Personen mindestens
+- Z. 158: Personen höchstens (leer = egal)
+- Z. 158: (Attribut) egal
+- Z. 160: Ort
+- Z. 160: (Attribut) Ort
+- Z. 161: Dauer
+- Z. 161: (Attribut) z. B. ca. 15 Minuten
+- Z. 162: Gruppenphasen
+- Z. 162: (Attribut) Gruppenphasen
+- Z. 163: Erlebnispädagogik
+- Z. 163: (Attribut) Erlebnispädagogik
+- Z. 164: Methode
+- Z. 164: (Attribut) Methode
+- Z. 165: Mini-Spiel
+- Z. 165: (Attribut) Mini-Spiel
+- Z. 168: Ablauf
+- Z. 169: Verwende „-“ für Aufzählungen und „1.“ ... für Nummerierungen etc.
+- Z. 170: So geht’s
+- Z. 171: Material (eins pro Zeile, leer = kein Material)
+- Z. 172: Varianten (optional, eine pro Zeile)
+- Z. 173: Pädagogische Gedanken (optional)
+- Z. 174: Fragen zum Nachgespräch (optional)
+- Z. 177: Material zum Herunterladen (optional)
+- Z. 180: PDF hochladen
+- Z. 184: Rollen (optional)
+- Z. 185: Rollen, eine pro Zeile: „Name: Beschreibung“
+- Z. 185: (Attribut) Mafia: Wacht nachts auf und wählt ein Opfer.
+- Z. 186: Verteilungstabelle, eine Zeile pro Reihe, Spalten mit | trennen. Erste Zeile = Überschriften.
+- Z. 186: (Attribut) Personen | Mafia | Arzt&#10;8–10 | 2 | –
+- Z. 187: Hinweis zu den Rollen
+- Z. 190: Sicherheit und Tipp
+- Z. 191: Gefahren und Risiken (eins pro Zeile)
+- Z. 191: (Attribut) Worauf muss die Spielleitung achten?
+- Z. 192: Tipp (optional)
+- Z. 198: Vorschau
+- Z. 199: Textdatei
+- Z. 207: ← Zur Liste
+- Z. 209: Löschen
+- Z. 210: Zu Gelände-/Stadtspielen
+- Z. 211: Als Rohfassung speichern
+- Z. 212: Veröffentlichen
+- Z. 216: Wird geladen …
 
 ## js/spielformat.js
 
@@ -446,10 +449,10 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 
 ## js/data.js
 
-- Z. 59: Stabilität verbessert
-- Z. 63: Überarbeitung Pädagogischer Kram
-- Z. 69: Stabilität verbessert
-- Z. 179: Stabilität verbessert
+- Z. 62: Stabilität verbessert
+- Z. 66: Überarbeitung Pädagogischer Kram
+- Z. 72: Stabilität verbessert
+- Z. 182: Stabilität verbessert
 
 ## js/gameshows/vorlagen.js
 
@@ -861,130 +864,142 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 
 ## editor/editor.js
 
-- Z. 43: Entwurf konnte auf diesem Gerät nicht gespeichert werden (Speicher voll).
-- Z. 98: Keine Verbindung zu GitHub. Bist du online?
-- Z. 107: Der Zugangsschlüssel ist ungültig oder abgelaufen. Melde dich ab und trag einen neuen ein.
-- Z. 109: Der Zugangsschlüssel darf das nicht. Er braucht für dieses Repo „Contents: Read and write“ und „Actions: Read-only“.
-- Z. 110: Das Repo wurde nicht gefunden. Hat der Schlüssel Zugriff auf
-- Z. 136: Bitte den Zugangsschlüssel einfügen.
-- Z. 149: Abmelden? Der Zugangsschlüssel wird auf diesem Gerät gelöscht.
-- Z. 194: Rohfassung
-- Z. 195: veröffentlicht am
-- Z. 196: Datei fehlerhaft:
-- Z. 222: Heute neue Spiele auf Manna:
-- Z. 222: 😢 Wir brauchen Spiiiele
-- Z. 223: Diese Woche:
-- Z. 223: Spiele
-- Z. 224: <div class="fs-balken" role="progressbar" aria-label="Spiele bis zum Ziel" aria-valuemin="0" aria-valuemax="
-- Z. 224: "><i style="width:
-- Z. 252: <div class="notice
-- Z. 253: Dein Zugangsschlüssel ist abgelaufen. Leg bei GitHub einen neuen an, melde dich ab und wieder an.
-- Z. 254: Dein Zugangsschlüssel läuft in
-- Z. 257: – wird geprüft und veröffentlicht …
-- Z. 258: – In der Warteschlange ...
-- Z. 259: –
-- Z. 259: ist online. In der App erscheint es beim nächsten Öffnen der Spielesammlung.
-- Z. 260: – ob es online ist, kann der Editor nicht abfragen (dem Schlüssel fehlt „Actions: Read-only“). Bitte in der App nachsehen.
-- Z. 261: – Veröffentlichung fehlgeschlagen. Online bleibt die vorherige Fassung.
-- Z. 261: <a href="
-- Z. 261: " target="_blank" rel="noopener">Details
-- Z. 264: ✕
-- Z. 381: Personen (mindestens 1, höchstens nicht kleiner als mindestens)
-- Z. 384: einen Titel für jede PDF
-- Z. 388: ein anderer Name – „
-- Z. 388: “ gibt es schon
-- Z. 396: eine gültige Verteilungstabelle
-- Z. 419: drinnen und draußen
-- Z. 421: Personen
-- Z. 423: Gruppenphasen:
-- Z. 424: Erlebnispädagogik
-- Z. 425: Methode
-- Z. 426: Mini-Spiel
-- Z. 427: Kein Material nötig.
-- Z. 428: Material zum Herunterladen
-- Z. 428: (PDF)
-- Z. 436: So geht’s
-- Z. 438: Pädagogische Gedanken
-- Z. 439: Fragen zum Nachgespräch
-- Z. 440: Gefahren und Risiken
-- Z. 441: Tipp
-- Z. 464: Hier gibt es einen nicht veröffentlichten Entwurf vom
-- Z. 464: .Entwurf weiter bearbeitenVerwerfen
-- Z. 475: Deine Änderungen sind noch nicht veröffentlicht. Der Entwurf bleibt auf diesem Gerät gespeichert.
-- Z. 493: Bitte noch ergänzen:
-- Z. 501: Keine Änderungen zum Speichern.
-- Z. 501: Keine Änderungen zum Veröffentlichen.
-- Z. 505: Rohfassung überarbeitet:
-- Z. 507: Spiel überarbeitet:
-- Z. 509: Wird gespeichert …
-- Z. 509: Wird veröffentlicht …
-- Z. 518: Veröffentlicht. GitHub prüft das Spiel jetzt und stellt es online.
-- Z. 522: Nicht veröffentlicht
-- Z. 534: “ wurde inzwischen auf einem anderen Gerät gelöscht. Trotzdem wieder veröffentlichen?
-- Z. 538: “ wurde inzwischen auf einem anderen Gerät geändert. Wenn du jetzt veröffentlichst, wird diese Änderung überschrieben.
-- Z. 538: Trotzdem überschreiben
-- Z. 546: Ein Spiel mit diesem Namen gibt es inzwischen schon. Lade die Liste neu und wähle einen anderen Namen.
-- Z. 554: “ wirklich aus der Spielesammlung entfernen?\n\nIn der GitHub-Historie bleibt jede Fassung erhalten.
-- Z. 557: Spiel gelöscht:
-- Z. 559: schon gelöscht
-- Z. 560: “ wurde inzwischen auf einem anderen Gerät geändert. Trotzdem löschen?
-- Z. 565: “ gelöscht
-- Z. 566: Gelöscht. Die Spielesammlung wird jetzt aktualisiert.
-- Z. 569: Das Spiel war schon gelöscht.
-- Z. 570: Nicht gelöscht:
-- Z. 584: <li class="dl-item" data-i="
-- Z. 584: ">Titel der PDF
-- Z. 584: <input class="dl-titel" maxlength="
-- Z. 584: " placeholder="z. B. Spielkarten zum Ausdrucken">
-- Z. 585: <a class="btn" href="
-- Z. 585: " target="_blank" rel="noopener">AnsehenErsetzenEntfernen
-- Z. 595: Zum Hochladen erst unter „Eingereicht“ (in der Liste) mit dem Supabase-Login anmelden.
-- Z. 596: Nur PDF, höchstens 20 MB. Die Datei ist sofort online, im Spiel erscheint sie nach dem Veröffentlichen.
-- Z. 604: Die PDF ist zu groß (höchstens 20 MB). Am besten verkleinern und noch einmal versuchen.
-- Z. 607: MB groß. Kleinere Dateien laden auf dem Handy schneller. Trotzdem hochladen?
-- Z. 613: Wird hochgeladen …
-- Z. 618: PDF ersetzt. Zum Übernehmen das Spiel speichern.
-- Z. 618: PDF hochgeladen. Zum Übernehmen das Spiel speichern.
-- Z. 628: Keine Verbindung zu Supabase. Bist du online?
-- Z. 636: Die PDF ist zu groß.
-- Z. 658: Keine Verbindung zu Supabase. Bist du online?
-- Z. 678: Keine Verbindung zu Supabase. Bist du online?
-- Z. 735: ÜbernehmenAblehnen
-- Z. 746: Einreichung übernehmen
-- Z. 750: . Ergänze, was fehlt, und speichere als Rohfassung oder veröffentliche direkt. Danach verschwindet die Einreichung aus der Liste.
-- Z. 758: Gespeichert, aber die Einreichung ist noch nicht gelöscht:
-- Z. 762: Einreichung „
-- Z. 762: “ ablehnen? Sie wird endgültig gelöscht.
-- Z. 763: Einreichung gelöscht.
-- Z. 764: Nicht gelöscht:
-- Z. 791: Dateiname muss „-.txt“ sein
-- Z. 801: Versteckt
-- Z. 802: Datei fehlerhaft:
-- Z. 829: ein anderer Titel – „
-- Z. 829: “ gibt es schon
-- Z. 841: Die Gruppenphasen können nicht versteckt werden, die Spiele verlinken darauf
-- Z. 882: Adresse für Links:
-- Z. 882: (bleibt gleich, auch wenn du den Titel änderst)
-- Z. 888: Hier gibt es einen nicht veröffentlichten Entwurf vom
-- Z. 888: .Entwurf weiter bearbeitenVerwerfen
-- Z. 899: Deine Änderungen sind noch nicht veröffentlicht. Der Entwurf bleibt auf diesem Gerät gespeichert.
-- Z. 912: Bitte noch ergänzen:
-- Z. 919: Keine Änderungen zum Speichern.
-- Z. 919: Keine Änderungen zum Veröffentlichen.
-- Z. 923: Versteckter Artikel überarbeitet:
-- Z. 924: Artikel veröffentlicht:
-- Z. 924: Artikel überarbeitet:
-- Z. 926: Wird gespeichert …
-- Z. 926: Wird veröffentlicht …
-- Z. 935: Ein anderer Artikel wurde inzwischen geändert. Geh zur Liste, lade die Seite neu und versuch es noch einmal.
-- Z. 939: “ wurde inzwischen auf einem anderen Gerät gelöscht. Trotzdem wieder speichern?
-- Z. 942: “ wurde inzwischen auf einem anderen Gerät geändert. Wenn du jetzt speicherst, wird diese Änderung überschrieben.
-- Z. 942: Trotzdem überschreiben
-- Z. 948: Artikel „
-- Z. 948: ist online. In der App ist er spätestens beim zweiten Öffnen von Manna zu sehen.
-- Z. 948: Veröffentlicht. GitHub prüft den Artikel jetzt und stellt ihn online.
-- Z. 949: Artikel „
-- Z. 949: “ versteckt
-- Z. 954: Nicht veröffentlicht
-- Z. 966: Erlebnispädagogisches Spiel
+- Z. 45: Entwurf konnte auf diesem Gerät nicht gespeichert werden (Speicher voll).
+- Z. 100: Keine Verbindung zu GitHub. Bist du online?
+- Z. 109: Der Zugangsschlüssel ist ungültig oder abgelaufen. Melde dich ab und trag einen neuen ein.
+- Z. 111: Der Zugangsschlüssel darf das nicht. Er braucht für dieses Repo „Contents: Read and write“ und „Actions: Read-only“.
+- Z. 112: Das Repo wurde nicht gefunden. Hat der Schlüssel Zugriff auf
+- Z. 138: Bitte den Zugangsschlüssel einfügen.
+- Z. 151: Abmelden? Der Zugangsschlüssel wird auf diesem Gerät gelöscht.
+- Z. 191: Gelände-/Stadtspiel
+- Z. 191: Gelände-/Stadtspiele
+- Z. 198: Gelände-/Stadtspiel
+- Z. 198: Rohfassung
+- Z. 199: veröffentlicht am
+- Z. 200: Datei fehlerhaft:
+- Z. 226: Heute neue Spiele auf Manna:
+- Z. 226: 😢 Wir brauchen Spiiiele
+- Z. 227: Diese Woche:
+- Z. 227: Spiele
+- Z. 228: <div class="fs-balken" role="progressbar" aria-label="Spiele bis zum Ziel" aria-valuemin="0" aria-valuemax="
+- Z. 228: "><i style="width:
+- Z. 256: <div class="notice
+- Z. 257: Dein Zugangsschlüssel ist abgelaufen. Leg bei GitHub einen neuen an, melde dich ab und wieder an.
+- Z. 258: Dein Zugangsschlüssel läuft in
+- Z. 261: – wird geprüft und veröffentlicht …
+- Z. 262: – In der Warteschlange ...
+- Z. 263: –
+- Z. 263: ist online. In der App erscheint es beim nächsten Öffnen der Spielesammlung.
+- Z. 264: – ob es online ist, kann der Editor nicht abfragen (dem Schlüssel fehlt „Actions: Read-only“). Bitte in der App nachsehen.
+- Z. 265: – Veröffentlichung fehlgeschlagen. Online bleibt die vorherige Fassung.
+- Z. 265: <a href="
+- Z. 265: " target="_blank" rel="noopener">Details
+- Z. 268: ✕
+- Z. 385: Personen (mindestens 1, höchstens nicht kleiner als mindestens)
+- Z. 388: einen Titel für jede PDF
+- Z. 392: ein anderer Name – „
+- Z. 392: “ gibt es schon
+- Z. 400: eine gültige Verteilungstabelle
+- Z. 423: drinnen und draußen
+- Z. 425: Personen
+- Z. 427: Gruppenphasen:
+- Z. 428: Erlebnispädagogik
+- Z. 429: Methode
+- Z. 430: Mini-Spiel
+- Z. 431: Kein Material nötig.
+- Z. 432: Material zum Herunterladen
+- Z. 432: (PDF)
+- Z. 440: So geht’s
+- Z. 442: Pädagogische Gedanken
+- Z. 443: Fragen zum Nachgespräch
+- Z. 444: Gefahren und Risiken
+- Z. 445: Tipp
+- Z. 460: Gelände-/Stadtspiel bearbeiten
+- Z. 472: Hier gibt es einen nicht veröffentlichten Entwurf vom
+- Z. 472: .Entwurf weiter bearbeitenVerwerfen
+- Z. 483: Deine Änderungen sind noch nicht veröffentlicht. Der Entwurf bleibt auf diesem Gerät gespeichert.
+- Z. 497: Zu Gelände-/Stadtspielen
+- Z. 503: Bitte noch ergänzen:
+- Z. 512: Keine Änderungen zum Speichern.
+- Z. 512: Keine Änderungen zum Veröffentlichen.
+- Z. 513: “ zu den Gelände-/Stadtspielen legen?\n\nEs verschwindet aus der App und aus dieser Liste. Du findest es weiter im Filter „Gelände-/Stadtspiele“ und kannst es dort wieder veröffentlichen.
+- Z. 517: Gelände-/Stadtspiel überarbeitet:
+- Z. 517: Zu den Gelände-/Stadtspielen gelegt:
+- Z. 518: Gelände-/Stadtspiel veröffentlicht:
+- Z. 519: Rohfassung überarbeitet:
+- Z. 521: Spiel überarbeitet:
+- Z. 523: Wird gespeichert …
+- Z. 523: Wird veröffentlicht …
+- Z. 533: “ abgelegt
+- Z. 534: Gespeichert. Es bleibt bei den Gelände-/Stadtspielen.
+- Z. 534: Abgelegt. Du findest es im Filter „Gelände-/Stadtspiele“.
+- Z. 537: Veröffentlicht. GitHub prüft das Spiel jetzt und stellt es online.
+- Z. 541: Nicht veröffentlicht
+- Z. 553: “ wurde inzwischen auf einem anderen Gerät gelöscht. Trotzdem wieder veröffentlichen?
+- Z. 557: “ wurde inzwischen auf einem anderen Gerät geändert. Wenn du jetzt veröffentlichst, wird diese Änderung überschrieben.
+- Z. 557: Trotzdem überschreiben
+- Z. 565: Ein Spiel mit diesem Namen gibt es inzwischen schon. Lade die Liste neu und wähle einen anderen Namen.
+- Z. 573: “ wirklich aus der Spielesammlung entfernen?\n\nIn der GitHub-Historie bleibt jede Fassung erhalten.
+- Z. 576: Spiel gelöscht:
+- Z. 578: schon gelöscht
+- Z. 579: “ wurde inzwischen auf einem anderen Gerät geändert. Trotzdem löschen?
+- Z. 584: “ gelöscht
+- Z. 585: Gelöscht. Die Spielesammlung wird jetzt aktualisiert.
+- Z. 588: Das Spiel war schon gelöscht.
+- Z. 589: Nicht gelöscht:
+- Z. 603: <li class="dl-item" data-i="
+- Z. 603: ">Titel der PDF
+- Z. 603: <input class="dl-titel" maxlength="
+- Z. 603: " placeholder="z. B. Spielkarten zum Ausdrucken">
+- Z. 604: <a class="btn" href="
+- Z. 604: " target="_blank" rel="noopener">AnsehenErsetzenEntfernen
+- Z. 614: Zum Hochladen erst unter „Eingereicht“ (in der Liste) mit dem Supabase-Login anmelden.
+- Z. 615: Nur PDF, höchstens 20 MB. Die Datei ist sofort online, im Spiel erscheint sie nach dem Veröffentlichen.
+- Z. 623: Die PDF ist zu groß (höchstens 20 MB). Am besten verkleinern und noch einmal versuchen.
+- Z. 626: MB groß. Kleinere Dateien laden auf dem Handy schneller. Trotzdem hochladen?
+- Z. 632: Wird hochgeladen …
+- Z. 637: PDF ersetzt. Zum Übernehmen das Spiel speichern.
+- Z. 637: PDF hochgeladen. Zum Übernehmen das Spiel speichern.
+- Z. 647: Keine Verbindung zu Supabase. Bist du online?
+- Z. 655: Die PDF ist zu groß.
+- Z. 677: Keine Verbindung zu Supabase. Bist du online?
+- Z. 697: Keine Verbindung zu Supabase. Bist du online?
+- Z. 754: ÜbernehmenAblehnen
+- Z. 765: Einreichung übernehmen
+- Z. 769: . Ergänze, was fehlt, und speichere als Rohfassung oder veröffentliche direkt. Danach verschwindet die Einreichung aus der Liste.
+- Z. 777: Gespeichert, aber die Einreichung ist noch nicht gelöscht:
+- Z. 781: Einreichung „
+- Z. 781: “ ablehnen? Sie wird endgültig gelöscht.
+- Z. 782: Einreichung gelöscht.
+- Z. 783: Nicht gelöscht:
+- Z. 810: Dateiname muss „-.txt“ sein
+- Z. 820: Versteckt
+- Z. 821: Datei fehlerhaft:
+- Z. 848: ein anderer Titel – „
+- Z. 848: “ gibt es schon
+- Z. 860: Die Gruppenphasen können nicht versteckt werden, die Spiele verlinken darauf
+- Z. 901: Adresse für Links:
+- Z. 901: (bleibt gleich, auch wenn du den Titel änderst)
+- Z. 907: Hier gibt es einen nicht veröffentlichten Entwurf vom
+- Z. 907: .Entwurf weiter bearbeitenVerwerfen
+- Z. 918: Deine Änderungen sind noch nicht veröffentlicht. Der Entwurf bleibt auf diesem Gerät gespeichert.
+- Z. 931: Bitte noch ergänzen:
+- Z. 938: Keine Änderungen zum Speichern.
+- Z. 938: Keine Änderungen zum Veröffentlichen.
+- Z. 942: Versteckter Artikel überarbeitet:
+- Z. 943: Artikel veröffentlicht:
+- Z. 943: Artikel überarbeitet:
+- Z. 945: Wird gespeichert …
+- Z. 945: Wird veröffentlicht …
+- Z. 954: Ein anderer Artikel wurde inzwischen geändert. Geh zur Liste, lade die Seite neu und versuch es noch einmal.
+- Z. 958: “ wurde inzwischen auf einem anderen Gerät gelöscht. Trotzdem wieder speichern?
+- Z. 961: “ wurde inzwischen auf einem anderen Gerät geändert. Wenn du jetzt speicherst, wird diese Änderung überschrieben.
+- Z. 961: Trotzdem überschreiben
+- Z. 967: Artikel „
+- Z. 967: ist online. In der App ist er spätestens beim zweiten Öffnen von Manna zu sehen.
+- Z. 967: Veröffentlicht. GitHub prüft den Artikel jetzt und stellt ihn online.
+- Z. 968: Artikel „
+- Z. 968: “ versteckt
+- Z. 973: Nicht veröffentlicht
+- Z. 985: Erlebnispädagogisches Spiel
 
