@@ -82,6 +82,8 @@ function gameMatches(g,f){
 const personText=g=>g.spieler.max>=9999?`ab ${g.spieler.min} Personen`:`${g.spieler.min}–${g.spieler.max} Personen`;
 /* Dauer steht in den Spieldateien meist als reine Minutenzahl („10“, „10-15“, „10-“): für die Anzeige „Minuten“ ergänzen */
 const dauerText=g=>{const d=(g.dauer||'').trim();if(!d)return '';const m=d.match(/^(\d+)\s*(?:([-–])\s*(\d+)?)?$/);if(!m)return d;return m[3]?`${m[1]}–${m[3]} Minuten`:(m[2]?`ab ${m[1]} Minuten`:`${m[1]} Minuten`);};
+/* Herz für den Favoriten-Knopf (gleiche Strichstärke wie der Daumen in js/daumen.js, gefüllt, wenn gemerkt) */
+const HERZ_SVG='<svg class="herz-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4 7.4 4c2 0 3.6 1.1 4.6 2.7C13 5.1 14.6 4 16.6 4c3.5 0 5.8 3.6 4.6 7.1-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>';
 const ortText=g=>g.ort.length===2?'drinnen und draußen':(g.ort[0]==='drinnen'?'drinnen':'draußen');
 const matText=g=>g.material.length?'mit Material':'ohne Material';
 
@@ -295,7 +297,7 @@ function openGame(id){
   $('#gameSheet').innerHTML=`
     <h1 class="menu-title" id="gameTitle"></h1>
     <p class="game-lead">${esc(g.kurz)}</p>
-    <div class="game-actions"><button class="btn fav-btn" id="btnFav"></button><button class="btn daumen-btn" id="btnDaumen" data-id="${esc(g.id)}"></button></div>
+    <div class="game-actions"><button class="btn fav-btn ico-btn" id="btnFav" aria-label="Favorit" title="Favorit">${HERZ_SVG}</button><button class="btn daumen-btn" id="btnDaumen" data-id="${esc(g.id)}"></button>${typeof teilenKnoepfe==='function'?teilenKnoepfe('btn'):''}</div>
     <ul class="game-facts">
       <li><b>Personen</b>${esc(personText(g))}</li>
       <li><b>Alter</b>${esc(ages)}</li>
@@ -313,10 +315,9 @@ function openGame(id){
       ${g.nachgespraech&&g.nachgespraech.length?`<section class="note paed"><h3>Fragen zum Nachgespräch</h3>${MannaSpiel.listeHtml(g,'nachgespraech',esc)}</section>`:''}
       ${g.risiken&&g.risiken.length?`<section class="note risk"><h3>Gefahren und Risiken</h3>${MannaSpiel.listeHtml(g,'risiken',esc)}</section>`:''}
       ${g.hinweis?`<section class="note tip"><h3>Tipp</h3><p>${esc(g.hinweis)}</p></section>`:''}
-      ${typeof teilenHtml==='function'?teilenHtml('spiel'):''}
     </div>`;
   const fb=$('#btnFav');
-  const favLabel=()=>{const on=isFav(g.id);fb.textContent='Favorit';fb.classList.toggle('on',on);fb.setAttribute('aria-pressed',on);};
+  const favLabel=()=>{const on=isFav(g.id);fb.classList.toggle('on',on);fb.setAttribute('aria-pressed',on);};
   favLabel();fb.onclick=()=>{toggleFav(g.id);favLabel();};
   if(typeof daumenKnopf==='function')daumenKnopf($('#btnDaumen'),g.id);else $('#btnDaumen').remove();   // js/daumen.js
   $('#gameSheet').querySelectorAll('.phase-chip:not(.ep-chip)').forEach(b=>b.onclick=()=>openPhasen(b.dataset.p||null,'game'));

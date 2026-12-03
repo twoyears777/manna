@@ -402,7 +402,8 @@ def browser_checks(p):
 
     print('Favoriten, Zufall, Speicher')
     m.locator('.game-row', has_text='Palermo').click(); m.wait_for_timeout(300)
-    check('Detailseite: Knopf „Favorit“', m.inner_text('#btnFav') == 'Favorit' and m.get_attribute('#btnFav', 'aria-pressed') == 'false')
+    check('Detailseite: Knopf „Favorit“ als Herz', m.locator('#btnFav .herz-ico').count() == 1 and m.inner_text('#btnFav').strip() == '' and m.get_attribute('#btnFav', 'aria-label') == 'Favorit' and m.get_attribute('#btnFav', 'aria-pressed') == 'false')
+    check('Detailseite: „Gefällt mir“ nur als Daumen', m.locator('#btnDaumen .daumen-ico').count() == 1 and m.locator('#btnDaumen span').count() == 0 and m.get_attribute('#btnDaumen', 'aria-label') == 'Gefällt mir')
     m.click('#btnFav')
     check('Favorit: Knopf zeigt gemerkt (Farbe, aria-pressed)', m.locator('#btnFav.on').count() == 1 and m.get_attribute('#btnFav', 'aria-pressed') == 'true')
     m.click('#btnGameBack'); m.wait_for_timeout(200)
@@ -1847,9 +1848,9 @@ def teilen_checks(p):
     check('Link zu einem Artikel öffnet ihn direkt, mit Teilen-Knöpfen', r == ['art', '#artikel/' + aid, True, True], str(r))
     check('Artikel: Überschrift zum Teilen', 'Teile diesen Artikel mit deinem Team!' in m.text_content('#artTeilen .teilen h3'))
     m.goto('about:blank'); m.goto(URL + '#spiel/' + gid); m.wait_for_timeout(800)
-    r = m.evaluate('[screenName,location.hash,!!document.querySelector("#gameSheet .teilen")]')
-    check('Link zu einem Spiel öffnet es direkt (nach dem Laden der Spiele)', r == ['game', '#spiel/' + gid, True], str(r))
-    check('Spiel: Überschrift zum Teilen', 'Teile dieses Spiel mit deinem Team!' in m.text_content('#gameSheet .teilen h3'))
+    r = m.evaluate('[screenName,location.hash,[...document.querySelectorAll("#gameSheet .game-actions > *")].map(b=>b.id||b.dataset.teilen)]')
+    check('Link zu einem Spiel öffnet es direkt (nach dem Laden der Spiele)', r[:2] == ['game', '#spiel/' + gid], str(r))
+    check('Spiel: Teilen-Knöpfe in der Zeile mit Favorit und Gefällt mir', r[2] == ['btnFav', 'btnDaumen', 'kopieren', 'whatsapp'] and m.locator('#gameSheet .note.teilen').count() == 0, str(r))
     m.goto('about:blank'); m.goto(URL + '#spiel/gibt-es-nicht'); m.wait_for_timeout(800)
     r = m.evaluate('[screenName,location.hash]')
     check('Link zu unbekanntem Spiel: Spielesammlung, Adresse aufgeräumt', r == ['coll', ''], str(r))
@@ -1866,6 +1867,9 @@ def teilen_checks(p):
     m.click('#gameSheet [data-teilen=whatsapp]')
     u = m.evaluate('window._u') or ''
     check('WhatsApp-Knopf öffnet wa.me mit dem Link', u.startswith('https://wa.me/?text=') and ('%23spiel%2F' + gid) in u, u)
+    import urllib.parse
+    wt = urllib.parse.unquote(u.split('text=', 1)[1]).split('\n')
+    check('WhatsApp-Text: Satz, Spieltitel, Link', wt[0] == 'Schau dir dieses Spiel auf Manna an:' and wt[1] == m.evaluate('g=>GAMES.find(x=>x.id===g).name', gid) and wt[2].endswith('#spiel/' + gid), wt)
     ctx.grant_permissions(['clipboard-read', 'clipboard-write'], origin=URL.rstrip('/'))
     m.click('#gameSheet [data-teilen=kopieren]'); m.wait_for_timeout(200)
     check('Link kopieren: Link in der Zwischenablage', m.evaluate('navigator.clipboard.readText()').endswith('#spiel/' + gid))
