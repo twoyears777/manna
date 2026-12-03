@@ -651,13 +651,13 @@ body.viewer .end-actions{display:none}
 .filters{background:var(--grain-soft),var(--paper);color:var(--ink);padding:20px 22px 12px;box-shadow:0 6px 16px #0006;border-radius:2px;transform:rotate(-.3deg)}
 .fgroup{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:start;padding:8px 0;border-bottom:1px dashed #1d1d1b30}
 .fgroup:last-child{border-bottom:none}
-/* Breite Bildschirme: Ort und Material teilen sich eine Zeile, ebenso Erlebnispädagogik und Favoriten, damit der Filterbereich kompakt bleibt */
+/* Breite Bildschirme: Ort und Material teilen sich eine Zeile, ebenso Erlebnispädagogik und Spieleshow, damit der Filterbereich kompakt bleibt */
 @media (min-width:860px){
   .filters{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
   .fgroup{grid-column:1/-1}
-  .fgroup.f-ort,.fgroup.f-material,.fgroup.f-erlebnis,.fgroup.f-fav{grid-column:auto}
-  .fgroup.f-material,.fgroup.f-fav{grid-template-columns:auto 1fr}
-  .fgroup.f-erlebnis{grid-template-columns:auto 1fr;border-bottom:none}
+  .fgroup.f-ort,.fgroup.f-material,.fgroup.f-erlebnis,.fgroup.f-mini{grid-column:auto}
+  .fgroup.f-material,.fgroup.f-mini{grid-template-columns:auto 1fr}
+  .fgroup.f-erlebnis{grid-template-columns:auto 1fr}
 }
 .flabel{font-family:var(--strong);font-weight:700;padding-top:9px}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}

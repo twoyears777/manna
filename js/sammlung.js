@@ -54,9 +54,11 @@ const FILTER_DEFS=[
   {key:'ort',label:'Ort',opts:()=>[{id:'drinnen',label:'Drinnen'},{id:'draussen',label:'Draußen'}]},
   {key:'material',label:'Material',opts:()=>[{id:'ohne',label:'Ohne Material'},{id:'mit',label:'Mit Material'}]},
   {key:'erlebnis',label:'Erlebnispädagogik',opts:()=>[{id:'nur',label:'Nur Erlebnispädagogik'}]},
+  // Mini-Spiele (ab 1.41.0): Spiele mit „Mini-Spiel: ja“, die gut in eine Spieleshow o. Ä. passen
+  {key:'mini',label:'Spieleshow',opts:()=>[{id:'nur',label:'Für Spieleshows usw.'}]},
   {key:'fav',label:'Favoriten',opts:()=>[{id:'nur',label:'Nur Favoriten'}]}
 ];
-let filter=(()=>{const f=jget(FILTER_KEY,null);const e={alter:[],groesse:[],ort:[],material:[],phase:[],erlebnis:[],fav:[]};
+let filter=(()=>{const f=jget(FILTER_KEY,null);const e={alter:[],groesse:[],ort:[],material:[],phase:[],erlebnis:[],mini:[],fav:[]};
   if(f&&typeof f==='object')Object.keys(e).forEach(k=>{if(Array.isArray(f[k]))e[k]=f[k];});return e;})();
 function saveFilter(){lsSet(FILTER_KEY,JSON.stringify(filter));}
 /* Sortierung ohne Suche: alphabetisch oder nach den meisten Daumen hoch (ab 1.33.0). Bei einer Suche zählt immer die Trefferqualität. */
@@ -73,6 +75,7 @@ function gameMatches(g,f){
   if(f.material.length){const has=g.material.length>0;if(!f.material.some(m=>(m==='mit')===has))return false;}
   if(f.phase&&f.phase.length&&!f.phase.some(p=>(g.phasen||[]).includes(p)))return false;
   if(f.erlebnis&&f.erlebnis.length&&!g.erlebnis)return false;
+  if(f.mini&&f.mini.length&&!g.mini)return false;
   if(f.fav&&f.fav.length&&!isFav(g.id))return false;
   return true;
 }
