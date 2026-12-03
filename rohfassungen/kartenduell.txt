@@ -1,0 +1,27 @@
+MANNA-SPIEL v1
+Name: Kartenduell
+Kurzbeschreibung: Zwei Teams haben die Karten von 1 bis 11 und legen in elf Runden verdeckt gegeneinander. Die höhere Karte gewinnt den Stich.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: 2 bis 20
+Ort: drinnen
+Dauer: 10
+Angelegt: 2026-12-03
+
+Material:
+- Pro Team ein Satz Karten mit den Zahlen 1 bis 11
+
+Ablauf:
+1. Jedes Team bekommt die Karten 1 bis 11.
+2. In jeder Runde legen beide Teams gleichzeitig eine Karte verdeckt ab und decken dann auf.
+3. Die höhere Karte gewinnt den Stich. Gespielte Karten sind weg.
+4. Nach elf Runden gewinnt das Team mit den meisten Stichen.
+
+Varianten:
+- Bei Gleichstand bleiben die Karten liegen, und die nächste Runde ist doppelt wert.
+- Als Duell zwischen zwei Einzelpersonen in einer Spieleshow.
+
+Pädagogische Gedanken:
+Wenig Material, aber viel Taktik und Teamberatung: Wann setzt man die 11, wann opfert man die 1?
+
+Gefahren und Risiken:
+- Keine besonderen.
