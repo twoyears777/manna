@@ -446,10 +446,10 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 
 ## js/data.js
 
-- Z. 53: Stabilität verbessert
-- Z. 57: Überarbeitung Pädagogischer Kram
-- Z. 63: Stabilität verbessert
-- Z. 173: Stabilität verbessert
+- Z. 56: Stabilität verbessert
+- Z. 60: Überarbeitung Pädagogischer Kram
+- Z. 66: Stabilität verbessert
+- Z. 176: Stabilität verbessert
 
 ## js/gameshows/vorlagen.js
 
@@ -688,39 +688,39 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 84: …–… Minuten
 - Z. 84: ab … Minuten
 - Z. 84: … Minuten
-- Z. 85: drinnen und draußen
-- Z. 99: …: …
-- Z. 100: So geht’s
-- Z. 102: Pädagogische Gedanken
-- Z. 103: Fragen zum Nachgespräch
-- Z. 186: …
-- Z. 186: …
-- Z. 229: Filter (… aktiv)
-- Z. 231: 1 ähnliches Spiel
-- Z. 231: ähnliche Spiele
-- Z. 236: Die Spiele konnten nicht geladen werden. Öffne die Spielesammlung noch einmal, sobald du Internet hast.
-- Z. 236: Spiele werden geladen …
-- Z. 237: Kein Spiel gefunden für „…“. Prüf die Schreibweise oder versuch ein anderes Wort.
-- Z. 238: Kein Spiel gefunden für „…“, solange die Filter aktiv sind.
-- Z. 246: ★
-- Z. 247: Gefunden in …: …
-- Z. 248: Erlebnispädagogik
-- Z. 256: …, wenn du die Filter zurücksetzt.
-- Z. 257: Filter zurücksetzen
-- Z. 276: …
-- Z. 277: …
-- Z. 283: Wir haben hier auch so Material schon für dich fertig ...
-- Z. 288: …${ok.map(d=>
-- Z. 294: ……
-- Z. 305: ${g.phasen&&g.phasen.length?
-- Z. 305: Alle Gruppenphasen
-- Z. 305: …
-- Z. 307: Kein Material nötig.
-- Z. 310: So geht’s
-- Z. 312: Pädagogische Gedanken…
-- Z. 313: Fragen zum Nachgespräch…
-- Z. 314: Gefahren und Risiken…
-- Z. 315: Tipp…
+- Z. 87: drinnen und draußen
+- Z. 101: …: …
+- Z. 102: So geht’s
+- Z. 104: Pädagogische Gedanken
+- Z. 105: Fragen zum Nachgespräch
+- Z. 188: …
+- Z. 188: …
+- Z. 231: Filter (… aktiv)
+- Z. 233: 1 ähnliches Spiel
+- Z. 233: ähnliche Spiele
+- Z. 238: Die Spiele konnten nicht geladen werden. Öffne die Spielesammlung noch einmal, sobald du Internet hast.
+- Z. 238: Spiele werden geladen …
+- Z. 239: Kein Spiel gefunden für „…“. Prüf die Schreibweise oder versuch ein anderes Wort.
+- Z. 240: Kein Spiel gefunden für „…“, solange die Filter aktiv sind.
+- Z. 248: ★
+- Z. 249: Gefunden in …: …
+- Z. 250: Erlebnispädagogik
+- Z. 258: …, wenn du die Filter zurücksetzt.
+- Z. 259: Filter zurücksetzen
+- Z. 278: …
+- Z. 279: …
+- Z. 285: Wir haben hier auch so Material schon für dich fertig ...
+- Z. 290: …${ok.map(d=>
+- Z. 296: ……
+- Z. 307: ${g.phasen&&g.phasen.length?
+- Z. 307: Alle Gruppenphasen
+- Z. 307: …
+- Z. 309: Kein Material nötig.
+- Z. 312: So geht’s
+- Z. 314: Pädagogische Gedanken…
+- Z. 315: Fragen zum Nachgespräch…
+- Z. 316: Gefahren und Risiken…
+- Z. 317: Tipp…
 
 ## js/einreichen.js
 
@@ -854,7 +854,8 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 
 - Z. 8: Teile dieses Spiel mit deinem Team!
 - Z. 9: Teile diesen Artikel mit deinem Team!
-- Z. 13: Kopieren nicht möglich. Bitte den Link aus der Adresszeile kopieren.
+- Z. 14: Kopieren nicht möglich. Bitte den Link aus der Adresszeile kopieren.
+- Z. 63: ……
 
 ## editor/editor.js
 

@@ -9,6 +9,7 @@ const TEILEN_TXT={
   artikel:'Teile diesen Artikel mit deinem Team!',
   kopieren:'Link kopieren',
   whatsapp:'WhatsApp',
+  whatsappSpiel:'Schau dir dieses Spiel auf Manna an:',
   kopiert:'Link kopiert.',
   nichtKopiert:'Kopieren nicht möglich. Bitte den Link aus der Adresszeile kopieren.'
 };
@@ -57,14 +58,18 @@ function adresseOeffnen(){
   }finally{adresseFolgen=false;}
 }
 /* Teilen-Bereich unter einem Spiel oder Artikel */
+/* Die beiden Knöpfe allein, z. B. in der Knopfzeile der Spielseite (js/sammlung.js) */
+function teilenKnoepfe(klasse){
+  return `<button type="button" class="${klasse}" data-teilen="kopieren">${esc(TEILEN_TXT.kopieren)}</button><button type="button" class="${klasse}" data-teilen="whatsapp">${esc(TEILEN_TXT.whatsapp)}</button>`;
+}
 function teilenHtml(art){
   return `<section class="note teilen"><h3>${esc(art==='spiel'?TEILEN_TXT.spiel:TEILEN_TXT.artikel)}</h3>
-    <div class="teilen-knoepfe"><button type="button" class="teilen-btn" data-teilen="kopieren">${esc(TEILEN_TXT.kopieren)}</button><button type="button" class="teilen-btn" data-teilen="whatsapp">${esc(TEILEN_TXT.whatsapp)}</button></div></section>`;
+    <div class="teilen-knoepfe">${teilenKnoepfe('teilen-btn')}</div></section>`;
 }
 function teilenVerbinden(box,art,id,titel){
   box.querySelectorAll('[data-teilen]').forEach(b=>b.onclick=()=>{
     const url=linkVon(art,id);
-    if(b.dataset.teilen==='whatsapp'){window.open('https://wa.me/?text='+encodeURIComponent(titel+'\n'+url),'_blank','noopener');return;}
+    if(b.dataset.teilen==='whatsapp'){window.open('https://wa.me/?text='+encodeURIComponent((art==='spiel'?TEILEN_TXT.whatsappSpiel+'\n':'')+titel+'\n'+url),'_blank','noopener');return;}
     linkKopieren(url);
   });
 }

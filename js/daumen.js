@@ -155,7 +155,8 @@ function daumenKnopf(btn,id){
   const an=hatDaumen(id),n=daumenZahl(id);
   btn.classList.toggle('on',an);btn.setAttribute('aria-pressed',an);
   btn.title=n?DT.anzahl(n):DT.daumen;
-  btn.innerHTML=`${DAUMEN_SVG}<span>${esc(an?DT.daumenAn:DT.daumen)}</span>${n?`<b class="daumen-n">${n}</b>`:''}`;
+  btn.setAttribute('aria-label',an?DT.daumenAn:DT.daumen);
+  btn.innerHTML=`${DAUMEN_SVG}${n?`<b class="daumen-n" aria-hidden="true">${n}</b>`:''}`;
   btn.onclick=()=>daumenUmschalten(id);
 }
 function daumenNeuZeichnen(){
