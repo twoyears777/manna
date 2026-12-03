@@ -299,6 +299,7 @@ function openGame(id){
       ${g.nachgespraech&&g.nachgespraech.length?`<section class="note paed"><h3>Fragen zum Nachgespräch</h3>${MannaSpiel.listeHtml(g,'nachgespraech',esc)}</section>`:''}
       ${g.risiken&&g.risiken.length?`<section class="note risk"><h3>Gefahren und Risiken</h3>${MannaSpiel.listeHtml(g,'risiken',esc)}</section>`:''}
       ${g.hinweis?`<section class="note tip"><h3>Tipp</h3><p>${esc(g.hinweis)}</p></section>`:''}
+      ${typeof teilenHtml==='function'?teilenHtml('spiel'):''}
     </div>`;
   const fb=$('#btnFav');
   const favLabel=()=>{const on=isFav(g.id);fb.textContent='Favorit';fb.classList.toggle('on',on);fb.setAttribute('aria-pressed',on);};
@@ -306,6 +307,7 @@ function openGame(id){
   if(typeof daumenKnopf==='function')daumenKnopf($('#btnDaumen'),g.id);else $('#btnDaumen').remove();   // js/daumen.js
   $('#gameSheet').querySelectorAll('.phase-chip:not(.ep-chip)').forEach(b=>b.onclick=()=>openPhasen(b.dataset.p||null,'game'));
   const ep=$('#btnEp');if(ep)ep.onclick=()=>openArticle('erlebnispaedagogik',null,'game');
+  if(typeof teilenVerbinden==='function'){teilenVerbinden($('#gameSheet'),'spiel',g.id,g.name);offenesSpiel=g.id;}   // js/teilen.js
   ransom($('#gameTitle'),g.name);
   showScreen('game');
 }

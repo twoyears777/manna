@@ -878,6 +878,11 @@ body.viewer #ownPlay{padding-bottom:3vh}
 .phase-chip{background:var(--sage);color:var(--ink);font-family:var(--strong);font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:2px;box-shadow:0 2px 5px #0005}
 .phase-chip:hover{background:var(--marker)}
 .gp-label~.ep-chip{margin-left:10px}
+/* Teilen unter Spielen und Artikeln (js/teilen.js) */
+.note.teilen{text-align:center}
+.teilen-knoepfe{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.teilen-btn{background:var(--ink);color:var(--paper);font-family:var(--strong);font-weight:700;font-size:.95rem;padding:9px 16px;border-radius:2px;box-shadow:0 2px 5px #0005}
+.teilen-btn:hover{background:var(--marker);color:var(--ink)}
 .note.paed{border-left:6px solid var(--sage)}
 /* Kacheln: gut lesbarer Text, einzelne Kacheln nicht über die ganze Breite ziehen */
 .gcard .gbody{font-size:1.08rem}
