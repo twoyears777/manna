@@ -420,10 +420,6 @@ body.mod .mcopt.hint-right:not(.right):not(.locked)::after{content:"richtig (nur
 .gcard .wbar{background:var(--tape);color:var(--ink);font-family:var(--type);font-style:normal;text-shadow:none;border:none;width:max-content;max-width:80%;margin:-12px auto 0;padding:.35em 1.2em;transform:rotate(-2deg);clip-path:polygon(0 12%,4% 0,96% 8%,100% 0,98% 50%,100% 100%,3% 92%,0 100%,2% 50%)}
 .gcard .gbody{display:flex;gap:16px;align-items:center;color:var(--ink);font-family:var(--serif);line-height:1.45}
 .gcard:not(.soon):hover{transform:rotate(0) translateY(-3px)}
-/* Startseite: Kacheln als gestaltete Bild-Buttons (img/btn-*.webp). Der Titel bleibt für Screenreader und Tests im Button. */
-.gcard.gbild{background:none;box-shadow:none;border-radius:0}
-.gcard.gbild img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 14px #0007)}
-.gcard.gbild .wbar{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 
 .mbtn{background:var(--paper);color:var(--ink);border:none;border-radius:2px;box-shadow:0 2px 6px #0005}
 .mbtn small{color:var(--ink2)}
@@ -891,6 +887,25 @@ body.viewer #ownPlay{padding-bottom:3vh}
 /* Kacheln: gut lesbarer Text, einzelne Kacheln nicht über die ganze Breite ziehen */
 .gcard .gbody{font-size:1.08rem}
 .gamegrid{grid-template-columns:repeat(auto-fit,minmax(250px,340px));justify-content:center}
+/* Startseite: die zwei Hauptknöpfe als Haftnotizen. Gleiche Sprache wie die Zähler-Notiz darunter
+   (Papier, Körnung, Klebeband), aber eine Stufe kräftiger: volle Farbe, größer, mehr Schatten. */
+#home .gamegrid{grid-template-columns:repeat(auto-fit,minmax(240px,290px));gap:40px 48px}
+#home .gcard.haft{--hf:var(--paper);position:relative;min-height:132px;padding:34px 24px 26px;display:flex;align-items:center;justify-content:center;
+  background:var(--grain-soft),linear-gradient(170deg,transparent 62%,rgba(0,0,0,.07)),var(--hf);border-radius:2px;
+  box-shadow:0 16px 30px #0007,0 3px 6px #0004;transform:rotate(-1.6deg);transition:transform .2s ease,box-shadow .2s ease}
+#home .gcard.haft+.gcard.haft{transform:rotate(1.3deg)}
+#home .gcard.haft.gelb{--hf:var(--marker)}
+#home .gcard.haft.salbei{--hf:var(--sage)}
+#home .gcard.haft::before{content:"";position:absolute;top:-12px;left:50%;width:78px;height:26px;transform:translateX(-50%) rotate(-2deg);background:var(--tape);box-shadow:0 1px 2px #0002;
+  clip-path:polygon(0 12%,4% 0,96% 8%,100% 0,98% 50%,100% 100%,3% 92%,0 100%,2% 50%)}
+#home .gcard.haft+.gcard.haft::before{transform:translateX(-50%) rotate(2.5deg)}
+#home .gcard.haft .wbar{background:none;clip-path:none;transform:none;margin:0;padding:0;width:auto;max-width:none;
+  font-family:var(--logo);font-weight:800;letter-spacing:.01em;font-size:clamp(1.3rem,3.2vh,1.65rem);line-height:1.12;color:var(--ink);text-align:center;hyphens:manual}
+#home .gcard.haft:hover,#home .gcard.haft:focus-visible{transform:rotate(0) translateY(-5px);box-shadow:0 22px 38px #0008,0 4px 8px #0004}
+#home .gcard.haft:active{transform:rotate(0) translateY(-1px)}
+#home .gcard.haft:focus-visible{outline:3px solid var(--text-hell);outline-offset:5px}
+@media (prefers-reduced-motion:reduce){#home .gcard.haft{transition:none}}
+@media (max-width:560px){#home .gamegrid{gap:34px}}
 #paedScreen .menu-title{margin-bottom:6vh}
 
 /* ---------- Spiel einreichen ---------- */

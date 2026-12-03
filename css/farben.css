@@ -1,10 +1,13 @@
 /* Manna – Farben und Schriften an EINER Stelle
    Wird von der App (index.html), der Seite Rechtliches und dem Editor geladen.
    Eine Farbe ändern = hier den Wert ändern. Im Code dann immer var(--name) benutzen, keine festen Farbwerte. */
+/* Logo-Schrift (wie „ANNA“ im Logo): Montserrat ExtraBold, liegt in fonts/ (SIL Open Font License, siehe fonts/OFL.txt) */
+@font-face{font-family:"Manna Logo";src:url("../fonts/montserrat-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
 :root{
   /* Schriften */
   --serif:Georgia,"Times New Roman",serif;
   --sans:Futura,"Avenir Next","Gill Sans","Trebuchet MS",sans-serif;
+  --logo:"Manna Logo",var(--strong);
   --strong:Futura,"Futura Bold","Avenir Next","Arial Black","Helvetica Neue",Arial,sans-serif;
 
   /* Grund (dunkler Hintergrund) und Text darauf */
