@@ -275,7 +275,7 @@ function rolesHtml(r){
 }
 const TXT_PHASEN='Passt in diese Gruppenphasen:';
 /* Material-PDFs zum Herunterladen (ab 1.39.0). Die Dateien liegen bei Supabase (öffentlicher Speicher „material“), nicht im Repo. */
-const TXT_DL={titel:'Material zum Herunterladen',typ:'PDF'};
+const TXT_DL={titel:'Wir haben hier auch so Material schon für dich fertig ...',typ:'PDF'};
 function downloadsHtml(g){
   if(!g.downloads||!g.downloads.length||!window.MannaDB)return '';
   const ok=g.downloads.filter(d=>d&&typeof d.titel==='string'&&MannaSpiel.DL_PFAD.test(d.datei||''));
