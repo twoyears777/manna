@@ -38,7 +38,7 @@ function showGameCount(){
 }
 if(!VIEW&&'IntersectionObserver' in window){
   const el=document.getElementById('gameCount');
-  if(el)new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){countSeen=true;o.disconnect();showGameCount();}},{threshold:.6}).observe(el);
+  if(el)new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){countSeen=true;o.disconnect();showGameCount();}},{threshold:.15}).observe(el);
 }else countSeen=true;
 document.addEventListener('visibilitychange',()=>{if(!VIEW&&document.visibilityState==='visible')loadGames();});
 if(!VIEW)loadGames();
