@@ -1,0 +1,25 @@
+MANNA-SPIEL v1
+Name: Kartenduell
+Kurzbeschreibung: Karten von 1 bis 11, die höhere Karte gewinnt den Stich.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 2
+Ort: drinnen
+Dauer: 10
+Gruppenphasen: Anfangsphase, Rollenfindungsphase, Vertrautheitsphase, Differenzierungsphase, Ablösungsphase
+Mini-Spiel: ja
+Veröffentlicht: 2026-12-03
+
+Material:
+- Pro Team ein Satz Karten mit den Zahlen 1 bis 11
+
+Downloads:
+- Karten 1 bis 11 | kartenduell/karten-1-bis-11-df3dcfdc.pdf
+
+Ablauf:
+Jedes Team bekommt die Karten 1 bis 11. In jeder Runde legt jedes Team gleichzeitig eine Karte verdeckt ab. Gemeinsam wird aufgedeckt. Die höchste Karte gewinnt den Stich. Das Spiel endet sobald alle Karten gespielt sind. Dann gewinnt das Team mit den meisten Stichen den Punkt.
+
+Pädagogische Gedanken:
+Beratungszeit für Teams einplanen und diese auch z.B. mithilfe eines Mitarbeitenden pro Gruppe gezielt unterstützen
+
+Gefahren und Risiken:
+- keins
