@@ -304,7 +304,7 @@
   function formValues() {
     return {
       name: $('#fName').value, kurz: $('#fKurz').value, alter: chipVals('fAlter'), min: $('#fMin').value, max: $('#fMax').value,
-      ort: chipVals('fOrt'), phasen: chipVals('fPhasen'), erlebnis: chipVals('fErlebnis').length > 0, dauer: $('#fDauer').value, ablauf: $('#fAblauf').value, material: $('#fMaterial').value,
+      ort: chipVals('fOrt'), phasen: chipVals('fPhasen'), erlebnis: chipVals('fErlebnis').length > 0, methode: chipVals('fMethode').length > 0, dauer: $('#fDauer').value, ablauf: $('#fAblauf').value, material: $('#fMaterial').value,
       varianten: $('#fVarianten').value, paedagogik: $('#fPaed').value, nachgespraech: $('#fNach').value, rollen: $('#fRollen').value, tabelle: $('#fTabelle').value,
       rollenHinweis: $('#fRollenHinweis').value, risiken: $('#fRisiken').value, tipp: $('#fTipp').value,
       downloads: DLS.map(d => ({ titel: d.titel, datei: d.datei }))
@@ -312,7 +312,7 @@
   }
   function setForm(v) {
     $('#fName').value = v.name || ''; $('#fKurz').value = v.kurz || ''; setChips('fAlter', v.alter || []);
-    $('#fMin').value = v.min || ''; $('#fMax').value = v.max || ''; setChips('fOrt', v.ort || []); setChips('fPhasen', v.phasen || []); setChips('fErlebnis', v.erlebnis ? ['ja'] : []); $('#fDauer').value = v.dauer || '';
+    $('#fMin').value = v.min || ''; $('#fMax').value = v.max || ''; setChips('fOrt', v.ort || []); setChips('fPhasen', v.phasen || []); setChips('fErlebnis', v.erlebnis ? ['ja'] : []); setChips('fMethode', v.methode ? ['ja'] : []); $('#fDauer').value = v.dauer || '';
     $('#fAblauf').value = v.ablauf || ''; $('#fMaterial').value = v.material || ''; $('#fVarianten').value = v.varianten || ''; $('#fPaed').value = v.paedagogik || ''; $('#fNach').value = v.nachgespraech || '';
     $('#fRollen').value = v.rollen || ''; $('#fTabelle').value = v.tabelle || ''; $('#fRollenHinweis').value = v.rollenHinweis || '';
     $('#fRisiken').value = v.risiken || ''; $('#fTipp').value = v.tipp || '';
@@ -323,7 +323,7 @@
     const r = g.rollen || {};
     return {
       name: g.name, kurz: g.kurz, alter: g.alter.slice(), min: String(g.spieler.min), max: g.spieler.max >= F.OHNE_MAX ? '' : String(g.spieler.max),
-      ort: g.ort.slice(), phasen: (g.phasen || []).slice(), erlebnis: !!g.erlebnis, dauer: g.dauer || '', ablauf: F.ablaufZeilen(g).join('\n'), material: F.zeilenVon(g, 'material').join('\n'),
+      ort: g.ort.slice(), phasen: (g.phasen || []).slice(), erlebnis: !!g.erlebnis, methode: !!g.methode, dauer: g.dauer || '', ablauf: F.ablaufZeilen(g).join('\n'), material: F.zeilenVon(g, 'material').join('\n'),
       varianten: F.zeilenVon(g, 'varianten').join('\n'), paedagogik: F.zeilenVon(g, 'paedagogik').join('\n'), nachgespraech: F.zeilenVon(g, 'nachgespraech').join('\n'), rollen: (r.liste || []).map(x => x.name + (x.text ? ': ' + x.text : '')).join('\n'),
       tabelle: r.tabelle ? [r.tabelle.kopf].concat(r.tabelle.zeilen).map(z => z.join(' | ')).join('\n') : '',
       rollenHinweis: r.hinweis || '', risiken: F.zeilenVon(g, 'risiken').join('\n'), tipp: g.hinweis || '',
@@ -351,6 +351,7 @@
     const ng = items(v.nachgespraech || ''); if (ng.length) { g.nachgespraech = ng; g.nachgespraechZeilen = frei(v.nachgespraech); }
     const tipp = v.tipp.replace(/\s+/g, ' ').trim(); if (tipp) g.hinweis = tipp;
     if (v.erlebnis) g.erlebnis = true;
+    if (v.methode) g.methode = true;
     const dl = (v.downloads || []).filter(d => d && F.DL_PFAD.test(d.datei || '')).map(d => ({ titel: String(d.titel || '').replace(/\s+/g, ' ').trim().slice(0, F.DL.titel), datei: d.datei }));
     if (dl.length) g.downloads = dl;
     return g;
@@ -404,7 +405,8 @@
       '<ul class="facts"><li><b>Personen</b>' + (pers || ph('fehlt')) + '</li><li><b>Alter</b>' + (age ? esc(age) : ph('fehlt')) + '</li>' +
       '<li><b>Ort</b>' + (ort || ph('fehlt')) + '</li><li><b>Dauer</b>' + esc(g.dauer || 'keine Angabe') + '</li></ul>' +
       (g.phasen.length ? '<p class="phasen"><b>Gruppenphasen:</b> ' + F.PHASEN.filter(x => g.phasen.includes(x.id)).map(x => esc(x.label)).join(', ') + '</p>' : '') +
-      (g.erlebnis ? '<p class="phasen"><b>Erlebnispädagogik</b></p>' : '');
+      (g.erlebnis ? '<p class="phasen"><b>Erlebnispädagogik</b></p>' : '') +
+      (g.methode ? '<p class="phasen"><b>Methode</b></p>' : '');
     h += '<h3>Material</h3>' + (g.material.length ? F.listeHtml(g, 'material', esc) : '<p>Kein Material nötig.</p>');
     if (g.downloads) h += '<h3>Material zum Herunterladen</h3><ul>' + g.downloads.map(d => '<li>' + (d.titel ? esc(d.titel) : ph('Titel fehlt')) + ' (PDF)</li>').join('') + '</ul>';
     if (g.rollen) {
@@ -694,7 +696,7 @@
     const nur = (a, ids) => Array.isArray(a) ? ids.filter(id => a.includes(id)) : [];
     return {
       name: str(w.name || e.titel, F.MAX.name), kurz: str(w.kurz, F.MAX.kurz), alter: nur(w.alter, F.ALTER.map(a => a.id)), min: zahl(w.min), max: zahl(w.max),
-      ort: nur(w.ort, F.ORTE.map(o => o.id)), phasen: [], erlebnis: false, dauer: str(w.dauer, F.MAX.dauer), ablauf: str(w.ablauf, F.MAX.ablauf), material: str(w.material, F.MAX.material),
+      ort: nur(w.ort, F.ORTE.map(o => o.id)), phasen: [], erlebnis: false, methode: false, dauer: str(w.dauer, F.MAX.dauer), ablauf: str(w.ablauf, F.MAX.ablauf), material: str(w.material, F.MAX.material),
       varianten: str(w.varianten, F.MAX.varianten), paedagogik: str(w.paedagogik, F.MAX.paedagogik), nachgespraech: str(w.nachgespraech, F.MAX.nachgespraech), rollen: '', tabelle: '', rollenHinweis: '',
       risiken: str(w.risiken, F.MAX.risiken), tipp: str(w.tipp, F.MAX.tipp)
     };
@@ -945,6 +947,7 @@
   buildChips('fOrt', [{ id: 'drinnen', label: 'Drinnen' }, { id: 'draussen', label: 'Draußen' }]);
   buildChips('fPhasen', F.PHASEN.map(x => ({ id: x.id, label: x.label })));
   buildChips('fErlebnis', [{ id: 'ja', label: 'Erlebnispädagogisches Spiel' }]);
+  buildChips('fMethode', [{ id: 'ja', label: 'Ist eine Methode' }]);
   $('#form').addEventListener('input', changed);
   $('#form').addEventListener('submit', e => e.preventDefault());
   $('#btnLogin').onclick = login;
