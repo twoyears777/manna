@@ -274,6 +274,14 @@ function rolesHtml(r){
   return h;
 }
 const TXT_PHASEN='Passt in diese Gruppenphasen:';
+/* Material-PDFs zum Herunterladen (ab 1.39.0). Die Dateien liegen bei Supabase (öffentlicher Speicher „material“), nicht im Repo. */
+const TXT_DL={titel:'Material zum Herunterladen',typ:'PDF'};
+function downloadsHtml(g){
+  if(!g.downloads||!g.downloads.length||!window.MannaDB)return '';
+  const ok=g.downloads.filter(d=>d&&typeof d.titel==='string'&&MannaSpiel.DL_PFAD.test(d.datei||''));
+  if(!ok.length)return '';
+  return `<section class="note downloads"><h3>${esc(TXT_DL.titel)}</h3><div class="dl-knoepfe">${ok.map(d=>`<a class="dl-btn" href="${esc(MannaSpiel.downloadUrl(MannaDB.url,d.datei))}" target="_blank" rel="noopener">${esc(d.titel)}<span class="dl-typ">${esc(TXT_DL.typ)}</span></a>`).join('')}</div></section>`;
+}
 function openGame(id){
   const g=GAMES.find(x=>x.id===id);if(!g)return;
   if(typeof klickZaehlen==='function')klickZaehlen(g.id);   // js/klicks.js
@@ -292,6 +300,7 @@ function openGame(id){
     ${(g.phasen&&g.phasen.length)||g.erlebnis?`<div class="game-phasen">${g.phasen&&g.phasen.length?`<span class="gp-label">${TXT_PHASEN}</span>${g.phasen.length>=MannaSpiel.PHASEN.length?'<button class="phase-chip" data-p="">Alle Gruppenphasen</button>':MannaSpiel.PHASEN.filter(x=>g.phasen.includes(x.id)).map(x=>`<button class="phase-chip" data-p="${x.id}">${esc(x.label)}</button>`).join('')}`:''}${g.erlebnis?(ARTIKEL.some(a=>a.id==='erlebnispaedagogik')?'<button class="phase-chip ep-chip" id="btnEp">Erlebnispädagogik</button>':'<span class="phase-chip ep-chip">Erlebnispädagogik</span>'):''}</div>`:''}
     <div class="game-notes">
       ${sec('Material',g.material.length?MannaSpiel.listeHtml(g,'material',esc):'<p>Kein Material nötig.</p>')}
+      ${downloadsHtml(g)}
       ${g.rollen?sec('Rollen',rolesHtml(g.rollen)):''}
       ${sec('So geht’s',MannaSpiel.ablaufHtml(g,esc))}
       ${g.varianten&&g.varianten.length?sec('Varianten',MannaSpiel.listeHtml(g,'varianten',esc)):''}

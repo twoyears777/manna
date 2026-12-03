@@ -1831,6 +1831,100 @@ def teilen_checks(p):
     check('Links und Teilen: keine JavaScript-Fehler', not errs, '; '.join(errs[:3]))
     b.close()
 
+class FakeSupabaseMaterial(FakeSupabase):
+    """Wie FakeSupabase, dazu der Speicherbereich „material“ (supabase/material.sql): hochladen und löschen nur mit Admin-Login."""
+    def __init__(self):
+        super().__init__(); self.dateien = {}; self.geloescht = []
+    def handle(self, route, request):
+        u = urlparse(request.url); path = unquote(u.path)
+        if not path.startswith('/storage/v1/object/'): return super().handle(route, request)
+        cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*'}
+        js = lambda code, body: route.fulfill(status=code, content_type='application/json', body=json.dumps(body), headers=cors)
+        if request.method == 'OPTIONS': return route.fulfill(status=204, headers=cors)
+        h = request.headers
+        if h.get('apikey') != self.KEY: return js(401, {'message': 'Invalid API key'})
+        if h.get('authorization') not in ('Bearer admin-1', 'Bearer admin-2'): return js(403, {'message': 'new row violates row-level security policy'})
+        if request.method == 'POST' and path.startswith('/storage/v1/object/material/'):
+            k = path[len('/storage/v1/object/material/'):]
+            if k in self.dateien: return js(400, {'message': 'The resource already exists'})
+            if h.get('content-type') != 'application/pdf': return js(415, {'message': 'mime type not supported'})
+            self.dateien[k] = request.post_data_buffer; return js(200, {'Key': 'material/' + k})
+        if request.method == 'DELETE' and path == '/storage/v1/object/material':
+            weg = json.loads(request.post_data or '{}').get('prefixes', [])
+            for k in weg: self.dateien.pop(k, None)
+            self.geloescht += weg; return js(200, [{'name': k} for k in weg])
+        return js(404, {'message': 'not found'})
+
+def downloads_checks(p):
+    """Ab 1.39.0: Material-PDFs zu Spielen. App zeigt Download-Knöpfe, der Editor lädt PDFs zu Supabase hoch."""
+    print('Material zum Herunterladen')
+    b = p.chromium.launch(**({'executable_path': CHROME} if CHROME else {}), args=['--no-sandbox'])
+    errs = []
+    orig = FIXTURE['json']
+    d = json.loads(orig); g0 = d['spiele'][0]
+    g0['downloads'] = [{'titel': 'Spielkarten <b>A4</b>', 'datei': g0['id'] + '/spielkarten-a1b2c3d4.pdf'}, {'titel': 'Böse', 'datei': '../../etc/passwd'}]
+    FIXTURE['json'] = json.dumps(d).encode()
+    try:
+        ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
+        m = ctx.new_page(); m.on('pageerror', lambda e: errs.append(str(e)))
+        m.goto(URL + '#spiel/' + g0['id']); m.wait_for_timeout(800)
+        links = m.evaluate('[...document.querySelectorAll("#gameSheet .downloads a")].map(a=>[a.textContent,a.getAttribute("href"),a.target])')
+        check('Downloads: Überschrift in der Spielansicht', 'Material zum Herunterladen' in (m.text_content('#gameSheet .downloads h3') or ''))
+        check('Downloads: Knopf mit Titel, Link zu Supabase, neuer Tab', links == [['Spielkarten <b>A4</b>PDF', 'https://atdfiktajxmhjqrhwgbb.supabase.co/storage/v1/object/public/material/' + g0['id'] + '/spielkarten-a1b2c3d4.pdf', '_blank']], str(links))
+        check('Downloads: kaputter Pfad wird nicht angezeigt, Titel nur als Text', m.locator('#gameSheet .downloads b').count() == 0 and len(links) == 1)
+        m.set_viewport_size({'width': 390, 'height': 844}); m.wait_for_timeout(200)
+        check('Downloads: Handy ohne seitliches Scrollen', not m.evaluate('document.documentElement.scrollWidth > innerWidth'))
+        m.goto(URL + '#spiel/' + d['spiele'][1]['id']); m.wait_for_timeout(800)
+        check('Downloads: Spiel ohne PDFs zeigt keinen Bereich', m.locator('#gameSheet .downloads').count() == 0)
+        ctx.close()
+    finally:
+        FIXTURE['json'] = orig
+
+    print('Editor: PDFs hochladen')
+    sb = FakeSupabaseMaterial()
+    dd = os.path.join(ROOT, 'tests', 'testspiele')
+    gh = FakeGitHub({'spiele/' + f: open(os.path.join(dd, f), encoding='utf-8').read() for f in os.listdir(dd) if f.endswith('.txt')})
+    ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
+    ctx.route('https://api.github.com/**', gh.handle); ctx.route('https://atdfiktajxmhjqrhwgbb.supabase.co/**', sb.handle)
+    e = ctx.new_page(); e.on('pageerror', lambda x: errs.append(str(x))); e.on('console', (lambda c: errs.append('CSP: ' + c.text) if 'Content Security Policy' in c.text else None))
+    e.goto(EDITOR); e.wait_for_timeout(300); e.fill('#inToken', 'testtoken'); e.click('#btnLogin'); e.wait_for_timeout(700)
+    e.locator('.game', has_text='Zeitungsschlagen').first.click(); e.wait_for_timeout(300)
+    check('Editor-Downloads: ohne Supabase-Login kein Hochladen, mit Hinweis', e.is_disabled('#btnDlAdd') and 'Eingereicht' in e.inner_text('#dlHint'))
+    e.click('#btnBack'); e.wait_for_timeout(200)
+    e.fill('#inSbMail', 'kontakt@manna-games.de'); e.fill('#inSbPass', 'Pw-7xQ!test'); e.click('#btnSbLogin'); e.wait_for_timeout(500)
+    e.locator('.game', has_text='Zeitungsschlagen').first.click(); e.wait_for_timeout(300)
+    check('Editor-Downloads: mit Login hochladen möglich', not e.is_disabled('#btnDlAdd'))
+    pdf = b'%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n'
+    e.set_input_files('#dlFile', files=[{'name': 'kein-pdf.pdf', 'mimeType': 'application/pdf', 'buffer': b'hallo welt'}]); e.wait_for_timeout(300)
+    check('Editor-Downloads: Datei ohne PDF-Inhalt abgelehnt', 'keine PDF' in e.inner_text('#dlMsg') and not sb.dateien)
+    e.set_input_files('#dlFile', files=[{'name': 'Zeitungs_Karten.pdf', 'mimeType': 'application/pdf', 'buffer': pdf}]); e.wait_for_timeout(500)
+    k1 = list(sb.dateien)
+    check('Editor-Downloads: PDF bei Supabase hochgeladen (Ordner = Spiel)', len(k1) == 1 and re.fullmatch(r'zeitungsschlagen/zeitungs-karten-[0-9a-f]{8}\.pdf', k1[0]) and sb.dateien[k1[0]] == pdf, str(k1))
+    check('Editor-Downloads: Titel aus dem Dateinamen, Vorschau zeigt ihn', e.input_value('.dl-titel') == 'Zeitungs Karten' and 'Zeitungs Karten (PDF)' in e.inner_text('#prevCard'))
+    check('Editor-Downloads: Ansehen-Link zeigt auf die Datei', e.get_attribute('.dl-item a', 'href').endswith('/storage/v1/object/public/material/' + k1[0]))
+    e.fill('.dl-titel', ''); e.click('#btnPublish'); e.wait_for_timeout(400)
+    check('Editor-Downloads: ohne Titel wird nicht veröffentlicht', 'Titel für jede PDF' in e.inner_text('#toast') and 'Downloads' not in gh.files['spiele/zeitungsschlagen.txt'])
+    e.fill('.dl-titel', 'Karten zum Ausdrucken'); e.click('#btnPublish'); e.wait_for_timeout(900)
+    txt = gh.files['spiele/zeitungsschlagen.txt']
+    check('Editor-Downloads: Spiel mit Downloads-Zeile gespeichert', ('Downloads:\n- Karten zum Ausdrucken | ' + k1[0]) in txt, txt[:400])
+    r = build_text(txt)
+    check('Editor-Downloads: Bau-Schritt nimmt das Spiel an', r.returncode == 0, (r.stdout + r.stderr)[:300])
+    e.locator('.game', has_text='Zeitungsschlagen').first.click(); e.wait_for_timeout(300)
+    e.click('.dl-ersetzen'); e.set_input_files('#dlFile', files=[{'name': 'neu.pdf', 'mimeType': 'application/pdf', 'buffer': pdf + b'%neu'}]); e.wait_for_timeout(500)
+    k2 = [k for k in sb.dateien if k != k1[0]]
+    check('Editor-Downloads: Ersetzen lädt neue Datei hoch, alte bleibt bis zum Speichern', len(k2) == 1 and k1[0] in sb.dateien and e.input_value('.dl-titel') == 'Karten zum Ausdrucken', str(list(sb.dateien)))
+    e.click('#btnPublish'); e.wait_for_timeout(900)
+    check('Editor-Downloads: nach dem Speichern ist die alte Fassung wirklich gelöscht', k1[0] not in sb.dateien and k2 and k2[0] in sb.dateien and k2[0] in gh.files['spiele/zeitungsschlagen.txt'], str(sb.geloescht))
+    e.locator('.game', has_text='Zeitungsschlagen').first.click(); e.wait_for_timeout(300)
+    e.set_input_files('#dlFile', files=[{'name': 'wieder weg.pdf', 'mimeType': 'application/pdf', 'buffer': pdf}]); e.wait_for_timeout(500)
+    k3 = [k for k in sb.dateien if k not in k2]
+    e.locator('.dl-item').nth(1).locator('.dl-weg').click(); e.wait_for_timeout(300)
+    check('Editor-Downloads: neu hochgeladene und gleich entfernte PDF wird sofort gelöscht', len(k3) == 1 and k3[0] not in sb.dateien and e.locator('.dl-item').count() == 1)
+    e.click('#btnDelete'); e.wait_for_timeout(200); e.click('#mBtns .danger'); e.wait_for_timeout(900)
+    check('Editor-Downloads: Spiel löschen löscht auch seine PDFs', 'spiele/zeitungsschlagen.txt' not in gh.files and not sb.dateien, str(list(sb.dateien)))
+    check('Material zum Herunterladen: keine JavaScript-Fehler (auch keine CSP-Verstöße)', not errs, '; '.join(errs[:3]))
+    b.close()
+
 def stabilitaet_checks(p):
     """Ab 1.34.2: Seltsame Antworten von Supabase dürfen die App nicht abstürzen lassen und niemanden grundlos abmelden."""
     print('Stabilität (Konto und Abgleich)')
@@ -2036,6 +2130,7 @@ if __name__ == '__main__':
               konto_checks(p)
               stabilitaet_checks(p)
               teilen_checks(p)
+              downloads_checks(p)
               schutz_checks(p)
     except Exception:
         traceback.print_exc(); results.append(('Testlauf ohne Absturz', False, ''))

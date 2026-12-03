@@ -966,3 +966,9 @@ body.viewer #ownPlay{padding-bottom:3vh}
 .gtags .gdaumen .daumen-ico{width:1.05em;height:1.05em}
 .gtags .gdaumen.an{color:var(--stamp)}
 #kNameMsg:empty{display:none}
+
+/* Material-PDFs zum Herunterladen (js/sammlung.js, ab 1.39.0) */
+.dl-knoepfe{display:flex;flex-wrap:wrap;gap:10px}
+.dl-btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);font-family:var(--strong);font-weight:700;font-size:.95rem;padding:9px 16px;border-radius:2px;box-shadow:0 2px 5px #0005;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.dl-btn:hover{background:var(--marker);color:var(--ink)}
+.dl-typ{font-family:var(--sans);font-size:.72rem;letter-spacing:.06em;border:1px solid currentColor;border-radius:2px;padding:1px 5px;opacity:.8}

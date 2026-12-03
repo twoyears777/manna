@@ -170,6 +170,13 @@
           <label class="field"><span>Fragen zum Nachgespräch (optional)</span><textarea id="fNach" rows="3"></textarea></label>
         </fieldset>
 
+        <fieldset data-f="downloads"><legend>Material zum Herunterladen (optional)</legend>
+          <p class="hint" id="dlHint"></p>
+          <ul class="dl-liste" id="dlListe"></ul>
+          <div class="row"><button type="button" class="btn" id="btnDlAdd">PDF hochladen</button><input type="file" id="dlFile" accept="application/pdf,.pdf" hidden></div>
+          <p class="msg" id="dlMsg" role="alert"></p>
+        </fieldset>
+
         <fieldset><legend>Rollen (optional)</legend>
           <label class="field"><span>Rollen, eine pro Zeile: „Name: Beschreibung“</span><textarea id="fRollen" rows="4" placeholder="Mafia: Wacht nachts auf und wählt ein Opfer."></textarea></label>
           <label class="field" data-f="tabelle"><span>Verteilungstabelle, eine Zeile pro Reihe, Spalten mit | trennen. Erste Zeile = Überschriften.</span><textarea id="fTabelle" rows="4" class="mono" placeholder="Personen | Mafia | Arzt&#10;8–10 | 2 | –"></textarea></label>
