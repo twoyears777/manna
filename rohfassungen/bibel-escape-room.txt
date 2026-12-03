@@ -1,0 +1,34 @@
+MANNA-SPIEL v1
+Name: Bibel-Escape-Room
+Kurzbeschreibung: Sechs Rätsel rund um biblische Personen ergeben zusammen den Code für die Tür.
+Alter: Kinder (6–12), Jugendliche (13–17)
+Personen: 4 bis 12
+Ort: drinnen
+Dauer: 45-60
+Gruppenphasen: Rollenfindungsphase, Vertrautheitsphase
+Angelegt: 2026-12-03
+
+Material:
+- Ein Raum mit einer „Tür“: Zettel mit sechs Feldern für den Code
+- Mehrere Zahlenschlösser und Schachteln
+- Eine Bibel
+- Vorbereitete Rätselzettel und Hinweise
+
+Ablauf:
+1. An der Tür hängt ein Zettel mit sechs Feldern. Werden dort die sechs richtigen Zahlen eingetragen, ist der Raum geschafft.
+2. Jede Zahl steckt hinter einem Rätsel, das zu einer biblischen Person passt. Beispiele aus dem Original:
+- Abraham: Auf einem Text darf nur jede zweite Zeile gelesen werden. Daraus ergibt sich, wie viele Zettel man von einem Stapel abheben muss. Darunter liegt ein Code für ein Zahlenschloss.
+- Mose: Zerschnittene Streifen ergeben richtig gelegt ein Wort. Es führt zu einem Gegenstand im Raum, in dem die Zahl versteckt ist.
+- Josua: Die Seitenzahl, auf der das Buch Josua beginnt, wird weiterverrechnet, zum Beispiel Quersumme halbieren.
+- Salomo: Alle Wörter in einem Text, in denen Zahlen stecken („hab acht“, „verzweifeln“), werden addiert.
+3. Zu jedem Rätsel gibt es einen versteckten Hinweiszettel.
+4. Die Gruppe hat eine feste Zeit, zum Beispiel 45 Minuten.
+
+Varianten:
+- Mehrere Gruppen nacheinander, die schnellste gewinnt
+
+Pädagogische Gedanken:
+Die Rätsel vorher von jemandem testen lassen, der sie nicht kennt. Die Seitenzahlen hängen von der verwendeten Bibel ab.
+
+Gefahren und Risiken:
+- Den Raum nicht wirklich abschließen

@@ -1,0 +1,33 @@
+MANNA-SPIEL v1
+Name: Marktspiel
+Kurzbeschreibung: Teams verdienen an Stationen Geld und kaufen damit am Markt Rohstoffe, deren Preise sich ständig ändern.
+Alter: Kinder (6–12), Jugendliche (13–17)
+Personen: 12 bis 60
+Ort: draußen
+Dauer: 60-90
+Gruppenphasen: Rollenfindungsphase, Vertrautheitsphase
+Angelegt: 2026-12-03
+
+Material:
+- Spielgeld
+- Rohstoffkarten
+- Preistafel am Markt
+- Material für die Stationen
+
+Ablauf:
+Ziel: Welches Team hat zuerst alle benötigten Rohstoffe, zum Beispiel 4x Holz, 3x Stein, 5x Wolle?
+1. Am Markt sitzt eine Person aus der Leitung und verkauft Rohstoffe. Die Preise ändern sich jede Minute. Die Teams müssen beobachten, wann sich der Kauf lohnt.
+2. An vier Stationen verdienen die Teams Geld, im Schnitt etwa 1 Taler pro Minute, später mehr:
+- Sportverein: Laufen, Liegestütze, Pässe spielen, Stadionsprecher-Ansagen.
+- Zeitung: Artikel schreiben, Foto machen, Illustration malen.
+- Kirche: Bibelvers lernen, Lied singen, Geschichte nachspielen.
+- Forschungszentrum: Blätter bestimmen, ein Getränk mixen, Stöcke sammeln.
+3. Die Teams entscheiden frei, wohin sie gehen.
+
+Varianten:
+- Mit Rahmengeschichte: Caterer für ein Festival, das 6000 Liter Wasser, 5000 Brötchen und 5000 Würste braucht. Dazu mehr Stationen wie Spedition, Bank, Friseur, Theater
+- Goldsucher: Nuggets suchen, im Sand graben, eine Karte des Geländes zeichnen
+
+Gefahren und Risiken:
+- Spielgebiet klar begrenzen
+- Gruppen bleiben zusammen

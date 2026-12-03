@@ -1,0 +1,28 @@
+MANNA-SPIEL v1
+Name: Stockbrot-Tippspiel
+Kurzbeschreibung: Am Lagerfeuer tippen Teams, wie lange das Stockbrot braucht, bis es fertig ist.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 4
+Ort: draußen
+Dauer: 15
+Gruppenphasen: Vertrautheitsphase
+Mini-Spiel: ja
+Angelegt: 2026-12-03
+
+Material:
+- Stockbrot und Stöcke
+- Lagerfeuer
+- Zettel und Stift
+- Uhr
+
+Ablauf:
+1. Die Gruppe teilt sich in Teams.
+2. Jedes Team gibt einen Tipp ab, wie viele Minuten ein Stockbrot braucht, bis es fertig ist.
+3. Eine Person aus der Leitung hält das Stockbrot ins Feuer und entscheidet, wann es fertig ist.
+4. Das Team, dessen Tipp am nächsten dran ist, bekommt einen Punkt.
+
+Varianten:
+- Mit Marshmallows oder Würstchen
+
+Gefahren und Risiken:
+- Abstand zum Feuer halten

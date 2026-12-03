@@ -1,0 +1,27 @@
+MANNA-SPIEL v1
+Name: Nimm-2-Schnappen
+Kurzbeschreibung: Die Leitung erzählt eine Geschichte. Fällt das Codewort, stürzen sich alle auf die Lollis in der Mitte.
+Alter: Kinder (6–12), Jugendliche (13–17)
+Personen: 6 bis 30
+Ort: drinnen
+Dauer: 15
+Gruppenphasen: Anfangsphase
+Angelegt: 2026-12-03
+
+Material:
+- Lollis: einer weniger als Personen
+
+Ablauf:
+1. Alle sitzen im Kreis, mindestens zwei Meter von den Lollis in der Mitte entfernt. Die Lollis liegen im kleinen Kreis mit den Stielen nach außen.
+2. Die Leitung erzählt eine Geschichte. Immer wenn das Codewort „Nimm 2“ fällt, versuchen alle, einen Lolli zu ergattern.
+3. Wer keinen Lolli bekommt oder mehr als einen nimmt, scheidet aus.
+4. Zur Verwirrung kommt auch mal nur das Wort „nimm“. Wer dann zuckt, scheidet aus.
+5. Nach jeder Runde wird ein Lolli entfernt. Wer am Ende den letzten Lolli schnappt, gewinnt.
+
+Varianten:
+- Bei großen Gruppen mehrere Lollis pro Runde entfernen
+- Ein beliebiges anderes Codewort verwenden
+
+Gefahren und Risiken:
+- Zusammenstoß der Köpfe in der Mitte: vorher deutlich warnen
+- Eine zweite Person aus der Leitung beobachtet als Schiedsrichter

@@ -1,0 +1,29 @@
+MANNA-SPIEL v1
+Name: Lineal fangen
+Kurzbeschreibung: Ein Lineal wird ohne Vorwarnung fallen gelassen. Wer fängt es am schnellsten?
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 2
+Ort: drinnen, draußen
+Dauer: 5
+Gruppenphasen: Anfangsphase
+Angelegt: 2026-12-03
+
+Material:
+- Ein Lineal (30 cm), besser mehrere
+
+Ablauf:
+1. Eine Person hält das Lineal senkrecht am oberen Ende fest. Die Null zeigt nach unten.
+2. Die andere Person hält Daumen und Zeigefinger offen auf Höhe der Null, ohne das Lineal zu berühren.
+3. Ohne Vorwarnung lässt die erste Person los. Die zweite fängt das Lineal so schnell wie möglich.
+4. Abgelesen wird, bei welchem Zentimeter gefangen wurde. Je kleiner die Zahl, desto schneller die Reaktion.
+5. Jede Person hat drei Versuche, der beste zählt.
+
+Varianten:
+- Mit der schwächeren Hand
+- Als Duell: Wer fängt im Durchschnitt besser?
+
+Pädagogische Gedanken:
+Gut als Einstieg in Themen wie „Bereit sein“ oder „Wachsam sein“: Wer nicht aufmerksam ist, verpasst den Moment.
+
+Gefahren und Risiken:
+- keins

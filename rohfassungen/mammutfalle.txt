@@ -1,0 +1,26 @@
+MANNA-SPIEL v1
+Name: Mammutfalle
+Kurzbeschreibung: Teams bauen in 15 Minuten aus Naturmaterial eine Mammutfalle und präsentieren sie möglichst überzeugend.
+Alter: Kinder (6–12), Jugendliche (13–17)
+Personen: ab 6
+Ort: draußen
+Dauer: 30
+Gruppenphasen: Rollenfindungsphase, Vertrautheitsphase
+Angelegt: 2026-12-03
+
+Material:
+- Naturmaterial
+- Bindfaden
+- Punktezettel
+
+Ablauf:
+1. Die Teams haben 15 Minuten Zeit, mit allem, was sie im Wald finden, eine Mammutfalle zu bauen.
+2. Danach stellt jedes Team seine Falle vor und erklärt, wie sie funktioniert.
+3. Bewertet werden die Falle und die Präsentation, je bis zu drei Punkte.
+
+Varianten:
+- Thema anpassen: Falle für Drachen, Dinosaurier oder den Weihnachtsmann
+
+Gefahren und Risiken:
+- Keine Gruben ausheben, in die jemand fallen kann
+- Keine lebenden Äste abreißen

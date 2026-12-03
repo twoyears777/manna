@@ -1,0 +1,24 @@
+MANNA-SPIEL v1
+Name: Zielwerfen mit Aufsetzer
+Kurzbeschreibung: Tischtennisbälle müssen nach genau einem Aufsetzer ein Ziel treffen.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 2
+Ort: drinnen
+Dauer: 10
+Mini-Spiel: ja
+Angelegt: 2026-12-03
+
+Material:
+- Tischtennisbälle
+- Becher, Eimer oder Schüsseln als Ziele
+
+Ablauf:
+1. Auf einem Tisch stehen verschiedene Ziele.
+2. Jede Person aus dem Team hat fünf Würfe. Der Ball muss vor dem Ziel genau einmal aufsetzen.
+3. Jeder Treffer gibt einen Punkt, kleinere Ziele geben mehr.
+
+Varianten:
+- Mit Löffel statt Hand werfen
+
+Gefahren und Risiken:
+- keins

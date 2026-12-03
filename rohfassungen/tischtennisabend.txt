@@ -1,0 +1,26 @@
+MANNA-SPIEL v1
+Name: Tischtennisabend
+Kurzbeschreibung: Teams setzen Tischtennisbälle als Spielgeld auf sich selbst und spielen sich durch Suchen, Quiz, Kegeln, Zielwerfen und Löffel-Parcours.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: 8 bis 40
+Ort: drinnen
+Dauer: 90
+Gruppenphasen: Rollenfindungsphase
+Angelegt: 2026-12-03
+
+Material:
+- Viele Tischtennisbälle
+- Pro Team ein Behälter
+- Material für die einzelnen Spiele: Kegel, Ziele, Löffel, Parcours
+
+Ablauf:
+1. Jedes Team startet mit drei Tischtennisbällen. Vor jedem Spiel dürfen sie gesetzt werden: Wer gewinnt, bekommt den Einsatz dazu, wer verliert, verliert ihn.
+2. Tischtennisbälle suchen: 30 Bälle sind im Haus versteckt. Was gefunden wird, gehört dem Team.
+3. Buzzer-Quiz rund um Tischtennis.
+4. Tischtennisball-Kegeln.
+5. Zielwerfen mit Aufsetzer.
+6. Löffel-Parcours: Den Ball auf dem Löffel durch einen Parcours tragen, zwei Versuche, die schnellste Zeit gewinnt.
+7. Auswertung: Das Team mit den meisten Bällen gewinnt.
+
+Gefahren und Risiken:
+- Nicht rennen auf Treppen

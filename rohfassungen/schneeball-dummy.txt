@@ -1,0 +1,26 @@
+MANNA-SPIEL v1
+Name: Schneeball-Dummy
+Kurzbeschreibung: Jedes Team stellt einen Dummy auf. Die anderen werfen mit Papierschneebällen, der Dummy darf ausweichen.
+Alter: Kinder (6–12), Jugendliche (13–17)
+Personen: ab 6
+Ort: drinnen
+Dauer: 10
+Gruppenphasen: Rollenfindungsphase
+Mini-Spiel: ja
+Angelegt: 2026-12-03
+
+Material:
+- Papierkugeln oder weiche Bälle
+
+Ablauf:
+1. Jedes Team bestimmt einen Dummy. Dieser stellt sich in festem Abstand vor die Teams.
+2. Die anderen Teams dürfen je dreimal mit Schneebällen werfen.
+3. Der Dummy darf ausweichen, aber seinen Platz nicht verlassen.
+4. Jeder Treffer ist ein Punkt. Der Dummy mit den wenigsten Treffern gewinnt für sein Team.
+
+Varianten:
+- Draußen im Winter mit echtem Schnee
+
+Gefahren und Risiken:
+- Nicht auf den Kopf zielen
+- Nur weiche Bälle oder Papier

@@ -1,0 +1,26 @@
+MANNA-SPIEL v1
+Name: Kerzen balancieren
+Kurzbeschreibung: Eine Kerze wird auf der Fingerspitze balanciert, im Staffellauf.
+Alter: Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 6
+Ort: drinnen
+Dauer: 10
+Mini-Spiel: ja
+Angelegt: 2026-12-03
+
+Material:
+- Pro Team eine dicke, kurze Stumpenkerze
+- Hütchen für den Wendepunkt
+
+Ablauf:
+1. Die Teams stellen sich hinter der Startlinie auf.
+2. Die erste Person balanciert die Kerze auf der Fingerspitze bis zum Wendepunkt und zurück und übergibt an die nächste.
+3. Fällt die Kerze, wird sie an dieser Stelle wieder aufgenommen.
+4. Das Team, das zuerst fertig ist, gewinnt.
+
+Varianten:
+- Auf dem Handrücken oder auf einem Teller
+
+Gefahren und Risiken:
+- Kerzen nur unangezündet balancieren
+- Ohne Flamme reicht auch ein Stück Holz oder eine Flasche

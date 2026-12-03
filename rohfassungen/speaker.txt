@@ -1,0 +1,25 @@
+MANNA-SPIEL v1
+Name: Speaker
+Kurzbeschreibung: Berühmte Reden werden mit möglichst viel Inbrunst vorgetragen. Die Jury bewertet.
+Alter: Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 4
+Ort: drinnen
+Dauer: 15
+Mini-Spiel: ja
+Angelegt: 2026-12-03
+
+Material:
+- Ausgedruckte Ausschnitte berühmter Reden oder Monologe
+- Eventuell Mikrofon und Rednerpult
+
+Ablauf:
+1. Jedes Team schickt eine Person ans Rednerpult.
+2. Sie bekommt einen kurzen Redetext und eine Minute zum Lesen.
+3. Dann trägt sie die Rede so leidenschaftlich wie möglich vor.
+4. Eine Jury bewertet Ausdruck, Lautstärke und Überzeugungskraft.
+
+Varianten:
+- Statt Reden Werbetexte oder Gebrauchsanweisungen „staatstragend“ vortragen
+
+Gefahren und Risiken:
+- Reden sorgfältig auswählen: keine Texte von Diktatoren oder mit menschenverachtendem Inhalt

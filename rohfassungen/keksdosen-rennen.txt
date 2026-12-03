@@ -1,0 +1,25 @@
+MANNA-SPIEL v1
+Name: Keksdosen-Rennen
+Kurzbeschreibung: Eine runde Keksdose wird wie ein Rad über eine Strecke gerollt. Sie muss immer den Boden berühren.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 4
+Ort: drinnen, draußen
+Dauer: 10
+Mini-Spiel: ja
+Angelegt: 2026-12-03
+
+Material:
+- Pro Team eine runde Blechdose
+- Markierung für Start und Ziel
+
+Ablauf:
+1. Jedes Team stellt sich hinter der Startlinie auf.
+2. Die erste Person rollt die Dose wie ein Rad bis zum Wendepunkt und zurück. Die Dose muss dabei immer den Boden berühren und darf nicht getragen werden.
+3. Fällt die Dose um, wird sie an dieser Stelle wieder aufgestellt.
+4. Dann ist die nächste Person dran. Das Team, das zuerst fertig ist, gewinnt.
+
+Varianten:
+- Statt Dose ein Käselaib aus Pappe oder ein Reifen
+
+Gefahren und Risiken:
+- keins

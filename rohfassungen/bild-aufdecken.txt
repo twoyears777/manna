@@ -1,0 +1,25 @@
+MANNA-SPIEL v1
+Name: Bild aufdecken
+Kurzbeschreibung: Ein Bild wird Stück für Stück aufgedeckt. Wer zuerst erkennt, was es zeigt, holt den Punkt.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 4
+Ort: drinnen
+Dauer: 10
+Mini-Spiel: ja
+Angelegt: 2026-12-03
+
+Material:
+- Beamer und vorbereitete Folien, auf denen ein Bild nach und nach sichtbar wird
+- Alternativ ein großes Bild mit abnehmbaren Papierfeldern
+
+Ablauf:
+1. Auf der Leinwand ist ein Bild verdeckt.
+2. Die Leitung deckt Feld für Feld auf.
+3. Wer erkennt, was das Bild zeigt, ruft oder meldet sich. Die richtige Antwort bringt einen Punkt. Bei einer falschen Antwort ist das Team für dieses Bild raus.
+
+Varianten:
+- Je früher erraten, desto mehr Punkte
+- Motive passend zum Thema: Weihnachtsessen, Orte, Bibelszenen
+
+Gefahren und Risiken:
+- keins
