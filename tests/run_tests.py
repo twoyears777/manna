@@ -1869,7 +1869,7 @@ def downloads_checks(p):
         m = ctx.new_page(); m.on('pageerror', lambda e: errs.append(str(e)))
         m.goto(URL + '#spiel/' + g0['id']); m.wait_for_timeout(800)
         links = m.evaluate('[...document.querySelectorAll("#gameSheet .downloads a")].map(a=>[a.textContent,a.getAttribute("href"),a.target])')
-        check('Downloads: Überschrift in der Spielansicht', 'Material zum Herunterladen' in (m.text_content('#gameSheet .downloads h3') or ''))
+        check('Downloads: Überschrift in der Spielansicht', 'Wir haben hier auch so Material schon für dich fertig ...' == (m.text_content('#gameSheet .downloads h3') or '').strip())
         check('Downloads: Knopf mit Titel, Link zu Supabase, neuer Tab', links == [['Spielkarten <b>A4</b>PDF', 'https://atdfiktajxmhjqrhwgbb.supabase.co/storage/v1/object/public/material/' + g0['id'] + '/spielkarten-a1b2c3d4.pdf', '_blank']], str(links))
         check('Downloads: kaputter Pfad wird nicht angezeigt, Titel nur als Text', m.locator('#gameSheet .downloads b').count() == 0 and len(links) == 1)
         m.set_viewport_size({'width': 390, 'height': 844}); m.wait_for_timeout(200)
