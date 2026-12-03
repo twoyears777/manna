@@ -64,6 +64,11 @@ Leitgedanke (siehe „Unsere Vision“ auf der Startseite): Ehrenamtliche sollen
 - Favoriten
 - Teilen und Sicherung wie bei den Vorlagen
 - Beamer-Anzeige: Regeln groß, Punktezähler für Gruppen
+- **Material-PDFs zu Spielen:** fertiges Material (z. B. Spielkarten, Vorlagen zum Ausdrucken) als PDF zum Herunterladen in der Spielansicht
+  - PDFs liegen in Supabase Storage, nicht im Git-Repo: Ersetzen und Entfernen löschen alte Fassungen wirklich
+  - Upload im Editor auf der Bearbeitungsseite (Hochladen, Ansehen, Ersetzen, Entfernen; mehrere Dateien pro Spiel mit Beschriftung; nur PDF, Größenprüfung)
+  - Claude muss die PDFs direkt lesen, hochladen, ersetzen und löschen können (die PDFs entstehen gemeinsam mit Claude), über einen eigenen, eingeschränkten Zugang nur für den Material-Bereich
+  - Vorher prüfen: Grenzen des Gratis-Tarifs, Datenschutzerklärung
 
 ### Erstes Standbein – Web-App unter manna-games.de (als Nächstes)
 - ✔ Domain manna-games.de mit GitHub Pages verbunden (24.11.2026), www.manna-games.de geht auch, die alte Adresse leitet weiter
