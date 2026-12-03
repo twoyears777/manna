@@ -133,6 +133,11 @@ legend{font-family:var(--strong);font-weight:700;font-size:1.05rem;padding-right
   .bar .danger{grid-row:1;grid-column:2;justify-self:end;min-height:36px;padding:.4em 1em;font-size:.9rem}
   .bar #btnRoh,.bar #btnPublish,.bar #btnArtHide,.bar #btnArtPublish{grid-row:2;align-self:stretch;min-width:0;white-space:normal;text-align:center;padding-left:.8em;padding-right:.8em}
   .bar #btnRoh,.bar #btnArtHide{grid-column:1}
+  /* „Zu Gelände-/Stadtspielen“: neben „Veröffentlichen“, wenn der Rohfassungs-Knopf fehlt, sonst eigene Reihe darüber */
+  .bar #btnGel{grid-row:2;grid-column:1;align-self:stretch;min-width:0;white-space:normal;text-align:center;padding-left:.8em;padding-right:.8em}
+  .bar #btnGel:not([hidden]):has(+#btnRoh:not([hidden])){grid-column:1/-1}
+  .bar #btnGel:not([hidden])+#btnRoh:not([hidden]),.bar #btnGel:not([hidden]):has(+#btnRoh:not([hidden]))~#btnPublish{grid-row:3}
+  #vEdit:has(#btnGel:not([hidden])+#btnRoh:not([hidden])){padding-bottom:130px}
   .bar #btnPublish,.bar #btnArtPublish{grid-column:2}
   #vEdit,#vArt{padding-bottom:70px}
 }
@@ -140,6 +145,7 @@ legend{font-family:var(--strong);font-weight:700;font-size:1.05rem;padding-right
 .list-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .search.art{width:auto;max-width:100%}
 .game.roh{background:repeating-linear-gradient(-45deg,var(--paper),var(--paper) 14px,#f3ead3 14px,#f3ead3 28px)}
+.game.gel{background:repeating-linear-gradient(-45deg,var(--paper),var(--paper) 14px,#dfe8d6 14px,#dfe8d6 28px)}
 .game .tag{display:inline-block;font-style:normal;font-family:inherit;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;margin-left:6px;padding:2px 6px;border:1.5px solid var(--stamp);color:var(--stamp);border-radius:2px}
 
 /* Eingereicht (Supabase) */

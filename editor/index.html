@@ -71,6 +71,7 @@
         <option value="alle">Alle Spiele</option>
         <option value="roh">Nur Rohfassungen</option>
         <option value="live">Nur veröffentlichte</option>
+        <option value="gel">Gelände-/Stadtspiele</option>
       </select>
       <select class="search art" id="inSort" aria-label="Sortierung">
         <option value="az">A–Z</option>
@@ -142,6 +143,7 @@
         <h1 id="editTitle">Neues Spiel</h1>
         <div class="draft" id="draftBox" hidden></div>
         <div class="draft einr-info" id="einrInfo" hidden></div>
+        <div class="draft roh-info" id="gelInfo" hidden><p>Das ist ein abgelegtes Gelände-/Stadtspiel. Es ist nicht in der App und nicht in der normalen Liste. Mit „Veröffentlichen“ holst du es zurück.</p></div>
         <div class="draft roh-info" id="rohInfo" hidden><p>Das ist eine Rohfassung. Sie ist nur hier im Editor zu sehen. In die App kommt sie erst, wenn du sie veröffentlichst.</p></div>
 
         <fieldset><legend>Das Spiel</legend>
@@ -205,6 +207,7 @@
       <button class="link" id="btnBack">← Zur Liste</button>
       <span class="top-gap"></span>
       <button class="danger" id="btnDelete" hidden>Löschen</button>
+      <button class="btn" id="btnGel" hidden>Zu Gelände-/Stadtspielen</button>
       <button class="btn" id="btnRoh">Als Rohfassung speichern</button>
       <button class="primary" id="btnPublish">Veröffentlichen</button>
     </div>

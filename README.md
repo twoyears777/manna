@@ -51,6 +51,7 @@ Logik, Inhalte und Einstellungen liegen getrennt:
 **Inhalte**
 - `spiele/*.txt` – die Spiele der Spielesammlung (`spiele/alle.json` wird beim Veröffentlichen daraus gebaut)
 - `rohfassungen/*.txt` – Spiele in Arbeit, nur im Editor sichtbar (im öffentlichen Repo aber lesbar)
+- `gelaendespiele/*.txt` – abgelegte Gelände- und Stadtspiele, nur im Editor unter dem Filter „Gelände-/Stadtspiele“ (im öffentlichen Repo aber lesbar)
 - `artikel/*.txt` – Artikel für „Pädagogischer Kram“ (`js/artikel.js` wird mit `node tools/build-artikel.js` daraus gebaut)
 - `js/gameshows/vorlagen.js` – fertige Vorlagen für „Der große Preis“
 - Texte, die Nutzer sehen: in `index.html` und je Bereich gesammelt oben in der Datei (z. B. `KT` in `js/konto.js`);

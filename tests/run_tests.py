@@ -166,8 +166,16 @@ def spiele_checks():
         live = {x['name'].lower() for x in json.load(open(os.path.join(ROOT, 'spiele', 'alle.json'), encoding='utf-8'))['spiele']}
         check('Rohfassungen nicht in der App', not (roh & live), sorted(roh & live))
         check('Rohfassung und Spiel haben nie denselben Dateinamen', not (set(os.listdir(rd)) & set(os.listdir(os.path.join(ROOT, 'spiele')))))
+    gd = os.path.join(ROOT, 'gelaendespiele')
+    if os.path.isdir(gd):
+        with tempfile.TemporaryDirectory() as t:
+            r = build(gd, os.path.join(t, 'alle.json'))
+            check('Gelände-/Stadtspiele passen ins Spieleformat', r.returncode == 0, (r.stdout + r.stderr).strip()[:2000])
+        andere = set(os.listdir(os.path.join(ROOT, 'spiele'))) | (set(os.listdir(rd)) if os.path.isdir(rd) else set())
+        check('Abgelegtes Gelände-/Stadtspiel hat nie denselben Dateinamen wie ein Spiel oder eine Rohfassung', not (set(os.listdir(gd)) & andere), sorted(set(os.listdir(gd)) & andere))
     wf = open(os.path.join(ROOT, '.github/workflows/tests.yml'), encoding='utf-8').read()
     check('Rohfassungen kommen nicht auf die Website', "--exclude 'rohfassungen'" in wf)
+    check('Gelände-/Stadtspiele kommen nicht auf die Website', "--exclude 'gelaendespiele'" in wf)
 
 def format_checks(m):
     print('Textformat')
@@ -919,7 +927,7 @@ class FakeGitHub:
         rest = path[len(base):]
         ref = (q.get('ref') or ['main'])[0]
         files = self.commits[self.head if ref == 'main' else ref]['files'] if (ref == 'main' or ref in self.commits) else self.files
-        if rest in ('/contents/spiele', '/contents/rohfassungen', '/contents/artikel'):
+        if rest in ('/contents/spiele', '/contents/rohfassungen', '/contents/gelaendespiele', '/contents/artikel'):
             d = rest[len('/contents/'):] + '/'
             hits = [{'name': k.split('/')[-1], 'path': k, 'sha': self.blob(v), 'type': 'file'} for k, v in sorted(files.items()) if k.startswith(d)]
             return js(200, hits) if hits else js(404, {'message': 'Not Found'})
@@ -1120,6 +1128,48 @@ def editor_checks(p):
     e.fill('#fName', 'Nachts in Palermo'); e.click('#btnRoh'); e.wait_for_timeout(500)
     check('Editor: Namensprüfung beim Speichern über beide Ordner', 'gibt es' in toast() and 'rohfassungen/ganz-neu.txt' in gh.files, toast())
     e.click('#btnBack'); e.locator('#mBtns button', has_text='Entwurf verwerfen').click(); e.wait_for_timeout(200)
+    # Gelände-/Stadtspiele: ablegen statt löschen. Raus aus App, Liste und Zähler, über den Filter wieder abrufbar
+    e.locator('.game', has_text='Rohes Spiel').click(); e.wait_for_timeout(200)
+    check('Editor: veröffentlichtes Spiel hat den Ablege-Knopf', e.is_visible('#btnGel') and e.inner_text('#btnGel') == 'Zu Gelände-/Stadtspielen' and not e.is_visible('#gelInfo'))
+    n = len(gh.log)
+    e.click('#btnGel'); e.wait_for_timeout(200)
+    check('Editor: Ablegen fragt bei veröffentlichten Spielen nach', 'Gelände-/Stadtspielen legen' in e.inner_text('#mMsg') and len(gh.log) == n)
+    e.locator('#mBtns button', has_text='Ablegen').click(); e.wait_for_timeout(800)
+    check('Editor: Ablegen verschiebt nach gelaendespiele/ in einem Commit', len(gh.log) == n + 1 and gh.log[-1] == 'Zu den Gelände-/Stadtspielen gelegt: Rohes Spiel'
+          and 'gelaendespiele/rohes-spiel.txt' in gh.files and 'spiele/rohes-spiel.txt' not in gh.files, gh.log)
+    check('Editor: abgelegtes Spiel behält sein Veröffentlicht-Datum', 'Veröffentlicht: ' + heute + '\n' in gh.files.get('gelaendespiele/rohes-spiel.txt', ''))
+    check('Editor: abgelegtes Spiel fehlt in Liste und Fortschritt', e.locator('.game b', has_text='Rohes Spiel').count() == 0 and '3 / 100 Spiele' in fs(), fs())
+    check('Editor: Zähler nennt abgelegte Gelände-/Stadtspiele', 'dazu 1 Gelände-/Stadtspiel abgelegt' in e.inner_text('#listCount'), e.inner_text('#listCount'))
+    check('Editor: Ablegen meldet, dass das Spiel aus der App geht', 'Rohes Spiel“ abgelegt' in e.inner_text('#notices'), e.inner_text('#notices'))
+    e.select_option('#inArt', 'gel'); e.wait_for_timeout(100)
+    check('Editor: Filter „Gelände-/Stadtspiele“', e.locator('.game').count() == 1 and e.locator('.game.gel .tag', has_text='Gelände-/Stadtspiel').count() == 1, e.locator('.game b').all_inner_texts())
+    e.locator('.game', has_text='Rohes Spiel').click(); e.wait_for_timeout(200)
+    check('Editor: abgelegtes Spiel zeigt Hinweis und alle Knöpfe', e.is_visible('#gelInfo') and e.inner_text('#btnGel') == 'Speichern' and e.is_visible('#btnRoh') and e.is_visible('#btnPublish') and e.is_visible('#btnDelete'))
+    e.fill('#fTipp', 'Im Wald spielen.'); e.click('#btnGel'); e.wait_for_timeout(800)
+    check('Editor: abgelegtes Spiel speichern bleibt in gelaendespiele/', len(gh.log) == n + 2 and gh.log[-1] == 'Gelände-/Stadtspiel überarbeitet: Rohes Spiel'
+          and 'Im Wald spielen.' in gh.files.get('gelaendespiele/rohes-spiel.txt', '') and 'spiele/rohes-spiel.txt' not in gh.files, gh.log)
+    e.locator('.game', has_text='Rohes Spiel').click(); e.wait_for_timeout(200)
+    e.click('#btnPublish'); e.wait_for_timeout(800)
+    check('Editor: abgelegtes Spiel wieder veröffentlichen', len(gh.log) == n + 3 and gh.log[-1] == 'Gelände-/Stadtspiel veröffentlicht: Rohes Spiel'
+          and 'spiele/rohes-spiel.txt' in gh.files and 'gelaendespiele/rohes-spiel.txt' not in gh.files, gh.log)
+    check('Editor: Filter „Gelände-/Stadtspiele“ ist danach leer', e.locator('.game').count() == 0)
+    e.select_option('#inArt', 'alle'); e.wait_for_timeout(100)
+    check('Editor: zurückgeholtes Spiel zählt wieder', e.locator('.game b', has_text='Rohes Spiel').count() == 1 and '4 / 100 Spiele' in fs() and 'abgelegt' not in e.inner_text('#listCount'), fs())
+    e.locator('.game', has_text='Ganz neu').click(); e.wait_for_timeout(200)
+    e.click('#btnGel'); e.wait_for_timeout(800)
+    check('Editor: Rohfassung ablegen ohne Nachfrage', gh.log[-1] == 'Zu den Gelände-/Stadtspielen gelegt: Ganz neu' and 'gelaendespiele/ganz-neu.txt' in gh.files
+          and 'rohfassungen/ganz-neu.txt' not in gh.files and 'Angelegt: ' + heute + '\n' in gh.files.get('gelaendespiele/ganz-neu.txt', ''), gh.log)
+    e.click('#btnNew'); e.wait_for_timeout(200)
+    check('Editor: neues Spiel ohne Ablege-Knopf', not e.is_visible('#btnGel'))
+    m = len(gh.log)
+    e.fill('#fName', 'Ganz neu'); e.fill('#fKurz', 'Kurz.'); e.fill('#fAblauf', 'Los.'); e.click('#btnPublish'); e.wait_for_timeout(300)
+    check('Editor: Name eines abgelegten Spiels bleibt vergeben', len(gh.log) == m)
+    e.click('#btnBack'); e.locator('#mBtns button', has_text='Entwurf verwerfen').click(); e.wait_for_timeout(200)
+    e.select_option('#inArt', 'gel'); e.wait_for_timeout(100)
+    e.locator('.game', has_text='Ganz neu').click(); e.wait_for_timeout(200)
+    e.click('#btnRoh'); e.wait_for_timeout(800)
+    check('Editor: abgelegtes Spiel zurück zu den Rohfassungen', 'rohfassungen/ganz-neu.txt' in gh.files and 'gelaendespiele/ganz-neu.txt' not in gh.files, gh.log)
+    e.select_option('#inArt', 'alle'); e.wait_for_timeout(100)
     # Sortierung „Neueste zuerst“: Rohfassungen nach Angelegt, veröffentlichte nach Veröffentlicht, ohne Datum unten
     alt = roh.replace('Name: Rohes Spiel', 'Name: Aaa Alte Rohfassung').replace('\n\n', '\nAngelegt: 2020-01-02\n\n', 1)
     gh.change_elsewhere('rohfassungen/aaa-alte-rohfassung.txt', alt)
