@@ -81,23 +81,23 @@ const ARTIKEL=[
     "teile": [
      {
       "titel": "Kreis",
-      "text": "Jeder redet nur mit seinen Nachbarn, es gibt keine Mitte. Das ist langsam, aber alle sind gleich beteiligt und am zufriedensten."
+      "text": "Jeder redet nur mit seinen Nachbarn, es gibt keine Mitte."
      },
      {
       "titel": "Kette",
-      "text": "Die Information wird der Reihe nach weitergegeben wie bei Stille Post. Dabei geht unterwegs etwas verloren, und die Enden bekommen am wenigsten mit."
+      "text": "Die Information wird der Reihe nach weitergegeben wie bei Stille Post. Dabei geht unterwegs normal was verloren, die Enden bekommen am wenigsten mit."
      },
      {
       "titel": "Y",
-      "text": "Eine Kette mit Gabelung. Wer an der Gabelung sitzt, wird automatisch zur Schaltstelle, die anderen hängen an ihm."
+      "text": "Eine Kette mit Gabelung. Alles läuft über eine Person."
      },
      {
       "titel": "Stern",
-      "text": "Alles läuft über eine Person in der Mitte. Bei einfachen Aufgaben ist das schnell und klar, aber die am Rand verlieren die Lust, und die Mitte wird zum Flaschenhals."
+      "text": "Alles läuft über eine Person in der Mitte. Bei einfachen Aufgaben ist das schnell und klar, aber es entsteht kein Gruppengespräch o.Ä. - bei wilden Gruppen ist Leitung schnell überfordert."
      },
      {
       "titel": "Netz",
-      "text": "Jeder kann mit jedem reden. Für Gespräche und schwierige Fragen ist das am besten, braucht aber eine Leitung, die das Gespräch verteilt, statt es an sich zu ziehen."
+      "text": "Jeder kann mit jedem reden. Für Gespräche und schwierige Fragen ist das am besten, braucht aber eine Leitung, die das Gespräch gezielt verteilt."
      }
     ]
    },
@@ -116,7 +116,7 @@ const ARTIKEL=[
      },
      {
       "titel": "Störungen haben Vorrang",
-      "text": "Wenn etwas stört, kümmer dich zuerst darum, aber ohne zu schimpfen! Wenn du Störungen übergehst, hast du sie die ganze Zeit mit im Raum."
+      "text": "Wenn etwas stört, kümmer dich zuerst darum, aber ohne zu schimpfen! Wenn du Störungen übergehst, laufen sie die ganze zeit weiter..."
      },
      {
       "titel": "Fragen richtig stellen",
@@ -145,23 +145,23 @@ const ARTIKEL=[
      },
      {
       "titel": "Transparenz",
-      "text": "Sag offen, was ansteht, zum Beispiel wie viel Zeit ihr noch habt."
+      "text": "Wie viele Fragen, wie ist der Ablauf, wie gehts weiter? Wenn euch etwas nervt sagt das. Transparenz hilft enorm."
      },
      {
       "titel": "Blitzlicht",
-      "text": "Jeder sagt kurz etwas. Wer einmal was gesagt hat, sagt wahrscheinlich auch nochmal was."
+      "text": "Jeder sagt kurz etwas, weil wer einmal was gesagt hat, sagt wahrscheinlich auch nochmal was."
      },
      {
       "titel": "Think-Pair-Share",
-      "text": "Erst denkt jeder kurz allein nach, dann tauscht ihr euch zu zweit aus, dann geht's zurück in die Gruppe. Klappt auch super in Kleingruppen und holt die Stilleren mit ins Gespräch."
+      "text": "Erst jeder kurz allein, dann Austausch zu zweit, dann im Plenum bzw. in der Kleingruppe. Funktioniert als Methode gut in Kleingruppen."
      },
      {
       "titel": "Redegegenstand",
-      "text": "Der Klassiker: Nur wer den Gegenstand in der Hand hat, redet. Damit kannst du auch Leise gezielt zum Reden bringen."
+      "text": "Der Klassiker: Nur wer den Gegenstand in der Hand hat, redet. Damit kannst du auch stille Leute gezielt zum Reden bringen."
      },
      {
       "titel": "Reflexion",
-      "text": "Nimm dir nach der Gruppe kurz Zeit und schau zurück: Was lief gut, was willst du nächstes Mal anders machen?"
+      "text": "Nimm dir nach der Gruppe kurz Zeit und schau zurück: Was lief gut, was willst du nächstes Mal anders machen? Wenn Fragen auftauchen besprich diese mit der Leitung, hol dir Rat, du bist nicht alleine in der Kleingruppenleitung!"
      }
     ]
    }
