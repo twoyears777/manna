@@ -5,6 +5,8 @@ Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: ab 6
 Ort: drinnen
 Dauer: 20
+Gruppenphasen: Anfangsphase, Rollenfindungsphase, Vertrautheitsphase, Differenzierungsphase, Ablösungsphase
+Mini-Spiel: ja
 Veröffentlicht: 2026-12-03
 
 Material:
