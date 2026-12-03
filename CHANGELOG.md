@@ -1,5 +1,8 @@
 # Changelog – Manna
 
+## 1.42.3 – 03.12.2026
+- Bug-Fix
+
 ## 1.42.2 – 03.12.2026
 - Bug-Fix
 
