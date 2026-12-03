@@ -212,7 +212,7 @@ $('#btnRestore').onclick=()=>$('#tplFile').click();
 $('#gcColl').onclick=()=>{loadGames();showScreen('coll');};
 $('#gcPreis').onclick=nurAmPC(()=>showScreen('gmenu'));
 $('#btnGmBack').onclick=()=>showScreen('shows');
-if(GAMESHOWS){$('#gcShows').hidden=false;$('#perkShows').hidden=false;}
+if(GAMESHOWS){$('#gcShows').hidden=false;}
 $('#gcShows').onclick=nurAmPC(()=>showScreen('shows'));
 $('#btnShowsBack').onclick=()=>showScreen('home');
 /* Pädagogischer Kram: Kacheln und Artikelseite entstehen aus ARTIKEL (js/artikel.js) */

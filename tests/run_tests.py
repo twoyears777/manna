@@ -10,7 +10,7 @@ Der Editor wird gegen ein nachgebautes GitHub geprüft, es wird nichts veröffen
 Lokal ausführen:   pip install playwright && python -m playwright install chromium
                    python tests/run_tests.py          (braucht Node.js für den Bau der Spiele)
 """
-import base64, functools, hashlib, http.server, json, os, re, socketserver, subprocess, sys, tempfile, threading, traceback
+import base64, functools, hashlib, http.server, json, os, re, socketserver, subprocess, sys, time, tempfile, threading, traceback
 from urllib.parse import urlparse, parse_qs, unquote
 from playwright.sync_api import sync_playwright
 
@@ -289,7 +289,7 @@ def browser_checks(p):
     h.close()
     m.evaluate('scrollTo(0,0)')
     heads = m.locator('#home .hblock h2').all_inner_texts()
-    check('Bereiche auf der Startseite', heads == ['Wir wissen, was es in der Jugendarbeit braucht!', 'Was wollen wir?'], heads)
+    check('Bereiche auf der Startseite', heads == ['Was wollen wir?'] and m.locator('#needTitle, .perks').count() == 0, heads)
     intro = m.inner_text('#homeIntro') if m.locator('#homeIntro').count() else ''
     check('Kurze Erklärung unter dem Titel', m.locator('#homeBrand + #homeIntro + .gamegrid').count() == 1 and 'Jugendarbeit' in intro, intro)
     m.click('#lnkVision'); m.wait_for_timeout(900)
@@ -955,6 +955,7 @@ class FakeGitHub:
             self.head = body['sha']; self.files = c['files']; self.log.append(c['msg']); return js(200, {})
         if rest == '/actions/runs' and getattr(self, 'warteschlange', None) is not None:
             if 'head_sha' in q:
+                if getattr(self, 'eigener', None): return js(200, {'workflow_runs': [self.eigener]})
                 return js(200, {'workflow_runs': [{'status': 'completed', 'conclusion': 'cancelled', 'created_at': '2026-12-03T10:00:00Z', 'html_url': 'https://example.org/abgebrochen', 'path': '.github/workflows/tests.yml'}]})
             return js(200, {'workflow_runs': self.warteschlange})
         if rest == '/actions/runs':
@@ -1045,6 +1046,17 @@ def editor_checks(p):
     e.evaluate("localStorage.setItem('manna-editor-laeufe', JSON.stringify([{sha:'abc124', text:'Spiel „Testlauf 2“', t:Date.now(), state:'run'}]))")
     e.reload(); e.wait_for_timeout(7200)
     check('Editor: scheitert der neuere Lauf, kommt die rote Meldung', e.locator('#notices .notice.err', has_text='Testlauf 2').count() == 1, e.inner_text('#notices'))
+    # Kommt danach noch ein erfolgreicher Lauf (z. B. das nächste Spiel), ist der Stand doch online: Meldung wird grün
+    gh.warteschlange.append({'status': 'completed', 'conclusion': 'success', 'created_at': '2026-12-03T10:05:00Z', 'html_url': 'https://example.org/spaeter', 'path': '.github/workflows/tests.yml'})
+    e.wait_for_timeout(6800)
+    check('Editor: späterer erfolgreicher Lauf macht die rote Meldung grün', e.locator('#notices .notice.ok', has_text='Testlauf 2').count() == 1 and e.locator('#notices .notice.err').count() == 0, e.inner_text('#notices'))
+    # Eigener Lauf scheitert (kein Abbruch), ein späterer klappt: ebenfalls grün
+    gh.warteschlange = [{'status': 'completed', 'conclusion': 'success', 'created_at': '2026-12-03T10:05:00Z', 'html_url': 'https://example.org/spaeter', 'path': '.github/workflows/tests.yml'}]
+    gh.eigener = {'status': 'completed', 'conclusion': 'failure', 'created_at': '2026-12-03T10:00:00Z', 'html_url': 'https://example.org/eigen', 'path': '.github/workflows/tests.yml'}
+    e.evaluate("localStorage.setItem('manna-editor-laeufe', JSON.stringify([{sha:'abc125', text:'Spiel „Testlauf 3“', t:Date.now(), state:'run'}]))")
+    e.reload(); e.wait_for_timeout(7200)
+    check('Editor: eigener Lauf gescheitert, späterer erfolgreich: grün', e.locator('#notices .notice.ok', has_text='Testlauf 3').count() == 1, e.inner_text('#notices'))
+    gh.eigener = None
     gh.warteschlange = None
     e.evaluate("localStorage.removeItem('manna-editor-laeufe')"); e.reload(); e.wait_for_timeout(600)
 
@@ -1311,7 +1323,7 @@ def gameshows_aus_checks(p):
     m.goto(URL); m.wait_for_timeout(400)
     if m.locator('#clDialog.show').count(): m.click('#clX')
     check('Aus: Startseite nur Spielesammlung und Pädagogischer Kram', [t for t, v in zip(m.locator('#home .gcard .wbar').all_inner_texts(), [m.locator('#home .gcard').nth(i).is_visible() for i in range(m.locator('#home .gcard').count())]) if v] == ['Spielesammlung', 'Pädagogik'])
-    check('Aus: Kachel „Fertige Gameshows“ unter „Wir wissen, was es braucht“ ausgeblendet', not m.locator('#perkShows').is_visible() and m.locator('#needTitle').count() == 1)
+    check('Aus: kein Hinweis auf Gameshows auf der Startseite', m.locator('#perkShows').count() == 0 and 'Gameshows' not in m.inner_text('#info'))
     check('Aus: Code ist noch da (Seiten vorhanden)', m.locator('#showsScreen').count() == 1 and m.locator('#gmenu').count() == 1 and m.locator('#timerScreen').count() == 1 and m.locator('#ownScreen').count() == 1)
     for n in ['shows', 'gmenu', 'board', 'timer', 'own', 'ownplay']:
         m.evaluate(f"showScreen('{n}')"); m.wait_for_timeout(50)
@@ -1322,7 +1334,7 @@ def gameshows_aus_checks(p):
     check('Aus: Pädagogischer Kram geht', m.locator('#paedScreen.show').count() == 1)
     m.evaluate("localStorage.setItem('manna_gameshows','1')"); m.reload(); m.wait_for_timeout(400)
     if m.locator('#clDialog.show').count(): m.click('#clX')
-    check('Test-Schalter: Gameshows wieder sichtbar', m.locator('#gcShows').is_visible() and m.locator('#perkShows').is_visible())
+    check('Test-Schalter: Gameshows wieder sichtbar', m.locator('#gcShows').is_visible())
     check('Gameshows aus: keine JavaScript-Fehler', not errs, errs)
     b.close()
 
@@ -2031,6 +2043,61 @@ def downloads_checks(p):
     check('Material zum Herunterladen: keine JavaScript-Fehler (auch keine CSP-Verstöße)', not errs, '; '.join(errs[:3]))
     b.close()
 
+def gc_checks(p):
+    """Ab 1.44.0: Ist der Admin angemeldet, zählt GoatCounter dieses Gerät nicht mehr (auch nach dem Abmelden, auch nicht den ersten Aufruf)."""
+    print('Besucherzählung (eigene Besuche)')
+    b = p.chromium.launch(**({'executable_path': CHROME} if CHROME else {}), args=['--no-sandbox'])
+    errs = []
+    BASIS = URL.rsplit('/', 1)[0]
+    def lauf(konto_id, admin, verzoegerung=0, speicher=None):
+        ctx = b.new_context(viewport={'width': 390, 'height': 760}, service_workers='block')
+        ctx.add_init_script("Object.defineProperty(Navigator.prototype,'webdriver',{get:()=>false});")
+        if konto_id:
+            ctx.add_init_script("try{if(!sessionStorage.getItem('gcTestStart')){sessionStorage.setItem('gcTestStart','1');localStorage.setItem('manna_konto',JSON.stringify({access:'a1',refresh:'r1',exp:Math.floor(Date.now()/1000)+3600,id:'" + konto_id + "',email:'test@example.org'}))}}catch(e){}")
+        gezaehlt, gefragt = [], []
+        def seite(route, request):
+            pfad = urlparse(request.url).path or '/'
+            if pfad == '/': pfad = '/index.html'
+            route.fulfill(response=route.fetch(url=BASIS + pfad))
+        def sb(route, request):
+            cors = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*'}
+            if request.method == 'OPTIONS': return route.fulfill(status=204, headers=cors)
+            path = urlparse(request.url).path
+            if path == '/rest/v1/rpc/admin_statistik':
+                gefragt.append(1)
+                if verzoegerung: time.sleep(verzoegerung)
+                if not admin: return route.fulfill(status=403, content_type='application/json', body='{"code":"42501","message":"kein_admin"}', headers=cors)
+                return route.fulfill(status=200, content_type='application/json', body='{"stand":"2026-12-03T18:00:00+00:00","nutzer":1}', headers=cors)
+            return route.fulfill(status=200, content_type='application/json', body='[]', headers=cors)
+        def gc(route, request):
+            gezaehlt.append(request.url); route.fulfill(status=200, content_type='image/gif', body=b'GIF89a')
+        ctx.route('https://manna-games.de/**', seite)
+        ctx.route('https://atdfiktajxmhjqrhwgbb.supabase.co/**', sb)
+        ctx.route('https://twoyears.goatcounter.com/**', gc)
+        m = ctx.new_page(); m.on('pageerror', lambda e: errs.append(str(e)))
+        return ctx, m, gezaehlt, gefragt
+    # Admin angemeldet: schon der erste Aufruf wird nicht gezählt, auch wenn die Datenbank etwas braucht
+    ctx, m, gez, gef = lauf('00000000-0000-4000-8000-0000000000ad', True, verzoegerung=1.5)
+    m.goto('https://manna-games.de/'); m.wait_for_timeout(6000)
+    check('Zählung: Admin angemeldet, schon der erste Aufruf zählt nicht', not gez and len(gef) == 1 and m.evaluate("localStorage.getItem('skipgc')") == 't', (len(gez), len(gef)))
+    m.evaluate("localStorage.removeItem('manna_konto')"); m.reload(); m.wait_for_timeout(1500)
+    check('Zählung: nach dem Abmelden zählt das Gerät weiter nicht', not gez and m.evaluate("localStorage.getItem('manna_konto')") is None, len(gez))
+    ctx.close()
+    # Anderes Konto: wird gezählt, die Datenbank wird nur einmal gefragt
+    ctx, m, gez, gef = lauf('00000000-0000-4000-8000-0000000000aa', False)
+    m.goto('https://manna-games.de/'); m.wait_for_timeout(1500)
+    check('Zählung: anderes Konto wird normal gezählt', len(gez) == 1 and m.evaluate("localStorage.getItem('skipgc')") is None, len(gez))
+    m.reload(); m.wait_for_timeout(1500)
+    check('Zählung: anderes Konto, beim nächsten Laden ohne neue Anfrage gezählt', len(gez) == 2 and len(gef) == 1, (len(gez), len(gef)))
+    ctx.close()
+    # Ohne Konto: sofort gezählt, keine Anfrage an die Datenbank
+    ctx, m, gez, gef = lauf(None, False)
+    m.goto('https://manna-games.de/'); m.wait_for_timeout(800)
+    check('Zählung: ohne Konto wird gezählt, ohne Anfrage an die Datenbank', len(gez) == 1 and not gef and 'p=%2F' in gez[0], (len(gez), len(gef)))
+    ctx.close()
+    check('Zählung: keine JavaScript-Fehler', not errs, '; '.join(errs[:3]))
+    b.close()
+
 def stabilitaet_checks(p):
     """Ab 1.34.2: Seltsame Antworten von Supabase dürfen die App nicht abstürzen lassen und niemanden grundlos abmelden."""
     print('Stabilität (Konto und Abgleich)')
@@ -2237,6 +2304,7 @@ if __name__ == '__main__':
               einreichen_checks(p)
               konto_checks(p)
               stabilitaet_checks(p)
+              gc_checks(p)
               teilen_checks(p)
               downloads_checks(p)
               schutz_checks(p)

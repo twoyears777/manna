@@ -124,20 +124,40 @@ async function statistikLaden(sichtbarLassen){
     const d=await kRest('/rest/v1/rpc/admin_statistik',{method:'POST',body:{}});
     if(!konto||konto.id!==id)return;
     if(!d||typeof d!=='object'||Array.isArray(d))throw kErr(ST_TXT.fehler,500);
-    stZeigen(d);box.hidden=false;
+    stZeigen(d);box.hidden=false;gcAdminMerken();
   }catch(e){
     if(!konto||konto.id!==id)return;
     // 42501 = kein Admin (Antwort der Datenbank): Bereich bleibt für immer unsichtbar
-    if(e.code==='42501'||e.status===403){stKeinAdmin=id;box.hidden=true;box.innerHTML='';return;}
+    if(e.code==='42501'||e.status===403){stKeinAdmin=id;gcKeinAdmin(id);box.hidden=true;box.innerHTML='';return;}
     if(!box.hidden){box.innerHTML=`<h2 class="konto-h">${esc(ST_TXT.titel)}</h2><p class="hint">${esc(ST_TXT.fehler)}</p><div class="row"><button class="btn" type="button" id="btnStatNeu">${esc(ST_TXT.neu)}</button></div>`;$('#btnStatNeu').onclick=()=>statistikLaden(true);}
   }finally{stLaeuft=false;}
 }
+
+/* ---------- Eigene Besuche nicht zählen (Admin, ab Version 1.44.0) ----------
+   Ist der Admin angemeldet, setzt Manna auf diesem Gerät 'skipgc' (wie #nicht-zaehlen, siehe js/zaehler.js).
+   Das bleibt auch nach dem Abmelden. Ob jemand Admin ist, entscheidet die Datenbank (admin_statistik() antwortet
+   anderen mit 42501). Pro Konto und Gerät wird nur einmal gefragt, es werden keine neuen Daten geschickt.
+   zaehler.js läuft danach (defer) und wartet auf gcPruefung, bevor es zählt. */
+const GC_GEPRUEFT_KEY='manna_gc_geprueft';   // Konto-ID, für die die Datenbank schon „kein Admin“ gesagt hat
+function gcAdminMerken(){lsSet('skipgc','t');}
+function gcKeinAdmin(id){lsSet(GC_GEPRUEFT_KEY,id);}
+function gcAdminPruefen(){
+  if(VIEW||!konto)return Promise.resolve();
+  const id=konto.id;
+  try{if(localStorage.getItem('skipgc')==='t'||localStorage.getItem(GC_GEPRUEFT_KEY)===id)return Promise.resolve();}catch(e){return Promise.resolve();}
+  return kRest('/rest/v1/rpc/admin_statistik',{method:'POST',body:{}}).then(d=>{
+    if(konto&&konto.id===id&&d&&typeof d==='object'&&!Array.isArray(d))gcAdminMerken();
+  },e=>{
+    if(konto&&konto.id===id&&(e.code==='42501'||e.status===403))gcKeinAdmin(id);
+  });
+}
+let gcPruefung=Promise.resolve();
 
 let stKontoId;
 function statistikKontoGewechselt(){
   if(VIEW)return;
   const id=konto?konto.id:null;
-  if(id!==stKontoId){stKontoId=id;stKeinAdmin=null;const box=stBox();if(box){box.hidden=true;box.innerHTML='';}}
+  if(id!==stKontoId){stKontoId=id;stKeinAdmin=null;const box=stBox();if(box){box.hidden=true;box.innerHTML='';}gcPruefung=gcAdminPruefen();}
   aktivMelden();
   if(screenName==='konto')statistikLaden();
 }
