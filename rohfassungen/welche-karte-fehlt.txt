@@ -1,0 +1,28 @@
+MANNA-SPIEL v1
+Name: Welche Karte fehlt?
+Kurzbeschreibung: Aus einem Kartenspiel fehlt genau eine Karte. Wer findet zuerst heraus, welche?
+Alter: Jugendliche (13–17), Erwachsene (18+)
+Personen: 2 bis 10
+Ort: drinnen
+Dauer: 5-10
+Angelegt: 2026-12-03
+
+Material:
+- Zwei vollständige Kartenspiele, aus denen jeweils eine Karte entfernt wird
+- Stoppuhr
+
+Ablauf:
+1. Die Leitung entfernt vorher aus jedem Kartenspiel heimlich eine Karte und mischt die Spiele.
+2. Zwei Personen oder Teams treten gegeneinander an und bekommen je ein Kartenspiel.
+3. Auf Los wird sortiert, gezählt und gesucht.
+4. Wer zuerst die fehlende Karte richtig nennt, gewinnt.
+
+Varianten:
+- Mehrere fehlende Karten für eine schwerere Runde.
+- Zeitlimit statt direktem Duell.
+
+Pädagogische Gedanken:
+Gut für alle, die bei Bewegungsspielen eher nicht glänzen. Spannend wird es, wenn die Teams eine eigene Strategie entwickeln.
+
+Gefahren und Risiken:
+- Keine besonderen.
