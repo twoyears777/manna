@@ -1,0 +1,25 @@
+MANNA-SPIEL v1
+Name: Ballon-Männchen
+Kurzbeschreibung: Auf einen Luftballon, der nicht zugeknotet werden darf, werden in einer Minute möglichst viele Strichmännchen gemalt.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 2
+Ort: drinnen
+Dauer: 5
+Angelegt: 2026-12-03
+
+Material:
+- Luftballons
+- Wasserfeste Stifte
+- Stoppuhr
+
+Ablauf:
+1. Jede Person bekommt einen Luftballon und einen Stift.
+2. Der Ballon wird aufgeblasen, aber nicht zugeknotet. Man muss ihn also die ganze Zeit zuhalten.
+3. In 60 Sekunden malen alle so viele vollständige Strichmännchen wie möglich auf den Ballon.
+4. Entweicht Luft, darf nachgepustet werden. Wer am Ende die meisten Männchen hat, gewinnt.
+
+Varianten:
+- Ballon steigen lassen, sobald die Zeit vorbei ist. Gezählt wird, was noch lesbar ist.
+
+Gefahren und Risiken:
+- Nach Latexallergien fragen.

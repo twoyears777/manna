@@ -1,0 +1,28 @@
+MANNA-SPIEL v1
+Name: Würfeln bis 50
+Kurzbeschreibung: Wer mutig weiterwürfelt, sammelt schneller Punkte, aber eine 6 wirft alles auf null zurück.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: 2 bis 8
+Ort: drinnen, draußen
+Dauer: 10-20
+Angelegt: 2026-12-03
+
+Material:
+- Ein Würfel
+- Zettel und Stift für die Punkte
+
+Ablauf:
+1. Reihum würfeln Einzelne oder Teams. Wer dran ist, darf beliebig oft hintereinander würfeln und zählt die Augen zusammen.
+2. Wer aufhören möchte, sagt „Sichern“. Die Punkte dieser Runde werden zum Gesamtstand addiert, und die nächste Person ist dran.
+3. Würfelt jemand eine 6, ist der Gesamtstand weg und fällt auf 0 zurück. Dann ist die nächste Person dran.
+4. Wer zuerst 50 Punkte hat, gewinnt.
+
+Varianten:
+- Nur die Punkte dieser Runde verfallen bei einer 6, der gesicherte Stand bleibt.
+- Mit zwei Würfeln: Bei einem Pasch verfällt alles.
+
+Pädagogische Gedanken:
+Ein schönes Spiel über Risiko und Gier. Lässt sich gut als Einstieg für Gespräche nutzen, wann man genug hat.
+
+Gefahren und Risiken:
+- Keine besonderen.
