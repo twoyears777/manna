@@ -12,6 +12,9 @@ Veröffentlicht: 2026-12-03
 Material:
 - Pro Team ein Satz Karten mit den Zahlen 1 bis 11
 
+Downloads:
+- Karten 1 bis 11 | kartenduell/karten-1-bis-11-df3dcfdc.pdf
+
 Ablauf:
 Jedes Team bekommt die Karten 1 bis 11. In jeder Runde legt jedes Team gleichzeitig eine Karte verdeckt ab. Gemeinsam wird aufgedeckt. Die höchste Karte gewinnt den Stich. Das Spiel endet sobald alle Karten gespielt sind. Dann gewinnt das Team mit den meisten Stichen den Punkt.
 
