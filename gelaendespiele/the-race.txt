@@ -1,0 +1,38 @@
+MANNA-SPIEL v1
+Name: The Race
+Kurzbeschreibung: Gruppen werden blind ausgesetzt und müssen über Rätsel die Koordinaten des Ziels herausfinden. Eine Taskforce jagt sie.
+Alter: Jugendliche (13–17), Erwachsene (18+)
+Personen: 15 bis 60
+Ort: draußen
+Dauer: 240-360
+Gruppenphasen: Vertrautheitsphase, Differenzierungsphase
+Angelegt: 2026-12-03
+
+Material:
+- Digitale Karte mit Zonen, zum Beispiel Google My Maps
+- Rätsel für die Koordinaten
+- Aufgabenlisten
+- Fahrzeuge für die Taskforce
+- Live-Standortfreigabe der Gruppen an die Spielleitung
+- Schatz am Ziel
+
+Ablauf:
+Ziel: Als erste Gruppe den Zielort erreichen und dort mit genügend Punkten den Schatz heben.
+1. Die Gruppen mit fünf bis sechs Personen und Begleitung werden blind ausgesetzt. Jede startet mit 25 Punkten.
+2. Die Karte ist in Zonen geteilt. Für das Betreten mancher Zonen müssen Punkte bezahlt werden.
+3. In den Rätselzonen A bis F lösen die Gruppen Aufgaben. Jede ergibt eine Zahl. Aus allen Zahlen berechnen sie mit einer Gleichung die Koordinaten des Ziels.
+4. Punkte verdienen die Gruppen über eine Aufgabenliste. Mit Punkten können sie Hilfsmittel wie Karte oder Kompass kaufen.
+5. Eine Taskforce jagt die Gruppen. Sie bekommt regelmäßig deren Standort. Wer gefangen wird, verliert 25 Punkte.
+6. Dazu gibt es Aufgaben mit Frist und eine geheime Spezialaufgabe, zum Beispiel ein Foto von der Taskforce.
+
+Varianten:
+- Kürzer mit weniger Zonen
+
+Pädagogische Gedanken:
+Die Spielleitung hat jederzeit die Standorte aller Gruppen und ist für Fragen erreichbar.
+
+Gefahren und Risiken:
+- Verkehrsregeln und Straßen beachten
+- Taskforce fängt ohne riskante Fahrmanöver
+- Gruppen bleiben zusammen, Begleitung immer dabei
+- Notfallnummern für alle

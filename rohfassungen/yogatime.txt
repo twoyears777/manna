@@ -1,0 +1,27 @@
+MANNA-SPIEL v1
+Name: Yogatime
+Kurzbeschreibung: Zwei Freiwillige stellen Yogaposen vom Beamer nach und müssen sie mindestens fünf Sekunden halten.
+Alter: Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 4
+Ort: drinnen
+Dauer: 10
+Mini-Spiel: ja
+Angelegt: 2026-12-03
+
+Material:
+- Bilder von Yogaposen, leicht bis schwer
+- Beamer
+- Matten
+
+Ablauf:
+1. Jedes Team schickt eine oder zwei Personen nach vorne.
+2. Auf der Leinwand erscheint eine Yogapose.
+3. Wer sie mindestens fünf Sekunden sauber hält, bekommt einen Punkt. Eine Person aus der Leitung entscheidet.
+4. Die Posen werden immer schwieriger. Wer zuerst nicht mehr mithalten kann, scheidet aus.
+
+Varianten:
+- Partner-Yoga: Posen zu zweit
+
+Gefahren und Risiken:
+- Auf Matten spielen
+- Niemand soll sich verbiegen, bis es weh tut

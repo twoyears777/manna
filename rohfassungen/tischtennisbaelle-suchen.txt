@@ -1,0 +1,28 @@
+MANNA-SPIEL v1
+Name: Tischtennisbälle suchen
+Kurzbeschreibung: Im ganzen Haus sind Tischtennisbälle versteckt. Welches Team findet in fünf Minuten die meisten?
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 6
+Ort: drinnen
+Dauer: 10
+Gruppenphasen: Anfangsphase
+Mini-Spiel: ja
+Angelegt: 2026-12-03
+
+Material:
+- Etwa 30 Tischtennisbälle
+- Pro Team ein Behälter
+- Pfeife und Musik
+
+Ablauf:
+1. Die Leitung versteckt vorher etwa 30 Tischtennisbälle im Gebäude.
+2. Auf Startsignal suchen die Teams. Jeder gefundene Ball kommt sofort in den Teambehälter, dann darf weitergesucht werden.
+3. Nach fünf Minuten geht die Musik aus. Alle kommen zurück, und es wird gezählt.
+
+Varianten:
+- Die gefundenen Bälle sind Spielgeld für die folgenden Spiele des Abends
+- Einige Bälle sind farbig und zählen doppelt
+
+Gefahren und Risiken:
+- Nicht rennen auf Treppen
+- Gesperrte Räume vorher klar benennen

@@ -1,0 +1,23 @@
+MANNA-SPIEL v1
+Name: Fühlkisten
+Kurzbeschreibung: In geschlossenen Kisten liegen Gegenstände, die nur ertastet werden dürfen. Was ist das?
+Alter: Kinder (6–12)
+Personen: ab 4
+Ort: drinnen
+Dauer: 15
+Angelegt: 2026-12-03
+
+Material:
+- Mehrere Kartons mit einem Loch für die Hand
+- Verschiedene Gegenstände mit unterschiedlicher Oberfläche
+
+Ablauf:
+1. In jeder Kiste liegt ein Gegenstand.
+2. Die Kinder greifen nacheinander durch das Loch, tasten und flüstern der Leitung ihren Tipp ins Ohr oder schreiben ihn auf.
+3. Am Ende werden die Kisten geöffnet.
+
+Varianten:
+- Passend zur Geschichte vom Manna: „Man hu?“ heißt „Was ist das?“
+
+Gefahren und Risiken:
+- Nichts Spitzes, Scharfes oder Ekliges, das Angst macht

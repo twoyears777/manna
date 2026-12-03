@@ -1,0 +1,29 @@
+MANNA-SPIEL v1
+Name: Schätzfragen-Duell
+Kurzbeschreibung: Teams schätzen Entfernungen, Weltrekorde oder Zahlen. Wer am nächsten dran ist, holt den Punkt.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 4
+Ort: drinnen
+Dauer: 10-20
+Gruppenphasen: Anfangsphase, Rollenfindungsphase
+Mini-Spiel: ja
+Angelegt: 2026-12-03
+
+Material:
+- Vorbereitete Schätzfragen mit Lösung
+- Pro Team Zettel und Stift
+
+Ablauf:
+1. Die Gruppe teilt sich in Teams.
+2. Die Leitung liest eine Schätzfrage vor. Beispiele: Wie viele Kilometer sind es mit dem Fahrrad von hier zum nächsten Stadion? Wie weit ist es von der Ostsee zum Gardasee? Wie lange war die längste Pizza der Welt? Wie viele Luftballons hat ein Mensch in einer Stunde aufgeblasen?
+3. Jedes Team berät kurz und schreibt eine Zahl auf.
+4. Alle Zahlen werden aufgedeckt. Das Team, das am nächsten an der Lösung liegt, bekommt einen Punkt.
+5. Nach fünf bis zehn Fragen gewinnt das Team mit den meisten Punkten.
+
+Varianten:
+- Orte aus der Umgebung nehmen: Wie weit ist es von unserem Gemeindehaus zu …?
+- Einzelduell: Jedes Team schickt eine Person nach vorne
+- Weltrekord-Fragen aus dem Guinnessbuch verwenden
+
+Gefahren und Risiken:
+- keins

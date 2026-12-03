@@ -1,0 +1,30 @@
+MANNA-SPIEL v1
+Name: Unterschlupf bauen
+Kurzbeschreibung: Teams bauen in 15 Minuten aus Naturmaterial einen Unterschlupf. Dann kommt der Regentest mit der Gießkanne.
+Alter: Kinder (6–12), Jugendliche (13–17)
+Personen: ab 6
+Ort: draußen
+Dauer: 30
+Gruppenphasen: Rollenfindungsphase, Vertrautheitsphase
+Erlebnispädagogik: ja
+Angelegt: 2026-12-03
+
+Material:
+- Bindfaden
+- Zwei Sägen (nur mit Leitung)
+- Gießkanne mit Wasser
+- Punktezettel
+
+Ablauf:
+1. Die Teams bekommen 15 Minuten Zeit, im Wald aus Ästen, Laub und Bindfaden einen Unterschlupf zu bauen.
+2. Sägen dürfen nur zusammen mit einer Person aus der Leitung benutzt werden.
+3. Danach setzt sich ein Kind in den Unterschlupf. Mit der Gießkanne wird Regen simuliert.
+4. Bewertet werden Aussehen, Regenschutz und Größe, je bis zu drei Punkte.
+
+Varianten:
+- Mit Plane als einzigem Hilfsmittel
+
+Gefahren und Risiken:
+- Sägen nur mit Leitung
+- Keine lebenden Äste abreißen
+- Wechselkleidung bereithalten

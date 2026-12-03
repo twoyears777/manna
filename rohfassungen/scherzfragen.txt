@@ -1,0 +1,23 @@
+MANNA-SPIEL v1
+Name: Scherzfragen
+Kurzbeschreibung: Fragen mit Haken: Wer um die Ecke denkt, holt den Punkt.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 2
+Ort: drinnen, draußen
+Dauer: 10
+Mini-Spiel: ja
+Angelegt: 2026-12-03
+
+Material:
+- Liste mit Scherzfragen und Lösungen
+
+Ablauf:
+1. Die Leitung stellt eine Scherzfrage, zum Beispiel: Manche Monate haben 30 Tage, manche 31. Wie viele haben 28? (Alle.) Was schwimmt im See und fängt mit Z an? (Zwei Fische.) Welches Spiel kann man nicht spielen? (Das Beispiel.)
+2. Wer die Antwort weiß, schüttelt den Kopf oder meldet sich.
+3. Die schnellste richtige Antwort bringt einen Punkt.
+
+Varianten:
+- Teams beraten 30 Sekunden und schreiben die Antwort auf
+
+Gefahren und Risiken:
+- keins

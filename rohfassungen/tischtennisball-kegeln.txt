@@ -1,0 +1,25 @@
+MANNA-SPIEL v1
+Name: Tischtennisball-Kegeln
+Kurzbeschreibung: Auf einer kleinen Kegelbahn werden Kegel mit Tischtennisbällen umgeworfen.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 2
+Ort: drinnen
+Dauer: 10
+Mini-Spiel: ja
+Angelegt: 2026-12-03
+
+Material:
+- Tischtennisbälle
+- Kleine Kegel oder leere Becher
+- Bahn aus Tischen, Brettern oder Kreppband
+
+Ablauf:
+1. Am Ende einer Bahn stehen kleine Kegel, zum Beispiel aus leeren Bechern.
+2. Aus jedem Team rollen drei Personen je einen Tischtennisball.
+3. Die umgeworfenen Kegel werden addiert. Das Team mit den meisten Kegeln gewinnt.
+
+Varianten:
+- Mit Pusten statt Rollen
+
+Gefahren und Risiken:
+- keins

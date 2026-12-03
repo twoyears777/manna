@@ -1,0 +1,28 @@
+MANNA-SPIEL v1
+Name: Nimm-2-Abend
+Kurzbeschreibung: Ein Abend rund um Bonbons: Teams einteilen, Sorten tippen, Lollis schnappen, falsche Zutaten finden, Türme bauen.
+Alter: Kinder (6–12), Jugendliche (13–17)
+Personen: 8 bis 40
+Ort: drinnen
+Dauer: 90
+Gruppenphasen: Anfangsphase, Rollenfindungsphase
+Angelegt: 2026-12-03
+
+Material:
+- Viele Bonbons verschiedener Sorten
+- Lollis
+- Pro Team ein Gruppeneimer
+- Zutatenlisten
+- Material zum Turmbau
+
+Ablauf:
+1. Teameinteilung über Bonbons. Jede Person entscheidet, ob sie ihr Bonbon gleich isst oder in den Gruppeneimer legt.
+2. Nimm-2-Tipp: Erraten, welche Sorte eine Person wählt.
+3. Nimm-2-Schnappen: Beim Codewort einen Lolli schnappen.
+4. Falsche Zutaten: Zwei falsche Zutaten in einer Zutatenliste finden.
+5. Turm bauen aus Bonbons und Verpackungen.
+6. Gewonnen hat das Team mit dem vollsten Eimer.
+
+Gefahren und Risiken:
+- Allergien und Unverträglichkeiten abfragen
+- Beim Lolli-Schnappen vor Zusammenstößen warnen

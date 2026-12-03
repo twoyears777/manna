@@ -1,0 +1,25 @@
+MANNA-SPIEL v1
+Name: Das Weihnachtsspiel
+Kurzbeschreibung: Ein weihnachtlicher Spieleabend mit Begriffe-Duell, Schneeball-Dummy, Bilderraten, Kerzen-Staffel und Krippenspiel.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: 8 bis 40
+Ort: drinnen
+Dauer: 90
+Gruppenphasen: Rollenfindungsphase, Vertrautheitsphase
+Angelegt: 2026-12-03
+
+Material:
+- Material für die einzelnen Spiele
+- Punktetafel
+
+Ablauf:
+Platz 1 bekommt in jedem Spiel fünf Punkte, Platz 2 drei Punkte.
+1. Weihnachtsbegriffe: Reihum nennen die Teams Begriffe rund um Weihnachten. Wem keiner mehr einfällt, scheidet aus.
+2. Schneeball-Dummy.
+3. Festliche Stimmung: Zu zweit beschreiben, abwechselnd mit nur einem Wort, Begriffe wie Frieden, Familie, Licht oder Geborgenheit.
+4. Bild aufdecken mit Weihnachtsessen.
+5. Kerzen balancieren als Staffel.
+6. Krippenspiel in 7 Minuten.
+
+Gefahren und Risiken:
+- Siehe die einzelnen Spiele

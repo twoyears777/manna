@@ -1,0 +1,26 @@
+MANNA-SPIEL v1
+Name: Nimm-2-Tipp
+Kurzbeschreibung: Die Gruppe tippt, welche Bonbonsorte eine Person wählen wird. Wer richtig liegt, bekommt die Sorte doppelt.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 8
+Ort: drinnen
+Dauer: 15
+Gruppenphasen: Rollenfindungsphase
+Mini-Spiel: ja
+Angelegt: 2026-12-03
+
+Material:
+- Verschiedene Bonbonsorten
+- Pro Team ein Gruppeneimer
+
+Ablauf:
+1. Aus jedem Team gehen vier Freiwillige vor die Tür.
+2. Auf dem Tisch liegen viele verschiedene Bonbonsorten. Die Teams tippen für jede Person draußen, welche Sorte sie wählen wird.
+3. Die Freiwilligen kommen einzeln herein und wählen eine Sorte. Danach wird sie zurückgelegt, damit alle die gleiche Auswahl haben.
+4. Für jeden richtigen Tipp bekommt das Team die Sorte doppelt in seinen Eimer.
+
+Varianten:
+- Mit Obstsorten oder Getränken
+
+Gefahren und Risiken:
+- Allergien und Unverträglichkeiten abfragen
