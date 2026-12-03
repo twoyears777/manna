@@ -297,7 +297,7 @@ function openGame(id){
   $('#gameSheet').innerHTML=`
     <h1 class="menu-title" id="gameTitle"></h1>
     <p class="game-lead">${esc(g.kurz)}</p>
-    <div class="game-actions"><button class="btn fav-btn ico-btn" id="btnFav" aria-label="Favorit" title="Favorit">${HERZ_SVG}</button><button class="btn daumen-btn" id="btnDaumen" data-id="${esc(g.id)}"></button>${typeof teilenKnoepfe==='function'?teilenKnoepfe('btn'):''}</div>
+    <div class="game-actions"><button class="btn fav-btn ico-btn" id="btnFav" aria-label="Favorit" title="Favorit">${HERZ_SVG}</button><button class="btn daumen-btn" id="btnDaumen" data-id="${esc(g.id)}"></button>${typeof teilenKnoepfe==='function'?teilenKnoepfe('btn',true):''}</div>
     <ul class="game-facts">
       <li><b>Personen</b>${esc(personText(g))}</li>
       <li><b>Alter</b>${esc(ages)}</li>
