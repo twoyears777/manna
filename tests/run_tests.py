@@ -237,7 +237,7 @@ def browser_checks(p):
     format_checks(m)
     check('Startseite sichtbar', m.locator('#home.show').count() == 1)
     check('Minuspunkte entfernt', m.locator('#sMinus').count() == 0)
-    check('Startseite: Kacheln Gameshows und Spielesammlung', m.locator('#home .gcard .wbar').all_inner_texts() == ['Spielesammlung', 'Pädagogischer Kram', 'Gameshows'], m.locator('#home .gcard .wbar').all_inner_texts())
+    check('Startseite: Kacheln Gameshows und Spielesammlung', m.locator('#home .gcard .wbar').all_inner_texts() == ['Spielesammlung', 'Pädagogik', 'Gameshows'], m.locator('#home .gcard .wbar').all_inner_texts())
     m.click('#gcShows'); m.wait_for_timeout(200)
     check('Gameshows: drei Kacheln', m.locator('#showsScreen.show').count() == 1 and m.locator('#showsScreen .gcard .wbar').all_inner_texts() == ['Der große Preis', 'Eigenes Spiel', 'Countdown'], m.locator('#showsScreen .gcard .wbar').all_inner_texts())
     m.click('#btnShowsBack'); m.wait_for_timeout(150)
@@ -1250,7 +1250,7 @@ def gameshows_aus_checks(p):
     m = ctx.new_page(); m.on('pageerror', lambda e: errs.append(str(e)))
     m.goto(URL); m.wait_for_timeout(400)
     if m.locator('#clDialog.show').count(): m.click('#clX')
-    check('Aus: Startseite nur Spielesammlung und Pädagogischer Kram', [t for t, v in zip(m.locator('#home .gcard .wbar').all_inner_texts(), [m.locator('#home .gcard').nth(i).is_visible() for i in range(m.locator('#home .gcard').count())]) if v] == ['Spielesammlung', 'Pädagogischer Kram'])
+    check('Aus: Startseite nur Spielesammlung und Pädagogischer Kram', [t for t, v in zip(m.locator('#home .gcard .wbar').all_inner_texts(), [m.locator('#home .gcard').nth(i).is_visible() for i in range(m.locator('#home .gcard').count())]) if v] == ['Spielesammlung', 'Pädagogik'])
     check('Aus: Kachel „Fertige Gameshows“ unter „Wir wissen, was es braucht“ ausgeblendet', not m.locator('#perkShows').is_visible() and m.locator('#needTitle').count() == 1)
     check('Aus: Code ist noch da (Seiten vorhanden)', m.locator('#showsScreen').count() == 1 and m.locator('#gmenu').count() == 1 and m.locator('#timerScreen').count() == 1 and m.locator('#ownScreen').count() == 1)
     for n in ['shows', 'gmenu', 'board', 'timer', 'own', 'ownplay']:
