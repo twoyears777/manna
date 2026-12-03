@@ -6,6 +6,7 @@ Personen: ab 6
 Ort: drinnen, draußen
 Dauer: 10-20
 Gruppenphasen: Anfangsphase, Rollenfindungsphase, Vertrautheitsphase, Differenzierungsphase, Ablösungsphase
+Mini-Spiel: ja
 Veröffentlicht: 2026-12-02
 
 Material:
