@@ -264,7 +264,7 @@ def browser_checks(p):
         m.click('#btnArtBack'); m.wait_for_timeout(150)
     m.click('#artTiles [data-art="gruppenphasen"]'); m.wait_for_timeout(200)
     check('Artikel Gruppenphasen: fünf Phasen', m.locator('#artBody .note h3').all_inner_texts() == ['Anfangsphase', 'Rollenfindungsphase', 'Vertrautheitsphase', 'Differenzierungsphase', 'Ablösungsphase'], m.locator('#artBody .note h3').all_inner_texts())
-    check('Artikel: zurück zu Pädagogischer Kram', m.inner_text('#btnArtBack') == '← Pädagogischer Kram')
+    check('Artikel: zurück zu Pädagogischer Kram', m.inner_text('#btnArtBack') == '← Pädagogik')
     m.click('#btnArtBack'); m.wait_for_timeout(150); m.click('#paedScreen .back-top'); m.wait_for_timeout(150)
     check('Zurück-Knopf oben auf Unterseiten', m.locator('#home.show').count() == 1)
     check('Marke „Manna“ auf der Startseite', m.get_attribute('#homeBrand', 'aria-label') == 'Manna' and m.evaluate("document.querySelector('#homeBrand img').naturalWidth>0") and m.title() == 'Manna')

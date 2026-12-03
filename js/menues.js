@@ -10,7 +10,7 @@ const SCREENS={
   coll:{el:'#collScreen',show:()=>renderColl()},
   game:{el:'#gameScreen'},
   submit:{el:'#submitScreen',title:'Hilf uns beim Content!',show:()=>renderSubmit()},
-  paed:{el:'#paedScreen',title:'Pädagogischer Kram',show:()=>renderArtTiles()},
+  paed:{el:'#paedScreen',title:'Pädagogik',show:()=>renderArtTiles()},
   art:{el:'#artScreen'},
   shows:{el:'#showsScreen',title:'Gameshows'},
   gmenu:{el:'#gmenu',show:()=>renderGMenu()},
@@ -233,7 +233,7 @@ const teileHtml=x=>(x.teile||[]).map(u=>`<h4>${esc(u.titel)}</h4>${paras(u.text)
 function openArticle(id,abschnitt,from){
   const a=ARTIKEL.find(x=>x.id===id);if(!a)return;
   artFrom=from||'paed';
-  $('#btnArtBack').textContent=artFrom==='game'?'← Zurück zum Spiel':'← Pädagogischer Kram';
+  $('#btnArtBack').textContent=artFrom==='game'?'← Zurück zum Spiel':'← Pädagogik';
   $('#artLead').textContent=a.untertitel||'';$('#artLead').style.display=a.untertitel?'':'none';
   $('#artBody').innerHTML=(a.kiHinweis?`<p class="ki-hinweis"><em>${esc(a.kiHinweis)}</em></p>`:'')+(a.einleitung?`<section class="note">${paras(a.einleitung)}</section>`:'')+
     (a.abschnitte||[]).map(x=>`<section class="note" id="art-${esc(a.id)}-${esc(x.id)}"><h3>${esc(x.titel)}</h3>${paras(x.text)}${teileHtml(x)}</section>`).join('');

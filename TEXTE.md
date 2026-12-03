@@ -46,9 +46,9 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 106: Ey, ganz im Ernst: Soviel wir planen und machen und tun, sooft erleben wir es, dass wir spontan sein müssen . Spontan ein Icebreaker, spontan einen Abend füllen – das ist doch ehrlich Alltag in der Kinder- und Jugendarbeit. Es gibt viele Tools, die uns da helfen sollen. Doch so richtig hat uns nie eins überzeugt.
 - Z. 107: Wir wollten etwas, das uns verlässlich „versorgt“ , wo wir immer ein passendes Spiel bekommen. Das ist unser Ziel: Unser Retter in der Not – damit möglichst viele Jugendliche durch gute Erfahrungen in der Jugendarbeit Jesus kennenlernen dürfen, den echten Retter in der Not ! Am meisten hilfst du uns, wenn du Manna nutzt und uns deine Erfahrungen berichtest! Viel Spaß!
 - Z. 112: Impressum und Datenschutz
-- Z. 116: Pädagogischer Kram
+- Z. 116: Pädagogik
 - Z. 118: ← Startseite
-- Z. 126: ← Pädagogischer Kram
+- Z. 126: ← Pädagogik
 - Z. 130: Gameshows
 - Z. 133: Der große Preis
 - Z. 134: Der absolute Klassiker als interaktives Template!
@@ -446,10 +446,10 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 
 ## js/data.js
 
-- Z. 44: Stabilität verbessert
-- Z. 48: Überarbeitung Pädagogischer Kram
-- Z. 54: Stabilität verbessert
-- Z. 164: Stabilität verbessert
+- Z. 47: Stabilität verbessert
+- Z. 51: Überarbeitung Pädagogischer Kram
+- Z. 57: Stabilität verbessert
+- Z. 167: Stabilität verbessert
 
 ## js/gameshows/vorlagen.js
 
@@ -628,7 +628,6 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 ## js/menues.js
 
 - Z. 12: Hilf uns beim Content!
-- Z. 13: Pädagogischer Kram
 - Z. 30: Der große Preis
 - Z. 68: Unter welchem Namen soll das aktuelle Spielbrett als Vorlage gespeichert werden?
 - Z. 70: Vorlage „…“ ist gespeichert. Willst du sie gleich auch als Datei sichern? Dann geht sie nicht verloren, falls der Browser-Speicher gelöscht wird.
@@ -660,7 +659,7 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 203: Achtung: Als Home-Bildschirm-App öffnet sich das zweite Fenster in Safari und ist dann nicht verbunden. Für die Zuschaueransicht die Seite direkt im Browser öffnen.
 - Z. 224: ……
 - Z. 236: ← Zurück zum Spiel
-- Z. 236: ← Pädagogischer Kram
+- Z. 236: ← Pädagogik
 - Z. 238: …
 - Z. 238: …
 - Z. 239: ………
