@@ -80,6 +80,8 @@ function gameMatches(g,f){
   return true;
 }
 const personText=g=>g.spieler.max>=9999?`ab ${g.spieler.min} Personen`:`${g.spieler.min}–${g.spieler.max} Personen`;
+/* Dauer steht in den Spieldateien meist als reine Minutenzahl („10“, „10-15“, „10-“): für die Anzeige „Minuten“ ergänzen */
+const dauerText=g=>{const d=(g.dauer||'').trim();if(!d)return '';const m=d.match(/^(\d+)\s*(?:([-–])\s*(\d+)?)?$/);if(!m)return d;return m[3]?`${m[1]}–${m[3]} Minuten`:(m[2]?`ab ${m[1]} Minuten`:`${m[1]} Minuten`);};
 const ortText=g=>g.ort.length===2?'drinnen und draußen':(g.ort[0]==='drinnen'?'drinnen':'draußen');
 const matText=g=>g.material.length?'mit Material':'ohne Material';
 
@@ -101,7 +103,7 @@ const SUCH_FELDER=[
   {key:'nachgespraech',label:'Fragen zum Nachgespräch',w:8,get:g=>g.nachgespraech||[]},
   {key:'risiken',label:'Gefahren und Risiken',w:8,get:g=>g.risiken||[]},
   {key:'hinweis',label:'Tipp',w:8,get:g=>g.hinweis?[g.hinweis]:[]},
-  {key:'eckdaten',label:'Eckdaten',w:15,get:g=>[g.alter.map(a=>(AGE_GROUPS.find(x=>x.id===a)||{}).label).join(' '),ortText(g),g.dauer||'']},
+  {key:'eckdaten',label:'Eckdaten',w:15,get:g=>[g.alter.map(a=>(AGE_GROUPS.find(x=>x.id===a)||{}).label).join(' '),ortText(g),dauerText(g)]},
   {key:'erlebnis',label:'Erlebnispädagogik',w:15,get:g=>g.erlebnis?['Erlebnispädagogik']:[]},
   {key:'phasen',label:'Gruppenphasen',w:15,get:g=>[(g.phasen||[]).map(id=>(MannaSpiel.PHASEN.find(x=>x.id===id)||{}).label||'').filter(Boolean).join(', ')]}
 ];
@@ -243,7 +245,7 @@ function renderColl(nurListe){
     const r=sucht?treffer.get(g.id):null,mk=t=>sucht?markiere(t,collQuery,unscharf):esc(t);
     b.innerHTML=`${g===empf?empfehlungTag():''}<span class="gname">${isFav(g.id)?'<span class="gfav" aria-label="Favorit">★</span> ':''}${mk(g.name)}</span><span class="gshort">${mk(g.kurz)}</span>
       ${r&&r.fund?`<span class="gfund"><b>Gefunden in ${esc(r.fund.label)}:</b> ${ausschnitt(r.fund.orig,collQuery,unscharf)}</span>`:''}
-      <span class="gtags">${typeof daumenTag==='function'?daumenTag(g):''}${g.erlebnis?'<span class="gtag-ep">Erlebnispädagogik</span>':''}<span>${esc(personText(g))}</span><span>${esc(ortText(g))}</span><span>${esc(matText(g))}</span>${g.dauer?`<span>${esc(g.dauer)}</span>`:''}</span>`;
+      <span class="gtags">${typeof daumenTag==='function'?daumenTag(g):''}${g.erlebnis?'<span class="gtag-ep">Erlebnispädagogik</span>':''}<span>${esc(personText(g))}</span><span>${esc(ortText(g))}</span><span>${esc(matText(g))}</span>${g.dauer?`<span>${esc(dauerText(g))}</span>`:''}</span>`;
     b.onclick=()=>openGame(g.id);
     li.appendChild(b);list.appendChild(li);
   });
@@ -298,7 +300,7 @@ function openGame(id){
       <li><b>Personen</b>${esc(personText(g))}</li>
       <li><b>Alter</b>${esc(ages)}</li>
       <li><b>Ort</b>${esc(ortText(g))}</li>
-      <li><b>Dauer</b>${esc(g.dauer||'keine Angabe')}</li>
+      <li><b>Dauer</b>${esc(dauerText(g)||'keine Angabe')}</li>
     </ul>
     ${(g.phasen&&g.phasen.length)||g.erlebnis?`<div class="game-phasen">${g.phasen&&g.phasen.length?`<span class="gp-label">${TXT_PHASEN}</span>${g.phasen.length>=MannaSpiel.PHASEN.length?'<button class="phase-chip" data-p="">Alle Gruppenphasen</button>':MannaSpiel.PHASEN.filter(x=>g.phasen.includes(x.id)).map(x=>`<button class="phase-chip" data-p="${x.id}">${esc(x.label)}</button>`).join('')}`:''}${g.erlebnis?(ARTIKEL.some(a=>a.id==='erlebnispaedagogik')?'<button class="phase-chip ep-chip" id="btnEp">Erlebnispädagogik</button>':'<span class="phase-chip ep-chip">Erlebnispädagogik</span>'):''}</div>`:''}
     <div class="game-notes">

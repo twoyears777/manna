@@ -300,6 +300,7 @@ def browser_checks(p):
     print('Spielesammlung')
     m.click('#btnGmBack'); m.click('#btnShowsBack'); m.click('#gcColl'); m.wait_for_timeout(200)
     check('Spielesammlung öffnet', m.locator('#collScreen.show').count() == 1)
+    check('Dauer mit Minuten', m.evaluate("['10','10-15','10-','ca. 10 Minuten'].map(d=>dauerText({dauer:d}))") == ['10 Minuten', '10–15 Minuten', 'ab 10 Minuten', 'ca. 10 Minuten'], m.evaluate("['10','10-15','10-','ca. 10 Minuten'].map(d=>dauerText({dauer:d}))"))
     check('kein Knopf „Spiel erstellen“', m.locator('#btnGameNew').count() == 0 and m.locator('#geScreen').count() == 0)
     check('Filtergruppen', m.locator('.flabel').all_inner_texts() == ['Alter', 'Personen', 'Gruppenphase', 'Ort', 'Material', 'Erlebnispädagogik', 'Spieleshow', 'Favoriten'], m.locator('.flabel').all_inner_texts())
     m.locator('.f-erlebnis .fchip').click(); m.wait_for_timeout(80)
