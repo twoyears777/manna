@@ -3,7 +3,7 @@
    WICHTIG: Bei jedem Update VERSION hochzählen (gleiche Nummer wie APP_VERSION in js/data.js).
    Die Spiele (spiele/alle.json) brauchen kein Update: Sie werden immer zuerst frisch geladen.
    Die Artikel (js/artikel.js) auch nicht: Sie werden bei jedem Öffnen im Hintergrund erneuert. */
-const VERSION = '1.44.0';
+const VERSION = '1.44.1';
 const CACHE = 'grosser-preis-' + VERSION;
 const GAMES_CACHE = 'manna-spiele';
 const GAMES_FILE = './spiele/alle.json';
