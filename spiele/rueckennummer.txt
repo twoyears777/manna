@@ -1,0 +1,23 @@
+MANNA-SPIEL v1
+Name: Rückennummer
+Kurzbeschreibung: Zwei Personen haben eine Nummer auf dem Rücken und müssen die Nummer des anderen nennen.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: 2 bis 20
+Ort: drinnen, draußen
+Dauer: 5
+Gruppenphasen: Anfangsphase, Rollenfindungsphase, Vertrautheitsphase, Differenzierungsphase
+Mini-Spiel: ja
+Veröffentlicht: 2026-12-03
+
+Material:
+- Zettel mit großen Nummern
+- Kreppband
+
+Ablauf:
+Zwei Personen bekommen je einen Zettel mit einer Nummer auf den Rücken geklebt. Sie stehen sich gegenüber. Auf Los versuchen beide, die Nummer des anderen laut zu rufen. Wer zuerst die richtige Nummer laut ruft, gewinnt.
+
+Varianten:
+- In einem abgegrenzten Kreis spielen
+
+Gefahren und Risiken:
+Wie viel Körperkontakt gut und sinnvoll ist muss man gruppensensibel entscheiden.
