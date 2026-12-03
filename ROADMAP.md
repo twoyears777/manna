@@ -28,7 +28,7 @@ Leitgedanke (siehe „Unsere Vision“ auf der Startseite): Ehrenamtliche sollen
 - ✔ Übersichtliche Liste mit Filtern: Alter (Kinder 6–12, Jugendliche 13–17, Erwachsene 18+), Personen (3–9, 10–19, 20–39, 40 und mehr), drinnen/draußen, Material ja/nein
 - ✔ Detailseite pro Spiel: Ablauf, Material, Rollen, Varianten, Gefahren und Risiken, Tipp (Version 1.13.0)
 - ✔ Erste Spiele: Zeitungsschlagen, Nachts in Palermo
-- ca. 20 erprobte Gruppenspiele mit Kurzbeschreibung, Ablauf, Material, Dauer, Gruppengröße (Inhalte kommen von dir)
+- ✔ ca. 20 erprobte Gruppenspiele mit Kurzbeschreibung, Ablauf, Material, Dauer, Gruppengröße (Inhalte kommen von dir)
 - Später überlegen: Filter für Dauer und ruhig/wild, Zufallsknopf
 - ✔ Suche in der Spielesammlung (Version 1.25.0) (durchsucht alle Texte, verzeiht Tippfehler und Umlaute, zeigt die Fundstelle; auf dem Handy sind die Filter eingeklappt)
 - Später: Rollen bei „Nachts in Palermo“ anpassen und erweitern (weitere Sonderrollen, andere Verteilung)
@@ -58,7 +58,7 @@ Leitgedanke (siehe „Unsere Vision“ auf der Startseite): Ehrenamtliche sollen
 - Die Startseite erklärt das nicht mehr (die drei Schritte sind entfernt, Fokus auf Spielesammlung und Vision), die Anleitung gehört in den Bereich „Gameshows“
 
 ### Etappe 2 – Spielekiste ausbauen
-- Ziel: 100 und mehr Spiele, bevor Manna breiter weitergegeben wird (Qualität vor Menge: mit eigenen Erfahrungen, Pädagogischen Gedanken und Gruppenphasen)
+- ✔ Ziel: 100 und mehr Spiele, bevor Manna breiter weitergegeben wird (Qualität vor Menge: mit eigenen Erfahrungen, Pädagogischen Gedanken und Gruppenphasen) – erreicht am 03.12.2026
 - ✔ **Spiele pflegen mit Editor** (Version 1.18.0): eigene Web-App unter `/editor/`, Spiele liegen als Textdateien in `spiele/`, Veröffentlichen direkt auf GitHub, neue Spiele erscheinen ohne App-Update
 - Verworfen (Version 1.18.0): „Spiel erstellen“ und „Spiel einsenden“ in der App für alle Nutzer, die App bleibt erst einmal schlank
 - Favoriten
