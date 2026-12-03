@@ -184,6 +184,8 @@ def format_checks(m):
         ep:(()=>{const q=F.parse(t.replace('Dauer: -','Dauer: -\nErlebnispädagogik: ja'));return {f:q.fehler,ja:q.spiel.erlebnis===true,txt:F.serialize(q.spiel)};})(),
         epNein:'erlebnis' in p.spiel||'erlebnis' in F.parse(t.replace('Dauer: -','Dauer: -\nErlebnispädagogik: nein')).spiel,
         epErr:F.parse(t.replace('Dauer: -','Dauer: -\nErlebnispädagogik: vielleicht')).fehler,
+        me:(()=>{const q=F.parse(t.replace('Dauer: -','Dauer: -\nMethode: ja'));return {f:q.fehler,ja:q.spiel.methode===true,txt:F.serialize(q.spiel)};})(),
+        meNein:'methode' in p.spiel||'methode' in F.parse(t.replace('Dauer: -','Dauer: -\nMethode: nein')).spiel,
         vd:(()=>{const q=F.parse(t.replace('Dauer: -','Dauer: -\nVeröffentlicht: 2026-11-27'));return {f:q.fehler,d:q.spiel.veroeffentlicht,txt:F.serialize(q.spiel)};})(),
         vdOhne:'veroeffentlicht' in p.spiel,
         vdErr:F.parse(t.replace('Dauer: -','Dauer: -\nVeröffentlicht: gestern')).fehler,
@@ -205,6 +207,8 @@ def format_checks(m):
     check('Format: Erlebnispädagogik lesen und schreiben', res['ep']['f'] == [] and res['ep']['ja'] and 'Dauer: -\nErlebnispädagogik: ja\n' in res['ep']['txt'], res['ep'])
     check('Format: ohne Angabe oder „nein“ kein Erlebnispädagogik', not res['epNein'])
     check('Format: unklare Angabe bei Erlebnispädagogik meldet Fehler', any('Erlebnispädagogik' in f for f in res['epErr']), res['epErr'])
+    check('Format: Methode lesen und schreiben', res['me']['f'] == [] and res['me']['ja'] and 'Dauer: -\nMethode: ja\n' in res['me']['txt'], res['me'])
+    check('Format: ohne Angabe oder „nein“ keine Methode', not res['meNein'])
     check('Format: Veröffentlicht-Datum lesen und schreiben', res['vd']['f'] == [] and res['vd']['d'] == '2026-11-27' and 'Dauer: -\nVeröffentlicht: 2026-11-27\n\n' in res['vd']['txt'], res['vd'])
     check('Format: ohne Veröffentlicht-Datum kein Feld', not res['vdOhne'])
     check('Format: falsches Veröffentlicht-Datum meldet Fehler', any('Veröffentlicht' in f for f in res['vdErr']), res['vdErr'])
@@ -967,6 +971,8 @@ def editor_checks(p):
     e.locator('#fOrt .chip', has_text='Draußen').click()
     e.locator('#fPhasen .chip', has_text='Anfangsphase').click()
     e.locator('#fErlebnis .chip').click()
+    e.locator('#fMethode .chip').click()
+    check('Editor: Methode in der Vorschau', 'Methode' in e.inner_text('#prevCard'))
     e.fill('#fRisiken', 'Nicht rennen, wenn der Boden rutschig ist.')
     check('Editor: Vorschau', 'Die anderen schleichen sich an.' in e.inner_text('#prevCard'))
     check('Editor: Felder „Pädagogische Gedanken“ und „Fragen zum Nachgespräch“', e.locator('#fPaed').count() == 1 and e.locator('#fNach').count() == 1)
@@ -977,7 +983,7 @@ def editor_checks(p):
     txt = gh.files.get('spiele/ochs-am-berg.txt', '')
     check('Editor: neues Spiel als Textdatei veröffentlicht', gh.log == ['Neues Spiel: Ochs am Berg'] and txt == (
         'MANNA-SPIEL v1\nName: Ochs am Berg\nKurzbeschreibung: Anschleichen,solange niemand hinschaut .\nAlter: Jugendliche (13–17)\n'
-        'Personen: ab 6\nOrt: drinnen, draußen\nDauer: -\nGruppenphasen: Anfangsphase\nErlebnispädagogik: ja\nVeröffentlicht: ' + heute + '\n\nMaterial:\n- keins\n\nAblauf:\n- Eine Person steht an der Wand.\n'
+        'Personen: ab 6\nOrt: drinnen, draußen\nDauer: -\nGruppenphasen: Anfangsphase\nErlebnispädagogik: ja\nMethode: ja\nVeröffentlicht: ' + heute + '\n\nMaterial:\n- keins\n\nAblauf:\n- Eine Person steht an der Wand.\n'
         '2. Die anderen schleichen sich an.\nwer sich bewegt muss zurück\n\nGefahren und Risiken:\nNicht rennen, wenn der Boden rutschig ist.\n'), txt)
     check('Editor: keine automatischen Aufzählungszeichen bei Gefahren', '\n- Nicht rennen' not in txt)
     check('Editor: Wortlaut unverändert (keine Korrekturen)', 'wer sich bewegt muss zurück' in txt and 'Anschleichen,solange' in txt)

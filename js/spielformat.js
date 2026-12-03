@@ -31,6 +31,7 @@
     Object.keys(felder).forEach(id => { const el = document.getElementById(id); if (el) el.maxLength = MAX[felder[id]]; });
   }
   // Erlebnispädagogik (optional): „Erlebnispädagogik: ja“. Fehlt die Zeile, ist das Spiel nicht erlebnispädagogisch.
+  // Methode (optional): „Methode: ja“ kennzeichnet Einträge, die eher Methoden als Spiele sind. Fehlt die Zeile, ist es ein Spiel.
   function parseJaNein(feld, v, err) {
     const s = clean(v).toLowerCase();
     if (/^(ja|j|x)$/.test(s)) return true;
@@ -40,7 +41,7 @@
   }
   // einzeilige Angaben „Schlüssel: Wert“
   const FELDER = { 'Name': 'name', 'Kurzbeschreibung': 'kurz', 'Alter': 'alter', 'Personen': 'personen',
-    'Ort': 'ort', 'Dauer': 'dauer', 'Gruppenphasen': 'phasen', 'Erlebnispädagogik': 'erlebnis', 'Veröffentlicht': 'veroeffentlicht', 'Angelegt': 'angelegt', 'Rollen-Hinweis': 'rollenHinweis', 'Tipp': 'hinweis' };
+    'Ort': 'ort', 'Dauer': 'dauer', 'Gruppenphasen': 'phasen', 'Erlebnispädagogik': 'erlebnis', 'Methode': 'methode', 'Veröffentlicht': 'veroeffentlicht', 'Angelegt': 'angelegt', 'Rollen-Hinweis': 'rollenHinweis', 'Tipp': 'hinweis' };
   // Listen „Überschrift:“ und darunter eine Zeile pro Eintrag
   const LISTEN = { 'Material': 'material', 'Ablauf': 'ablauf', 'Rollen': 'rollen', 'Rollen-Tabelle': 'tabelle',
     'Varianten': 'varianten', 'Pädagogische Gedanken': 'paedagogik', 'Fragen zum Nachgespräch': 'nachgespraech', 'Gefahren und Risiken': 'risiken',
@@ -234,6 +235,7 @@
       if (dl.length) g.downloads = dl.slice(0, DL.max);
     }
     if ('erlebnis' in raw && parseJaNein('Erlebnispädagogik', raw.erlebnis, err)) g.erlebnis = true;
+    if ('methode' in raw && parseJaNein('Methode', raw.methode, err)) g.methode = true;
     pflicht(g).forEach(m => fehler.push('Es fehlt: ' + m));
     if (!g.spieler) g.spieler = { min: 1, max: OHNE_MAX };
     return { spiel: g, fehler };
@@ -264,6 +266,7 @@
     L.push('Dauer: ' + (one(g.dauer) || '-'));
     if (g.phasen && g.phasen.length) L.push('Gruppenphasen: ' + PHASEN.filter(x => g.phasen.includes(x.id)).map(x => x.label).join(', '));
     if (g.erlebnis) L.push('Erlebnispädagogik: ja');
+    if (g.methode) L.push('Methode: ja');
     if (g.veroeffentlicht) L.push('Veröffentlicht: ' + one(g.veroeffentlicht));
     if (g.angelegt) L.push('Angelegt: ' + one(g.angelegt));
     const block = (title, a, num, leer) => {
