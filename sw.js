@@ -39,6 +39,8 @@ const FILES = [
   './js/schutz.js',
   './img/manna-mark.svg',
   './img/manna-wordmark.svg',
+  './img/btn-spielesammlung.webp',
+  './img/btn-paedagogischer-kram.webp',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
