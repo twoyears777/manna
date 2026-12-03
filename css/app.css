@@ -858,7 +858,8 @@ body.viewer #ownPlay{padding-bottom:3vh}
 .game-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;padding-left:.75em;padding-right:.75em;white-space:nowrap}
 @media (max-width:400px){.game-actions{gap:6px}.game-actions .btn{font-size:.88rem;padding-left:.65em;padding-right:.65em}}
 .herz-ico,.daumen-btn .daumen-ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.fav-btn.on .herz-ico{fill:currentColor;fill-opacity:.25}
+.game-actions .fav-btn.on{background:#ffffff18;color:inherit;border-color:#ffffff2e}
+.fav-btn.on .herz-ico{fill:var(--stamp)}
 .wa-ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .wa-ico .wa-hoerer{fill:currentColor;stroke:none}
 .fav-btn.on{background:var(--marker);color:var(--ink);border-color:var(--ink)}
