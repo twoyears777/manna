@@ -59,8 +59,12 @@ function adresseOeffnen(){
 }
 /* Teilen-Bereich unter einem Spiel oder Artikel */
 /* Die beiden Knöpfe allein, z. B. in der Knopfzeile der Spielseite (js/sammlung.js) */
-function teilenKnoepfe(klasse){
-  return `<button type="button" class="${klasse}" data-teilen="kopieren">${esc(TEILEN_TXT.kopieren)}</button><button type="button" class="${klasse}" data-teilen="whatsapp">${esc(TEILEN_TXT.whatsapp)}</button>`;
+/* WhatsApp als Symbol (einfarbig, Sprechblase mit Hörer), gleiche Strichstärke wie Herz und Daumen */
+const WHATSAPP_SVG='<svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.3z"/><path class="wa-hoerer" d="M9.2 7.6c.3-.2.7-.2.9.1l.9 1.6c.1.3.1.6-.1.8l-.6.6c.4 1.1 1.3 2 2.4 2.4l.6-.6c.2-.2.5-.3.8-.1l1.6.9c.3.2.4.6.1.9-.6.9-1.5 1.3-2.5 1-2.4-.7-4.3-2.6-5-5-.3-1 .1-1.9.9-2.6z"/></svg>';
+function teilenKnoepfe(klasse,symbol){
+  const wa=symbol?`<button type="button" class="${klasse} wa-btn" data-teilen="whatsapp" aria-label="${esc(TEILEN_TXT.whatsapp)}" title="${esc(TEILEN_TXT.whatsapp)}">${WHATSAPP_SVG}</button>`
+    :`<button type="button" class="${klasse}" data-teilen="whatsapp">${esc(TEILEN_TXT.whatsapp)}</button>`;
+  return `<button type="button" class="${klasse}" data-teilen="kopieren">${esc(TEILEN_TXT.kopieren)}</button>${wa}`;
 }
 function teilenHtml(art){
   return `<section class="note teilen"><h3>${esc(art==='spiel'?TEILEN_TXT.spiel:TEILEN_TXT.artikel)}</h3>
