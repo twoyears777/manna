@@ -2,7 +2,7 @@ MANNA-SPIEL v1
 Name: Zahnstocher-Gabelstapler
 Kurzbeschreibung: Ein Stift wird auf zwei Zahnstochern von Person zu Person durch den Kreis gereicht.
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
-Personen: 6 bis 20
+Personen: ab 6
 Ort: drinnen, draußen
 Dauer: 5-10
 Gruppenphasen: Rollenfindungsphase, Vertrautheitsphase, Differenzierungsphase, Ablösungsphase
