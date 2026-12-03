@@ -133,11 +133,11 @@ legend{font-family:var(--strong);font-weight:700;font-size:1.05rem;padding-right
   .bar .danger{grid-row:1;grid-column:2;justify-self:end;min-height:36px;padding:.4em 1em;font-size:.9rem}
   .bar #btnRoh,.bar #btnPublish,.bar #btnArtHide,.bar #btnArtPublish{grid-row:2;align-self:stretch;min-width:0;white-space:normal;text-align:center;padding-left:.8em;padding-right:.8em}
   .bar #btnRoh,.bar #btnArtHide{grid-column:1}
-  /* „Zu Gelände-/Stadtspielen“: neben „Veröffentlichen“, wenn der Rohfassungs-Knopf fehlt, sonst eigene Reihe darüber */
-  .bar #btnGel{grid-row:2;grid-column:1;align-self:stretch;min-width:0;white-space:normal;text-align:center;padding-left:.8em;padding-right:.8em}
-  .bar #btnGel:not([hidden]):has(+#btnRoh:not([hidden])){grid-column:1/-1}
-  .bar #btnGel:not([hidden])+#btnRoh:not([hidden]),.bar #btnGel:not([hidden]):has(+#btnRoh:not([hidden]))~#btnPublish{grid-row:3}
-  #vEdit:has(#btnGel:not([hidden])+#btnRoh:not([hidden])){padding-bottom:130px}
+  /* „Zu Gelände-/Stadtspielen“: eigene Reihe über die ganze Breite, die anderen Knöpfe rutschen darunter */
+  .bar #btnGel{grid-row:2;grid-column:1/-1;align-self:stretch;min-width:0;white-space:normal;text-align:center}
+  .bar #btnGel:not([hidden])~#btnRoh,.bar #btnGel:not([hidden])~#btnPublish{grid-row:3}
+  .bar #btnGel:not([hidden])~#btnRoh[hidden]+#btnPublish{grid-column:1/-1}
+  #vEdit:has(#btnGel:not([hidden])){padding-bottom:130px}
   .bar #btnPublish,.bar #btnArtPublish{grid-column:2}
   #vEdit,#vArt{padding-bottom:70px}
 }
