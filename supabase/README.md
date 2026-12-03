@@ -24,6 +24,23 @@ nicht von hier aus.
 
 - `schutz-und-grenzen.sql` – Schutz und Grenzen (ab Version 1.36.0): Speichergrenzen pro Konto und für alle zusammen,
   Sperre gegen gleichzeitige Anfragen, Notbremse beim Einreichen nur für neue Konten, Index. Eingespielt am 01.12.2026.
+- `material.sql` – Material-PDFs zu Spielen (ab Version 1.39.0): öffentlicher Speicherbereich `material` (nur PDF, 20 MB pro Datei),
+  Hochladen/Löschen nur für Admins (Editor), Freigaben für Claude (`privat.material_freigaben`, `material_freigabe_pruefen()`).
+  Dazu die Funktion `functions/material/` (Claude-Zugang). NOCH NICHT EINGESPIELT.
+
+## Material-PDFs: so lädt Claude hoch
+
+Die PDFs liegen nicht im Repo, sondern im Speicherbereich `material`. Im Spiel steht nur die Zeile
+`- Titel | <spiel-id>/<name>-<8 Zeichen>.pdf` unter `Downloads:`. Ablauf für Claude (Cloud-Umgebung „manna“, die den Host
+`atdfiktajxmhjqrhwgbb.supabase.co` erlaubt):
+
+1. Freigabe holen (Supabase-Verbindung, execute_sql): `insert into privat.material_freigaben default values returning token;` (gilt 30 Minuten)
+2. Hochladen: `curl -X PUT --data-binary @datei.pdf -H "x-material-freigabe: <token>" "https://atdfiktajxmhjqrhwgbb.supabase.co/functions/v1/material?pfad=<spiel-id>/<name>-<zufall>.pdf"`
+3. In `spiele/<spiel-id>.txt` die Downloads-Zeile eintragen bzw. ändern (Veröffentlichen wie jede Spieländerung, also nur mit Okay).
+4. Beim Ersetzen die alte Datei erst löschen, wenn das Spiel mit der neuen Zeile live ist: `curl -X DELETE -H "x-material-freigabe: <token>" "…/functions/v1/material?pfad=<alter-pfad>"`
+5. Auflisten (z. B. zum Aufräumen verwaister Dateien): `curl -H "x-material-freigabe: <token>" "…/functions/v1/material?ordner=<spiel-id>"`
+
+Lesen geht ohne alles über die öffentliche Adresse `https://atdfiktajxmhjqrhwgbb.supabase.co/storage/v1/object/public/material/<pfad>`.
 
 ## Grenzen, Stand jetzt
 

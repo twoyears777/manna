@@ -43,7 +43,13 @@
     'Ort': 'ort', 'Dauer': 'dauer', 'Gruppenphasen': 'phasen', 'Erlebnispädagogik': 'erlebnis', 'Veröffentlicht': 'veroeffentlicht', 'Angelegt': 'angelegt', 'Rollen-Hinweis': 'rollenHinweis', 'Tipp': 'hinweis' };
   // Listen „Überschrift:“ und darunter eine Zeile pro Eintrag
   const LISTEN = { 'Material': 'material', 'Ablauf': 'ablauf', 'Rollen': 'rollen', 'Rollen-Tabelle': 'tabelle',
-    'Varianten': 'varianten', 'Pädagogische Gedanken': 'paedagogik', 'Fragen zum Nachgespräch': 'nachgespraech', 'Gefahren und Risiken': 'risiken' };
+    'Varianten': 'varianten', 'Pädagogische Gedanken': 'paedagogik', 'Fragen zum Nachgespräch': 'nachgespraech', 'Gefahren und Risiken': 'risiken',
+    'Downloads': 'downloads' };
+  /* Downloads (optional, ab 1.39.0): PDFs mit fertigem Material. Die Dateien liegen nicht im Repo, sondern bei Supabase
+     im öffentlichen Speicherbereich „material“ (supabase/material.sql). Eine Zeile pro Datei: „- Titel | ordner/datei.pdf“. */
+  const DL = { bucket: 'material', max: 6, titel: 80 };
+  const DL_PFAD = /^[a-z0-9][a-z0-9-]{0,80}\/[a-z0-9][a-z0-9-]{0,100}\.pdf$/;
+  const downloadUrl = (basis, datei) => String(basis || '').replace(/\/+$/, '') + '/storage/v1/object/public/' + DL.bucket + '/' + datei;
   const MARKER = /^\s*(?:[-*•–]|\d+[.)])\s+/;
 
   function slug(name) {
@@ -216,6 +222,17 @@
       if (/^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d + 'T12:00:00Z'))) g.angelegt = d;
       else err('Angelegt: „' + d + '“ nicht verstanden (z. B. „2026-12-01“)');
     }
+    if (lists.downloads) {
+      const dl = [];
+      list('downloads').forEach(l => {
+        const p = l.lastIndexOf('|'), titel = p > 0 ? clean(l.slice(0, p)) : '', datei = p > 0 ? clean(l.slice(p + 1)) : '';
+        if (!titel || !DL_PFAD.test(datei)) err('Downloads: „' + l.slice(0, 60) + '“ nicht verstanden (z. B. „- Spielkarten | arche-noah/spielkarten-a1b2c3.pdf“)');
+        else if (titel.length > DL.titel) err('Downloads: Titel „' + titel.slice(0, 30) + '…“ ist zu lang (höchstens ' + DL.titel + ' Zeichen)');
+        else dl.push({ titel, datei });
+      });
+      if (dl.length > DL.max) err('Downloads: höchstens ' + DL.max + ' Dateien pro Spiel');
+      if (dl.length) g.downloads = dl.slice(0, DL.max);
+    }
     if ('erlebnis' in raw && parseJaNein('Erlebnispädagogik', raw.erlebnis, err)) g.erlebnis = true;
     pflicht(g).forEach(m => fehler.push('Es fehlt: ' + m));
     if (!g.spieler) g.spieler = { min: 1, max: OHNE_MAX };
@@ -264,6 +281,10 @@
       z.forEach(x => L.push(x));
     };
     frei('Material', 'material', true);
+    if (g.downloads && g.downloads.length) {
+      L.push(''); L.push('Downloads:');
+      g.downloads.forEach(d => L.push('- ' + one(d.titel).replace(/\|/g, '/') + ' | ' + one(d.datei)));
+    }
     frei('Ablauf', 'ablauf', true);
     const r = g.rollen;
     if (r) {
@@ -282,7 +303,7 @@
     return L.join('\n') + '\n';
   }
 
-  const api = { HEADER, ALTER, ORTE, PHASEN, OHNE_MAX, MAX, grenzenSetzen, slug, parse, serialize, pflicht, FREI, zeile, zeilenVon, ablaufZeilen, ablaufBloecke, zeilenHtml, listeHtml, ablaufHtml };
+  const api = { DL, DL_PFAD, downloadUrl, HEADER, ALTER, ORTE, PHASEN, OHNE_MAX, MAX, grenzenSetzen, slug, parse, serialize, pflicht, FREI, zeile, zeilenVon, ablaufZeilen, ablaufBloecke, zeilenHtml, listeHtml, ablaufHtml };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.MannaSpiel = api;
 })(typeof self !== 'undefined' ? self : this);

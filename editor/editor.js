@@ -306,7 +306,8 @@
       name: $('#fName').value, kurz: $('#fKurz').value, alter: chipVals('fAlter'), min: $('#fMin').value, max: $('#fMax').value,
       ort: chipVals('fOrt'), phasen: chipVals('fPhasen'), erlebnis: chipVals('fErlebnis').length > 0, dauer: $('#fDauer').value, ablauf: $('#fAblauf').value, material: $('#fMaterial').value,
       varianten: $('#fVarianten').value, paedagogik: $('#fPaed').value, nachgespraech: $('#fNach').value, rollen: $('#fRollen').value, tabelle: $('#fTabelle').value,
-      rollenHinweis: $('#fRollenHinweis').value, risiken: $('#fRisiken').value, tipp: $('#fTipp').value
+      rollenHinweis: $('#fRollenHinweis').value, risiken: $('#fRisiken').value, tipp: $('#fTipp').value,
+      downloads: DLS.map(d => ({ titel: d.titel, datei: d.datei }))
     };
   }
   function setForm(v) {
@@ -315,6 +316,8 @@
     $('#fAblauf').value = v.ablauf || ''; $('#fMaterial').value = v.material || ''; $('#fVarianten').value = v.varianten || ''; $('#fPaed').value = v.paedagogik || ''; $('#fNach').value = v.nachgespraech || '';
     $('#fRollen').value = v.rollen || ''; $('#fTabelle').value = v.tabelle || ''; $('#fRollenHinweis').value = v.rollenHinweis || '';
     $('#fRisiken').value = v.risiken || ''; $('#fTipp').value = v.tipp || '';
+    DLS = (Array.isArray(v.downloads) ? v.downloads : []).filter(d => d && F.DL_PFAD.test(d.datei || '')).map(d => ({ titel: String(d.titel || ''), datei: d.datei }));
+    dlRender();
   }
   function valuesFromGame(g) {
     const r = g.rollen || {};
@@ -323,7 +326,8 @@
       ort: g.ort.slice(), phasen: (g.phasen || []).slice(), erlebnis: !!g.erlebnis, dauer: g.dauer || '', ablauf: F.ablaufZeilen(g).join('\n'), material: F.zeilenVon(g, 'material').join('\n'),
       varianten: F.zeilenVon(g, 'varianten').join('\n'), paedagogik: F.zeilenVon(g, 'paedagogik').join('\n'), nachgespraech: F.zeilenVon(g, 'nachgespraech').join('\n'), rollen: (r.liste || []).map(x => x.name + (x.text ? ': ' + x.text : '')).join('\n'),
       tabelle: r.tabelle ? [r.tabelle.kopf].concat(r.tabelle.zeilen).map(z => z.join(' | ')).join('\n') : '',
-      rollenHinweis: r.hinweis || '', risiken: F.zeilenVon(g, 'risiken').join('\n'), tipp: g.hinweis || ''
+      rollenHinweis: r.hinweis || '', risiken: F.zeilenVon(g, 'risiken').join('\n'), tipp: g.hinweis || '',
+      downloads: (g.downloads || []).map(d => ({ titel: d.titel, datei: d.datei }))
     };
   }
   /* Formular -> Spiel. Texte bleiben, wie sie eingegeben wurden. Aufzählungszeichen nur, wo sie selbst gesetzt sind. */
@@ -347,6 +351,8 @@
     const ng = items(v.nachgespraech || ''); if (ng.length) { g.nachgespraech = ng; g.nachgespraechZeilen = frei(v.nachgespraech); }
     const tipp = v.tipp.replace(/\s+/g, ' ').trim(); if (tipp) g.hinweis = tipp;
     if (v.erlebnis) g.erlebnis = true;
+    const dl = (v.downloads || []).filter(d => d && F.DL_PFAD.test(d.datei || '')).map(d => ({ titel: String(d.titel || '').replace(/\s+/g, ' ').trim().slice(0, F.DL.titel), datei: d.datei }));
+    if (dl.length) g.downloads = dl;
     return g;
   }
   /* Prüft wie der Bau-Schritt auf GitHub: was hier durchgeht, wird auch veröffentlicht. */
@@ -358,6 +364,7 @@
     if (!g.spieler) miss.push(['personen', 'Personen (mindestens 1, höchstens nicht kleiner als mindestens)']);
     if (!g.ort.length) miss.push(['ort', 'Ort']);
     if (!g.ablauf.length) miss.push(['ablauf', 'Ablauf']);
+    if ((g.downloads || []).some(d => !d.titel)) miss.push(['downloads', 'einen Titel für jede PDF']);
     const id = F.slug(g.name);
     if (g.name && !id) miss.push(['name', 'ein Name mit Buchstaben oder Zahlen']);
     const other = games.find(x => x.id === id && (!ED.orig || x.id !== ED.orig.id));
@@ -399,6 +406,7 @@
       (g.phasen.length ? '<p class="phasen"><b>Gruppenphasen:</b> ' + F.PHASEN.filter(x => g.phasen.includes(x.id)).map(x => esc(x.label)).join(', ') + '</p>' : '') +
       (g.erlebnis ? '<p class="phasen"><b>Erlebnispädagogik</b></p>' : '');
     h += '<h3>Material</h3>' + (g.material.length ? F.listeHtml(g, 'material', esc) : '<p>Kein Material nötig.</p>');
+    if (g.downloads) h += '<h3>Material zum Herunterladen</h3><ul>' + g.downloads.map(d => '<li>' + (d.titel ? esc(d.titel) : ph('Titel fehlt')) + ' (PDF)</li>').join('') + '</ul>';
     if (g.rollen) {
       h += '<h3>Rollen</h3>';
       if (g.rollen.liste.length) h += '<dl>' + g.rollen.liste.map(r => '<dt>' + esc(r.name) + '</dt><dd>' + esc(r.text) + '</dd>').join('') + '</dl>';
@@ -484,6 +492,8 @@
     try {
       const sha = await commitWithChecks(changes, label, orig, path, () => force, f => { force = f; });
       drafts.del(ED.key);
+      // PDFs, die bei diesem Spiel nicht mehr vorkommen, jetzt wirklich löschen (erst nach dem Speichern, damit nichts ins Leere zeigt)
+      if (orig) { const neu = (res.g.downloads || []).map(d => d.datei); dlLoeschen((orig.spiel.downloads || []).map(d => d.datei).filter(x => !neu.includes(x))); }
       if (ED.einreichung) await einrErledigt(ED.einreichung);
       if (alsRoh) toast('Als Rohfassung gespeichert. In der App ist sie nicht zu sehen.');
       else { addRun(sha, '„' + res.g.name + '“'); toast('Veröffentlicht. GitHub prüft das Spiel jetzt und stellt es online.'); }
@@ -532,6 +542,7 @@
           throw Object.assign(new Error(''), { abgebrochen: true });
       });
       drafts.del(ED.key);
+      dlLoeschen((orig.spiel.downloads || []).map(d => d.datei));
       addRun(sha, '„' + orig.spiel.name + '“ gelöscht');
       toast('Gelöscht. Die Spielesammlung wird jetzt aktualisiert.');
       await refreshAfter(); ED = null; show('vList'); renderList();
@@ -541,6 +552,78 @@
     } finally { busy = false; $('#btnDelete').disabled = false; }
   }
   async function refreshAfter() { try { await loadGames(); } catch (e) {} }
+
+  /* ---------- Material zum Herunterladen (PDF, ab 1.39.0) ----------
+     Die PDFs liegen bei Supabase im öffentlichen Speicherbereich „material“ (supabase/material.sql), nicht im Repo.
+     Hochladen und Löschen darf nur der Admin-Login (wie bei „Eingereicht“). Im Spiel steht nur Titel und Pfad.
+     Hochgeladen wird sofort; alte Dateien werden erst gelöscht, wenn das Spiel gespeichert ist. */
+  let DLS = [];   // [{ titel, datei, neu }] – neu = in dieser Bearbeitung hochgeladen
+  const DL_GROSS = 10 * 1024 * 1024, DL_MAX = 20 * 1024 * 1024;
+  const dlUrl = datei => F.downloadUrl(DB.url, datei);
+  function dlRender() {
+    const box = $('#dlListe'); if (!box) return;
+    box.innerHTML = DLS.map((d, i) => '<li class="dl-item" data-i="' + i + '"><label class="field"><span>Titel der PDF ' + (i + 1) + '</span><input class="dl-titel" maxlength="' + F.DL.titel + '" value="' + esc(d.titel) + '" placeholder="z. B. Spielkarten zum Ausdrucken"></label>' +
+      '<div class="row"><a class="btn" href="' + esc(dlUrl(d.datei)) + '" target="_blank" rel="noopener">Ansehen</a><button type="button" class="btn dl-ersetzen">Ersetzen</button><button type="button" class="btn dl-weg">Entfernen</button></div></li>').join('');
+    box.querySelectorAll('.dl-item').forEach(li => {
+      const i = +li.dataset.i;
+      li.querySelector('.dl-titel').addEventListener('input', ev => { DLS[i].titel = ev.target.value; changed(); });
+      li.querySelector('.dl-ersetzen').onclick = () => dlWaehlen(i);
+      li.querySelector('.dl-weg').onclick = () => { const d = DLS.splice(i, 1)[0]; if (d && d.neu) dlLoeschen([d.datei]); dlRender(); changed(); };
+    });
+    const voll = DLS.length >= F.DL.max;
+    $('#btnDlAdd').disabled = !sb || voll;
+    $('#btnDlAdd').textContent = 'PDF hochladen';
+    $('#dlHint').textContent = !sb ? 'Zum Hochladen erst unter „Eingereicht“ (in der Liste) mit dem Supabase-Login anmelden.'
+      : voll ? 'Mehr als ' + F.DL.max + ' PDFs pro Spiel gehen nicht.' : 'Nur PDF, höchstens 20 MB. Die Datei ist sofort online, im Spiel erscheint sie nach dem Veröffentlichen.';
+  }
+  let dlZiel = -1, dlBusy = false;
+  function dlWaehlen(i) { if (dlBusy || !sb) return; dlZiel = i; $('#dlFile').value = ''; $('#dlFile').click(); }
+  async function dlHochladen(file) {
+    const msg = $('#dlMsg'); msg.textContent = '';
+    if (!file || !ED) return;
+    if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') { msg.textContent = 'Das ist keine PDF.'; return; }
+    if (file.size > DL_MAX) { msg.textContent = 'Die PDF ist zu groß (höchstens 20 MB). Am besten verkleinern und noch einmal versuchen.'; return; }
+    const kopf = new Uint8Array(await file.slice(0, 5).arrayBuffer());
+    if (String.fromCharCode.apply(null, kopf) !== '%PDF-') { msg.textContent = 'Das ist keine PDF.'; return; }
+    if (file.size > DL_GROSS && !(await confirmBox('Die PDF ist ' + (file.size / 1048576).toFixed(1).replace('.', ',') + ' MB groß. Kleinere Dateien laden auf dem Handy schneller. Trotzdem hochladen?', 'Hochladen'))) return;
+    const ersetzt = dlZiel >= 0 ? DLS[dlZiel] : null;
+    const titel = ersetzt ? ersetzt.titel : file.name.replace(/\.pdf$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, F.DL.titel);
+    const zufall = Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2, '0')).join('');
+    const ordner = (F.slug($('#fName').value) || 'spiel').slice(0, 60), name = (F.slug(titel) || 'material').slice(0, 60) + '-' + zufall;
+    const datei = ordner + '/' + name + '.pdf';
+    dlBusy = true; $('#btnDlAdd').disabled = true; $('#btnDlAdd').textContent = 'Wird hochgeladen …';
+    try {
+      await dlSenden('POST', '/storage/v1/object/' + F.DL.bucket + '/' + datei, file, { 'Content-Type': 'application/pdf', 'x-upsert': 'false', 'cache-control': '3600' });
+      if (ersetzt) { if (ersetzt.neu) dlLoeschen([ersetzt.datei]); ersetzt.datei = datei; ersetzt.neu = true; }
+      else DLS.push({ titel, datei, neu: true });
+      toast(ersetzt ? 'PDF ersetzt. Zum Übernehmen das Spiel speichern.' : 'PDF hochgeladen. Zum Übernehmen das Spiel speichern.');
+      changed();
+    } catch (e) { msg.textContent = 'Nicht hochgeladen: ' + e.message; }
+    finally { dlBusy = false; dlZiel = -1; dlRender(); }
+  }
+  async function dlSenden(method, path, body, headers, again) {
+    if (!sb) throw Object.assign(new Error('Nicht bei Supabase angemeldet.'), { status: 401 });
+    if (sb.exp * 1000 < Date.now() + 60e3) await sbRefresh();
+    let r;
+    try { r = await fetch(DB.url + path, { method, cache: 'no-store', headers: Object.assign({ apikey: DB.key, Authorization: 'Bearer ' + sb.access }, headers || {}), body }); }
+    catch (e) { throw Object.assign(new Error('Keine Verbindung zu Supabase. Bist du online?'), { status: 0 }); }
+    if ((r.status === 401 || r.status === 403) && !again) {
+      const d = await r.clone().json().catch(() => ({}));
+      if (r.status === 401 || /jwt|exp/i.test(d.message || '')) { await sbRefresh(); return dlSenden(method, path, body, headers, true); }
+    }
+    if (!r.ok) {
+      const d = await r.json().catch(() => ({}));
+      const m = String(d.message || d.error || '');
+      throw Object.assign(new Error(/row-level security|unauthorized/i.test(m) ? 'Dieser Login darf keine PDFs hochladen.' : /exists|duplicate/i.test(m) ? 'Die Datei gibt es schon, bitte noch einmal versuchen.' : /size|too large/i.test(m) ? 'Die PDF ist zu groß.' : (m || 'Fehler ' + r.status)), { status: r.status });
+    }
+    return r;
+  }
+  // Löscht Dateien bei Supabase. Klappt das nicht (offline, nicht angemeldet), bleibt die Datei liegen und stört nicht.
+  function dlLoeschen(dateien) {
+    dateien = (dateien || []).filter(x => F.DL_PFAD.test(x || ''));
+    if (!dateien.length || !sb) return Promise.resolve();
+    return dlSenden('DELETE', '/storage/v1/object/' + F.DL.bucket, JSON.stringify({ prefixes: dateien }), { 'Content-Type': 'application/json' }).catch(() => {});
+  }
 
   /* ---------- Eingereicht (Supabase) ----------
      Besucher reichen in der App Spiele ein (js/einreichen.js). Sie landen in der Supabase-Tabelle „einreichungen“.
@@ -865,6 +948,8 @@
   $('#form').addEventListener('input', changed);
   $('#form').addEventListener('submit', e => e.preventDefault());
   $('#btnLogin').onclick = login;
+  $('#btnDlAdd').addEventListener('click', () => dlWaehlen(-1));
+  $('#dlFile').addEventListener('change', ev => { const f = ev.target.files && ev.target.files[0]; if (f) dlHochladen(f); });
   $('#inToken').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
   $('#btnLogout').onclick = logout;
   $('#btnNew').onclick = () => openEdit(null);

@@ -177,3 +177,10 @@ legend{font-family:var(--strong);font-weight:700;font-size:1.05rem;padding-right
 .art-card h4{font-family:var(--strong);font-size:.95rem;margin:12px 0 4px}
 .art-card .ki-hinweis{color:var(--ink2);font-size:.92rem}
 .art-card .bad-box{background:#f3d9d2;color:var(--stamp);font-weight:700;padding:10px 14px;border-radius:3px;margin-bottom:14px}
+
+/* Material zum Herunterladen (PDF, ab 1.39.0) */
+.dl-liste{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:12px}
+.dl-item{border:1.5px dashed #1d1d1b44;border-radius:3px;padding:12px}
+.dl-item .field{margin-bottom:6px}
+.dl-item a.btn{text-decoration:none;color:inherit}
+.bad .dl-titel{outline:3px solid var(--stamp)}
