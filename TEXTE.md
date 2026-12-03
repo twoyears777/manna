@@ -32,7 +32,7 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 62: Weiter
 - Z. 70: Anmelden
 - Z. 71: (Attribut) Manna
-- Z. 72: Manna wird ein richtig starkes Tool für die Jugendarbeit! Zahlreiche Spiele mit Anleitungen spontan immer verfügbar, Spieleshows inklusive interaktiver Slides direkt im Browser und mehr! Warum es Manna gibt
+- Z. 72: Manna wird ein richtig starkes Tool für die Jugendarbeit! Zahlreiche Spiele mit Anleitungen spontan immer verfügbar und mehr! Warum es Manna gibt
 - Z. 75: Spielesammlung
 - Z. 78: Pädagogik
 - Z. 81: Gameshows
@@ -446,10 +446,10 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 
 ## js/data.js
 
-- Z. 47: Stabilität verbessert
-- Z. 51: Überarbeitung Pädagogischer Kram
-- Z. 57: Stabilität verbessert
-- Z. 167: Stabilität verbessert
+- Z. 50: Stabilität verbessert
+- Z. 54: Überarbeitung Pädagogischer Kram
+- Z. 60: Stabilität verbessert
+- Z. 170: Stabilität verbessert
 
 ## js/gameshows/vorlagen.js
 
