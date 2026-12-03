@@ -1996,7 +1996,9 @@ def stabilitaet_checks(p):
         ctx.route('https://atdfiktajxmhjqrhwgbb.supabase.co/**', handle)
         m = ctx.new_page(); m.on('pageerror', lambda e: errs.append(modus + ': ' + str(e)))
         m.goto(URL); m.wait_for_timeout(500)
-        m.evaluate("kontoSync('test')"); m.wait_for_function("!syncLaeuft"); m.wait_for_timeout(300)
+        m.evaluate("kontoSync('test')"); m.wait_for_function("!syncLaeuft")
+        # Beim Start läuft nach 800 ms ein eigener Abgleich: abwarten, bis auch der fertig ist
+        m.wait_for_timeout(1200); m.wait_for_function("!syncLaeuft && kStand.art!=='laeuft'")
         st = m.evaluate("({art:kStand.art,text:kStand.text,an:!!localStorage.getItem('manna_konto')})")
         ctx.close()
         return st
