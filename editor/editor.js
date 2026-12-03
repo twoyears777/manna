@@ -255,12 +255,13 @@
     }
     runs().forEach((r, i) => {
       const txt = r.state === 'run' ? esc(r.text) + ' – wird geprüft und veröffentlicht …'
+        : r.state === 'wait' ? esc(r.text) + ' – In der Warteschlange ...'
         : r.state === 'ok' ? esc(r.text) + ' – ' + esc(r.okText || 'ist online. In der App erscheint es beim nächsten Öffnen der Spielesammlung.')
         : r.state === 'unklar' ? esc(r.text) + ' – ob es online ist, kann der Editor nicht abfragen (dem Schlüssel fehlt „Actions: Read-only“). Bitte in der App nachsehen.'
         : esc(r.text) + ' – Veröffentlichung fehlgeschlagen. Online bleibt die vorherige Fassung.' + (r.url ? ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener">Details</a>' : '');
       const el = document.createElement('div');
       el.className = 'notice ' + r.state;
-      el.innerHTML = '<p>' + txt + '</p>' + (r.state !== 'run' ? '<button class="x" aria-label="Ausblenden">✕</button>' : '');
+      el.innerHTML = '<p>' + txt + '</p>' + (r.state !== 'run' && r.state !== 'wait' ? '<button class="x" aria-label="Ausblenden">✕</button>' : '');
       const x = el.querySelector('.x'); if (x) x.onclick = () => { const a = runs(); a.splice(i, 1); saveRuns(a); renderNotices(); };
       box.appendChild(el);
     });
@@ -268,19 +269,33 @@
   let pollT = 0;
   async function pollRuns() {
     clearTimeout(pollT);
-    const a = runs(), open = a.filter(r => r.state === 'run');
+    const a = runs(), open = a.filter(r => r.state === 'run' || r.state === 'wait');
     if (!open.length || !token) return;
+    const tests = l => (l || []).filter(x => /tests\.yml$/.test(x.path || ''));
     for (const r of open) {
       try {
-        const d = await gh(R + '/actions/runs?head_sha=' + r.sha + '&per_page=10');
-        const run = (d.workflow_runs || []).find(x => /tests\.yml$/.test(x.path || '')) || null;
-        if (run && run.status === 'completed') { r.state = run.conclusion === 'success' ? 'ok' : 'err'; r.url = run.html_url; }
-        else if (!run && Date.now() - r.t > 10 * 60e3) { r.state = 'err'; }
+        if (r.state === 'run') {
+          const d = await gh(R + '/actions/runs?head_sha=' + r.sha + '&per_page=10');
+          const run = tests(d.workflow_runs)[0] || null;
+          // Abgebrochen heißt hier: ein neuerer Lauf hat übernommen (Warteschlange). Der baut den ganzen Stand, also auch diese Änderung.
+          if (run && run.status === 'completed' && run.conclusion === 'cancelled') { r.state = 'wait'; r.seit = run.created_at || new Date(r.t).toISOString(); }
+          else if (run && run.status === 'completed') { r.state = run.conclusion === 'success' ? 'ok' : 'err'; r.url = run.html_url; }
+          else if (!run && Date.now() - r.t > 10 * 60e3) { r.state = 'err'; }
+        } else {
+          const d = await gh(R + '/actions/runs?branch=main&event=push&per_page=20');
+          const spaeter = tests(d.workflow_runs).filter(x => (x.created_at || '') > r.seit);
+          const gut = spaeter.find(x => x.status === 'completed' && x.conclusion === 'success');
+          const laeuft = spaeter.some(x => x.status !== 'completed');
+          const kaputt = spaeter.find(x => x.status === 'completed' && x.conclusion !== 'success' && x.conclusion !== 'cancelled');
+          if (gut) { r.state = 'ok'; r.url = gut.html_url; }
+          else if (!laeuft && kaputt) { r.state = 'err'; r.url = kaputt.html_url; }
+        }
       } catch (e) { if (e.status === 403 || e.status === 404) r.state = 'unklar'; }
       if (r.state === 'run' && Date.now() - r.t > 20 * 60e3) r.state = 'err';
+      if (r.state === 'wait' && Date.now() - r.t > 45 * 60e3) r.state = 'err';
     }
     saveRuns(a); renderNotices();
-    if (a.some(r => r.state === 'run')) pollT = setTimeout(pollRuns, 6000);
+    if (a.some(r => r.state === 'run' || r.state === 'wait')) pollT = setTimeout(pollRuns, 6000);
   }
 
   /* ---------- Formular ---------- */

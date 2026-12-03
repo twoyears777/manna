@@ -921,6 +921,10 @@ class FakeGitHub:
             c = self.commits[body['sha']]
             if c['parent'] != self.head: return js(422, {'message': 'Update is not a fast forward'})
             self.head = body['sha']; self.files = c['files']; self.log.append(c['msg']); return js(200, {})
+        if rest == '/actions/runs' and getattr(self, 'warteschlange', None) is not None:
+            if 'head_sha' in q:
+                return js(200, {'workflow_runs': [{'status': 'completed', 'conclusion': 'cancelled', 'created_at': '2026-12-03T10:00:00Z', 'html_url': 'https://example.org/abgebrochen', 'path': '.github/workflows/tests.yml'}]})
+            return js(200, {'workflow_runs': self.warteschlange})
         if rest == '/actions/runs':
             return js(200, {'workflow_runs': [{'status': 'in_progress', 'path': 'dynamic/pages/pages-build-deployment'}, {'status': 'completed', 'conclusion': 'success', 'html_url': 'https://example.org/run', 'path': '.github/workflows/tests.yml'}]})
         return js(404, {'message': 'Not Found: ' + rest})
@@ -992,6 +996,23 @@ def editor_checks(p):
     check('Editor: Entwurf nach Veröffentlichen gelöscht', e.evaluate("localStorage.getItem('manna-editor-entwurf')") is None)
     r = build_text(txt)
     check('Editor: Datei besteht den Bau-Schritt', r.returncode == 0, r.stderr)
+
+    # Warteschlange: der eigene Lauf wurde von einem neueren abgelöst
+    gh.warteschlange = [{'status': 'completed', 'conclusion': 'success', 'created_at': '2026-12-03T09:50:00Z', 'html_url': 'https://example.org/alt', 'path': '.github/workflows/tests.yml'},
+                        {'status': 'in_progress', 'created_at': '2026-12-03T10:01:00Z', 'path': '.github/workflows/tests.yml'}]
+    e.evaluate("localStorage.setItem('manna-editor-laeufe', JSON.stringify([{sha:'abc123', text:'Spiel „Testlauf“', t:Date.now(), state:'run'}]))")
+    e.reload(); e.wait_for_timeout(900)
+    check('Editor: abgelöster Lauf zeigt „In der Warteschlange ...“', 'Spiel „Testlauf“ – In der Warteschlange ...' in e.inner_text('#notices') and e.locator('#notices .notice.wait').count() == 1 and e.locator('#notices .notice.err').count() == 0, e.inner_text('#notices'))
+    gh.warteschlange[1].update({'status': 'completed', 'conclusion': 'success', 'html_url': 'https://example.org/neu'})
+    e.wait_for_timeout(6800)
+    check('Editor: nach der Warteschlange grüne Meldung „ist online“', e.locator('#notices .notice.ok', has_text='Testlauf').count() == 1 and 'Testlauf“ – ist online' in e.inner_text('#notices'), e.inner_text('#notices'))
+    check('Editor: grüne Meldung hat grünen Hintergrund', e.evaluate("getComputedStyle(document.querySelector('#notices .notice.ok')).backgroundColor") == 'rgb(230, 242, 234)')
+    gh.warteschlange = [{'status': 'completed', 'conclusion': 'failure', 'created_at': '2026-12-03T10:01:00Z', 'html_url': 'https://example.org/kaputt', 'path': '.github/workflows/tests.yml'}]
+    e.evaluate("localStorage.setItem('manna-editor-laeufe', JSON.stringify([{sha:'abc124', text:'Spiel „Testlauf 2“', t:Date.now(), state:'run'}]))")
+    e.reload(); e.wait_for_timeout(7200)
+    check('Editor: scheitert der neuere Lauf, kommt die rote Meldung', e.locator('#notices .notice.err', has_text='Testlauf 2').count() == 1, e.inner_text('#notices'))
+    gh.warteschlange = None
+    e.evaluate("localStorage.removeItem('manna-editor-laeufe')"); e.reload(); e.wait_for_timeout(600)
 
     e.click('#btnNew'); e.fill('#fName', 'simon says'); e.fill('#fKurz', 'x'); e.fill('#fAblauf', 'x'); e.click('#btnPublish'); e.wait_for_timeout(300)
     check('Editor: doppelter Name abgelehnt', 'gibt es schon' in toast() and len(gh.log) == 1, toast())

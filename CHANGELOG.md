@@ -1,5 +1,8 @@
 # Changelog – Manna
 
+## 1.40.1 – 03.12.2026
+- Technische Optimierung
+
 ## 1.40.0 – 03.12.2026
 - Neues Feature implementiert
 
