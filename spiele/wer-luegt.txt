@@ -1,0 +1,27 @@
+MANNA-SPIEL v1
+Name: Wer lügt?
+Kurzbeschreibung: Zu einer Kategorie werden Begriffe genannt. Ist ein falscher dabei, muss das Team rechtzeitig „Lügner!“ rufen.
+Alter: Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 4
+Ort: drinnen
+Dauer: 10-20
+Gruppenphasen: Anfangsphase, Rollenfindungsphase, Vertrautheitsphase, Differenzierungsphase, Ablösungsphase
+Mini-Spiel: ja
+Veröffentlicht: 2026-12-03
+
+Material:
+- Vorbereitete Listen: Pro Kategorie zehn bis vierzehn Begriffe, darunter einige falsche (siehe beim Material für Vorlagen)
+- Punkteliste
+
+Downloads:
+- Luegner Kategorien | wer-luegt/luegner-kategorien-af7581c1.pdf
+
+Ablauf:
+Die Leitung nennt eine Kategorie, z. B. „Ich bin ein Feld im klassischen Monopoly“ oder „Ich habe die Champions League gewonnen“. Dann liest sie die Begriffe nacheinander vor. Die meisten stimmen, einige sind gelogen.
+Hält ein Team einen Begriff für falsch, ruft es „Lügner!“. Stimmt das, gibt es einen Punkt. Lag das Team falsch, darf es in dieser Runde nicht mehr mitraten. Nach fünf Kategorien gewinnt das Team mit den meisten Punkten.
+
+Varianten:
+- Bibel-Kategorien, z. B. „Ich bin ein Buch im Alten Testament“.
+
+Gefahren und Risiken:
+- keins
