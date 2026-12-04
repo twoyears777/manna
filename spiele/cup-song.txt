@@ -6,6 +6,7 @@ Personen: ab 4
 Ort: drinnen, draußen
 Dauer: 15-25
 Gruppenphasen: Anfangsphase, Rollenfindungsphase, Vertrautheitsphase, Differenzierungsphase, Ablösungsphase
+Icebreaker: ja
 Veröffentlicht: 2026-12-02
 
 Material:

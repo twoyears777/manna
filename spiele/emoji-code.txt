@@ -7,6 +7,7 @@ Ort: drinnen
 Dauer: 10-30
 Gruppenphasen: Anfangsphase, Rollenfindungsphase, Vertrautheitsphase, Differenzierungsphase
 Mini-Spiel: ja
+Icebreaker: ja
 Veröffentlicht: 2026-12-03
 
 Material:
