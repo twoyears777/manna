@@ -6,6 +6,7 @@ Personen: ab 8
 Ort: drinnen, draußen
 Dauer: 10
 Gruppenphasen: Anfangsphase
+Icebreaker: ja
 Veröffentlicht: 2026-12-04
 
 Material:
