@@ -32,7 +32,6 @@ function kontoUI(){
   kWerUI();
   kontoStandUI();
   if(typeof daumenKontoGewechselt==='function')daumenKontoGewechselt();   // js/daumen.js
-  if(typeof klicksKontoGewechselt==='function')klicksKontoGewechselt();   // js/klicks.js
   if(typeof statistikKontoGewechselt==='function')statistikKontoGewechselt();   // js/statistik.js
 }
 /* „Angemeldet als“: erst der Username, dahinter in Klammern die E-Mail (ab 1.34.1); ohne Username nur die E-Mail */

@@ -182,63 +182,62 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 370: Username
 - Z. 371: Mit einem Username kannst du Spiele mit Daumen hoch bewerten. Andere sehen nur, wie viele Daumen ein Spiel hat, nicht von wem.
 - Z. 372: Username speichern
-- Z. 376: Spiele empfehlen: An
-- Z. 380: Abmelden
-- Z. 381: Abmelden und Daten von diesem Gerät entfernen Sinnvoll an fremden oder geteilten Geräten
-- Z. 382: Konto löschen
-- Z. 386: Neues Passwort (mindestens 8 Zeichen)
-- Z. 387: Passwort speichern
-- Z. 390: ← Zurück
-- Z. 395: Der große Preis Gleich geht's los
-- Z. 395: (Attribut) Manna
-- Z. 396: (Attribut) Vollbild
-- Z. 396: (Attribut) Vollbild
-- Z. 404: (Attribut) Schließen – Feld bleibt offen
-- Z. 404: (Attribut) Schließen
-- Z. 413: Lösung zeigen
-- Z. 418: Geschafft
-- Z. 419: Nicht geschafft
-- Z. 428: ACTION! SONDERFELD
-- Z. 433: (Attribut) Antippen zeigt sofort alles
-- Z. 434: Spiel beendet
-- Z. 439: Zurück zum Startmenü
-- Z. 447: Einstellungen
-- Z. 448: ▶ Zum Spiel
-- Z. 452: Allgemein
-- Z. 454: Titel der Show
-- Z. 459: Punktwerte der Zeilen
-- Z. 463: Soundeffekte
-- Z. 468: Gruppen
-- Z. 469: Farbe antippen zum Ändern. Den Punktestand kannst du hier auch von Hand korrigieren.
-- Z. 471: + Gruppe hinzufügen
-- Z. 475: Kategorien, Fragen &amp; Aufgaben
-- Z. 476: Klassisch: Die Lösung bleibt verdeckt, bis du auf „Lösung zeigen“ tippst. Multiple Choice: Antwort antippen zum Einloggen, dann auflösen. Bei beiden kann eine andere Gruppe die halbe Punktzahl bekommen. Schätzfrage: Jede Gruppe gibt eine Zahl ab, wer am nächsten dran ist, gewinnt. Aufgabe: Nur die Gruppe am Zug spielt. ACTION: Alle Gruppen spielen mit, du wählst den Gewinner. Auf dem Spielbrett sieht das Feld normal aus, erst beim Antippen gibt es die Überraschung.
-- Z. 482: Spiel &amp; Daten
-- Z. 483: Alles wird automatisch auf diesem Gerät gespeichert. Zum Sichern oder Übertragen auf ein anderes Gerät: Export kopieren und z. B. in eine Notiz einfügen.
-- Z. 485: Neue Runde (Punkte &amp; Felder zurücksetzen)
-- Z. 489: Export erzeugen &amp; kopieren
-- Z. 490: Text unten importieren
-- Z. 491: Datei importieren (.json)
-- Z. 493: (Attribut) Hier erscheint der Export – oder füge einen Export zum Importieren ein.
-- Z. 499: Version &amp; Updates
-- Z. 500: Ist das iPad im WLAN, lädt die App neue Versionen automatisch im Hintergrund. Ohne Internet läuft sie einfach mit der zuletzt geladenen Version weiter.
-- Z. 502: Changelog anzeigen
-- Z. 503: Jetzt nach Updates suchen
-- Z. 510: Manna Abbrechen OK
-- Z. 511: Username festlegen Abmelden Speichern
-- Z. 511: (Attribut) Username
-- Z. 512: Changelog ✕ Alles klar
-- Z. 512: (Attribut) Schließen
-- Z. 512: (Attribut) Schließen
-- Z. 513: Neue Version geladen! Jetzt aktualisieren ✕
-- Z. 513: (Attribut) Später
+- Z. 377: Abmelden
+- Z. 378: Abmelden und Daten von diesem Gerät entfernen Sinnvoll an fremden oder geteilten Geräten
+- Z. 379: Konto löschen
+- Z. 383: Neues Passwort (mindestens 8 Zeichen)
+- Z. 384: Passwort speichern
+- Z. 387: ← Zurück
+- Z. 392: Der große Preis Gleich geht's los
+- Z. 392: (Attribut) Manna
+- Z. 393: (Attribut) Vollbild
+- Z. 393: (Attribut) Vollbild
+- Z. 401: (Attribut) Schließen – Feld bleibt offen
+- Z. 401: (Attribut) Schließen
+- Z. 410: Lösung zeigen
+- Z. 415: Geschafft
+- Z. 416: Nicht geschafft
+- Z. 425: ACTION! SONDERFELD
+- Z. 430: (Attribut) Antippen zeigt sofort alles
+- Z. 431: Spiel beendet
+- Z. 436: Zurück zum Startmenü
+- Z. 444: Einstellungen
+- Z. 445: ▶ Zum Spiel
+- Z. 449: Allgemein
+- Z. 451: Titel der Show
+- Z. 456: Punktwerte der Zeilen
+- Z. 460: Soundeffekte
+- Z. 465: Gruppen
+- Z. 466: Farbe antippen zum Ändern. Den Punktestand kannst du hier auch von Hand korrigieren.
+- Z. 468: + Gruppe hinzufügen
+- Z. 472: Kategorien, Fragen &amp; Aufgaben
+- Z. 473: Klassisch: Die Lösung bleibt verdeckt, bis du auf „Lösung zeigen“ tippst. Multiple Choice: Antwort antippen zum Einloggen, dann auflösen. Bei beiden kann eine andere Gruppe die halbe Punktzahl bekommen. Schätzfrage: Jede Gruppe gibt eine Zahl ab, wer am nächsten dran ist, gewinnt. Aufgabe: Nur die Gruppe am Zug spielt. ACTION: Alle Gruppen spielen mit, du wählst den Gewinner. Auf dem Spielbrett sieht das Feld normal aus, erst beim Antippen gibt es die Überraschung.
+- Z. 479: Spiel &amp; Daten
+- Z. 480: Alles wird automatisch auf diesem Gerät gespeichert. Zum Sichern oder Übertragen auf ein anderes Gerät: Export kopieren und z. B. in eine Notiz einfügen.
+- Z. 482: Neue Runde (Punkte &amp; Felder zurücksetzen)
+- Z. 486: Export erzeugen &amp; kopieren
+- Z. 487: Text unten importieren
+- Z. 488: Datei importieren (.json)
+- Z. 490: (Attribut) Hier erscheint der Export – oder füge einen Export zum Importieren ein.
+- Z. 496: Version &amp; Updates
+- Z. 497: Ist das iPad im WLAN, lädt die App neue Versionen automatisch im Hintergrund. Ohne Internet läuft sie einfach mit der zuletzt geladenen Version weiter.
+- Z. 499: Changelog anzeigen
+- Z. 500: Jetzt nach Updates suchen
+- Z. 507: Manna Abbrechen OK
+- Z. 508: Username festlegen Abmelden Speichern
+- Z. 508: (Attribut) Username
+- Z. 509: Changelog ✕ Alles klar
+- Z. 509: (Attribut) Schließen
+- Z. 509: (Attribut) Schließen
+- Z. 510: Neue Version geladen! Jetzt aktualisieren ✕
+- Z. 510: (Attribut) Später
 
 ## rechtliches.html
 
 - Z. 9: Impressum und Datenschutz – Manna
 - Z. 18: ← Zurück zu Manna
 - Z. 19: Rechtliches
-- Z. 20: Stand: 03.12.2026
+- Z. 20: Stand: 04.12.2026
 - Z. 21: (Attribut) Inhalt
 - Z. 22: Impressum
 - Z. 23: Datenschutz
@@ -271,11 +270,11 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 64: Rechtsgrundlage ist deine Einwilligung durch das Absenden (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit per E-Mail an kontakt@manna-games.de widerrufen. Was bis dahin passiert ist, bleibt davon unberührt. Einreichungen löschen wir, sobald wir entschieden haben, spätestens nach 6 Monaten. Löschst du dein Konto, verschwinden auch deine noch offenen Einreichungen. Nehmen wir dein Spiel auf, erscheint es ohne deinen Username und deine E-Mail-Adresse.
 - Z. 66: Konto
 - Z. 67: Ein Konto ist freiwillig. Legst du eines an, speichern wir deine E-Mail-Adresse, dein Passwort (nur als nicht lesbarer Prüfwert, niemand kann es im Klartext sehen), wann du dich registriert, zuletzt angemeldet hast und zuletzt in Manna aktiv warst und die Inhalte, die zwischen deinen Geräten abgeglichen werden: dein Spielbrett (ohne Spielstand), deine eigenen Vorlagen, deine eigenen Spiele mit Bildern, deine Favoriten und welche Standard-Vorlagen du ausgeblendet hast, jeweils mit dem Zeitpunkt der letzten Änderung. Wir nutzen das nur, damit du dich anmelden kannst und deine Inhalte auf allen deinen Geräten hast. Für die Bestätigung deiner E-Mail-Adresse und zum Zurücksetzen des Passworts bekommst du von uns E-Mails. Die verschicken wir über unser Postfach bei der Strato GmbH (Berlin).
-- Z. 68: Zum Konto gehört ein Username, den du dir selbst aussuchst. Gibst du einem Spiel einen Daumen hoch, merken wir uns das. Alle anderen sehen nur, wie viele Daumen ein Spiel gesammelt hat, nicht von wem. Außerdem zählen wir mit, welches Spiel du wie oft öffnest und wann zuletzt. So steht dein Lieblingsspiel als „Empfehlung für dich“ ganz oben in der Spielesammlung, und wir sehen, welche Spiele gut ankommen. Einsehen können das nur du und wir, sonst niemand. Werbung machen wir damit nicht.
+- Z. 68: Zum Konto gehört ein Username, den du dir selbst aussuchst. Gibst du einem Spiel einen Daumen hoch, merken wir uns das. Alle anderen sehen nur, wie viele Daumen ein Spiel gesammelt hat, nicht von wem. Außerdem zählen wir mit, welches Spiel du wie oft öffnest und wann zuletzt. So sehen wir, welche Spiele gut ankommen. Einsehen können das nur du und wir, sonst niemand. Werbung machen wir damit nicht.
 - Z. 69: Gespeichert wird bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt am Main. Mit Supabase haben wir einen Vertrag zur Auftragsverarbeitung. Bei der Anmeldung und beim Abgleich verarbeitet Supabase technisch bedingt auch deine IP-Adresse in Server-Protokollen. Da Supabase ein Unternehmen aus den USA ist, lässt sich ein Zugriff aus den USA nicht ganz ausschließen. Dafür gelten die EU-Standardvertragsklauseln (Art. 46 DSGVO), die Teil des Vertrags mit Supabase sind. Jedes Konto sieht nur seine eigenen Inhalte.
 - Z. 70: Rechtsgrundlage ist die Bereitstellung des Kontos, das du anlegst (Art. 6 Abs. 1 lit. b DSGVO). Wir speichern die Daten, solange du dein Konto hast. Du kannst es jederzeit in Manna unter „Konto“ selbst löschen. Dann werden deine E-Mail-Adresse, dein Username, deine Daumen, deine Klickzahlen und alle Inhalte im Konto sofort gelöscht. Auf deinem Gerät bleiben deine Inhalte erhalten, bis du sie dort löschst.
 - Z. 72: Speicherung auf deinem Gerät
-- Z. 73: Damit Manna funktioniert und auch offline läuft, speichert die App Daten im Speicher deines Browsers (Local Storage, IndexedDB und ein Offline-Speicher für die App-Dateien). Dazu gehören deine Spielbretter, Vorlagen, eigenen Spiele, Spielstände und Einstellungen. Ohne Konto verlassen diese Daten dein Gerät nicht und werden nicht an uns oder andere übertragen. Mit Konto werden die oben unter „Konto“ genannten Inhalte zusätzlich mit deinem Konto abgeglichen, und deine Klickzahlen liegen auch auf deinem Gerät, damit die Empfehlung sofort da ist. Solange du angemeldet bist, speichert Manna außerdem einen Zugangsschlüssel für dein Konto im Browser (nicht dein Passwort).
+- Z. 73: Damit Manna funktioniert und auch offline läuft, speichert die App Daten im Speicher deines Browsers (Local Storage, IndexedDB und ein Offline-Speicher für die App-Dateien). Dazu gehören deine Spielbretter, Vorlagen, eigenen Spiele, Spielstände und Einstellungen. Ohne Konto verlassen diese Daten dein Gerät nicht und werden nicht an uns oder andere übertragen. Mit Konto werden die oben unter „Konto“ genannten Inhalte zusätzlich mit deinem Konto abgeglichen. Solange du angemeldet bist, speichert Manna außerdem einen Zugangsschlüssel für dein Konto im Browser (nicht dein Passwort).
 - Z. 74: Diese Speicherung ist unbedingt erforderlich, damit wir dir die von dir gewünschten Funktionen bereitstellen können. Eine Einwilligung ist dafür nicht nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst alles jederzeit löschen, indem du die Websitedaten für manna-games.de in deinem Browser löschst. Damit sind deine Inhalte aber unwiderruflich weg. Sichere sie vorher über den Export in Manna.
 - Z. 76: Export, Sicherung und Teilen
 - Z. 77: Wenn du Inhalte exportierst, sicherst oder teilst, erzeugt Manna eine Datei oder kopiert den Inhalt in deine Zwischenablage. Das passiert nur, wenn du es selbst auslöst, und vollständig auf deinem Gerät. Wohin du die Datei danach schickst, entscheidest du.
@@ -448,10 +447,10 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 
 ## js/data.js
 
-- Z. 70: Stabilität verbessert
-- Z. 74: Überarbeitung Pädagogischer Kram
-- Z. 80: Stabilität verbessert
-- Z. 190: Stabilität verbessert
+- Z. 73: Stabilität verbessert
+- Z. 77: Überarbeitung Pädagogischer Kram
+- Z. 83: Stabilität verbessert
+- Z. 193: Stabilität verbessert
 
 ## js/gameshows/vorlagen.js
 
@@ -696,32 +695,32 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 196: …
 - Z. 196: …
 - Z. 225: (… aktiv)
-- Z. 251: Filter (… aktiv)
-- Z. 253: 1 ähnliches Spiel
-- Z. 253: ähnliche Spiele
-- Z. 258: Die Spiele konnten nicht geladen werden. Öffne die Spielesammlung noch einmal, sobald du Internet hast.
-- Z. 258: Spiele werden geladen …
-- Z. 259: Kein Spiel gefunden für „…“. Prüf die Schreibweise oder versuch ein anderes Wort.
-- Z. 260: Kein Spiel gefunden für „…“, solange die Filter aktiv sind.
-- Z. 268: ★
-- Z. 269: Gefunden in …: …
-- Z. 270: Erlebnispädagogik
-- Z. 278: …, wenn du die Filter zurücksetzt.
-- Z. 279: Filter zurücksetzen
-- Z. 298: …
-- Z. 299: …
-- Z. 305: Wir haben hier auch so Material schon für dich fertig ...
-- Z. 310: …${ok.map(d=>
-- Z. 316: ……
-- Z. 327: ${g.phasen&&g.phasen.length?
-- Z. 327: Alle Gruppenphasen
-- Z. 327: …
-- Z. 329: Kein Material nötig.
-- Z. 332: So geht’s
-- Z. 334: Pädagogische Gedanken…
-- Z. 335: Fragen zum Nachgespräch…
-- Z. 336: Gefahren und Risiken…
-- Z. 337: Tipp…
+- Z. 248: Filter (… aktiv)
+- Z. 250: 1 ähnliches Spiel
+- Z. 250: ähnliche Spiele
+- Z. 255: Die Spiele konnten nicht geladen werden. Öffne die Spielesammlung noch einmal, sobald du Internet hast.
+- Z. 255: Spiele werden geladen …
+- Z. 256: Kein Spiel gefunden für „…“. Prüf die Schreibweise oder versuch ein anderes Wort.
+- Z. 257: Kein Spiel gefunden für „…“, solange die Filter aktiv sind.
+- Z. 265: ★
+- Z. 266: Gefunden in …: …
+- Z. 267: Erlebnispädagogik
+- Z. 275: …, wenn du die Filter zurücksetzt.
+- Z. 276: Filter zurücksetzen
+- Z. 295: …
+- Z. 296: …
+- Z. 302: Wir haben hier auch so Material schon für dich fertig ...
+- Z. 307: …${ok.map(d=>
+- Z. 313: ……
+- Z. 324: ${g.phasen&&g.phasen.length?
+- Z. 324: Alle Gruppenphasen
+- Z. 324: …
+- Z. 326: Kein Material nötig.
+- Z. 329: So geht’s
+- Z. 331: Pädagogische Gedanken…
+- Z. 332: Fragen zum Nachgespräch…
+- Z. 333: Gefahren und Risiken…
+- Z. 334: Tipp…
 
 ## js/einreichen.js
 
@@ -828,11 +827,6 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 24: Bitte leg einen Username fest, damit du Manna mit deinem Konto nutzen kannst. Du kannst ihn später im Konto ändern.
 - Z. 26: Dein gewünschter Username „{name}“ ist inzwischen leider vergeben. Such dir im Konto bitte einen anderen aus.
 - Z. 150: ……
-
-## js/klicks.js
-
-- Z. 14: Empfehlung für dich
-- Z. 60: …
 
 ## js/statistik.js
 
