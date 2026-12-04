@@ -1,0 +1,28 @@
+MANNA-SPIEL v1
+Name: Buzzer-Quiz
+Kurzbeschreibung: Quiz mit einem Buzzer für alle
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 6
+Ort: drinnen
+Dauer: 15
+Gruppenphasen: Anfangsphase, Rollenfindungsphase, Vertrautheitsphase, Differenzierungsphase
+Mini-Spiel: ja
+Veröffentlicht: 2026-12-04
+
+Material:
+„Buzzer“
+Quizfragen
+
+Ablauf:
+Es gibt einen Buzzer (es kann auch ein Stuhl oder so als Buzzer festgelegt werden). Die Teams sind gleich weit vom Buzzer entfernt.
+Die Leitung liest eine Frage (evt mit Antwortmöglichkeiten) vor und zählt dann laut herunter.
+Sobald der Countdown endet darf eine Person pro Team zum Buzzer rennen. Wer ihn zuerst berührt, darf antworten. Richtig = 1 Punkt, falsch = -1. Frühstart zählt natürlich nicht.
+
+Varianten:
+Mit kleinem „Parkour“ zum Buzzer.
+
+Pädagogische Gedanken:
+Ich würd schauen, welche Person aus den Gruppen jeweils rennt. Und wieso genau diese Person? Wie kam die Gruppe zu dieser Entscheidung?
+
+Gefahren und Risiken:
+- keins
