@@ -1,5 +1,8 @@
 # Changelog – Manna
 
+## 1.46.0 – 04.12.2026
+- Design angepasst
+
 ## 1.45.1 – 04.12.2026
 - Design angepasst
 
