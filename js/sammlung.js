@@ -297,7 +297,26 @@ function rolesHtml(r){
   if(r.hinweis)h+=`<p>${esc(r.hinweis)}</p>`;
   return h;
 }
-const TXT_PHASEN='Passt in diese Gruppenphasen:';
+/* Schilder unter den Eckdaten (ab 1.46.0): Icebreaker, Erlebnispädagogik und die Gruppenphasen.
+   Die Phasen sind eingeklappt hinter „Passende Gruppenphasen (N)“, nur „Alle Gruppenphasen“ steht direkt da. */
+const TXT_SCHILD={ice:'Icebreaker',phasen:'Passende Gruppenphasen ({n})',alle:'Alle Gruppenphasen'};   // Texte von Lukas
+function schilderHtml(g){
+  const ph=(g.phasen||[]).filter(id=>MannaSpiel.PHASEN.some(x=>x.id===id));
+  const alle=ph.length>=MannaSpiel.PHASEN.length,teil=ph.length>0&&!alle;
+  let h='';
+  if(g.ice)h+=`<button type="button" class="phase-chip ice-chip" id="btnIce">${esc(TXT_SCHILD.ice)}</button>`;
+  if(g.erlebnis)h+=ARTIKEL.some(a=>a.id==='erlebnispaedagogik')?'<button type="button" class="phase-chip ep-chip" id="btnEp">Erlebnispädagogik</button>':'<span class="phase-chip ep-chip">Erlebnispädagogik</span>';
+  if(alle)h+=`<button type="button" class="phase-chip" data-p="">${esc(TXT_SCHILD.alle)}</button>`;
+  if(teil)h+=`<button type="button" class="gp-toggle" id="btnPhasen" aria-expanded="false" aria-controls="gpListe">${esc(TXT_SCHILD.phasen.replace('{n}',ph.length))}</button>`+
+    `<div class="gp-liste" id="gpListe" hidden>${MannaSpiel.PHASEN.filter(x=>ph.includes(x.id)).map(x=>`<button type="button" class="phase-chip" data-p="${x.id}">${esc(x.label)}</button>`).join('')}</div>`;
+  return h?`<div class="game-phasen">${h}</div>`:'';
+}
+/* Schild „Icebreaker“: Spielesammlung nur mit Icebreakern (andere Filter und Suche raus) */
+function zeigeIcebreaker(){
+  Object.keys(filter).forEach(k=>filter[k]=[]);filter.ice=['nur'];saveFilter();
+  collQuery='';const inp=$('#collSearch');if(inp)inp.value='';
+  showScreen('coll');
+}
 /* Material-PDFs zum Herunterladen (ab 1.39.0). Die Dateien liegen bei Supabase (öffentlicher Speicher „material“), nicht im Repo. */
 const TXT_DL={titel:'Wir haben hier auch so Material schon für dich fertig ...',typ:'PDF'};
 function downloadsHtml(g){
@@ -321,7 +340,7 @@ function openGame(id){
       <li><b>Ort</b>${esc(ortText(g))}</li>
       <li><b>Dauer</b>${esc(dauerText(g)||'keine Angabe')}</li>
     </ul>
-    ${(g.phasen&&g.phasen.length)||g.erlebnis?`<div class="game-phasen">${g.phasen&&g.phasen.length?`<span class="gp-label">${TXT_PHASEN}</span>${g.phasen.length>=MannaSpiel.PHASEN.length?'<button class="phase-chip" data-p="">Alle Gruppenphasen</button>':MannaSpiel.PHASEN.filter(x=>g.phasen.includes(x.id)).map(x=>`<button class="phase-chip" data-p="${x.id}">${esc(x.label)}</button>`).join('')}`:''}${g.erlebnis?(ARTIKEL.some(a=>a.id==='erlebnispaedagogik')?'<button class="phase-chip ep-chip" id="btnEp">Erlebnispädagogik</button>':'<span class="phase-chip ep-chip">Erlebnispädagogik</span>'):''}</div>`:''}
+    ${schilderHtml(g)}
     <div class="game-notes">
       ${sec('Material',g.material.length?MannaSpiel.listeHtml(g,'material',esc):'<p>Kein Material nötig.</p>')}
       ${downloadsHtml(g)}
@@ -337,8 +356,10 @@ function openGame(id){
   const favLabel=()=>{const on=isFav(g.id);fb.classList.toggle('on',on);fb.setAttribute('aria-pressed',on);};
   favLabel();fb.onclick=()=>{toggleFav(g.id);favLabel();};
   if(typeof daumenKnopf==='function')daumenKnopf($('#btnDaumen'),g.id);else $('#btnDaumen').remove();   // js/daumen.js
-  $('#gameSheet').querySelectorAll('.phase-chip:not(.ep-chip)').forEach(b=>b.onclick=()=>openPhasen(b.dataset.p||null,'game'));
+  $('#gameSheet').querySelectorAll('.phase-chip[data-p]').forEach(b=>b.onclick=()=>openPhasen(b.dataset.p||null,'game'));
   const ep=$('#btnEp');if(ep)ep.onclick=()=>openArticle('erlebnispaedagogik',null,'game');
+  const ice=$('#btnIce');if(ice)ice.onclick=zeigeIcebreaker;
+  const gpt=$('#btnPhasen');if(gpt)gpt.onclick=()=>{const l=$('#gpListe'),auf=l.hidden;l.hidden=!auf;gpt.setAttribute('aria-expanded',auf);};
   if(typeof teilenVerbinden==='function'){teilenVerbinden($('#gameSheet'),'spiel',g.id,g.name);offenesSpiel=g.id;}   // js/teilen.js
   ransom($('#gameTitle'),g.name);
   showScreen('game');

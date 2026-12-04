@@ -876,12 +876,16 @@ body.viewer #ownPlay{padding-bottom:3vh}
 .article{width:100%;max-width:760px;display:grid;gap:30px;margin-top:3vh}
 .article .note{scroll-margin-top:70px;transition:box-shadow .3s}
 .article .note.flash{box-shadow:0 0 0 4px var(--marker),0 6px 16px #0006}
-/* Gruppenphasen auf der Detailseite */
-.game-phasen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:-6px 0 26px;max-width:760px}
-.gp-label{color:var(--text-gedaempft);font-family:var(--strong);font-weight:700;font-size:.95rem}
-.phase-chip{background:var(--sage);color:var(--ink);font-family:var(--strong);font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:2px;box-shadow:0 2px 5px #0005}
+/* Schilder auf der Detailseite (ab 1.46.0): Icebreaker, Erlebnispädagogik, Gruppenphasen (eingeklappt) */
+.game-phasen{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:-6px 0 26px;max-width:760px}
+.phase-chip{background:var(--sage);color:var(--ink);font-family:var(--strong);font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:2px;box-shadow:0 2px 5px #0005}
 .phase-chip:hover{background:var(--marker)}
-.gp-label~.ep-chip{margin-left:10px}
+.gp-toggle{background:transparent;color:var(--text-gedaempft);border:1px solid currentColor;font-family:var(--strong);font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:2px;cursor:pointer}
+.gp-toggle::after{content:'';display:inline-block;margin-left:7px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:middle;transition:transform .15s}
+.gp-toggle[aria-expanded="true"]::after{transform:rotate(180deg)}
+.gp-toggle:hover{color:var(--paper)}
+.gp-liste{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:2px}
+.gp-liste[hidden]{display:none}
 /* Teilen unter Spielen und Artikeln (js/teilen.js) */
 .note.teilen{text-align:center}
 .teilen-knoepfe{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
