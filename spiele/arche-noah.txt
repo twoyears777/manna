@@ -6,6 +6,7 @@ Personen: 10 bis 40
 Ort: drinnen, draußen
 Dauer: 5-10
 Gruppenphasen: Anfangsphase, Rollenfindungsphase
+Icebreaker: ja
 Veröffentlicht: 2026-12-02
 
 Material:

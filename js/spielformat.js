@@ -33,6 +33,7 @@
   // Erlebnispädagogik (optional): „Erlebnispädagogik: ja“. Fehlt die Zeile, ist das Spiel nicht erlebnispädagogisch.
   // Methode (optional): „Methode: ja“ kennzeichnet Einträge, die eher Methoden als Spiele sind. Fehlt die Zeile, ist es ein Spiel.
   // Mini-Spiel (optional, ab 1.41.0): „Mini-Spiel: ja“ kennzeichnet Spiele, die eher Teil einer Spieleshow o. Ä. sind als allein stehen.
+  // Icebreaker (optional, ab 1.45.0): „Icebreaker: ja“ kennzeichnet Spiele, die sich gut zum Auflockern und Ankommen eignen.
   function parseJaNein(feld, v, err) {
     const s = clean(v).toLowerCase();
     if (/^(ja|j|x)$/.test(s)) return true;
@@ -42,7 +43,7 @@
   }
   // einzeilige Angaben „Schlüssel: Wert“
   const FELDER = { 'Name': 'name', 'Kurzbeschreibung': 'kurz', 'Alter': 'alter', 'Personen': 'personen',
-    'Ort': 'ort', 'Dauer': 'dauer', 'Gruppenphasen': 'phasen', 'Erlebnispädagogik': 'erlebnis', 'Methode': 'methode', 'Mini-Spiel': 'mini', 'Veröffentlicht': 'veroeffentlicht', 'Angelegt': 'angelegt', 'Rollen-Hinweis': 'rollenHinweis', 'Tipp': 'hinweis' };
+    'Ort': 'ort', 'Dauer': 'dauer', 'Gruppenphasen': 'phasen', 'Erlebnispädagogik': 'erlebnis', 'Methode': 'methode', 'Mini-Spiel': 'mini', 'Icebreaker': 'ice', 'Veröffentlicht': 'veroeffentlicht', 'Angelegt': 'angelegt', 'Rollen-Hinweis': 'rollenHinweis', 'Tipp': 'hinweis' };
   // Listen „Überschrift:“ und darunter eine Zeile pro Eintrag
   const LISTEN = { 'Material': 'material', 'Ablauf': 'ablauf', 'Rollen': 'rollen', 'Rollen-Tabelle': 'tabelle',
     'Varianten': 'varianten', 'Pädagogische Gedanken': 'paedagogik', 'Fragen zum Nachgespräch': 'nachgespraech', 'Gefahren und Risiken': 'risiken',
@@ -238,6 +239,7 @@
     if ('erlebnis' in raw && parseJaNein('Erlebnispädagogik', raw.erlebnis, err)) g.erlebnis = true;
     if ('methode' in raw && parseJaNein('Methode', raw.methode, err)) g.methode = true;
     if ('mini' in raw && parseJaNein('Mini-Spiel', raw.mini, err)) g.mini = true;
+    if ('ice' in raw && parseJaNein('Icebreaker', raw.ice, err)) g.ice = true;
     pflicht(g).forEach(m => fehler.push('Es fehlt: ' + m));
     if (!g.spieler) g.spieler = { min: 1, max: OHNE_MAX };
     return { spiel: g, fehler };
@@ -270,6 +272,7 @@
     if (g.erlebnis) L.push('Erlebnispädagogik: ja');
     if (g.methode) L.push('Methode: ja');
     if (g.mini) L.push('Mini-Spiel: ja');
+    if (g.ice) L.push('Icebreaker: ja');
     if (g.veroeffentlicht) L.push('Veröffentlicht: ' + one(g.veroeffentlicht));
     if (g.angelegt) L.push('Angelegt: ' + one(g.angelegt));
     const block = (title, a, num, leer) => {

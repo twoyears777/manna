@@ -643,13 +643,20 @@ body.viewer .end-actions{display:none}
 .filters{background:var(--grain-soft),var(--paper);color:var(--ink);padding:20px 22px 12px;box-shadow:0 6px 16px #0006;border-radius:2px;transform:rotate(-.3deg)}
 .fgroup{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:start;padding:8px 0;border-bottom:1px dashed #1d1d1b30}
 .fgroup:last-child{border-bottom:none}
-/* Breite Bildschirme: Ort und Material teilen sich eine Zeile, ebenso Erlebnispädagogik und Spieleshow, damit der Filterbereich kompakt bleibt */
+/* „Weitere Filter“ (ab 1.45.0): Gruppenphase, Ort und Material sind eingeklappt */
+.fmehr-toggle{display:flex;align-items:center;gap:.5em;width:100%;background:none;border:0;border-top:1px dashed #1d1d1b30;color:var(--ink);font-family:var(--strong);font-weight:700;font-size:.95rem;padding:12px 0 6px;cursor:pointer;text-align:left}
+.fmehr-toggle::before{content:"";width:.5em;height:.5em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin-right:.15em}
+.fmehr-toggle[aria-expanded="true"]::before{transform:rotate(45deg)}
+.fmehr-toggle:hover{text-decoration:underline}
+.fmehr-toggle:focus-visible{outline:3px solid var(--marker);outline-offset:3px}
+.fgroup:has(+ .fmehr-toggle){border-bottom:none}
+/* Breite Bildschirme: Ort und Material teilen sich eine Zeile, damit der Bereich kompakt bleibt */
 @media (min-width:860px){
-  .filters{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
-  .fgroup{grid-column:1/-1}
-  .fgroup.f-ort,.fgroup.f-material,.fgroup.f-erlebnis,.fgroup.f-mini{grid-column:auto}
-  .fgroup.f-material,.fgroup.f-mini{grid-template-columns:auto 1fr}
-  .fgroup.f-erlebnis{grid-template-columns:auto 1fr}
+  .fmehr{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+  .fmehr[hidden]{display:none}
+  .fmehr .fgroup{grid-column:1/-1}
+  .fmehr .fgroup.f-ort,.fmehr .fgroup.f-material{grid-column:auto;border-bottom:none}
+  .fmehr .fgroup.f-material{grid-template-columns:auto 1fr}
 }
 .flabel{font-family:var(--strong);font-weight:700;padding-top:9px}
 .fchips{display:flex;flex-wrap:wrap;gap:8px}

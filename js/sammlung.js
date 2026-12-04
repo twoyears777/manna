@@ -47,19 +47,26 @@ const FAV_KEY='manna_favoriten';
 let favs=(()=>{const a=jget(FAV_KEY,[]);return Array.isArray(a)?a.filter(x=>typeof x==='string'):[];})();
 const isFav=id=>favs.includes(id);
 function toggleFav(id){const i=favs.indexOf(id);if(i>=0)favs.splice(i,1);else favs.push(id);lsSet(FAV_KEY,JSON.stringify(favs));datenGeaendert();}
+/* Filter (ab 1.45.0 neu geordnet): Alter, Personen und die Schnellauswahl stehen immer da.
+   Die Schnellauswahl fasst die Ja/Nein-Filter in einer Zeile zusammen, jeder Knopf schränkt weiter ein.
+   Gruppenphase, Ort und Material liegen unter „Weitere Filter“ (mehr:true). */
 const FILTER_DEFS=[
   {key:'alter',label:'Alter',opts:()=>AGE_GROUPS.map(a=>({id:a.id,label:a.label}))},
   {key:'groesse',label:'Personen',opts:()=>SIZE_GROUPS.map(g=>({id:g.id,label:g.label}))},
-  {key:'phase',label:'Gruppenphase',opts:()=>MannaSpiel.PHASEN.map(x=>({id:x.id,label:x.label.replace(/sphase$|phase$/,'')}))},
-  {key:'ort',label:'Ort',opts:()=>[{id:'drinnen',label:'Drinnen'},{id:'draussen',label:'Draußen'}]},
-  {key:'material',label:'Material',opts:()=>[{id:'ohne',label:'Ohne Material'},{id:'mit',label:'Mit Material'}]},
-  {key:'erlebnis',label:'Erlebnispädagogik',opts:()=>[{id:'nur',label:'Nur Erlebnispädagogik'}]},
-  // Mini-Spiele (ab 1.41.0): Spiele mit „Mini-Spiel: ja“, die gut in eine Spieleshow o. Ä. passen
-  {key:'mini',label:'Spieleshow',opts:()=>[{id:'nur',label:'Für Spieleshows usw.'}]},
-  {key:'fav',label:'Favoriten',opts:()=>[{id:'nur',label:'Nur Favoriten'}]}
+  {key:'schnell',label:'Schnellauswahl',flags:[
+    {key:'ice',label:'Icebreaker'},
+    {key:'erlebnis',label:'Erlebnispädagogik'},
+    // Mini-Spiele (ab 1.41.0): Spiele mit „Mini-Spiel: ja“, die gut in eine Spieleshow o. Ä. passen
+    {key:'mini',label:'Mini-Spiele in Teams'},
+    {key:'fav',label:'Favoriten'}]},
+  {key:'phase',label:'Gruppenphase',mehr:true,opts:()=>MannaSpiel.PHASEN.map(x=>({id:x.id,label:x.label.replace(/sphase$|phase$/,'')}))},
+  {key:'ort',label:'Ort',mehr:true,opts:()=>[{id:'drinnen',label:'Drinnen'},{id:'draussen',label:'Draußen'}]},
+  {key:'material',label:'Material',mehr:true,opts:()=>[{id:'ohne',label:'Ohne Material'},{id:'mit',label:'Mit Material'}]}
 ];
-let filter=(()=>{const f=jget(FILTER_KEY,null);const e={alter:[],groesse:[],ort:[],material:[],phase:[],erlebnis:[],mini:[],fav:[]};
+let filter=(()=>{const f=jget(FILTER_KEY,null);const e={alter:[],groesse:[],ort:[],material:[],phase:[],erlebnis:[],mini:[],ice:[],fav:[]};
   if(f&&typeof f==='object')Object.keys(e).forEach(k=>{if(Array.isArray(f[k]))e[k]=f[k];});return e;})();
+/* „Weitere Filter“: eingeklappt, außer dort ist etwas ausgewählt */
+let mehrOffen=FILTER_DEFS.some(d=>d.mehr&&filter[d.key].length);
 function saveFilter(){lsSet(FILTER_KEY,JSON.stringify(filter));}
 /* Sortierung ohne Suche: alphabetisch oder nach den meisten Daumen hoch (ab 1.33.0). Bei einer Suche zählt immer die Trefferqualität. */
 const SORT_KEY='manna_sortierung';
@@ -76,6 +83,7 @@ function gameMatches(g,f){
   if(f.phase&&f.phase.length&&!f.phase.some(p=>(g.phasen||[]).includes(p)))return false;
   if(f.erlebnis&&f.erlebnis.length&&!g.erlebnis)return false;
   if(f.mini&&f.mini.length&&!g.mini)return false;
+  if(f.ice&&f.ice.length&&!g.ice)return false;
   if(f.fav&&f.fav.length&&!isFav(g.id))return false;
   return true;
 }
@@ -198,17 +206,29 @@ function renderColl(nurListe){
   if(!nurListe){
   ransom($('#collTitle'),'Spielesammlung');
   const box=$('#filters');box.innerHTML='';
+  const chip=(label,on,klick)=>{const b=document.createElement('button');b.type='button';b.className='fchip';b.textContent=label;
+    b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.onclick=klick;return b;};
+  const toggle=(k,id)=>()=>{const a=filter[k];const i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.push(id);saveFilter();renderColl();};
+  const mehrAktiv=FILTER_DEFS.filter(d=>d.mehr).reduce((n,d)=>n+filter[d.key].length,0);
+  let mehrBox=null;
   FILTER_DEFS.forEach(def=>{
     const grp=document.createElement('div');grp.className='fgroup f-'+def.key;
     const lab=document.createElement('span');lab.className='flabel';lab.textContent=def.label;grp.appendChild(lab);
     const wrap=document.createElement('div');wrap.className='fchips';
-    def.opts().forEach(o=>{
-      const b=document.createElement('button');b.className='fchip';b.textContent=o.label;
-      const on=filter[def.key].includes(o.id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
-      b.onclick=()=>{const a=filter[def.key];const i=a.indexOf(o.id);if(i>=0)a.splice(i,1);else a.push(o.id);saveFilter();renderColl();};
-      wrap.appendChild(b);
-    });
-    grp.appendChild(wrap);box.appendChild(grp);
+    if(def.flags)def.flags.forEach(fl=>{const b=chip(fl.label,filter[fl.key].length>0,()=>{filter[fl.key]=filter[fl.key].length?[]:['nur'];saveFilter();renderColl();});b.dataset.f=fl.key;wrap.appendChild(b);});
+    else def.opts().forEach(o=>wrap.appendChild(chip(o.label,filter[def.key].includes(o.id),toggle(def.key,o.id))));
+    grp.appendChild(wrap);
+    if(def.mehr){
+      if(!mehrBox){
+        const t=document.createElement('button');t.type='button';t.className='fmehr-toggle';t.id='btnFilterMehr';
+        t.setAttribute('aria-expanded',mehrOffen);t.setAttribute('aria-controls','filterMehr');
+        t.textContent=(mehrOffen?'Weitere Filter ausblenden':'Weitere Filter')+(mehrAktiv?` (${mehrAktiv} aktiv)`:'');
+        t.onclick=()=>{mehrOffen=!mehrOffen;renderColl();};
+        box.appendChild(t);
+        mehrBox=document.createElement('div');mehrBox.className='fmehr';mehrBox.id='filterMehr';mehrBox.hidden=!mehrOffen;box.appendChild(mehrBox);
+      }
+      mehrBox.appendChild(grp);
+    }else box.appendChild(grp);
   });
   }
   const list=$('#gameList');list.innerHTML='';

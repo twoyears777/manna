@@ -7,6 +7,7 @@ Ort: drinnen, draußen
 Dauer: 10-
 Gruppenphasen: Anfangsphase
 Mini-Spiel: ja
+Icebreaker: ja
 Veröffentlicht: 2026-11-27
 
 Material:
