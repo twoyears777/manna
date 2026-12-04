@@ -72,7 +72,7 @@ Neue Skript-Datei: in `index.html` eintragen und in `sw.js` (Liste `FILES`). Meh
 - `js/gameshows/` – Der große Preis, seine Vorlagen und der Countdown (vorerst ausgeblendet)
 - `js/zuschauer.js`, `js/eigenes-spiel.js` – Zuschaueransicht und Eigenes Spiel (ausgeblendet; `eigenes-spiel.js` enthält auch den Bilderspeicher, den der Abgleich braucht)
 - `js/konto.js`, `js/sync.js`, `js/konto-seite.js` – Konto: Anmeldung, Abgleich zwischen Geräten, Konto-Seite
-- `js/daumen.js`, `js/klicks.js` – Username und Daumen hoch, Klicks pro Spiel und „Empfehlung für dich“
+- `js/daumen.js`, `js/klicks.js` – Username und Daumen hoch, Klicks pro Spiel
 - `js/zaehler.js` – Besucherzähler (GoatCounter)
 - `js/schutz.js` – verhindert, dass fremde Seiten Manna einbetten (in allen Seiten ganz oben)
 - `css/app.css` – Aussehen

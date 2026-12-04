@@ -1841,7 +1841,6 @@ def konto_checks(p):
     check('Daumen: ohne Konto nur die Zahlen abgefragt', all(x[1] == '/rest/v1/rpc/daumen_zahlen' for x in sb.log[n_vorher:]))
     check('Klicks: ohne Konto nichts gezählt', not [x for x in sb.log[n_vorher:] if 'klick' in x[1]])
     G.evaluate("showScreen('coll')"); G.wait_for_timeout(300)
-    check('Klicks: ohne Konto keine Empfehlung, alphabetisch', G.locator('.gempf').count() == 0)
     check('Aktiv: ohne Konto nichts gemeldet', not [x for x in sb.log[n_vorher:] if 'aktiv' in x[1] or 'statistik' in x[1]])
 
     # Sortieren nach „Meiste Likes“
@@ -1892,19 +1891,15 @@ def konto_checks(p):
     check('Nutzerliste: kein Admin bekommt nichts', B.evaluate("kRest('/rest/v1/rpc/admin_nutzer',{method:'POST',body:{}}).then(()=>'ok',e=>e.code||e.status)") in ('42501', 403))
     A.evaluate("showScreen('home')")
 
-    # Klicks & „Empfehlung für dich“
+    # Klicks
     for _ in range(3): spiel(A, 'simon-says'); A.wait_for_timeout(100)
     A.wait_for_timeout(300)
     check('Klicks: Öffnen zählt pro Konto und Spiel hoch', sb.klicks.get((a_id, 'simon-says')) == 3 and sb.klicks.get((a_id, 'zeitungsschlagen'), 0) >= 1)
     check('Klicks: anderes Konto zählt getrennt', sb.klicks.get((ben_id, 'zeitungsschlagen'), 0) >= 1 and (ben_id, 'simon-says') not in sb.klicks)
     A.evaluate("showScreen('coll')"); A.wait_for_timeout(300)
-    erste = A.locator('.game-row').first
-    check('Empfehlung: meistgeöffnetes Spiel steht oben mit Hinweis', A.locator('.gempf').count() == 1 and 'Simon' in erste.inner_text() and erste.locator('.gempf').inner_text() == 'Empfehlung für dich')
-    A.fill('#collSearch', 'zeitung'); A.wait_for_timeout(300)
-    check('Empfehlung: bei der Suche nicht', A.locator('.gempf').count() == 0)
-    A.fill('#collSearch', ''); A.wait_for_timeout(300)
-    spiel(B, 'nachts-in-palermo'); B.wait_for_timeout(200); B.evaluate("showScreen('coll')"); B.wait_for_timeout(300)
-    check('Empfehlung: jedes Konto bekommt seine eigene', 'Palermo' in B.locator('.game-row.empf').inner_text() or 'Zeitung' in B.locator('.game-row.empf').inner_text())
+    namen_a = A.evaluate("[...document.querySelectorAll('#gameList .gname')].map(x=>x.textContent.trim())")
+    check('Klicks: keine Empfehlung mehr, Liste bleibt A–Z', namen_a == sorted(namen_a, key=lambda s: s.lower()) and A.locator('.gempf, .game-row.empf').count() == 0, namen_a[:3])
+    check('Klicks: keine Klickzahlen und kein Empfehlen-Schalter im Browser', A.evaluate("localStorage.getItem('manna_klicks')===null&&localStorage.getItem('manna_empfehlen')===null") and A.locator('#kEmpfehlen').count() == 0)
 
     # Konto löschen
     B.evaluate("showScreen('konto')"); B.click('#btnKLoeschen'); B.wait_for_timeout(100)

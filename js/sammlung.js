@@ -242,9 +242,6 @@ function renderColl(nurListe){
     .sort((a,b)=>sucht?(treffer.get(b.id).score-treffer.get(a.id).score)||a.name.localeCompare(b.name,'de'):
       (sortierung==='likes'?likesVon(b)-likesVon(a):0)||a.name.localeCompare(b.name,'de'));
   sortUI();$('#collSort').hidden=sucht;   // bei der Suche zählt die Trefferqualität
-  // Angemeldet und ohne Suche: das selbst am häufigsten geöffnete Spiel nach oben (js/klicks.js)
-  const empf=!sucht&&typeof empfehlungAus==='function'?empfehlungAus(hits):null;
-  if(empf){hits.splice(hits.indexOf(empf),1);hits.unshift(empf);}
   const versteckt=sucht&&active?treffer.size-hits.length:0;
   $('#collSearchClear').hidden=!collQuery;
   const nAktiv=Object.values(filter).reduce((n,x)=>n+x.length,0);
@@ -263,9 +260,9 @@ function renderColl(nurListe){
   }
   hits.forEach(g=>{
     const li=document.createElement('li');
-    const b=document.createElement('button');b.className='game-row'+(g===empf?' empf':'');
+    const b=document.createElement('button');b.className='game-row';
     const r=sucht?treffer.get(g.id):null,mk=t=>sucht?markiere(t,collQuery,unscharf):esc(t);
-    b.innerHTML=`${g===empf?empfehlungTag():''}<span class="gname">${isFav(g.id)?'<span class="gfav" aria-label="Favorit">★</span> ':''}${mk(g.name)}</span><span class="gshort">${mk(g.kurz)}</span>
+    b.innerHTML=`<span class="gname">${isFav(g.id)?'<span class="gfav" aria-label="Favorit">★</span> ':''}${mk(g.name)}</span><span class="gshort">${mk(g.kurz)}</span>
       ${r&&r.fund?`<span class="gfund"><b>Gefunden in ${esc(r.fund.label)}:</b> ${ausschnitt(r.fund.orig,collQuery,unscharf)}</span>`:''}
       <span class="gtags">${typeof daumenTag==='function'?daumenTag(g):''}${g.erlebnis?'<span class="gtag-ep">Erlebnispädagogik</span>':''}<span>${esc(personText(g))}</span><span>${esc(ortText(g))}</span><span>${esc(matText(g))}</span>${g.dauer?`<span>${esc(dauerText(g))}</span>`:''}</span>`;
     b.onclick=()=>openGame(g.id);

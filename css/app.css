@@ -678,10 +678,6 @@ body.viewer .end-actions{display:none}
 .games li:nth-child(odd) .game-row{transform:rotate(-.25deg)}
 .gname{font-family:var(--strong);font-weight:700;font-size:1.15rem}
 .gshort{font-family:var(--sans);color:var(--ink2);line-height:1.45}
-.game-row.empf{position:relative}
-/* „Empfehlung für dich“: bewusst klein und unauffällig, nur der Transparenz wegen */
-.gempf{position:absolute;top:5px;right:9px;font-family:var(--sans);font-size:.6rem;font-weight:400;color:var(--ink2);opacity:.65;pointer-events:none}
-.game-row.empf{padding-top:20px}
 .gtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 .gtags span{font-family:var(--sans);font-size:.82rem;font-weight:700;background:#1d1d1b12;padding:.2em .6em;border-radius:2px}
 .games-empty{color:var(--text-gedaempft);font-family:var(--serif);font-style:italic;text-align:center;padding:30px 10px}
