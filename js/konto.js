@@ -173,7 +173,8 @@ async function kRest(path,opt,nochmal){
   // Kommt statt Daten etwas anderes zurück (z. B. die Anmeldeseite eines WLANs), sauber als Fehler melden (ab 1.34.2)
   try{return t?JSON.parse(t):null;}catch(e){throw kErr(KT.fehler,502);}
 }
-const kRedirect=()=>location.origin+location.pathname;
+// Zurück aus der E-Mail immer auf die Startadresse der App (nicht auf eine Spielseite, ab 1.47.0)
+const kRedirect=()=>{try{return new URL('./',document.baseURI).href;}catch(e){return location.origin+'/';}};
 
 /* ---------- Anmelden, Registrieren, Passwort ---------- */
 const kMailOk=m=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);

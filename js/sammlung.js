@@ -5,6 +5,8 @@
 /* Die Spiele kommen aus spiele/alle.json (gebaut aus spiele/*.txt).
    Der Service Worker holt die Datei immer zuerst frisch und hat offline die letzte Fassung. */
 let GAMES=[],gamesState='laden';
+// Umbenannte Spiele { alte id: neue id } (ab 1.47.0, aus spiele/alle.json, gebaut von tools/build-spiele.js). Für alte Links, js/teilen.js.
+let UMZUEGE={};
 function validGame(g){
   return g&&typeof g.id==='string'&&typeof g.name==='string'&&g.name&&typeof g.kurz==='string'&&Array.isArray(g.alter)&&
     g.spieler&&Number.isFinite(g.spieler.min)&&Number.isFinite(g.spieler.max)&&Array.isArray(g.ort)&&Array.isArray(g.material)&&Array.isArray(g.ablauf);
@@ -19,6 +21,7 @@ function loadGames(){
   let c=null;try{c=new AbortController();setTimeout(()=>c.abort(),2e4);}catch(e){}
   return gamesLoading=fetch('spiele/alle.json',{cache:'no-cache',signal:c?c.signal:undefined}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{
     GAMES=(d&&Array.isArray(d.spiele)?d.spiele:[]).filter(validGame).map(g=>Object.assign({risiken:[]},g));gamesState='ok';
+    UMZUEGE=d&&d.umzuege&&typeof d.umzuege==='object'&&!Array.isArray(d.umzuege)?d.umzuege:{};
   }).catch(()=>{if(!GAMES.length)gamesState='fehler';}).then(()=>{gamesLoading=null;showGameCount();if(screenName==='coll')renderColl();});
 }
 /* Zähler auf der Startseite: wie viele Spiele online sind. Zählt einmal hoch, sobald er ins Bild kommt.

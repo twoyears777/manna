@@ -31,5 +31,9 @@ if (fehler.length) {
   process.exit(1);
 }
 spiele.sort((a, b) => a.name.localeCompare(b.name, 'de'));
-fs.writeFileSync(out, JSON.stringify({ format: F.HEADER, spiele }) + '\n');
-console.log(spiele.length + ' Spiele -> ' + path.relative(root, out));
+// Umbenannte Spiele aus der Git-Geschichte (ab 1.47.0): alte Adressen führen zum neuen Namen (tools/umzuege.js)
+const umzuege = require(path.join(__dirname, 'umzuege.js')).umzuege(dir, spiele.map(g => g.id));
+const daten = { format: F.HEADER, spiele };
+if (Object.keys(umzuege).length) daten.umzuege = umzuege;
+fs.writeFileSync(out, JSON.stringify(daten) + '\n');
+console.log(spiele.length + ' Spiele' + (daten.umzuege ? ', ' + Object.keys(daten.umzuege).length + ' umbenannt' : '') + ' -> ' + path.relative(root, out));

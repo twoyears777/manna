@@ -3,7 +3,7 @@
    WICHTIG: Bei jedem Update VERSION hochzählen (gleiche Nummer wie APP_VERSION in js/data.js).
    Die Spiele (spiele/alle.json) brauchen kein Update: Sie werden immer zuerst frisch geladen.
    Die Artikel (js/artikel.js) auch nicht: Sie werden bei jedem Öffnen im Hintergrund erneuert. */
-const VERSION = '1.46.0';
+const VERSION = '1.47.0';
 const CACHE = 'grosser-preis-' + VERSION;
 const GAMES_CACHE = 'manna-spiele';
 const GAMES_FILE = './spiele/alle.json';
@@ -128,7 +128,11 @@ self.addEventListener('fetch', event => {
   // App-Dateien: zuerst aus dem Cache (funktioniert offline), sonst Netz
   // Nur die App selbst (Startadresse, index.html) kommt aus dem gespeicherten index.html,
   // andere Seiten wie rechtliches.html werden als sie selbst ausgeliefert.
-  const isApp = url.pathname === scope.pathname || url.pathname === scope.pathname + 'index.html';
+  // Ab 1.47.0 auch die Spielseiten (spiele/<id>/): Sie sind die App selbst (tools/build-seiten.js), nur mit dem Spieltext
+  // für Suchmaschinen. Die App liest das Spiel aus der Adresse und holt den Spieltext aus spiele/alle.json, so ist er nie veraltet
+  // und die Seite öffnet sofort, auch offline.
+  const rest = url.pathname.startsWith(scope.pathname) ? url.pathname.slice(scope.pathname.length) : null;
+  const isApp = rest === '' || rest === 'index.html' || (rest !== null && /^spiele\/[a-z0-9]+(?:-[a-z0-9]+)*\/(?:index\.html)?$/.test(rest));
   if (req.mode === 'navigate' && isApp) {
     // Beim Öffnen der App die Artikel im Hintergrund erneuern (das Skript selbst kommt teils aus dem Speicher des Browsers)
     event.waitUntil(artikelErneuern().catch(() => {}));
