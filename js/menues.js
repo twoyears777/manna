@@ -27,7 +27,7 @@ const SHOW_SCREENS=['shows','timer','own','ownedit','ownplay'].concat(PREIS_SCRE
 function showScreen(n){
   if(!GAMESHOWS&&!VIEW&&SHOW_SCREENS.includes(n))n='home';
   screenName=n;
-  if(!VIEW)document.title=PREIS_SCREENS.includes(n)?(S.title||'Der große Preis'):'Manna';
+  if(!VIEW)document.title=PREIS_SCREENS.includes(n)?(S.title||'Der große Preis'):(typeof seitenTitel==='function'?seitenTitel(n):'Manna');   // seitenTitel: js/teilen.js
   Object.entries(SCREENS).forEach(([k,d])=>$(d.el).classList.toggle('show',k===n));
   const d=SCREENS[n];
   if(d){if(d.title)ransom($(d.el).querySelector('.menu-title'),d.title);if(d.show)d.show();}

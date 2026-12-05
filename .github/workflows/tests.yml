@@ -1,6 +1,7 @@
 name: Tests und Veröffentlichen
 
-# Bei jedem Push: Spiele bauen (spiele/*.txt -> spiele/alle.json), Artikel bauen (artikel/*.txt -> js/artikel.js), alle Tests ausführen.
+# Bei jedem Push: Spiele bauen (spiele/*.txt -> spiele/alle.json), Artikel bauen (artikel/*.txt -> js/artikel.js),
+# Spielseiten bauen (spiele/<id>/index.html, 404.html, sitemap.xml), alle Tests ausführen.
 # Nur wenn alles grün ist und der Push auf main ging, wird die Seite auf GitHub Pages veröffentlicht.
 # Voraussetzung: Settings -> Pages -> Source: „GitHub Actions“.
 
@@ -35,6 +36,8 @@ jobs:
         run: node tools/build-spiele.js
       - name: Artikel bauen
         run: node tools/build-artikel.js
+      - name: Spielseiten bauen
+        run: node tools/build-seiten.js
       - name: Playwright installieren
         run: |
           pip install playwright==1.63.0

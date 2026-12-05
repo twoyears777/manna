@@ -2,3 +2,6 @@ tests/.sicherung.json
 __pycache__/
 spiele/alle.json
 tests/.*
+spiele/*/
+404.html
+sitemap.xml

@@ -4,233 +4,233 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 
 ## index.html
 
-- Z. 16: Manna
-- Z. 28: (Attribut) Menü
-- Z. 28: (Attribut) Menü
-- Z. 29: (Attribut) Letzte Wertung rückgängig
-- Z. 29: (Attribut) Rückgängig
-- Z. 30: (Attribut) Spiel beenden und Siegerehrung zeigen
-- Z. 30: (Attribut) Spiel beenden
-- Z. 32: Der große Preis
-- Z. 34: (Attribut) Zuschaueransicht (Beamer)
-- Z. 34: (Attribut) Zuschaueransicht
-- Z. 35: (Attribut) Vollbild
-- Z. 35: (Attribut) Vollbild
-- Z. 36: (Attribut) Spielbrett bearbeiten
-- Z. 36: (Attribut) Spielbrett bearbeiten
-- Z. 47: (Attribut) Zur Übersicht
-- Z. 47: (Attribut) Zur Übersicht
-- Z. 48: (Attribut) Letzte Wertung rückgängig
-- Z. 48: (Attribut) Rückgängig
-- Z. 49: (Attribut) Spiel beenden und Siegerehrung zeigen
-- Z. 49: (Attribut) Spiel beenden
-- Z. 53: (Attribut) Zuschaueransicht (Beamer)
-- Z. 53: (Attribut) Zuschaueransicht
-- Z. 54: (Attribut) Vollbild
-- Z. 54: (Attribut) Vollbild
-- Z. 60: Zurück
-- Z. 62: Weiter
-- Z. 70: Anmelden
-- Z. 71: (Attribut) Manna
-- Z. 72: Manna wird ein richtig starkes Tool für die Jugendarbeit! Zahlreiche Spiele mit Anleitungen spontan immer verfügbar und mehr! Warum es Manna gibt
-- Z. 75: Spielesammlung
-- Z. 78: Pädagogik
-- Z. 81: Gameshows
-- Z. 82: Gameshow-Content und weitere hilfreiche Tools für Beamer-Connection
-- Z. 85: Mehr erfahren ↓
-- Z. 91: Spiele haben wir schon am Start
-- Z. 96: Was wollen wir?
-- Z. 98: Ey, ganz im Ernst: Soviel wir planen und machen und tun, sooft erleben wir es, dass wir spontan sein müssen . Spontan ein Icebreaker, spontan einen Abend füllen – das ist doch ehrlich Alltag in der Kinder- und Jugendarbeit. Es gibt viele Tools, die uns da helfen sollen. Doch so richtig hat uns nie eins überzeugt.
-- Z. 99: Wir wollten etwas, das uns verlässlich „versorgt“ , wo wir immer ein passendes Spiel bekommen. Das ist unser Ziel: Unser Retter in der Not – damit möglichst viele Jugendliche durch gute Erfahrungen in der Jugendarbeit Jesus kennenlernen dürfen, den echten Retter in der Not ! Am meisten hilfst du uns, wenn du Manna nutzt und uns deine Erfahrungen berichtest! Viel Spaß!
-- Z. 104: Impressum und Datenschutz
-- Z. 108: Pädagogik
-- Z. 110: ← Startseite
-- Z. 118: ← Pädagogik
-- Z. 122: Gameshows
-- Z. 125: Der große Preis
-- Z. 126: Der absolute Klassiker als interaktives Template!
-- Z. 129: Eigenes Spiel
-- Z. 130: Erstelle deine eigene Gameshow mit unserem Gameshow-Editor und präsentiere sie direkt über den Browser!
-- Z. 133: Countdown
-- Z. 134: Brauch man doch ständig so n Countdown. Schnell, einfach, riesig
-- Z. 137: ← Startseite
-- Z. 141: Der große Preis
-- Z. 143: ← Gameshows
-- Z. 149: Vorlagen
-- Z. 151: ← Zurück
-- Z. 155: Erklärung
-- Z. 158: Worum es geht
-- Z. 159: Mehrere Gruppen treten gegeneinander an. Auf dem Spielbrett gibt es Kategorien mit Feldern von 10 bis 100 Punkten. Je mehr Punkte, desto schwerer. Die Gruppen wählen abwechselnd Felder und müssen die entsprechende Frage beantworten oder Aufgabe lösen, um die Punkte zu bekommen. Wer am Ende die meisten Punkte hat, gewinnt.
-- Z. 162: So läuft eine Runde
-- Z. 164: Eine Gruppe wählt ein Feld. Zum Beispiel „Sport 40“.
-- Z. 165: Die Frage erscheint. Es könnte auch eine Aufgabe oder ein Actionspiel erscheinen. Dazu unten mehr.
-- Z. 166: Die Gruppe beantwortet die Frage. Ist die Antwort richtig, erhält die Gruppe die volle Punktzahl. Ist die Antwort falsch, hat eine andere, zufällig ausgewählte Gruppe die Möglichkeit, die Frage für die Hälfte der Punktzahl zu beantworten. Bei bestimmten Fragetypen (s. u.) antworten alle Gruppen.
-- Z. 167: Danach ist die nächste Gruppe dran. Gespielte Felder sind aus dem Spiel.
-- Z. 168: Wenn alle Felder gespielt sind, ist das Spiel vorbei.
-- Z. 172: Die Feldtypen
-- Z. 174: Frage Eine einfache Frage ohne sichtbare Antwortmöglichkeit. Es gibt richtig oder falsch.
-- Z. 175: Multiple Choice Vier Antwortmöglichkeiten. Die Gruppe kann eine einloggen.
-- Z. 176: Schätzfrage Alle Gruppen geben eine Zahl ab. Wer am nächsten dran ist, bekommt die Punkte.
-- Z. 177: Aufgabe Eine Spezialaufgabe! Hier gilt: Geschafft gibt Punkte, sonst gibts nichts.
-- Z. 178: ACTION Volle Action! Alle Gruppen spielen um die Punkte! Der Gewinner bekommt die volle Punktzahl! Wenn die Gruppe, die das Feld gezogen hat, das Spiel gewinnt, verdoppeln sich für sie die Punkte!
-- Z. 182: Sonderregeln
-- Z. 184: Gleichstand: Haben am Ende mehrere Gruppen gleich viele Punkte, teilen sie sich den Sieg.
-- Z. 188: Tipps für die Spielleitung
-- Z. 190: Die optimale Anzahl an Gruppen liegt erfahrungsgemäß bei drei bis – wirklich maximal – sechs. Die Gruppen sollten nicht allzu groß sein.
-- Z. 191: Es hilft, wenn jede Gruppe einen Gruppenleiter festlegt, der die Antworten der Gruppe übermittelt.
-- Z. 192: Bei Schätzfragen die Einheit klug wählen.
-- Z. 193: Nicht zu viele ACTION-Felder – das bremst erfahrungsgemäß das ganze Spiel.
-- Z. 194: Aufgaben wählen, bei denen am besten alle mal mitmachen können und niemand bloßgestellt wird.
-- Z. 195: Fragen auf 10 wirklich leicht wählen, auf 100 auch gerne wirklich richtig schwere Fragen.
-- Z. 199: ← Zurück
-- Z. 203: Spielesammlung
-- Z. 204: Alle Spiele und die dazugehörigen Erklärungen sind von Menschen geschrieben und praxiserprobt.
-- Z. 208: (Attribut) Spiel suchen, z. B. Zeitung oder Stuhlkreis
-- Z. 208: (Attribut) Spiele durchsuchen
-- Z. 209: (Attribut) Suche leeren
-- Z. 211: Filter
-- Z. 212: (Attribut) Filter
-- Z. 213: A–Z Meiste Likes Zufälliges Spiel Selbst ein Spiel einreichen Filter zurücksetzen
-- Z. 213: (Attribut) Sortieren
-- Z. 216: ← Startseite
-- Z. 220: Hilf uns beim Content!
-- Z. 223: Irgendwie hat doch jeder so eigene Perlen. Schick uns deine, damit viele andere davon profitieren können.
-- Z. 225: Das Spiel
-- Z. 226: Name
-- Z. 226: (Attribut) z. B. Zeitungsschlagen
-- Z. 227: Kurzbeschreibung (ein Satz)
-- Z. 227: (Attribut) Worum geht es?
-- Z. 230: Für wen und wo (optional)
-- Z. 231: Alter
-- Z. 231: (Attribut) Alter
-- Z. 233: Personen mindestens
-- Z. 234: Personen höchstens (leer = egal)
-- Z. 234: (Attribut) egal
-- Z. 236: Ort
-- Z. 236: (Attribut) Ort
-- Z. 237: Dauer
-- Z. 237: (Attribut) z. B. ca. 15 Minuten
-- Z. 240: Ablauf
-- Z. 241: Verwende „-“ für Aufzählungen und „1.“ ... für Nummerierungen etc.
-- Z. 242: So geht’s
-- Z. 243: Material (eins pro Zeile, leer = kein Material)
-- Z. 244: Varianten (optional, eine pro Zeile)
-- Z. 245: Pädagogische Gedanken (optional)
-- Z. 246: Fragen zum Nachgespräch (optional)
-- Z. 249: Sicherheit und Tipp
-- Z. 250: Gefahren und Risiken (eins pro Zeile)
-- Z. 250: (Attribut) Worauf muss die Spielleitung achten?
-- Z. 251: Tipp (optional)
-- Z. 254: Von dir
-- Z. 256: Website
-- Z. 257: Ich habe das Spiel selbst beschrieben oder darf es teilen. Das Manna-Team darf es bearbeiten und ggf. veröffentlichen.
-- Z. 258: Einreichen
-- Z. 262: Danke, dass du mithilfst, unsere Sammlung gigantisch zu machen. Liebe geht raus! &lt;3
-- Z. 263: ← Zur Spielesammlung
-- Z. 268: ← Zur Spielesammlung
-- Z. 272: Countdown
-- Z. 276: (Attribut) Zeit auswählen
-- Z. 277: (Attribut) Eigene Zeit
-- Z. 278: − 1 Min +
-- Z. 278: (Attribut) Eine Minute weniger
-- Z. 278: (Attribut) Eine Minute mehr
-- Z. 279: − 00 Sek +
-- Z. 279: (Attribut) Fünf Sekunden weniger
-- Z. 279: (Attribut) Fünf Sekunden mehr
-- Z. 282: Start
-- Z. 283: Pause
-- Z. 284: Zurücksetzen
-- Z. 286: Zuschaueransicht zeigen
-- Z. 289: ← Gameshows
-- Z. 293: Eigenes Spiel
-- Z. 295: ← Gameshows
-- Z. 300: Spiel einrichten
-- Z. 303: ← Zurück
-- Z. 305: Exportieren
-- Z. 306: Speichern
-- Z. 307: Spiel starten
-- Z. 313: Einstellungen
-- Z. 315: Spielbrett bearbeiten
-- Z. 316: Zuschaueransicht zeigen
-- Z. 317: Die Zuschaueransicht öffnet ein zweites Fenster. Dieses kannst du nun auf den Beamer ziehen (dort am besten einmal auf das Vollbild-Symbol klicken). Im ersten Fenster hast du jetzt eine Moderatorenansicht, mit so hilfreichem Kram, wie den Antworten, der Möglichkeit der Punktevergabe und mehr. Die Zuschauer sehen nur eine Zuschaueransicht, mit tollen Animationen, aber keine Insights.
-- Z. 320: Sicherung erstellen
-- Z. 321: Sicherung einspielen
-- Z. 323: Eine Sicherung enthält dein aktuelles Spielbrett, alle eigenen Vorlagen und deine eigenen Spiele. Beim Einspielen landen Spielbrett und Vorlagen unter „Vorlagen“, die eigenen Spiele unter „Eigenes Spiel“. Dein aktuelles Spielbrett bleibt unverändert.
-- Z. 325: ← Zurück
-- Z. 330: Konto
-- Z. 332: Mit einem Konto hast du deine eigenen Spiele, Vorlagen, Favoriten und dein Spielbrett auf jedem Gerät. Ohne Konto funktioniert Manna wie bisher.
-- Z. 334: E-Mail
-- Z. 335: Passwort
-- Z. 336: Anmelden
-- Z. 337: Passwort vergessen?
-- Z. 339: Noch kein Konto? Konto erstellen
-- Z. 340: Für ein Konto speichern wir deine E-Mail-Adresse und das, was du in Manna anlegst, auf Servern in Frankfurt. Mehr dazu im Datenschutz .
-- Z. 343: Konto erstellen
-- Z. 344: E-Mail
-- Z. 345: Username
-- Z. 346: Mit deinem Username kannst du Spiele mit Daumen hoch bewerten. Du kannst ihn später im Konto ändern.
-- Z. 347: Passwort (mindestens 8 Zeichen)
-- Z. 348: Konto erstellen
-- Z. 350: Ich habe schon ein Konto
-- Z. 351: Für ein Konto speichern wir deine E-Mail-Adresse, deinen Username und das, was du in Manna anlegst, auf Servern in Frankfurt. Mehr dazu im Datenschutz .
-- Z. 355: Code aus der E-Mail
-- Z. 356: Bestätigen
-- Z. 358: Code nochmal schicken
-- Z. 359: Zurück zur Anmeldung
-- Z. 364: Angemeldet als ( )
-- Z. 367: Jetzt abgleichen Passwort ändern
-- Z. 370: Username
-- Z. 371: Mit einem Username kannst du Spiele mit Daumen hoch bewerten. Andere sehen nur, wie viele Daumen ein Spiel hat, nicht von wem.
-- Z. 372: Username speichern
-- Z. 377: Abmelden
-- Z. 378: Abmelden und Daten von diesem Gerät entfernen Sinnvoll an fremden oder geteilten Geräten
-- Z. 379: Konto löschen
-- Z. 383: Neues Passwort (mindestens 8 Zeichen)
-- Z. 384: Passwort speichern
-- Z. 387: ← Zurück
-- Z. 392: Der große Preis Gleich geht's los
-- Z. 392: (Attribut) Manna
-- Z. 393: (Attribut) Vollbild
-- Z. 393: (Attribut) Vollbild
-- Z. 401: (Attribut) Schließen – Feld bleibt offen
-- Z. 401: (Attribut) Schließen
-- Z. 410: Lösung zeigen
-- Z. 415: Geschafft
-- Z. 416: Nicht geschafft
-- Z. 425: ACTION! SONDERFELD
-- Z. 430: (Attribut) Antippen zeigt sofort alles
-- Z. 431: Spiel beendet
-- Z. 436: Zurück zum Startmenü
-- Z. 444: Einstellungen
-- Z. 445: ▶ Zum Spiel
-- Z. 449: Allgemein
-- Z. 451: Titel der Show
-- Z. 456: Punktwerte der Zeilen
-- Z. 460: Soundeffekte
-- Z. 465: Gruppen
-- Z. 466: Farbe antippen zum Ändern. Den Punktestand kannst du hier auch von Hand korrigieren.
-- Z. 468: + Gruppe hinzufügen
-- Z. 472: Kategorien, Fragen &amp; Aufgaben
-- Z. 473: Klassisch: Die Lösung bleibt verdeckt, bis du auf „Lösung zeigen“ tippst. Multiple Choice: Antwort antippen zum Einloggen, dann auflösen. Bei beiden kann eine andere Gruppe die halbe Punktzahl bekommen. Schätzfrage: Jede Gruppe gibt eine Zahl ab, wer am nächsten dran ist, gewinnt. Aufgabe: Nur die Gruppe am Zug spielt. ACTION: Alle Gruppen spielen mit, du wählst den Gewinner. Auf dem Spielbrett sieht das Feld normal aus, erst beim Antippen gibt es die Überraschung.
-- Z. 479: Spiel &amp; Daten
-- Z. 480: Alles wird automatisch auf diesem Gerät gespeichert. Zum Sichern oder Übertragen auf ein anderes Gerät: Export kopieren und z. B. in eine Notiz einfügen.
-- Z. 482: Neue Runde (Punkte &amp; Felder zurücksetzen)
-- Z. 486: Export erzeugen &amp; kopieren
-- Z. 487: Text unten importieren
-- Z. 488: Datei importieren (.json)
-- Z. 490: (Attribut) Hier erscheint der Export – oder füge einen Export zum Importieren ein.
-- Z. 496: Version &amp; Updates
-- Z. 497: Ist das iPad im WLAN, lädt die App neue Versionen automatisch im Hintergrund. Ohne Internet läuft sie einfach mit der zuletzt geladenen Version weiter.
-- Z. 499: Changelog anzeigen
-- Z. 500: Jetzt nach Updates suchen
-- Z. 507: Manna Abbrechen OK
-- Z. 508: Username festlegen Abmelden Speichern
-- Z. 508: (Attribut) Username
-- Z. 509: Changelog ✕ Alles klar
-- Z. 509: (Attribut) Schließen
-- Z. 509: (Attribut) Schließen
-- Z. 510: Neue Version geladen! Jetzt aktualisieren ✕
-- Z. 510: (Attribut) Später
+- Z. 17: Manna
+- Z. 41: (Attribut) Menü
+- Z. 41: (Attribut) Menü
+- Z. 42: (Attribut) Letzte Wertung rückgängig
+- Z. 42: (Attribut) Rückgängig
+- Z. 43: (Attribut) Spiel beenden und Siegerehrung zeigen
+- Z. 43: (Attribut) Spiel beenden
+- Z. 45: Der große Preis
+- Z. 47: (Attribut) Zuschaueransicht (Beamer)
+- Z. 47: (Attribut) Zuschaueransicht
+- Z. 48: (Attribut) Vollbild
+- Z. 48: (Attribut) Vollbild
+- Z. 49: (Attribut) Spielbrett bearbeiten
+- Z. 49: (Attribut) Spielbrett bearbeiten
+- Z. 60: (Attribut) Zur Übersicht
+- Z. 60: (Attribut) Zur Übersicht
+- Z. 61: (Attribut) Letzte Wertung rückgängig
+- Z. 61: (Attribut) Rückgängig
+- Z. 62: (Attribut) Spiel beenden und Siegerehrung zeigen
+- Z. 62: (Attribut) Spiel beenden
+- Z. 66: (Attribut) Zuschaueransicht (Beamer)
+- Z. 66: (Attribut) Zuschaueransicht
+- Z. 67: (Attribut) Vollbild
+- Z. 67: (Attribut) Vollbild
+- Z. 73: Zurück
+- Z. 75: Weiter
+- Z. 83: Anmelden
+- Z. 84: (Attribut) Manna
+- Z. 85: Manna wird ein richtig starkes Tool für die Jugendarbeit! Zahlreiche Spiele mit Anleitungen spontan immer verfügbar und mehr! Warum es Manna gibt
+- Z. 88: Spielesammlung
+- Z. 91: Pädagogik
+- Z. 94: Gameshows
+- Z. 95: Gameshow-Content und weitere hilfreiche Tools für Beamer-Connection
+- Z. 98: Mehr erfahren ↓
+- Z. 104: Spiele haben wir schon am Start
+- Z. 109: Was wollen wir?
+- Z. 111: Ey, ganz im Ernst: Soviel wir planen und machen und tun, sooft erleben wir es, dass wir spontan sein müssen . Spontan ein Icebreaker, spontan einen Abend füllen – das ist doch ehrlich Alltag in der Kinder- und Jugendarbeit. Es gibt viele Tools, die uns da helfen sollen. Doch so richtig hat uns nie eins überzeugt.
+- Z. 112: Wir wollten etwas, das uns verlässlich „versorgt“ , wo wir immer ein passendes Spiel bekommen. Das ist unser Ziel: Unser Retter in der Not – damit möglichst viele Jugendliche durch gute Erfahrungen in der Jugendarbeit Jesus kennenlernen dürfen, den echten Retter in der Not ! Am meisten hilfst du uns, wenn du Manna nutzt und uns deine Erfahrungen berichtest! Viel Spaß!
+- Z. 117: Impressum und Datenschutz
+- Z. 121: Pädagogik
+- Z. 123: ← Startseite
+- Z. 131: ← Pädagogik
+- Z. 135: Gameshows
+- Z. 138: Der große Preis
+- Z. 139: Der absolute Klassiker als interaktives Template!
+- Z. 142: Eigenes Spiel
+- Z. 143: Erstelle deine eigene Gameshow mit unserem Gameshow-Editor und präsentiere sie direkt über den Browser!
+- Z. 146: Countdown
+- Z. 147: Brauch man doch ständig so n Countdown. Schnell, einfach, riesig
+- Z. 150: ← Startseite
+- Z. 154: Der große Preis
+- Z. 156: ← Gameshows
+- Z. 162: Vorlagen
+- Z. 164: ← Zurück
+- Z. 168: Erklärung
+- Z. 171: Worum es geht
+- Z. 172: Mehrere Gruppen treten gegeneinander an. Auf dem Spielbrett gibt es Kategorien mit Feldern von 10 bis 100 Punkten. Je mehr Punkte, desto schwerer. Die Gruppen wählen abwechselnd Felder und müssen die entsprechende Frage beantworten oder Aufgabe lösen, um die Punkte zu bekommen. Wer am Ende die meisten Punkte hat, gewinnt.
+- Z. 175: So läuft eine Runde
+- Z. 177: Eine Gruppe wählt ein Feld. Zum Beispiel „Sport 40“.
+- Z. 178: Die Frage erscheint. Es könnte auch eine Aufgabe oder ein Actionspiel erscheinen. Dazu unten mehr.
+- Z. 179: Die Gruppe beantwortet die Frage. Ist die Antwort richtig, erhält die Gruppe die volle Punktzahl. Ist die Antwort falsch, hat eine andere, zufällig ausgewählte Gruppe die Möglichkeit, die Frage für die Hälfte der Punktzahl zu beantworten. Bei bestimmten Fragetypen (s. u.) antworten alle Gruppen.
+- Z. 180: Danach ist die nächste Gruppe dran. Gespielte Felder sind aus dem Spiel.
+- Z. 181: Wenn alle Felder gespielt sind, ist das Spiel vorbei.
+- Z. 185: Die Feldtypen
+- Z. 187: Frage Eine einfache Frage ohne sichtbare Antwortmöglichkeit. Es gibt richtig oder falsch.
+- Z. 188: Multiple Choice Vier Antwortmöglichkeiten. Die Gruppe kann eine einloggen.
+- Z. 189: Schätzfrage Alle Gruppen geben eine Zahl ab. Wer am nächsten dran ist, bekommt die Punkte.
+- Z. 190: Aufgabe Eine Spezialaufgabe! Hier gilt: Geschafft gibt Punkte, sonst gibts nichts.
+- Z. 191: ACTION Volle Action! Alle Gruppen spielen um die Punkte! Der Gewinner bekommt die volle Punktzahl! Wenn die Gruppe, die das Feld gezogen hat, das Spiel gewinnt, verdoppeln sich für sie die Punkte!
+- Z. 195: Sonderregeln
+- Z. 197: Gleichstand: Haben am Ende mehrere Gruppen gleich viele Punkte, teilen sie sich den Sieg.
+- Z. 201: Tipps für die Spielleitung
+- Z. 203: Die optimale Anzahl an Gruppen liegt erfahrungsgemäß bei drei bis – wirklich maximal – sechs. Die Gruppen sollten nicht allzu groß sein.
+- Z. 204: Es hilft, wenn jede Gruppe einen Gruppenleiter festlegt, der die Antworten der Gruppe übermittelt.
+- Z. 205: Bei Schätzfragen die Einheit klug wählen.
+- Z. 206: Nicht zu viele ACTION-Felder – das bremst erfahrungsgemäß das ganze Spiel.
+- Z. 207: Aufgaben wählen, bei denen am besten alle mal mitmachen können und niemand bloßgestellt wird.
+- Z. 208: Fragen auf 10 wirklich leicht wählen, auf 100 auch gerne wirklich richtig schwere Fragen.
+- Z. 212: ← Zurück
+- Z. 216: Spielesammlung
+- Z. 217: Alle Spiele und die dazugehörigen Erklärungen sind von Menschen geschrieben und praxiserprobt.
+- Z. 221: (Attribut) Spiel suchen, z. B. Zeitung oder Stuhlkreis
+- Z. 221: (Attribut) Spiele durchsuchen
+- Z. 222: (Attribut) Suche leeren
+- Z. 224: Filter
+- Z. 225: (Attribut) Filter
+- Z. 226: A–Z Meiste Likes Zufälliges Spiel Selbst ein Spiel einreichen Filter zurücksetzen
+- Z. 226: (Attribut) Sortieren
+- Z. 229: ← Startseite
+- Z. 233: Hilf uns beim Content!
+- Z. 236: Irgendwie hat doch jeder so eigene Perlen. Schick uns deine, damit viele andere davon profitieren können.
+- Z. 238: Das Spiel
+- Z. 239: Name
+- Z. 239: (Attribut) z. B. Zeitungsschlagen
+- Z. 240: Kurzbeschreibung (ein Satz)
+- Z. 240: (Attribut) Worum geht es?
+- Z. 243: Für wen und wo (optional)
+- Z. 244: Alter
+- Z. 244: (Attribut) Alter
+- Z. 246: Personen mindestens
+- Z. 247: Personen höchstens (leer = egal)
+- Z. 247: (Attribut) egal
+- Z. 249: Ort
+- Z. 249: (Attribut) Ort
+- Z. 250: Dauer
+- Z. 250: (Attribut) z. B. ca. 15 Minuten
+- Z. 253: Ablauf
+- Z. 254: Verwende „-“ für Aufzählungen und „1.“ ... für Nummerierungen etc.
+- Z. 255: So geht’s
+- Z. 256: Material (eins pro Zeile, leer = kein Material)
+- Z. 257: Varianten (optional, eine pro Zeile)
+- Z. 258: Pädagogische Gedanken (optional)
+- Z. 259: Fragen zum Nachgespräch (optional)
+- Z. 262: Sicherheit und Tipp
+- Z. 263: Gefahren und Risiken (eins pro Zeile)
+- Z. 263: (Attribut) Worauf muss die Spielleitung achten?
+- Z. 264: Tipp (optional)
+- Z. 267: Von dir
+- Z. 269: Website
+- Z. 270: Ich habe das Spiel selbst beschrieben oder darf es teilen. Das Manna-Team darf es bearbeiten und ggf. veröffentlichen.
+- Z. 271: Einreichen
+- Z. 275: Danke, dass du mithilfst, unsere Sammlung gigantisch zu machen. Liebe geht raus! &lt;3
+- Z. 276: ← Zur Spielesammlung
+- Z. 281: ← Zur Spielesammlung
+- Z. 285: Countdown
+- Z. 289: (Attribut) Zeit auswählen
+- Z. 290: (Attribut) Eigene Zeit
+- Z. 291: − 1 Min +
+- Z. 291: (Attribut) Eine Minute weniger
+- Z. 291: (Attribut) Eine Minute mehr
+- Z. 292: − 00 Sek +
+- Z. 292: (Attribut) Fünf Sekunden weniger
+- Z. 292: (Attribut) Fünf Sekunden mehr
+- Z. 295: Start
+- Z. 296: Pause
+- Z. 297: Zurücksetzen
+- Z. 299: Zuschaueransicht zeigen
+- Z. 302: ← Gameshows
+- Z. 306: Eigenes Spiel
+- Z. 308: ← Gameshows
+- Z. 313: Spiel einrichten
+- Z. 316: ← Zurück
+- Z. 318: Exportieren
+- Z. 319: Speichern
+- Z. 320: Spiel starten
+- Z. 326: Einstellungen
+- Z. 328: Spielbrett bearbeiten
+- Z. 329: Zuschaueransicht zeigen
+- Z. 330: Die Zuschaueransicht öffnet ein zweites Fenster. Dieses kannst du nun auf den Beamer ziehen (dort am besten einmal auf das Vollbild-Symbol klicken). Im ersten Fenster hast du jetzt eine Moderatorenansicht, mit so hilfreichem Kram, wie den Antworten, der Möglichkeit der Punktevergabe und mehr. Die Zuschauer sehen nur eine Zuschaueransicht, mit tollen Animationen, aber keine Insights.
+- Z. 333: Sicherung erstellen
+- Z. 334: Sicherung einspielen
+- Z. 336: Eine Sicherung enthält dein aktuelles Spielbrett, alle eigenen Vorlagen und deine eigenen Spiele. Beim Einspielen landen Spielbrett und Vorlagen unter „Vorlagen“, die eigenen Spiele unter „Eigenes Spiel“. Dein aktuelles Spielbrett bleibt unverändert.
+- Z. 338: ← Zurück
+- Z. 343: Konto
+- Z. 345: Mit einem Konto hast du deine eigenen Spiele, Vorlagen, Favoriten und dein Spielbrett auf jedem Gerät. Ohne Konto funktioniert Manna wie bisher.
+- Z. 347: E-Mail
+- Z. 348: Passwort
+- Z. 349: Anmelden
+- Z. 350: Passwort vergessen?
+- Z. 352: Noch kein Konto? Konto erstellen
+- Z. 353: Für ein Konto speichern wir deine E-Mail-Adresse und das, was du in Manna anlegst, auf Servern in Frankfurt. Mehr dazu im Datenschutz .
+- Z. 356: Konto erstellen
+- Z. 357: E-Mail
+- Z. 358: Username
+- Z. 359: Mit deinem Username kannst du Spiele mit Daumen hoch bewerten. Du kannst ihn später im Konto ändern.
+- Z. 360: Passwort (mindestens 8 Zeichen)
+- Z. 361: Konto erstellen
+- Z. 363: Ich habe schon ein Konto
+- Z. 364: Für ein Konto speichern wir deine E-Mail-Adresse, deinen Username und das, was du in Manna anlegst, auf Servern in Frankfurt. Mehr dazu im Datenschutz .
+- Z. 368: Code aus der E-Mail
+- Z. 369: Bestätigen
+- Z. 371: Code nochmal schicken
+- Z. 372: Zurück zur Anmeldung
+- Z. 377: Angemeldet als ( )
+- Z. 380: Jetzt abgleichen Passwort ändern
+- Z. 383: Username
+- Z. 384: Mit einem Username kannst du Spiele mit Daumen hoch bewerten. Andere sehen nur, wie viele Daumen ein Spiel hat, nicht von wem.
+- Z. 385: Username speichern
+- Z. 390: Abmelden
+- Z. 391: Abmelden und Daten von diesem Gerät entfernen Sinnvoll an fremden oder geteilten Geräten
+- Z. 392: Konto löschen
+- Z. 396: Neues Passwort (mindestens 8 Zeichen)
+- Z. 397: Passwort speichern
+- Z. 400: ← Zurück
+- Z. 405: Der große Preis Gleich geht's los
+- Z. 405: (Attribut) Manna
+- Z. 406: (Attribut) Vollbild
+- Z. 406: (Attribut) Vollbild
+- Z. 414: (Attribut) Schließen – Feld bleibt offen
+- Z. 414: (Attribut) Schließen
+- Z. 423: Lösung zeigen
+- Z. 428: Geschafft
+- Z. 429: Nicht geschafft
+- Z. 438: ACTION! SONDERFELD
+- Z. 443: (Attribut) Antippen zeigt sofort alles
+- Z. 444: Spiel beendet
+- Z. 449: Zurück zum Startmenü
+- Z. 457: Einstellungen
+- Z. 458: ▶ Zum Spiel
+- Z. 462: Allgemein
+- Z. 464: Titel der Show
+- Z. 469: Punktwerte der Zeilen
+- Z. 473: Soundeffekte
+- Z. 478: Gruppen
+- Z. 479: Farbe antippen zum Ändern. Den Punktestand kannst du hier auch von Hand korrigieren.
+- Z. 481: + Gruppe hinzufügen
+- Z. 485: Kategorien, Fragen &amp; Aufgaben
+- Z. 486: Klassisch: Die Lösung bleibt verdeckt, bis du auf „Lösung zeigen“ tippst. Multiple Choice: Antwort antippen zum Einloggen, dann auflösen. Bei beiden kann eine andere Gruppe die halbe Punktzahl bekommen. Schätzfrage: Jede Gruppe gibt eine Zahl ab, wer am nächsten dran ist, gewinnt. Aufgabe: Nur die Gruppe am Zug spielt. ACTION: Alle Gruppen spielen mit, du wählst den Gewinner. Auf dem Spielbrett sieht das Feld normal aus, erst beim Antippen gibt es die Überraschung.
+- Z. 492: Spiel &amp; Daten
+- Z. 493: Alles wird automatisch auf diesem Gerät gespeichert. Zum Sichern oder Übertragen auf ein anderes Gerät: Export kopieren und z. B. in eine Notiz einfügen.
+- Z. 495: Neue Runde (Punkte &amp; Felder zurücksetzen)
+- Z. 499: Export erzeugen &amp; kopieren
+- Z. 500: Text unten importieren
+- Z. 501: Datei importieren (.json)
+- Z. 503: (Attribut) Hier erscheint der Export – oder füge einen Export zum Importieren ein.
+- Z. 509: Version &amp; Updates
+- Z. 510: Ist das iPad im WLAN, lädt die App neue Versionen automatisch im Hintergrund. Ohne Internet läuft sie einfach mit der zuletzt geladenen Version weiter.
+- Z. 512: Changelog anzeigen
+- Z. 513: Jetzt nach Updates suchen
+- Z. 520: Manna Abbrechen OK
+- Z. 521: Username festlegen Abmelden Speichern
+- Z. 521: (Attribut) Username
+- Z. 522: Changelog ✕ Alles klar
+- Z. 522: (Attribut) Schließen
+- Z. 522: (Attribut) Schließen
+- Z. 523: Neue Version geladen! Jetzt aktualisieren ✕
+- Z. 523: (Attribut) Später
 
 ## rechtliches.html
 
@@ -447,10 +447,10 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 
 ## js/data.js
 
-- Z. 76: Stabilität verbessert
-- Z. 80: Überarbeitung Pädagogischer Kram
-- Z. 86: Stabilität verbessert
-- Z. 196: Stabilität verbessert
+- Z. 79: Stabilität verbessert
+- Z. 83: Überarbeitung Pädagogischer Kram
+- Z. 89: Stabilität verbessert
+- Z. 199: Stabilität verbessert
 
 ## js/gameshows/vorlagen.js
 
@@ -682,50 +682,50 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 
 ## js/sammlung.js
 
-- Z. 90: ab … Personen
-- Z. 90: …–… Personen
-- Z. 92: …–… Minuten
-- Z. 92: ab … Minuten
-- Z. 92: … Minuten
-- Z. 95: drinnen und draußen
-- Z. 109: …: …
-- Z. 110: So geht’s
-- Z. 112: Pädagogische Gedanken
-- Z. 113: Fragen zum Nachgespräch
-- Z. 196: …
-- Z. 196: …
-- Z. 225: (… aktiv)
-- Z. 248: Filter (… aktiv)
-- Z. 250: 1 ähnliches Spiel
-- Z. 250: ähnliche Spiele
-- Z. 255: Die Spiele konnten nicht geladen werden. Öffne die Spielesammlung noch einmal, sobald du Internet hast.
-- Z. 255: Spiele werden geladen …
-- Z. 256: Kein Spiel gefunden für „…“. Prüf die Schreibweise oder versuch ein anderes Wort.
-- Z. 257: Kein Spiel gefunden für „…“, solange die Filter aktiv sind.
-- Z. 265: ★
-- Z. 266: Gefunden in …: …
-- Z. 267: Erlebnispädagogik
-- Z. 275: …, wenn du die Filter zurücksetzt.
-- Z. 276: Filter zurücksetzen
-- Z. 295: …
-- Z. 296: …
-- Z. 302: Passende Gruppenphasen ({n})
-- Z. 307: …
-- Z. 308: Erlebnispädagogik
-- Z. 308: Erlebnispädagogik
-- Z. 309: …
-- Z. 310: …',ph.length))}
-- Z. 311: ${MannaSpiel.PHASEN.filter(x=>ph.includes(x.id)).map(x=>
+- Z. 93: ab … Personen
+- Z. 93: …–… Personen
+- Z. 95: …–… Minuten
+- Z. 95: ab … Minuten
+- Z. 95: … Minuten
+- Z. 98: drinnen und draußen
+- Z. 112: …: …
+- Z. 113: So geht’s
+- Z. 115: Pädagogische Gedanken
+- Z. 116: Fragen zum Nachgespräch
+- Z. 199: …
+- Z. 199: …
+- Z. 228: (… aktiv)
+- Z. 251: Filter (… aktiv)
+- Z. 253: 1 ähnliches Spiel
+- Z. 253: ähnliche Spiele
+- Z. 258: Die Spiele konnten nicht geladen werden. Öffne die Spielesammlung noch einmal, sobald du Internet hast.
+- Z. 258: Spiele werden geladen …
+- Z. 259: Kein Spiel gefunden für „…“. Prüf die Schreibweise oder versuch ein anderes Wort.
+- Z. 260: Kein Spiel gefunden für „…“, solange die Filter aktiv sind.
+- Z. 268: ★
+- Z. 269: Gefunden in …: …
+- Z. 270: Erlebnispädagogik
+- Z. 278: …, wenn du die Filter zurücksetzt.
+- Z. 279: Filter zurücksetzen
+- Z. 298: …
+- Z. 299: …
+- Z. 305: Passende Gruppenphasen ({n})
+- Z. 310: …
+- Z. 311: Erlebnispädagogik
+- Z. 311: Erlebnispädagogik
 - Z. 312: …
-- Z. 321: Wir haben hier auch so Material schon für dich fertig ...
-- Z. 326: …${ok.map(d=>
-- Z. 332: ……
-- Z. 345: Kein Material nötig.
-- Z. 348: So geht’s
-- Z. 350: Pädagogische Gedanken…
-- Z. 351: Fragen zum Nachgespräch…
-- Z. 352: Gefahren und Risiken…
-- Z. 353: Tipp…
+- Z. 313: …',ph.length))}
+- Z. 314: ${MannaSpiel.PHASEN.filter(x=>ph.includes(x.id)).map(x=>
+- Z. 315: …
+- Z. 324: Wir haben hier auch so Material schon für dich fertig ...
+- Z. 329: …${ok.map(d=>
+- Z. 335: ……
+- Z. 348: Kein Material nötig.
+- Z. 351: So geht’s
+- Z. 353: Pädagogische Gedanken…
+- Z. 354: Fragen zum Nachgespräch…
+- Z. 355: Gefahren und Risiken…
+- Z. 356: Tipp…
 
 ## js/einreichen.js
 
@@ -852,12 +852,13 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 
 ## js/teilen.js
 
-- Z. 8: Teile dieses Spiel mit deinem Team!
-- Z. 9: Teile diesen Artikel mit deinem Team!
-- Z. 14: Kopieren nicht möglich. Bitte den Link aus der Adresszeile kopieren.
-- Z. 65: …
-- Z. 66: …
-- Z. 67: ……
+- Z. 10: Teile dieses Spiel mit deinem Team!
+- Z. 11: Teile diesen Artikel mit deinem Team!
+- Z. 16: Kopieren nicht möglich. Bitte den Link aus der Adresszeile kopieren.
+- Z. 52: – Manna
+- Z. 94: …
+- Z. 95: …
+- Z. 96: ……
 
 ## editor/editor.js
 

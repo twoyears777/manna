@@ -22,6 +22,9 @@ PORT = 8799
 URL = f'http://localhost:{PORT}/index.html'
 EDITOR = f'http://localhost:{PORT}/editor/'
 FIXTURE = {'json': b'', 'artikel': None}   # was der Testserver als spiele/alle.json (und auf Wunsch als js/artikel.js) ausliefert
+# Ab 1.47.0: Spielseiten (spiele/<id>/index.html) und 404.html, gebaut aus den Testspielen (tools/build-seiten.js).
+# Der Testserver verhält sich dabei wie GitHub Pages: Ordner ohne Schrägstrich -> Weiterleitung, Unbekanntes -> 404.html mit Status 404.
+SEITEN = {'dir': os.path.join(ROOT, 'tests', '.seiten')}
 CHROME = os.environ.get('CHROME_PATH')  # optional: eigener Browser
 
 results = []
@@ -45,7 +48,22 @@ def serve():
             if self.path.split('?')[0] == '/js/artikel.js' and FIXTURE['artikel'] is not None:
                 self.send_response(200); self.send_header('Content-Type', 'text/javascript; charset=utf-8')
                 self.send_header('Cache-Control', 'no-cache'); self.end_headers(); self.wfile.write(FIXTURE['artikel']); return
+            pfad = unquote(self.path.split('?')[0].split('#')[0])
+            m = re.match(r'^/spiele/([a-z0-9-]+)(/|/index\.html)?$', pfad)
+            if m:
+                seite = os.path.join(SEITEN['dir'], 'spiele', m.group(1), 'index.html')
+                if not os.path.isfile(seite): return self.send_error(404)
+                if not m.group(2):
+                    self.send_response(301); self.send_header('Location', '/spiele/' + m.group(1) + '/'); self.end_headers(); return
+                return self.html(200, open(seite, 'rb').read())
             return super().do_GET()
+        def html(self, code, body):
+            self.send_response(code); self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(body))); self.end_headers(); self.wfile.write(body)
+        def send_error(self, code, message=None, explain=None):
+            f = os.path.join(SEITEN['dir'], '404.html')
+            if code == 404 and os.path.isfile(f): return self.html(404, open(f, 'rb').read())
+            return super().send_error(code, message, explain)
     handler = functools.partial(Quiet, directory=ROOT)
     socketserver.TCPServer.allow_reuse_address = True
     httpd = socketserver.TCPServer(('localhost', PORT), handler)
@@ -150,6 +168,10 @@ def spiele_checks():
     r = build(os.path.join(ROOT, 'tests', 'testspiele'), out)
     check('Testspiele bauen', r.returncode == 0, r.stderr)
     FIXTURE['json'] = open(out, 'rb').read()
+    import shutil
+    shutil.rmtree(SEITEN['dir'], ignore_errors=True)
+    r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'build-seiten.js'), out, SEITEN['dir']], capture_output=True, text=True)
+    check('Spielseiten der Testspiele bauen', r.returncode == 0, r.stderr)
     with tempfile.TemporaryDirectory() as t:
         open(os.path.join(t, 'kaputt.txt'), 'w', encoding='utf-8').write('MANNA-SPIEL v1\nName: Kaputt\nAlter: Senioren\n')
         r = build(t, os.path.join(t, 'alle.json'))
@@ -176,6 +198,144 @@ def spiele_checks():
     wf = open(os.path.join(ROOT, '.github/workflows/tests.yml'), encoding='utf-8').read()
     check('Rohfassungen kommen nicht auf die Website', "--exclude 'rohfassungen'" in wf)
     check('Gelände-/Stadtspiele kommen nicht auf die Website', "--exclude 'gelaendespiele'" in wf)
+
+def seiten(alle, ziel):
+    return subprocess.run(['node', os.path.join(ROOT, 'tools', 'build-seiten.js'), alle, ziel], capture_output=True, text=True)
+
+SITE = 'https://www.manna-games.de'
+def ld_json(html):
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+    return json.loads(m.group(1)) if m else None
+
+def seiten_checks():
+    """Ab 1.47.0: eigene Adressen für Spiele (spiele/<id>/), 404.html, sitemap.xml, robots.txt, umbenannte Spiele."""
+    print('Spielseiten (eigene Adressen, Suchmaschinen)')
+    import shutil, xml.etree.ElementTree as ET
+    idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    check('index.html: <base href="/"> (Spielseiten finden die App-Dateien)', idx.count('<base href="/">') == 1 and idx.index('<base href="/">') < idx.index('<link rel="manifest"'))
+    check('index.html: Beschreibung, Canonical und Vorschau der Startseite', all(x in idx for x in ['<meta name="description" content="', '<link rel="canonical" href="' + SITE + '/">', '<meta property="og:title"', '<meta property="og:image"']))
+    check('index.html: keine Entwurfs-Texte', 'ENTWURF' not in idx)
+    check('Spielseiten-Skript nur auf Spielseiten, nicht in der App', 'js/spielseite.js' not in idx and os.path.exists(os.path.join(ROOT, 'js', 'spielseite.js')))
+
+    # Echte Spiele: jede Seite entsteht, keine Adresse doppelt, Inhalt und Kopfdaten stimmen
+    d = json.load(open(os.path.join(ROOT, 'spiele', 'alle.json'), encoding='utf-8'))
+    with tempfile.TemporaryDirectory() as t:
+        r = seiten(os.path.join(ROOT, 'spiele', 'alle.json'), t)
+        check('echte Spiele: Spielseiten bauen fehlerfrei', r.returncode == 0, (r.stdout + r.stderr).strip())
+        ids = [g['id'] for g in d['spiele']]
+        da = sorted(x for x in os.listdir(os.path.join(t, 'spiele')) if os.path.isfile(os.path.join(t, 'spiele', x, 'index.html')))
+        umz = d.get('umzuege', {})
+        check('echte Spiele: jede Seite erzeugt, keine doppelte Adresse', len(ids) == len(set(ids)) and sorted(ids + list(umz)) == da, (len(ids), len(da)))
+        fehler = []
+        for g in d['spiele']:
+            h = open(os.path.join(t, 'spiele', g['id'], 'index.html'), encoding='utf-8').read()
+            ld = ld_json(h)
+            esc = lambda x: x.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;').replace("'", '&#39;')
+            ok = (f'<link rel="canonical" href="{SITE}/spiele/{g["id"]}/">' in h and h.count('<title>') == 1
+                  and f'<title>{esc(g["name"])} – Manna</title>' in h and '<meta name="description" content="' in h
+                  and f'<h1 class="menu-title">{esc(g["name"])}</h1>' in h and esc(g['ablauf'][0]) in h
+                  and ld and ld['@graph'][0]['name'] == g['name'] and ld['@graph'][0]['url'] == f'{SITE}/spiele/{g["id"]}/'
+                  and h.count('<!-- SEO-Start -->') == 1 and 'rel="canonical" href="' + SITE + '/"' not in h
+                  and '<script src="js/spielseite.js"></script>' in h and h.count('<base href="/">') == 1)
+            if not ok: fehler.append(g['id'])
+        check('echte Spiele: Titel, Beschreibung, Canonical, Spieltext und schema.org auf jeder Seite', not fehler, fehler[:5])
+        sm = open(os.path.join(t, 'sitemap.xml'), encoding='utf-8').read()
+        try:
+            locs = [e.text for e in ET.fromstring(sm).iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+        except Exception as e:
+            locs = []; check('sitemap.xml ist gültiges XML', False, str(e))
+        check('sitemap.xml: Startseite und alle Spiele, sonst nichts', locs == [SITE + '/'] + [f'{SITE}/spiele/{i}/' for i in ids], len(locs))
+        f404 = open(os.path.join(t, '404.html'), encoding='utf-8').read()
+        check('404.html: die App, nicht im Index', '<meta name="robots" content="noindex">' in f404 and 'rel="canonical"' not in f404 and '<script src="js/teilen.js"></script>' in f404)
+        for a, n in umz.items():
+            h = open(os.path.join(t, 'spiele', a, 'index.html'), encoding='utf-8').read()
+            check(f'umbenanntes Spiel: {a} leitet weiter auf {n}', f'url=/spiele/{n}/' in h and 'noindex' in h and '<script' not in h)
+        # Nochmal in denselben Ordner bauen: alte Seiten werden ersetzt, nichts anderes wird gelöscht
+        open(os.path.join(t, 'spiele', 'eigene-datei.txt'), 'w').write('bleibt')
+        os.makedirs(os.path.join(t, 'spiele', 'fremder-ordner')); open(os.path.join(t, 'spiele', 'fremder-ordner', 'index.html'), 'w').write('fremd')
+        r = seiten(os.path.join(ROOT, 'spiele', 'alle.json'), t)
+        check('Spielseiten zweimal bauen: klappt, Fremdes bleibt', r.returncode == 0 and os.path.exists(os.path.join(t, 'spiele', 'eigene-datei.txt')) and os.path.exists(os.path.join(t, 'spiele', 'fremder-ordner', 'index.html')), r.stderr)
+
+    # Sicherheit: eingereichte Spieltexte dürfen nichts ausführen und die Seite nicht verbiegen
+    with tempfile.TemporaryDirectory() as t:
+        boese = '<script>alert(1)</script>"><img src=x onerror=alert(2)></script><!--'
+        dt = json.loads(FIXTURE['json'])
+        g = dt['spiele'][0]
+        g.update(name='Böse ' + boese, kurz='Kurz ' + boese + '   & </script>', ablauf=['Ablauf ' + boese], ablaufZeilen=['1. Ablauf ' + boese],
+                 hinweis='Tipp ' + boese, methode=True, material=['Seil ' + boese], materialZeilen=['- Seil ' + boese])
+        g['rollen'] = {'liste': [{'name': 'R' + boese, 'text': 'T' + boese}], 'tabelle': {'kopf': ['A' + boese, 'B'], 'zeilen': [['x' + boese, 'y']]}, 'hinweis': 'H' + boese}
+        open(os.path.join(t, 'alle.json'), 'w', encoding='utf-8').write(json.dumps(dt))
+        r = seiten(os.path.join(t, 'alle.json'), t)
+        h = open(os.path.join(t, 'spiele', g['id'], 'index.html'), encoding='utf-8').read() if r.returncode == 0 else ''
+        roh = h.replace(idx.split('<!-- SEO-Start -->')[0], '')
+        check('Sicherheit: Spieltexte werden escaped (kein Skript, kein Bild, kein Kommentar aus dem Text)',
+              r.returncode == 0 and '<script>alert' not in h and h.count('<img') == idx.count('<img') and h.count('<script') == idx.count('<script') + 2
+              and h.count('<!--') == idx.count('<!--') + 1 and h.count('-->') == idx.count('-->') + 1, r.stderr[:300])
+        ld = ld_json(h)
+        check('Sicherheit: schema.org-Daten bleiben gültig und enthalten den Text unverändert', ld is not None and ld['@graph'][0]['name'] == g['name'] and '</script>' not in h.split('application/ld+json">')[1].split('</script>')[0], '')
+        check('Methode erscheint nicht auf der Spielseite', 'Methode' not in roh.split('<!-- SEO-Ende -->')[1].split('</article>')[0] if r.returncode == 0 else False)
+        dt['spiele'].append(dict(dt['spiele'][1], id='../boese'))
+        open(os.path.join(t, 'alle2.json'), 'w', encoding='utf-8').write(json.dumps(dt))
+        r = seiten(os.path.join(t, 'alle2.json'), os.path.join(t, 'z'))
+        check('Sicherheit: ungültige Adresse stoppt den Bau (nichts außerhalb von spiele/)', r.returncode == 1 and 'ungültig' in r.stderr and not os.path.exists(os.path.join(t, 'boese')), r.stderr)
+        dt['spiele'][-1]['id'] = dt['spiele'][1]['id']
+        open(os.path.join(t, 'alle3.json'), 'w', encoding='utf-8').write(json.dumps(dt))
+        r = seiten(os.path.join(t, 'alle3.json'), os.path.join(t, 'z'))
+        check('doppelte Adresse stoppt den Bau', r.returncode == 1 and 'doppelt' in r.stderr, r.stderr)
+
+    # robots.txt und Veröffentlichen
+    rb = open(os.path.join(ROOT, 'robots.txt'), encoding='utf-8').read()
+    check('robots.txt: Editor ausgeschlossen, Sitemap angegeben', 'Disallow: /editor/' in rb and f'Sitemap: {SITE}/sitemap.xml' in rb and 'Disallow: /\n' not in rb and 'Disallow: /spiele/\n' not in rb)
+    ed = open(os.path.join(ROOT, 'editor', 'index.html'), encoding='utf-8').read()
+    check('Editor: noindex', '<meta name="robots" content="noindex, nofollow">' in ed)
+    wf = open(os.path.join(ROOT, '.github/workflows/tests.yml'), encoding='utf-8').read()
+    check('GitHub-Lauf baut die Spielseiten vor den Tests', 0 < wf.index('node tools/build-spiele.js') < wf.index('node tools/build-seiten.js') < wf.index('python tests/run_tests.py') and 'fetch-depth: 0' in wf)
+    gi = open(os.path.join(ROOT, '.gitignore'), encoding='utf-8').read()
+    check('Erzeugte Seiten liegen nicht im Repo', all(x in gi.split('\n') for x in ['spiele/*/', '404.html', 'sitemap.xml']))
+
+    # Umbenennungen erkennen (tools/umzuege.js)
+    js = r"""
+const U=require(process.argv[1]);
+// Wie git log: das Neueste zuerst. a->b->c->d (b->c ohne erkannte Umbenennung), e->f->e zurück, g->h, h gibt es nicht mehr
+const umz=U.aufloesen(U.ausLog(['@@Spiel überarbeitet: F → E','R080\tf.txt\te.txt','@@Spiel überarbeitet: E → F','R080\te.txt\tf.txt','@@Neues Spiel: E','A\te.txt','@@Spiel überarbeitet: C → D','R090\tc.txt\td.txt','@@Spiel gelöscht: X','D\tx.txt','@@Spiel überarbeitet: B → C','D\tb.txt','A\tc.txt','@@Spiel überarbeitet: A → B','R100\ta.txt\tb.txt','@@Neues Spiel: G','A\tg.txt','@@Spiel überarbeitet: G → H','R090\tg.txt\th.txt'].join('\n')),['d','e']);
+console.log(JSON.stringify(umz));
+"""
+    r = subprocess.run(['node', '-e', js, os.path.join(ROOT, 'tools', 'umzuege.js')], capture_output=True, text=True)
+    try: umz = json.loads(r.stdout)
+    except Exception: umz = None
+    check('Umbenennungen: Ketten aufgelöst, Rückbenennung und gelöschte Ziele ohne Weiterleitung', umz == {'a': 'd', 'b': 'd', 'c': 'd', 'f': 'e'}, r.stdout + r.stderr)
+
+    # Ablauf wie im Editor, in einem eigenen Test-Repo: veröffentlichen, ändern, umbenennen, löschen, auf Entwurf zurücksetzen
+    with tempfile.TemporaryDirectory() as t:
+        rp = os.path.join(t, 'repo'); sp = os.path.join(rp, 'spiele'); os.makedirs(sp); os.makedirs(os.path.join(rp, 'rohfassungen'))
+        git = lambda *a: subprocess.run(['git', '-C', rp, '-c', 'user.name=Test', '-c', 'user.email=test@example.org', '-c', 'commit.gpgsign=false'] + list(a), capture_output=True, text=True)
+        git('init', '-q')
+        tdir = os.path.join(ROOT, 'tests', 'testspiele')
+        simon = open(os.path.join(tdir, 'simon-says.txt'), encoding='utf-8').read()
+        zeitung = open(os.path.join(tdir, 'zeitungsschlagen.txt'), encoding='utf-8').read()
+        out = os.path.join(t, 'site')
+        def lauf(msg):
+            git('add', '-A'); git('commit', '-q', '-m', msg)
+            r1 = build(sp, os.path.join(sp, 'alle.json')); r2 = seiten(os.path.join(sp, 'alle.json'), out)
+            if r1.returncode or r2.returncode: return None
+            return sorted(x for x in os.listdir(os.path.join(out, 'spiele')) if os.path.isdir(os.path.join(out, 'spiele', x)))
+        open(os.path.join(sp, 'simon-says.txt'), 'w', encoding='utf-8').write(simon)
+        open(os.path.join(sp, 'zeitungsschlagen.txt'), 'w', encoding='utf-8').write(zeitung)
+        check('Ablauf: veröffentlichte Spiele bekommen eine Seite', lauf('Neues Spiel: Simon Says') == ['simon-says', 'zeitungsschlagen'])
+        open(os.path.join(sp, 'simon-says.txt'), 'w', encoding='utf-8').write(simon.replace('Kurzbeschreibung: ', 'Kurzbeschreibung: GEÄNDERT '))
+        lauf('Spiel überarbeitet: Simon Says')
+        check('Ablauf: geändertes Spiel, Seite zeigt den neuen Text', 'GEÄNDERT' in open(os.path.join(out, 'spiele', 'simon-says', 'index.html'), encoding='utf-8').read())
+        os.remove(os.path.join(sp, 'simon-says.txt'))
+        open(os.path.join(sp, 'simon-sagt.txt'), 'w', encoding='utf-8').write(simon.replace('Name: Simon Says', 'Name: Simon sagt'))
+        check('Ablauf: umbenanntes Spiel, neue Seite und Weiterleitung von der alten', lauf('Spiel überarbeitet: Simon Says → Simon sagt') == ['simon-sagt', 'simon-says', 'zeitungsschlagen']
+              and 'url=/spiele/simon-sagt/' in open(os.path.join(out, 'spiele', 'simon-says', 'index.html'), encoding='utf-8').read())
+        os.remove(os.path.join(sp, 'zeitungsschlagen.txt'))
+        check('Ablauf: gelöschtes Spiel verliert seine Seite', lauf('Spiel gelöscht: Zeitungsschlagen') == ['simon-sagt', 'simon-says'])
+        os.rename(os.path.join(sp, 'simon-sagt.txt'), os.path.join(rp, 'rohfassungen', 'simon-sagt.txt'))
+        open(os.path.join(sp, 'nachts-in-palermo.txt'), 'w', encoding='utf-8').write(open(os.path.join(tdir, 'nachts-in-palermo.txt'), encoding='utf-8').read())
+        check('Ablauf: Spiel zurück auf Entwurf verliert Seite und Weiterleitung', lauf('Zur Rohfassung: Simon sagt') == ['nachts-in-palermo'])
+        sm = open(os.path.join(out, 'sitemap.xml'), encoding='utf-8').read()
+        check('Ablauf: Sitemap nur mit veröffentlichten Spielen', 'nachts-in-palermo' in sm and 'simon' not in sm and 'zeitung' not in sm and '<lastmod>' in sm)
 
 def format_checks(m):
     print('Textformat')
@@ -1933,7 +2093,8 @@ def konto_checks(p):
     ctxA.close(); ctxB.close(); b.close()
 
 def teilen_checks(p):
-    """Ab 1.38.0: Eigene Adressen für Spiele und Artikel (#spiel/<id>, #artikel/<id>), Zurück im Browser, Teilen-Knöpfe."""
+    """Ab 1.38.0: Eigene Adressen für Spiele und Artikel, Zurück im Browser, Teilen-Knöpfe. Ab 1.47.0 haben Spiele …/spiele/<id>/,
+    alte Links mit #spiel/<id> öffnen das Spiel weiter und werden auf die neue Adresse umgestellt."""
     print('Links und Teilen')
     b = p.chromium.launch(**({'executable_path': CHROME} if CHROME else {}), args=['--no-sandbox'])
     errs = []
@@ -1947,8 +2108,8 @@ def teilen_checks(p):
     check('Link zu einem Artikel öffnet ihn direkt, mit Teilen-Knöpfen', r == ['art', '#artikel/' + aid, True, True], str(r))
     check('Artikel: Überschrift zum Teilen', 'Teile diesen Artikel mit deinem Team!' in m.text_content('#artTeilen .teilen h3'))
     m.goto('about:blank'); m.goto(URL + '#spiel/' + gid); m.wait_for_timeout(800)
-    r = m.evaluate('[screenName,location.hash,[...document.querySelectorAll("#gameSheet .game-actions > *")].map(b=>b.id||b.dataset.teilen)]')
-    check('Link zu einem Spiel öffnet es direkt (nach dem Laden der Spiele)', r[:2] == ['game', '#spiel/' + gid], str(r))
+    r = m.evaluate('[screenName,location.pathname+location.hash,[...document.querySelectorAll("#gameSheet .game-actions > *")].map(b=>b.id||b.dataset.teilen)]')
+    check('Alter Link (#spiel/…) öffnet das Spiel direkt, Adresse wird zur neuen', r[:2] == ['game', '/spiele/' + gid + '/'], str(r))
     check('Spiel: Teilen-Knöpfe in der Zeile mit Favorit und Gefällt mir', r[2] == ['btnFav', 'btnDaumen', 'kopieren', 'whatsapp'] and m.locator('#gameSheet .note.teilen').count() == 0, str(r))
     m.goto('about:blank'); m.goto(URL + '#spiel/gibt-es-nicht'); m.wait_for_timeout(800)
     r = m.evaluate('[screenName,location.hash]')
@@ -1956,26 +2117,126 @@ def teilen_checks(p):
     m.goto('about:blank'); m.goto(URL); m.wait_for_timeout(300)
     m.click('#gcColl'); m.wait_for_timeout(500)
     m.evaluate('g=>openGame(g)', gid); m.wait_for_timeout(100)
-    check('Spiel öffnen: Adresszeile zeigt das Spiel', m.evaluate('location.hash') == '#spiel/' + gid)
+    check('Spiel öffnen: Adresszeile zeigt das Spiel', m.evaluate('location.pathname+location.hash') == '/spiele/' + gid + '/')
     m.go_back(); m.wait_for_timeout(200)
-    r = m.evaluate('[screenName,location.hash]')
-    check('Zurück im Browser: wieder in der Spielesammlung', r == ['coll', ''], str(r))
+    r = m.evaluate('[screenName,location.pathname+location.hash]')
+    check('Zurück im Browser: wieder in der Spielesammlung', r == ['coll', '/index.html'], str(r))
     m.go_forward(); m.wait_for_timeout(200)
-    check('Vor im Browser: wieder beim Spiel', m.evaluate('[screenName,location.hash]') == ['game', '#spiel/' + gid])
+    check('Vor im Browser: wieder beim Spiel', m.evaluate('[screenName,location.pathname+location.hash]') == ['game', '/spiele/' + gid + '/'])
     m.evaluate('window._u=null;window.open=u=>{window._u=u;}')
     m.click('#gameSheet [data-teilen=whatsapp]')
     u = m.evaluate('window._u') or ''
-    check('WhatsApp-Knopf öffnet wa.me mit dem Link', u.startswith('https://wa.me/?text=') and ('%23spiel%2F' + gid) in u, u)
+    check('WhatsApp-Knopf öffnet wa.me mit dem Link', u.startswith('https://wa.me/?text=') and ('%2Fspiele%2F' + gid + '%2F') in u and '%23' not in u, u)
     import urllib.parse
     wt = urllib.parse.unquote(u.split('text=', 1)[1]).split('\n')
-    check('WhatsApp-Text: Satz, Spieltitel, Link', wt[0] == 'Schau dir dieses Spiel auf Manna an:' and wt[1] == m.evaluate('g=>GAMES.find(x=>x.id===g).name', gid) and wt[2].endswith('#spiel/' + gid), wt)
+    check('WhatsApp-Text: Satz, Spieltitel, Link', wt[0] == 'Schau dir dieses Spiel auf Manna an:' and wt[1] == m.evaluate('g=>GAMES.find(x=>x.id===g).name', gid) and wt[2] == URL.rsplit('/', 1)[0] + '/spiele/' + gid + '/', wt)
     ctx.grant_permissions(['clipboard-read', 'clipboard-write'], origin=URL.rstrip('/'))
     m.click('#gameSheet [data-teilen=kopieren]'); m.wait_for_timeout(200)
-    check('Link kopieren: Link in der Zwischenablage', m.evaluate('navigator.clipboard.readText()').endswith('#spiel/' + gid))
+    check('Link kopieren: neue Adresse in der Zwischenablage', m.evaluate('navigator.clipboard.readText()') == URL.rsplit('/', 1)[0] + '/spiele/' + gid + '/')
     m.click('#btnGameBack'); m.wait_for_timeout(100)
-    check('Zurück-Knopf der App: Adresse aufgeräumt', m.evaluate('[screenName,location.hash]') == ['coll', ''])
+    check('Zurück-Knopf der App: Adresse aufgeräumt (Startadresse der App)', m.evaluate('[screenName,location.pathname+location.hash]') == ['coll', '/'])
     ctx.close()
     check('Links und Teilen: keine JavaScript-Fehler', not errs, '; '.join(errs[:3]))
+    b.close()
+
+def spielseiten_checks(p):
+    """Ab 1.47.0: Spielseiten …/spiele/<id>/ im Browser: sehen aus und funktionieren wie die App, auch offline, für ältere App-Fassungen
+    und ohne JavaScript (Suchmaschinen)."""
+    print('Spielseiten im Browser')
+    b = p.chromium.launch(**({'executable_path': CHROME} if CHROME else {}), args=['--no-sandbox'])
+    errs = []
+    BASIS = URL.rsplit('/', 1)[0]
+    d = json.loads(FIXTURE['json']); g0 = d['spiele'][0]; gid = g0['id']
+    def neu(**kw):
+        ctx = b.new_context(**dict(dict(viewport={'width': 1280, 'height': 900}, service_workers='block'), **kw))
+        m = ctx.new_page(); m.on('pageerror', lambda e: errs.append(str(e)))
+        m.on('console', lambda c: errs.append('Konsole: ' + c.text) if c.type == 'error' and 'status of 404' not in c.text else None)
+        return ctx, m
+    zustand = lambda m: m.evaluate('[screenName,location.pathname+location.hash,document.title]')
+
+    ctx, m = neu()
+    antwort = m.goto(BASIS + '/spiele/' + gid + '/'); m.wait_for_timeout(800)
+    r = zustand(m)
+    check('Spielseite öffnet das Spiel in der App, Adresse bleibt', antwort.status == 200 and r == ['game', '/spiele/' + gid + '/', g0['name'] + ' – Manna'], str(r))
+    check('Spielseite: alle Knöpfe der App (Favorit, Gefällt mir, Teilen)', m.evaluate('[...document.querySelectorAll("#gameSheet .game-actions > *")].map(b=>b.id||b.dataset.teilen)') == ['btnFav', 'btnDaumen', 'kopieren', 'whatsapp'])
+    check('Spielseite: Titel aus Papierbuchstaben wie in der App', m.locator('#gameTitle').count() == 1)
+    m.click('#btnGameBack'); m.wait_for_timeout(200)
+    r = zustand(m)
+    check('Spielseite: Zurück zur Spielesammlung, Adresse wird zur Startadresse', r == ['coll', '/', 'Manna'], str(r))
+    m.locator('.game-row').first.click(); m.wait_for_timeout(200)
+    check('Aus der Sammlung ein Spiel öffnen: neue Adresse', zustand(m)[1].startswith('/spiele/'))
+    m.go_back(); m.wait_for_timeout(200)
+    check('Zurück im Browser: Spielesammlung', zustand(m)[:2] == ['coll', '/'])
+    m.goto(BASIS + '/spiele/' + gid); m.wait_for_timeout(800)
+    check('Adresse ohne Schrägstrich am Ende: führt zum Spiel', zustand(m)[:2] == ['game', '/spiele/' + gid + '/'], str(zustand(m)))
+    antwort = m.goto(BASIS + '/spiele/gibt-es-nicht/'); m.wait_for_timeout(800)
+    r = zustand(m)
+    check('Gelöschtes Spiel: Status 404, Spielesammlung mit Hinweis wie bisher', antwort.status == 404 and r[:2] == ['coll', '/'] and 'gibt es nicht mehr' in m.text_content('#toast'), str(r))
+    antwort = m.goto(BASIS + '/gibt/es/nicht'); m.wait_for_timeout(500)
+    check('Unbekannte Adresse: Status 404, Startseite der App', antwort.status == 404 and zustand(m)[:2] == ['home', '/'], str(zustand(m)))
+    m.goto(URL + '#artikel/' + m.evaluate('ARTIKEL[0].id')); m.wait_for_timeout(300)
+    check('Artikel-Links bleiben wie bisher', zustand(m)[:2] == ['art', '/index.html#artikel/' + m.evaluate('ARTIKEL[0].id')])
+    m.goto(BASIS + '/spiele/' + gid + '/'); m.wait_for_timeout(800)
+    check('Anmelden: Bestätigungs-Mail führt zur Startadresse, nicht zur Spielseite', m.evaluate('kRedirect()') == BASIS + '/')
+    ctx.close()
+
+    # Umbenanntes Spiel: alter Link und alte Adresse führen zum neuen Namen
+    orig = FIXTURE['json']
+    d2 = json.loads(orig); d2['umzuege'] = {'alter-name': gid}; FIXTURE['json'] = json.dumps(d2).encode()
+    try:
+        ctx, m = neu()
+        m.goto(URL + '#spiel/alter-name'); m.wait_for_timeout(800)
+        check('Umbenanntes Spiel: alter Link führt zum neuen Namen', zustand(m)[:2] == ['game', '/spiele/' + gid + '/'], str(zustand(m)))
+        ctx.close()
+    finally:
+        FIXTURE['json'] = orig
+
+    # Ohne JavaScript (wie eine Suchmaschine ohne Rendern): Spieltext steht in der Seite
+    ctx, m = neu(java_script_enabled=False)
+    m.goto(BASIS + '/spiele/' + gid + '/'); m.wait_for_timeout(200)
+    txt = m.evaluate('document.getElementById("gameSheet").textContent')
+    check('Ohne JavaScript: Spielname, Kurzbeschreibung und Ablauf stehen in der Seite', g0['name'] in txt and g0['kurz'] in txt and g0['ablauf'][0] in txt)
+    check('Ohne JavaScript: Titel und Beschreibung im Kopf', m.title() == g0['name'] + ' – Manna' and m.locator('meta[name=description]').get_attribute('content').startswith(g0['kurz'][:40]))
+    ctx.close()
+
+    # Sieht exakt aus wie die App: Spielseite und alter Link im Bild vergleichen (PC und Handy)
+    for vp in [{'width': 1280, 'height': 900}, {'width': 390, 'height': 760}]:
+        ctx, m = neu(viewport=vp)
+        m.goto(URL + '#spiel/' + gid); m.wait_for_timeout(900); m.mouse.move(0, 0); bild_alt = m.screenshot(full_page=True)
+        m.goto(BASIS + '/spiele/' + gid + '/'); m.wait_for_timeout(900); m.mouse.move(0, 0); bild_neu = m.screenshot(full_page=True)
+        check(f'Spielseite sieht genauso aus wie das Spiel in der App ({vp["width"]} px)', bild_alt == bild_neu)
+        ctx.close()
+
+    # Ältere App-Fassung im Offline-Speicher (bis 1.46.0, kennt nur #spiel/<id>): öffnet das Spiel trotzdem
+    alt = subprocess.run(['git', '-C', ROOT, 'show', '291a929:js/teilen.js'], capture_output=True, text=True).stdout
+    if alt:
+        ctx, m = neu()
+        m.route('**/js/teilen.js', lambda route, req: route.fulfill(status=200, content_type='text/javascript; charset=utf-8', body=alt))
+        m.goto(BASIS + '/spiele/' + gid + '/'); m.wait_for_timeout(900)
+        check('Ältere App-Fassung: Spielseite öffnet das Spiel', m.evaluate('[screenName,location.hash]') == ['game', '#spiel/' + gid], str(m.evaluate('[screenName,location.hash]')))
+        ctx.close()
+    else:
+        check('Ältere App-Fassung: teilen.js aus 1.46.0 gefunden (git)', False)
+
+    # Service Worker: Spielseiten öffnen sofort und offline (die App aus dem Offline-Speicher liest das Spiel aus der Adresse)
+    ctx, m = neu(service_workers='allow')
+    m.goto(URL); m.wait_for_timeout(300)
+    m.evaluate("navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready)"); m.reload(); m.wait_for_timeout(900)
+    m.goto(BASIS + '/spiele/' + gid + '/'); m.wait_for_timeout(900)
+    check('Service Worker: Spielseite öffnet das Spiel', zustand(m)[:2] == ['game', '/spiele/' + gid + '/'] and m.evaluate('!!navigator.serviceWorker.controller'), str(zustand(m)))
+    ctx.set_offline(True)
+    n = ctx.new_page()
+    try:
+        n.goto(BASIS + '/spiele/' + d['spiele'][1]['id'] + '/'); n.wait_for_timeout(900)
+        r = n.evaluate('[screenName,location.pathname,document.querySelector("#gameTitle")?document.querySelector("#gameTitle").textContent:""]')
+        check('Service Worker: Spielseite auch offline', r[:2] == ['game', '/spiele/' + d['spiele'][1]['id'] + '/'] and r[2].replace(' ', '') == d['spiele'][1]['name'].replace(' ', ''), str(r))
+    except Exception as e:
+        check('Service Worker: Spielseite auch offline', False, str(e)[:80])
+    n.close(); ctx.set_offline(False)
+    m.evaluate("navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister())))")
+    ctx.close()
+
+    check('Spielseiten im Browser: keine JavaScript-Fehler', not errs, '; '.join(errs[:3]))
     b.close()
 
 class FakeSupabaseMaterial(FakeSupabase):
@@ -2319,6 +2580,7 @@ if __name__ == '__main__':
         spiele_checks()
         artikel_checks()
         texte_liste()
+        seiten_checks()
         sw_install_check()
         # --schnell: nur Dateien, Spiele und Artikel (wenige Sekunden). Reicht, wenn sich nur artikel/*.txt oder spiele/*.txt geändert haben.
         if '--schnell' in sys.argv:
@@ -2335,6 +2597,7 @@ if __name__ == '__main__':
               stabilitaet_checks(p)
               gc_checks(p)
               teilen_checks(p)
+              spielseiten_checks(p)
               downloads_checks(p)
               schutz_checks(p)
     except Exception:

@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /editor/
+Disallow: /spiele/*.txt$
+
+Sitemap: https://www.manna-games.de/sitemap.xml
