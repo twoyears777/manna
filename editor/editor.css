@@ -162,6 +162,12 @@ legend{font-family:var(--strong);font-weight:700;font-size:1.05rem;padding-right
 .einr-item .von{font-size:.8rem}
 .einr-item .row{margin-top:auto;padding-top:6px}
 .einr-info p{margin:0;overflow-wrap:anywhere}
+.fb-head{margin-top:22px}
+.fb-item{background:var(--paper);color:var(--ink);border-radius:3px;padding:16px 18px;box-shadow:0 6px 16px #0005;display:flex;flex-direction:column;gap:6px}
+.fb-item .fb-text{font-size:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.fb-item .von{font-size:.8rem;color:var(--ink2);overflow-wrap:anywhere}
+.fb-item .row{padding-top:6px}
+.fb-item .row .btn{padding:.5em 1em;min-height:40px;font-size:.92rem}
 .einr-item .row .primary,.einr-item .row .btn{padding:.5em 1em;min-height:40px;font-size:.92rem}
 /* Fortschritt: klein und unauffällig oben in der Liste */
 .fortschritt{font-size:.82rem;color:var(--muted);margin:2px 0 14px;max-width:520px}

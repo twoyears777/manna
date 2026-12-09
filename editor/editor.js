@@ -763,10 +763,44 @@
     $('#btnSbLogin').disabled = false;
   }
   async function sbLogout() {
-    const s = sb; sbSave(null); einr = []; renderEinr(); loadRech();
+    const s = sb; sbSave(null); einr = []; renderEinr(); fbs = []; renderFb(); loadRech();
     if (s) fetch(DB.url + '/auth/v1/logout', { method: 'POST', headers: { apikey: DB.key, Authorization: 'Bearer ' + s.access } }).catch(() => {});
   }
-  async function loadEinr() { await ladeEinr(); await loadRech(); }
+  async function loadEinr() { await ladeEinr(); await ladeFb(); await loadRech(); }
+  /* ---------- Feedback (ab 1.50.0) ----------
+     Anonymes Feedback aus der App (js/feedback.js, Tabelle „feedback“): Text, Seite, App-Version, Datum. Kein Konto, kein Name.
+     Lesen und löschen darf nur der Admin-Login. Alles kommt von Fremden: nur als Text anzeigen, Längen begrenzt. */
+  let fbs = [];
+  // Die App schickt den internen Namen der Seite mit (bei einem Spiel „game: Name“). Hier lesbar machen, Unbekanntes bleibt, wie es ist.
+  const FB_SEITEN = { home: 'Startseite', coll: 'Spielesammlung', game: 'Spiel', submit: 'Spiel einreichen', konto: 'Konto', paed: 'Pädagogik', art: 'Artikel' };
+  const fbSeite = s => { const t = str(s, 120).trim(), i = t.indexOf(': '), k = i < 0 ? t : t.slice(0, i); return (FB_SEITEN[k] || k) + (i < 0 ? '' : t.slice(i)); };
+  async function ladeFb() {
+    if (!sb) { fbs = []; renderFb(); return; }
+    try {
+      const d = await sbFetch('/rest/v1/feedback?select=id,erstellt_am,text,seite,version&order=erstellt_am.desc&limit=200');
+      fbs = Array.isArray(d) ? d.filter(x => x && (typeof x.id === 'number' || typeof x.id === 'string')) : [];
+    } catch (e) { if (e.status !== 401) toast('Feedback nicht geladen: ' + e.message); }
+    renderFb();
+  }
+  function renderFb() {
+    $('#fbHead').hidden = !sb; $('#fbList').hidden = !sb;
+    $('#fbCount').textContent = sb && fbs.length ? String(fbs.length) : '';
+    const ul = $('#fbList'); ul.innerHTML = '';
+    if (!sb) return;
+    if (!fbs.length) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'Kein Feedback da.'; ul.appendChild(li); return; }
+    fbs.forEach(f => {
+      const li = document.createElement('li'), box = document.createElement('div');
+      box.className = 'fb-item';
+      box.innerHTML = '<span class="fb-text"></span><span class="von"></span><div class="row"><button class="btn">Erledigt (löschen)</button></div>';
+      box.querySelector('.fb-text').textContent = str(f.text, 2000);
+      box.querySelector('.von').textContent = [datum(f.erstellt_am), str(f.seite, 120).trim() ? 'Seite: ' + fbSeite(f.seite) : '', str(f.version, 20).trim() ? 'Version ' + str(f.version, 20).trim() : ''].filter(Boolean).join(' · ');
+      box.querySelector('.btn').onclick = async () => {
+        try { await sbFetch('/rest/v1/feedback?id=eq.' + encodeURIComponent(f.id), { method: 'DELETE' }); fbs = fbs.filter(x => x !== f); renderFb(); toast('Feedback gelöscht.'); }
+        catch (er) { toast('Nicht gelöscht: ' + er.message); }
+      };
+      li.appendChild(box); ul.appendChild(li);
+    });
+  }
   async function ladeEinr() {
     if (!sb) { einr = []; renderEinr(); return; }
     try {

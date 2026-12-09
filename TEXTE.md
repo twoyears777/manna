@@ -255,7 +255,7 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 43: Datenschutz
 - Z. 44: Hinweis: Diese Datenschutzerklärung haben wir mit Hilfe von KI erstellt und bearbeitet. Wir haben sie sorgfältig geprüft. Fällt dir trotzdem etwas auf, das nicht stimmt, schreib uns gern.
 - Z. 46: Kurz gesagt
-- Z. 47: Für Manna brauchst du kein Konto, und Manna setzt keine Cookies. Damit wir sehen, wie viele Leute Manna nutzen, zählen wir Besuche mit dem Dienst GoatCounter. Dabei werden keine Cookies gesetzt und keine persönlichen Daten gespeichert. Erfasst werden nur anonyme Angaben, zum Beispiel welche Seite aufgerufen wurde, Browser und von welcher Seite jemand kam. Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Besucherstatistik (Art. 6 Abs. 1 lit. f DSGVO). Was du in Manna eingibst, also Spielbretter, Vorlagen, eigene Spiele und Spielstände, bleibt in deinem Browser auf deinem Gerät. Nur wenn du freiwillig ein Konto anlegst, speichern wir deine E-Mail-Adresse, deinen Username und deine Inhalte, damit du sie auf mehreren Geräten nutzen kannst. Dazu merken wir uns deine Daumen und welche Spiele du am liebsten öffnest (siehe „Konto“). Und wenn du ein Spiel einreichst, speichern wir, was du dort einträgst (siehe „Spiele einreichen“).
+- Z. 47: Für Manna brauchst du kein Konto, und Manna setzt keine Cookies. Damit wir sehen, wie viele Leute Manna nutzen, zählen wir Besuche mit dem Dienst GoatCounter. Dabei werden keine Cookies gesetzt und keine persönlichen Daten gespeichert. Erfasst werden nur anonyme Angaben, zum Beispiel welche Seite aufgerufen wurde, Browser und von welcher Seite jemand kam. Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Besucherstatistik (Art. 6 Abs. 1 lit. f DSGVO). Was du in Manna eingibst, also Spielbretter, Vorlagen, eigene Spiele und Spielstände, bleibt in deinem Browser auf deinem Gerät. Nur wenn du freiwillig ein Konto anlegst, speichern wir deine E-Mail-Adresse, deinen Username und deine Inhalte, damit du sie auf mehreren Geräten nutzen kannst. Dazu merken wir uns deine Daumen und welche Spiele du am liebsten öffnest (siehe „Konto“). Und wenn du ein Spiel einreichst, speichern wir, was du dort einträgst (siehe „Spiele einreichen“). Schickst du uns Feedback, speichern wir deinen Text, ohne dass wir wissen, von wem er kommt (siehe „Feedback“).
 - Z. 49: Verantwortlich
 - Z. 50: Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist die im Impressum genannte Person.
 - Z. 52: Bereitstellung der Seite (Hosting)
@@ -269,36 +269,40 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 63: Spiele einreichen
 - Z. 64: Du hast eine Perle für uns? Einreichen geht mit Konto. Schickst du über „Selbst ein Spiel einreichen“ ein Spiel, speichern wir das Spiel, das Datum und dein Konto mit Username. So wissen wir, von wem es kommt. Wir nutzen das, um das Spiel zu prüfen, zu bearbeiten und ggf. in die Spielesammlung aufzunehmen, und um dir bei Rückfragen zu schreiben. Gespeichert wird bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt am Main. Mit Supabase haben wir einen Vertrag zur Auftragsverarbeitung. Beim Absenden verarbeitet Supabase technisch bedingt auch deine IP-Adresse in Server-Protokollen. Supabase arbeitet auch von den USA und von Singapur aus. Ein Zugriff von dort lässt sich deshalb nicht ganz ausschließen. Dafür gelten die EU-Standardvertragsklauseln (Art. 46 DSGVO), die Teil des Vertrags mit Supabase sind.
 - Z. 65: Rechtsgrundlage ist deine Einwilligung durch das Absenden (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit per E-Mail an kontakt@manna-games.de widerrufen. Was bis dahin passiert ist, bleibt davon unberührt. Einreichungen löschen wir, sobald wir entschieden haben, spätestens nach 6 Monaten. Löschst du dein Konto, verschwinden auch deine noch offenen Einreichungen. Nehmen wir dein Spiel auf, erscheint es ohne deinen Username und deine E-Mail-Adresse.
-- Z. 67: Konto
-- Z. 68: Ein Konto ist freiwillig. Legst du eines an, speichern wir deine E-Mail-Adresse, dein Passwort (nur als nicht lesbarer Prüfwert, niemand kann es im Klartext sehen), wann du dich registriert, zuletzt angemeldet hast und zuletzt in Manna aktiv warst und die Inhalte, die zwischen deinen Geräten abgeglichen werden: dein Spielbrett (ohne Spielstand), deine eigenen Vorlagen, deine eigenen Spiele mit Bildern, deine Favoriten und welche Standard-Vorlagen du ausgeblendet hast, jeweils mit dem Zeitpunkt der letzten Änderung. Wir nutzen das, damit du dich anmelden kannst und deine Inhalte auf allen deinen Geräten hast. Wann sich Konten registriert haben und zuletzt aktiv waren, sehen wir außerdem in einer Übersicht, damit wir wissen, wie viele Konten Manna nutzen. Für die Bestätigung deiner E-Mail-Adresse und zum Zurücksetzen des Passworts bekommst du von uns E-Mails. Die verschicken wir über unser Postfach bei der Strato GmbH (Berlin).
-- Z. 69: Zum Konto gehört ein Username, den du dir selbst aussuchst. Gibst du einem Spiel einen Daumen hoch, merken wir uns das. Alle anderen sehen nur, wie viele Daumen ein Spiel gesammelt hat, nicht von wem. Außerdem zählen wir mit, welches Spiel du wie oft öffnest und wann zuletzt. So sehen wir, welche Spiele gut ankommen. Einsehen können das nur du und wir, sonst niemand. Werbung machen wir damit nicht.
-- Z. 70: Gespeichert wird bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt am Main. Mit Supabase haben wir einen Vertrag zur Auftragsverarbeitung. Bei der Anmeldung und beim Abgleich verarbeitet Supabase technisch bedingt auch deine IP-Adresse in Server-Protokollen. Supabase arbeitet auch von den USA und von Singapur aus. Ein Zugriff von dort lässt sich deshalb nicht ganz ausschließen. Dafür gelten die EU-Standardvertragsklauseln (Art. 46 DSGVO), die Teil des Vertrags mit Supabase sind. Jedes Konto sieht nur seine eigenen Inhalte.
-- Z. 71: Rechtsgrundlage ist die Bereitstellung des Kontos, das du anlegst (Art. 6 Abs. 1 lit. b DSGVO). Für die Klickzahlen und die Übersicht über aktive Konten ist es unser berechtigtes Interesse, Manna zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Wir speichern die Daten, solange du dein Konto hast. Du kannst es jederzeit in Manna unter „Konto“ selbst löschen. Dann werden deine E-Mail-Adresse, dein Username, deine Daumen, deine Klickzahlen und alle Inhalte im Konto sofort gelöscht. Auf deinem Gerät bleiben deine Inhalte erhalten, bis du sie dort löschst.
-- Z. 73: Speicherung auf deinem Gerät
-- Z. 74: Damit Manna funktioniert und auch offline läuft, speichert die App Daten im Speicher deines Browsers (Local Storage, IndexedDB und ein Offline-Speicher für die App-Dateien). Dazu gehören deine Spielbretter, Vorlagen, eigenen Spiele, Spielstände und Einstellungen. Ohne Konto verlassen diese Daten dein Gerät nicht und werden nicht an uns oder andere übertragen. Mit Konto werden die oben unter „Konto“ genannten Inhalte zusätzlich mit deinem Konto abgeglichen. Solange du angemeldet bist, speichert Manna außerdem einen Zugangsschlüssel für dein Konto im Browser (nicht dein Passwort).
-- Z. 75: Diese Speicherung ist unbedingt erforderlich, damit wir dir die von dir gewünschten Funktionen bereitstellen können. Eine Einwilligung ist dafür nicht nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst alles jederzeit löschen, indem du die Websitedaten für manna-games.de in deinem Browser löschst. Damit sind deine Inhalte aber unwiderruflich weg. Sichere sie vorher über den Export in Manna.
-- Z. 77: Export, Sicherung und Teilen
-- Z. 78: Wenn du Inhalte exportierst, sicherst oder teilst, erzeugt Manna eine Datei oder kopiert den Inhalt in deine Zwischenablage. Das passiert nur, wenn du es selbst auslöst, und vollständig auf deinem Gerät. Wohin du die Datei danach schickst, entscheidest du.
-- Z. 80: Kontakt per E-Mail
-- Z. 81: Wenn du uns schreibst, verwenden wir deine Angaben nur, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen sie, sobald sie dafür nicht mehr gebraucht werden und keine gesetzlichen Aufbewahrungspflichten bestehen.
-- Z. 83: Bereich für die Pflege der Spielesammlung
-- Z. 84: Unter manna-games.de/editor/ liegt ein Werkzeug, mit dem wir die Spielesammlung pflegen. Es ist nur für uns bestimmt und verbindet sich mit GitHub und, zum Beispiel für die eingereichten Spiele und das Material zum Herunterladen, mit Supabase. Beim normalen Benutzen von Manna wird es nicht verwendet.
-- Z. 86: Deine Rechte
-- Z. 87: Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Schreib uns dafür eine E-Mail. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der deines Bundeslandes.
-- Z. 89: Änderungen
-- Z. 90: Wenn Manna neue Funktionen bekommt, die Daten anders verarbeiten, passen wir diese Erklärung vorher an.
-- Z. 94: Weitere Hinweise
-- Z. 96: Urheberrecht
-- Z. 97: Die App, ihre Gestaltung und die Inhalte der Spielesammlung sind urheberrechtlich geschützt. © Lukas Harder. Alle Rechte vorbehalten. Der Quellcode ist öffentlich einsehbar, das ist aber keine Erlaubnis, ihn zu übernehmen oder weiterzuverbreiten.
-- Z. 98: Die Spiele aus der Spielesammlung darfst du für deine eigene Gruppen- und Jugendarbeit nutzen und dafür ausdrucken. Sie anderswo zu veröffentlichen oder weiterzuverbreiten, ist nur mit unserer Erlaubnis gestattet.
-- Z. 100: Deine eigenen Inhalte
-- Z. 101: Was du selbst in Manna erstellst, gehört dir. Wenn du fremde Texte, Bilder, Lieder oder andere Werke einbaust und vor einer Gruppe zeigst, achte bitte selbst auf die Rechte daran.
-- Z. 102: Reichst du ein Spiel ein, bestätigst du, dass du es selbst beschrieben hast oder teilen darfst. Wir dürfen es bearbeiten und in die Spielesammlung aufnehmen. Einen Anspruch darauf oder auf eine Vergütung gibt es nicht.
-- Z. 104: Spiele und Aufsicht
-- Z. 105: Die Spiele und Anleitungen sind sorgfältig zusammengestellt, aber ohne Gewähr. Für die Durchführung, die Sicherheit der Teilnehmenden und die Aufsichtspflicht ist die Leitung vor Ort verantwortlich. Passe Spiele an Alter, Gruppe und Raum an und achte darauf, dass niemand bloßgestellt wird.
-- Z. 107: Haftung
-- Z. 108: Wir stellen Manna sorgfältig und kostenlos zur Verfügung, können aber nicht garantieren, dass es jederzeit fehlerfrei und erreichbar ist. Für Inhalte externer Seiten, auf die wir verlinken, sind deren Betreiber verantwortlich.
-- Z. 111: ← Zurück zu Manna
+- Z. 67: Feedback
+- Z. 68: Über die Lasche „Feedback“ kannst du uns einen Wunsch oder einen Fehler schreiben. Wir speichern nur deinen Text, das Datum, die Version von Manna und die Seite, auf der du gerade warst (bei einem Spiel den Namen des Spiels). Dein Konto, dein Username oder deine E-Mail-Adresse werden nicht mitgeschickt, auch wenn du angemeldet bist. Schreib deshalb bitte nichts Persönliches über dich oder andere in das Feld. Antworten können wir dir darauf nicht.
+- Z. 69: Gespeichert wird bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt am Main. Mit Supabase haben wir einen Vertrag zur Auftragsverarbeitung. Beim Absenden verarbeitet Supabase technisch bedingt auch deine IP-Adresse in Server-Protokollen, wir sehen sie nicht beim Feedback. Supabase arbeitet auch von den USA und von Singapur aus. Ein Zugriff von dort lässt sich deshalb nicht ganz ausschließen. Dafür gelten die EU-Standardvertragsklauseln (Art. 46 DSGVO), die Teil des Vertrags mit Supabase sind.
+- Z. 70: Rechtsgrundlage ist unser berechtigtes Interesse, Manna zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Feedback löschen wir, sobald es erledigt ist, spätestens nach 6 Monaten.
+- Z. 72: Konto
+- Z. 73: Ein Konto ist freiwillig. Legst du eines an, speichern wir deine E-Mail-Adresse, dein Passwort (nur als nicht lesbarer Prüfwert, niemand kann es im Klartext sehen), wann du dich registriert, zuletzt angemeldet hast und zuletzt in Manna aktiv warst und die Inhalte, die zwischen deinen Geräten abgeglichen werden: dein Spielbrett (ohne Spielstand), deine eigenen Vorlagen, deine eigenen Spiele mit Bildern, deine Favoriten und welche Standard-Vorlagen du ausgeblendet hast, jeweils mit dem Zeitpunkt der letzten Änderung. Wir nutzen das, damit du dich anmelden kannst und deine Inhalte auf allen deinen Geräten hast. Wann sich Konten registriert haben und zuletzt aktiv waren, sehen wir außerdem in einer Übersicht, damit wir wissen, wie viele Konten Manna nutzen. Für die Bestätigung deiner E-Mail-Adresse und zum Zurücksetzen des Passworts bekommst du von uns E-Mails. Die verschicken wir über unser Postfach bei der Strato GmbH (Berlin).
+- Z. 74: Zum Konto gehört ein Username, den du dir selbst aussuchst. Gibst du einem Spiel einen Daumen hoch, merken wir uns das. Alle anderen sehen nur, wie viele Daumen ein Spiel gesammelt hat, nicht von wem. Außerdem zählen wir mit, welches Spiel du wie oft öffnest und wann zuletzt. So sehen wir, welche Spiele gut ankommen. Einsehen können das nur du und wir, sonst niemand. Werbung machen wir damit nicht.
+- Z. 75: Gespeichert wird bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt am Main. Mit Supabase haben wir einen Vertrag zur Auftragsverarbeitung. Bei der Anmeldung und beim Abgleich verarbeitet Supabase technisch bedingt auch deine IP-Adresse in Server-Protokollen. Supabase arbeitet auch von den USA und von Singapur aus. Ein Zugriff von dort lässt sich deshalb nicht ganz ausschließen. Dafür gelten die EU-Standardvertragsklauseln (Art. 46 DSGVO), die Teil des Vertrags mit Supabase sind. Jedes Konto sieht nur seine eigenen Inhalte.
+- Z. 76: Rechtsgrundlage ist die Bereitstellung des Kontos, das du anlegst (Art. 6 Abs. 1 lit. b DSGVO). Für die Klickzahlen und die Übersicht über aktive Konten ist es unser berechtigtes Interesse, Manna zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Wir speichern die Daten, solange du dein Konto hast. Du kannst es jederzeit in Manna unter „Konto“ selbst löschen. Dann werden deine E-Mail-Adresse, dein Username, deine Daumen, deine Klickzahlen und alle Inhalte im Konto sofort gelöscht. Auf deinem Gerät bleiben deine Inhalte erhalten, bis du sie dort löschst.
+- Z. 78: Speicherung auf deinem Gerät
+- Z. 79: Damit Manna funktioniert und auch offline läuft, speichert die App Daten im Speicher deines Browsers (Local Storage, IndexedDB und ein Offline-Speicher für die App-Dateien). Dazu gehören deine Spielbretter, Vorlagen, eigenen Spiele, Spielstände und Einstellungen. Ohne Konto verlassen diese Daten dein Gerät nicht und werden nicht an uns oder andere übertragen. Mit Konto werden die oben unter „Konto“ genannten Inhalte zusätzlich mit deinem Konto abgeglichen. Solange du angemeldet bist, speichert Manna außerdem einen Zugangsschlüssel für dein Konto im Browser (nicht dein Passwort).
+- Z. 80: Diese Speicherung ist unbedingt erforderlich, damit wir dir die von dir gewünschten Funktionen bereitstellen können. Eine Einwilligung ist dafür nicht nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst alles jederzeit löschen, indem du die Websitedaten für manna-games.de in deinem Browser löschst. Damit sind deine Inhalte aber unwiderruflich weg. Sichere sie vorher über den Export in Manna.
+- Z. 82: Export, Sicherung und Teilen
+- Z. 83: Wenn du Inhalte exportierst, sicherst oder teilst, erzeugt Manna eine Datei oder kopiert den Inhalt in deine Zwischenablage. Das passiert nur, wenn du es selbst auslöst, und vollständig auf deinem Gerät. Wohin du die Datei danach schickst, entscheidest du.
+- Z. 85: Kontakt per E-Mail
+- Z. 86: Wenn du uns schreibst, verwenden wir deine Angaben nur, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen sie, sobald sie dafür nicht mehr gebraucht werden und keine gesetzlichen Aufbewahrungspflichten bestehen.
+- Z. 88: Bereich für die Pflege der Spielesammlung
+- Z. 89: Unter manna-games.de/editor/ liegt ein Werkzeug, mit dem wir die Spielesammlung pflegen. Es ist nur für uns bestimmt und verbindet sich mit GitHub und, zum Beispiel für die eingereichten Spiele und das Material zum Herunterladen, mit Supabase. Beim normalen Benutzen von Manna wird es nicht verwendet.
+- Z. 91: Deine Rechte
+- Z. 92: Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Schreib uns dafür eine E-Mail. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der deines Bundeslandes.
+- Z. 94: Änderungen
+- Z. 95: Wenn Manna neue Funktionen bekommt, die Daten anders verarbeiten, passen wir diese Erklärung vorher an.
+- Z. 99: Weitere Hinweise
+- Z. 101: Urheberrecht
+- Z. 102: Die App, ihre Gestaltung und die Inhalte der Spielesammlung sind urheberrechtlich geschützt. © Lukas Harder. Alle Rechte vorbehalten. Der Quellcode ist öffentlich einsehbar, das ist aber keine Erlaubnis, ihn zu übernehmen oder weiterzuverbreiten.
+- Z. 103: Die Spiele aus der Spielesammlung darfst du für deine eigene Gruppen- und Jugendarbeit nutzen und dafür ausdrucken. Sie anderswo zu veröffentlichen oder weiterzuverbreiten, ist nur mit unserer Erlaubnis gestattet.
+- Z. 105: Deine eigenen Inhalte
+- Z. 106: Was du selbst in Manna erstellst, gehört dir. Wenn du fremde Texte, Bilder, Lieder oder andere Werke einbaust und vor einer Gruppe zeigst, achte bitte selbst auf die Rechte daran.
+- Z. 107: Reichst du ein Spiel ein, bestätigst du, dass du es selbst beschrieben hast oder teilen darfst. Wir dürfen es bearbeiten und in die Spielesammlung aufnehmen. Einen Anspruch darauf oder auf eine Vergütung gibt es nicht.
+- Z. 109: Spiele und Aufsicht
+- Z. 110: Die Spiele und Anleitungen sind sorgfältig zusammengestellt, aber ohne Gewähr. Für die Durchführung, die Sicherheit der Teilnehmenden und die Aufsichtspflicht ist die Leitung vor Ort verantwortlich. Passe Spiele an Alter, Gruppe und Raum an und achte darauf, dass niemand bloßgestellt wird.
+- Z. 112: Haftung
+- Z. 113: Wir stellen Manna sorgfältig und kostenlos zur Verfügung, können aber nicht garantieren, dass es jederzeit fehlerfrei und erreichbar ist. Für Inhalte externer Seiten, auf die wir verlinken, sind deren Betreiber verantwortlich.
+- Z. 116: ← Zurück zu Manna
 
 ## editor/index.html
 
@@ -319,95 +323,96 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 55: E-Mail
 - Z. 56: Passwort
 - Z. 58: Anmelden
-- Z. 64: Spielesammlung
-- Z. 66: Neues Spiel
-- Z. 69: (Attribut) Suchen …
-- Z. 69: (Attribut) Spiele durchsuchen
-- Z. 70: (Attribut) Welche Spiele anzeigen
-- Z. 71: Alle Spiele
-- Z. 72: Nur Rohfassungen
-- Z. 73: Nur veröffentlichte
-- Z. 74: Gelände-/Stadtspiele
-- Z. 76: (Attribut) Sortierung
-- Z. 78: Neueste zuerst
-- Z. 80: (Attribut) Recherche
-- Z. 87: Pädagogischer Kram
-- Z. 89: Neuer Artikel
-- Z. 100: Neuer Artikel
-- Z. 102: Dieser Artikel ist versteckt. Er ist nur hier im Editor zu sehen. In die App kommt er erst, wenn du ihn veröffentlichst.
-- Z. 104: Der Artikel
-- Z. 105: Titel
-- Z. 105: (Attribut) z. B. Kleingruppen leiten
-- Z. 107: Untertitel (optional, kleine Zeile unter dem Titel)
-- Z. 108: KI-Hinweis (optional, steht kursiv ganz oben)
-- Z. 108: (Attribut) z. B. Dieser Artikel ist aktuell noch mit KI generiert.
-- Z. 111: Kachel
-- Z. 112: Text auf der Kachel
-- Z. 112: (Attribut) Worum geht es?
-- Z. 113: Anderer Titel auf der Kachel (optional, leer = Titel)
-- Z. 116: Text
-- Z. 117: Jede Zeile ist ein Absatz. „- “ am Zeilenanfang ergibt einen Aufzählungspunkt. „## Überschrift“ beginnt einen Abschnitt, „### Überschrift“ einen Unterpunkt darin. Zeilen mit „//“ sind Notizen und erscheinen nicht in der App.
-- Z. 118: Artikeltext
-- Z. 124: Vorschau
-- Z. 125: Textdatei
-- Z. 133: ← Zur Liste
-- Z. 135: Versteckt speichern
-- Z. 136: Veröffentlichen
-- Z. 144: Neues Spiel
-- Z. 147: Das ist ein abgelegtes Gelände-/Stadtspiel. Es ist nicht in der App und nicht in der normalen Liste. Mit „Veröffentlichen“ holst du es zurück.
-- Z. 148: Das ist eine Rohfassung. Sie ist nur hier im Editor zu sehen. In die App kommt sie erst, wenn du sie veröffentlichst.
-- Z. 150: Das Spiel
-- Z. 151: Name
-- Z. 151: (Attribut) z. B. Zeitungsschlagen
-- Z. 152: Kurzbeschreibung (ein Satz)
-- Z. 152: (Attribut) Worum geht es?
-- Z. 155: Für wen und wo
-- Z. 156: Alter
-- Z. 156: (Attribut) Alter
-- Z. 158: Personen mindestens
-- Z. 159: Personen höchstens (leer = egal)
-- Z. 159: (Attribut) egal
-- Z. 161: Ort
-- Z. 161: (Attribut) Ort
-- Z. 162: Dauer
-- Z. 162: (Attribut) z. B. ca. 15 Minuten
-- Z. 163: Gruppenphasen
-- Z. 163: (Attribut) Gruppenphasen
-- Z. 164: Erlebnispädagogik
-- Z. 164: (Attribut) Erlebnispädagogik
-- Z. 165: Methode
-- Z. 165: (Attribut) Methode
-- Z. 166: Mini-Spiel
-- Z. 166: (Attribut) Mini-Spiel
-- Z. 167: Icebreaker
-- Z. 167: (Attribut) Icebreaker
-- Z. 170: Ablauf
-- Z. 171: Verwende „-“ für Aufzählungen und „1.“ ... für Nummerierungen etc.
-- Z. 172: So geht’s
-- Z. 173: Material (eins pro Zeile, leer = kein Material)
-- Z. 174: Varianten (optional, eine pro Zeile)
-- Z. 175: Pädagogische Gedanken (optional)
-- Z. 176: Fragen zum Nachgespräch (optional)
-- Z. 179: Material zum Herunterladen (optional)
-- Z. 182: PDF hochladen
-- Z. 186: Rollen (optional)
-- Z. 187: Rollen, eine pro Zeile: „Name: Beschreibung“
-- Z. 187: (Attribut) Mafia: Wacht nachts auf und wählt ein Opfer.
-- Z. 188: Verteilungstabelle, eine Zeile pro Reihe, Spalten mit | trennen. Erste Zeile = Überschriften.
-- Z. 188: (Attribut) Personen | Mafia | Arzt&#10;8–10 | 2 | –
-- Z. 189: Hinweis zu den Rollen
-- Z. 192: Sicherheit und Tipp
-- Z. 193: Gefahren und Risiken (eins pro Zeile)
-- Z. 193: (Attribut) Worauf muss die Spielleitung achten?
-- Z. 194: Tipp (optional)
-- Z. 200: Vorschau
-- Z. 201: Textdatei
-- Z. 209: ← Zur Liste
-- Z. 211: Löschen
-- Z. 212: Zu Gelände-/Stadtspielen
-- Z. 213: Als Rohfassung speichern
-- Z. 214: Veröffentlichen
-- Z. 218: Wird geladen …
+- Z. 62: Feedback
+- Z. 66: Spielesammlung
+- Z. 68: Neues Spiel
+- Z. 71: (Attribut) Suchen …
+- Z. 71: (Attribut) Spiele durchsuchen
+- Z. 72: (Attribut) Welche Spiele anzeigen
+- Z. 73: Alle Spiele
+- Z. 74: Nur Rohfassungen
+- Z. 75: Nur veröffentlichte
+- Z. 76: Gelände-/Stadtspiele
+- Z. 78: (Attribut) Sortierung
+- Z. 80: Neueste zuerst
+- Z. 82: (Attribut) Recherche
+- Z. 89: Pädagogischer Kram
+- Z. 91: Neuer Artikel
+- Z. 102: Neuer Artikel
+- Z. 104: Dieser Artikel ist versteckt. Er ist nur hier im Editor zu sehen. In die App kommt er erst, wenn du ihn veröffentlichst.
+- Z. 106: Der Artikel
+- Z. 107: Titel
+- Z. 107: (Attribut) z. B. Kleingruppen leiten
+- Z. 109: Untertitel (optional, kleine Zeile unter dem Titel)
+- Z. 110: KI-Hinweis (optional, steht kursiv ganz oben)
+- Z. 110: (Attribut) z. B. Dieser Artikel ist aktuell noch mit KI generiert.
+- Z. 113: Kachel
+- Z. 114: Text auf der Kachel
+- Z. 114: (Attribut) Worum geht es?
+- Z. 115: Anderer Titel auf der Kachel (optional, leer = Titel)
+- Z. 118: Text
+- Z. 119: Jede Zeile ist ein Absatz. „- “ am Zeilenanfang ergibt einen Aufzählungspunkt. „## Überschrift“ beginnt einen Abschnitt, „### Überschrift“ einen Unterpunkt darin. Zeilen mit „//“ sind Notizen und erscheinen nicht in der App.
+- Z. 120: Artikeltext
+- Z. 126: Vorschau
+- Z. 127: Textdatei
+- Z. 135: ← Zur Liste
+- Z. 137: Versteckt speichern
+- Z. 138: Veröffentlichen
+- Z. 146: Neues Spiel
+- Z. 149: Das ist ein abgelegtes Gelände-/Stadtspiel. Es ist nicht in der App und nicht in der normalen Liste. Mit „Veröffentlichen“ holst du es zurück.
+- Z. 150: Das ist eine Rohfassung. Sie ist nur hier im Editor zu sehen. In die App kommt sie erst, wenn du sie veröffentlichst.
+- Z. 152: Das Spiel
+- Z. 153: Name
+- Z. 153: (Attribut) z. B. Zeitungsschlagen
+- Z. 154: Kurzbeschreibung (ein Satz)
+- Z. 154: (Attribut) Worum geht es?
+- Z. 157: Für wen und wo
+- Z. 158: Alter
+- Z. 158: (Attribut) Alter
+- Z. 160: Personen mindestens
+- Z. 161: Personen höchstens (leer = egal)
+- Z. 161: (Attribut) egal
+- Z. 163: Ort
+- Z. 163: (Attribut) Ort
+- Z. 164: Dauer
+- Z. 164: (Attribut) z. B. ca. 15 Minuten
+- Z. 165: Gruppenphasen
+- Z. 165: (Attribut) Gruppenphasen
+- Z. 166: Erlebnispädagogik
+- Z. 166: (Attribut) Erlebnispädagogik
+- Z. 167: Methode
+- Z. 167: (Attribut) Methode
+- Z. 168: Mini-Spiel
+- Z. 168: (Attribut) Mini-Spiel
+- Z. 169: Icebreaker
+- Z. 169: (Attribut) Icebreaker
+- Z. 172: Ablauf
+- Z. 173: Verwende „-“ für Aufzählungen und „1.“ ... für Nummerierungen etc.
+- Z. 174: So geht’s
+- Z. 175: Material (eins pro Zeile, leer = kein Material)
+- Z. 176: Varianten (optional, eine pro Zeile)
+- Z. 177: Pädagogische Gedanken (optional)
+- Z. 178: Fragen zum Nachgespräch (optional)
+- Z. 181: Material zum Herunterladen (optional)
+- Z. 184: PDF hochladen
+- Z. 188: Rollen (optional)
+- Z. 189: Rollen, eine pro Zeile: „Name: Beschreibung“
+- Z. 189: (Attribut) Mafia: Wacht nachts auf und wählt ein Opfer.
+- Z. 190: Verteilungstabelle, eine Zeile pro Reihe, Spalten mit | trennen. Erste Zeile = Überschriften.
+- Z. 190: (Attribut) Personen | Mafia | Arzt&#10;8–10 | 2 | –
+- Z. 191: Hinweis zu den Rollen
+- Z. 194: Sicherheit und Tipp
+- Z. 195: Gefahren und Risiken (eins pro Zeile)
+- Z. 195: (Attribut) Worauf muss die Spielleitung achten?
+- Z. 196: Tipp (optional)
+- Z. 202: Vorschau
+- Z. 203: Textdatei
+- Z. 211: ← Zur Liste
+- Z. 213: Löschen
+- Z. 214: Zu Gelände-/Stadtspielen
+- Z. 215: Als Rohfassung speichern
+- Z. 216: Veröffentlichen
+- Z. 220: Wird geladen …
 
 ## js/spielformat.js
 
@@ -450,10 +455,10 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 
 ## js/data.js
 
-- Z. 91: Stabilität verbessert
-- Z. 95: Überarbeitung Pädagogischer Kram
-- Z. 101: Stabilität verbessert
-- Z. 211: Stabilität verbessert
+- Z. 92: Stabilität verbessert
+- Z. 96: Überarbeitung Pädagogischer Kram
+- Z. 102: Stabilität verbessert
+- Z. 212: Stabilität verbessert
 
 ## js/gameshows/vorlagen.js
 
@@ -863,6 +868,15 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 95: …
 - Z. 96: ……
 
+## js/feedback.js
+
+- Z. 13: Danke für dein Feedback!
+- Z. 17: Hinweis: Dieses Feedback ist anonym. Wir können dir keinerlei Rückmeldung geben.
+- Z. 18: Danke für dein Feedback ❤️
+- Z. 19: Bitte gib ein Text ein!
+- Z. 20: Du bist gerade offline. Dein Feedback ist noch hier – schick es ab, sobald du wieder Internet hast.
+- Z. 21: Crazy. Aktuell bekommen wir wohl zu viele Einsendungen. Versuche es bitte später erneut!
+
 ## editor/editor.js
 
 - Z. 45: Entwurf konnte auf diesem Gerät nicht gespeichert werden (Speicher voll).
@@ -968,42 +982,45 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 708: Die PDF ist zu groß.
 - Z. 730: Keine Verbindung zu Supabase. Bist du online?
 - Z. 750: Keine Verbindung zu Supabase. Bist du online?
-- Z. 808: ÜbernehmenAblehnen
-- Z. 819: Einreichung übernehmen
-- Z. 823: . Ergänze, was fehlt, und speichere als Rohfassung oder veröffentliche direkt. Danach verschwindet die Einreichung aus der Liste.
-- Z. 831: Gespeichert, aber die Einreichung ist noch nicht gelöscht:
-- Z. 835: Einreichung „
-- Z. 835: “ ablehnen? Sie wird endgültig gelöscht.
-- Z. 836: Einreichung gelöscht.
-- Z. 837: Nicht gelöscht:
-- Z. 864: Dateiname muss „-.txt“ sein
-- Z. 874: Versteckt
-- Z. 875: Datei fehlerhaft:
-- Z. 902: ein anderer Titel – „
-- Z. 902: “ gibt es schon
-- Z. 914: Die Gruppenphasen können nicht versteckt werden, die Spiele verlinken darauf
-- Z. 955: Adresse für Links:
-- Z. 955: (bleibt gleich, auch wenn du den Titel änderst)
-- Z. 961: Hier gibt es einen nicht veröffentlichten Entwurf vom
-- Z. 961: .Entwurf weiter bearbeitenVerwerfen
-- Z. 972: Deine Änderungen sind noch nicht veröffentlicht. Der Entwurf bleibt auf diesem Gerät gespeichert.
-- Z. 985: Bitte noch ergänzen:
-- Z. 992: Keine Änderungen zum Speichern.
-- Z. 992: Keine Änderungen zum Veröffentlichen.
-- Z. 996: Versteckter Artikel überarbeitet:
-- Z. 997: Artikel veröffentlicht:
-- Z. 997: Artikel überarbeitet:
-- Z. 999: Wird gespeichert …
-- Z. 999: Wird veröffentlicht …
-- Z. 1008: Ein anderer Artikel wurde inzwischen geändert. Geh zur Liste, lade die Seite neu und versuch es noch einmal.
-- Z. 1012: “ wurde inzwischen auf einem anderen Gerät gelöscht. Trotzdem wieder speichern?
-- Z. 1015: “ wurde inzwischen auf einem anderen Gerät geändert. Wenn du jetzt speicherst, wird diese Änderung überschrieben.
-- Z. 1015: Trotzdem überschreiben
-- Z. 1021: Artikel „
-- Z. 1021: ist online. In der App ist er spätestens beim zweiten Öffnen von Manna zu sehen.
-- Z. 1021: Veröffentlicht. GitHub prüft den Artikel jetzt und stellt ihn online.
-- Z. 1022: Artikel „
-- Z. 1022: “ versteckt
-- Z. 1027: Nicht veröffentlicht
-- Z. 1039: Erlebnispädagogisches Spiel
+- Z. 794: Erledigt (löschen)
+- Z. 798: Feedback gelöscht.
+- Z. 799: Nicht gelöscht:
+- Z. 842: ÜbernehmenAblehnen
+- Z. 853: Einreichung übernehmen
+- Z. 857: . Ergänze, was fehlt, und speichere als Rohfassung oder veröffentliche direkt. Danach verschwindet die Einreichung aus der Liste.
+- Z. 865: Gespeichert, aber die Einreichung ist noch nicht gelöscht:
+- Z. 869: Einreichung „
+- Z. 869: “ ablehnen? Sie wird endgültig gelöscht.
+- Z. 870: Einreichung gelöscht.
+- Z. 871: Nicht gelöscht:
+- Z. 898: Dateiname muss „-.txt“ sein
+- Z. 908: Versteckt
+- Z. 909: Datei fehlerhaft:
+- Z. 936: ein anderer Titel – „
+- Z. 936: “ gibt es schon
+- Z. 948: Die Gruppenphasen können nicht versteckt werden, die Spiele verlinken darauf
+- Z. 989: Adresse für Links:
+- Z. 989: (bleibt gleich, auch wenn du den Titel änderst)
+- Z. 995: Hier gibt es einen nicht veröffentlichten Entwurf vom
+- Z. 995: .Entwurf weiter bearbeitenVerwerfen
+- Z. 1006: Deine Änderungen sind noch nicht veröffentlicht. Der Entwurf bleibt auf diesem Gerät gespeichert.
+- Z. 1019: Bitte noch ergänzen:
+- Z. 1026: Keine Änderungen zum Speichern.
+- Z. 1026: Keine Änderungen zum Veröffentlichen.
+- Z. 1030: Versteckter Artikel überarbeitet:
+- Z. 1031: Artikel veröffentlicht:
+- Z. 1031: Artikel überarbeitet:
+- Z. 1033: Wird gespeichert …
+- Z. 1033: Wird veröffentlicht …
+- Z. 1042: Ein anderer Artikel wurde inzwischen geändert. Geh zur Liste, lade die Seite neu und versuch es noch einmal.
+- Z. 1046: “ wurde inzwischen auf einem anderen Gerät gelöscht. Trotzdem wieder speichern?
+- Z. 1049: “ wurde inzwischen auf einem anderen Gerät geändert. Wenn du jetzt speicherst, wird diese Änderung überschrieben.
+- Z. 1049: Trotzdem überschreiben
+- Z. 1055: Artikel „
+- Z. 1055: ist online. In der App ist er spätestens beim zweiten Öffnen von Manna zu sehen.
+- Z. 1055: Veröffentlicht. GitHub prüft den Artikel jetzt und stellt ihn online.
+- Z. 1056: Artikel „
+- Z. 1056: “ versteckt
+- Z. 1061: Nicht veröffentlicht
+- Z. 1073: Erlebnispädagogisches Spiel
 

@@ -94,7 +94,8 @@ def static_checks():
     for f in ['index.html', 'rechtliches.html', 'css/farben.css', 'css/app.css'] + JS + ['editor/index.html', 'editor/editor.js', 'editor/editor.css']:
         txt = open(os.path.join(ROOT, f), encoding='utf-8').read()
         # Ausnahme: der traurige Smiley im Fortschritt des Editors („Wir brauchen Spiiiele“), auf Lukas' Wunsch
-        found = sorted(set(c for c in emoji.findall(txt) if c not in allowed and not (f == 'editor/editor.js' and c == '😢')))
+        # Ausnahme: das Herz im Dank nach dem Feedback („Danke für dein Feedback“), ebenfalls auf Lukas' Wunsch
+        found = sorted(set(c for c in emoji.findall(txt) if c not in allowed and not (f == 'editor/editor.js' and c == '😢') and not (f == 'js/feedback.js' and c in '❤️')))
         check(f'keine Emojis in {f}', not found, ''.join(found))
         check(f'keine Schreibmaschinen-/Handschrift in {f}', not re.search('Courier|Typewriter|Marker Felt|Comic Sans', txt))
     idx = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
@@ -926,6 +927,7 @@ class FakeSupabase:
     def __init__(self):
         self.rows = []; self.n = 0; self.voll = False; self.offline = False; self.posts = []
         self.rech = {}   # Tabelle recherchen: Spiel-ID -> Recherche, nur mit Admin-Login
+        self.fb = []; self.fb_posts = []   # Tabelle feedback: anonym einfügen, nur mit Admin-Login lesen und löschen
         self.nutzer = {'Bearer user-1': {'id': 'u-1', 'username': 'anna_jugend'}, 'Bearer user-noname': {'id': 'u-2', 'username': None}}
     def handle(self, route, request):
         u = urlparse(request.url); path = u.path; q = parse_qs(u.query)
@@ -961,6 +963,17 @@ class FakeSupabase:
                 return js(204, None)
             if request.method == 'DELETE': self.rech.pop(sid, None); return js(204, None)
             return js(405, {'message': 'nope'})
+        if path == '/rest/v1/feedback':
+            if request.method == 'POST':
+                self.fb_posts.append({'headers': dict(h), 'body': body})
+                if set(body) - {'text', 'seite', 'version'} or not str(body.get('text', '')).strip() or len(body.get('text', '')) > 2000: return js(403, {'message': 'permission denied'})
+                if self.voll: return js(400, {'code': 'P0001', 'message': 'limit_erreicht'})
+                self.n += 1; self.fb.append(dict(body, id=self.n, erstellt_am='2026-12-09T14:00:00Z')); return js(201, None)
+            if not admin: return js(200, []) if request.method == 'GET' else js(401, {'message': 'JWT invalid'})
+            if request.method == 'GET': return js(200, list(self.fb))
+            if request.method == 'DELETE':
+                fid = (q.get('id', [''])[0]).replace('eq.', ''); self.fb = [r for r in self.fb if str(r['id']) != fid]; return js(204, None)
+            return js(405, {'message': 'nope'})
         if path != '/rest/v1/einreichungen': return js(404, {'message': 'not found'})
         if request.method == 'POST':
             self.posts.append({'headers': dict(h), 'body': body})
@@ -984,6 +997,9 @@ class FakeSupabase:
             self.rows = [r for r in self.rows if r['id'] != rid]; return js(204, None)
         return js(405, {'message': 'nope'})
 
+def v_app():
+    return re.search(r"APP_VERSION='([\d.]+)'", open(os.path.join(ROOT, 'js/data.js'), encoding='utf-8').read()).group(1)
+
 def einreichen_checks(p):
     print('Spiel einreichen')
     errs = []
@@ -994,7 +1010,29 @@ def einreichen_checks(p):
     m = ctx.new_page(); m.on('pageerror', lambda e: errs.append(str(e))); m.on('console', (lambda c: errs.append('CSP: ' + c.text) if 'Content Security Policy' in c.text else None))
     m.goto(URL); m.wait_for_timeout(400)
     if m.locator('#clDialog.show').count(): m.click('#clX')
+    # Feedback (ab 1.50.0): Lasche auf jeder Seite, Zettel, anonym abschicken
+    check('Feedback: Lasche auf der Startseite', m.locator('#fbTab:visible').count() == 1 and m.inner_text('#fbTab') == 'Feedback' and m.locator('#fbDim[hidden]').count() == 1)
+    m.click('#fbTab'); m.wait_for_timeout(200)
+    check('Feedback: Zettel mit Überschrift, Text, Platzhalter und Hinweis', m.locator('#fbSheet:visible').count() == 1 and m.inner_text('#fbTitel') == 'Danke für dein Feedback!' and 'Wunsch oder den Fehler' in m.inner_text('#fbSheet') and
+          m.get_attribute('#fbText', 'placeholder').startswith('Mir ist aufgefallen, dass') and 'Dieses Feedback ist anonym' in m.inner_text('#fbSheet') and m.inner_text('#fbSend') == 'Abschicken' and m.locator('#fbTab:visible').count() == 0)
+    m.click('#fbSend'); m.wait_for_timeout(200)
+    check('Feedback: leeres Feld wird nicht abgeschickt', m.inner_text('#fbMsg') == 'Bitte gib ein Text ein!' and not sb.fb_posts)
+    m.fill('#fbText', 'Der Filter springt zurück'); m.click('#fbSend'); m.wait_for_timeout(300)
+    check('Feedback: in Sekunden abgeschickt (Bot) kommt nicht an', not sb.fb_posts and m.locator('#fbDim[hidden]').count() == 1)
+    m.click('#fbTab'); m.fill('#fbText', '  Der Filter springt zurück  '); m.wait_for_timeout(2700)
+    sb.voll = True; m.click('#fbSend'); m.wait_for_timeout(400)
+    check('Feedback: Notbremse zeigt den Hinweis, Text bleibt stehen', m.inner_text('#fbMsg').startswith('Crazy.') and m.input_value('#fbText').strip() == 'Der Filter springt zurück' and not sb.fb)
+    sb.voll = False; sb.offline = True; m.click('#fbSend'); m.wait_for_timeout(400)
+    check('Feedback: offline zeigt den Offline-Hinweis', m.inner_text('#fbMsg').startswith('Du bist gerade offline. Dein Feedback ist noch hier'), m.inner_text('#fbMsg'))
+    sb.offline = False; m.click('#fbSend'); m.wait_for_timeout(500)
+    po = sb.fb_posts[-1] if sb.fb_posts else {'headers': {}, 'body': {}}
+    check('Feedback: abgeschickt mit Text, Seite und Version', len(sb.fb) == 1 and po['body'] == {'text': 'Der Filter springt zurück', 'seite': 'home', 'version': v_app()} , po['body'])
+    check('Feedback: anonym, kein Login in der Anfrage', 'authorization' not in po['headers'] and po['headers'].get('apikey') == sb.KEY)
+    check('Feedback: Dank und Zettel zu, Feld leer', m.locator('#fbDim[hidden]').count() == 1 and m.inner_text('#toast') == 'Danke für dein Feedback ❤️' and m.input_value('#fbText') == '' and m.locator('#fbTab:visible').count() == 1)
+    m.click('#fbTab'); m.keyboard.press('Escape'); m.wait_for_timeout(150)
+    check('Feedback: Escape schließt den Zettel', m.locator('#fbDim[hidden]').count() == 1)
     m.click('#gcColl'); m.wait_for_timeout(300)
+    check('Feedback: Lasche auch in der Spielesammlung', m.locator('#fbTab:visible').count() == 1)
     check('Einreichen: Knopf in der Spielesammlung', m.inner_text('#btnSubmitOpen') == 'Selbst ein Spiel einreichen')
     m.click('#btnSubmitOpen'); m.wait_for_timeout(300)
     check('Einreichen ohne Konto: Hinweis statt Formular', m.locator('#subGate:not([hidden])').count() == 1 and m.locator('#subForm[hidden]').count() == 1 and 'Konto' in m.inner_text('#subGateText'))
@@ -1087,6 +1125,12 @@ def einreichen_checks(p):
     titel = e.locator('.einr-item b').all_inner_texts()
     check('Eingereicht: Liste nach Anmeldung', titel[0] == 'Wäscheklammern klauen' and len(titel) == 2 and e.inner_text('#einrCount') == '2', titel)
     check('Eingereicht: Passwort wird nicht gespeichert', 'Pw-7xQ!test' not in (e.evaluate("JSON.stringify(localStorage)") or ''))
+    sb.fb.append({'id': 77, 'erstellt_am': '2026-12-09T15:00:00Z', 'text': '<img src=x onerror=window.__xss=1>', 'seite': 'game: <b>x</b>', 'version': '1.50.0'})
+    e.click('#btnEinrReload'); e.wait_for_timeout(500)
+    fbt = e.locator('#fbList .fb-text').all_inner_texts()
+    check('Editor-Feedback: Liste nach Anmeldung, alles nur als Text', len(fbt) == 2 and '<img src=x onerror=window.__xss=1>' in fbt and e.inner_text('#fbCount') == '2' and 'Seite: Spiel: <b>x</b>' in e.inner_text('#fbList') and e.evaluate('window.__xss') is None, fbt)
+    e.locator('#fbList .fb-item', has_text='<img').locator('.btn').click(); e.wait_for_timeout(400)
+    check('Editor-Feedback: Erledigt löscht den Eintrag', [r['id'] for r in sb.fb] == [1] and e.locator('#fbList .fb-item').count() == 1 and e.inner_text('#fbCount') == '1', [r['id'] for r in sb.fb])
     opts = e.locator('#inRech option').all_inner_texts()
     check('Recherchen: Auswahl nach Admin-Login', e.locator('#inRech:not([hidden])').count() == 1 and opts == ['Alle Recherchen', 'Recherche A <b>x</b> · fertig', 'Recherche B · fertig', 'Ohne Angabe · fertig'], opts)
     check('Recherchen: Hinweis am Spiel, nur als Text', e.locator('.game', has_text='Simon Says').locator('.rech').inner_text() == 'Recherche: Recherche A <b>x</b>' and e.locator('.game .rech b').count() == 0)
