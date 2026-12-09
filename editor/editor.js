@@ -745,7 +745,7 @@
     let r;
     try {
       r = await fetch(DB.url + path, { method: opts.method || 'GET', cache: 'no-store',
-        headers: Object.assign({ apikey: DB.key, Authorization: 'Bearer ' + sb.access }, opts.body ? { 'Content-Type': 'application/json' } : {}, opts.method && opts.method !== 'GET' ? { Prefer: 'return=minimal' } : {}),
+        headers: Object.assign({ apikey: DB.key, Authorization: 'Bearer ' + sb.access }, opts.body ? { 'Content-Type': 'application/json' } : {}, opts.method && opts.method !== 'GET' && !opts.antwort ? { Prefer: 'return=minimal' } : {}),
         body: opts.body ? JSON.stringify(opts.body) : undefined });
     } catch (e) { throw Object.assign(new Error('Keine Verbindung zu Supabase. Bist du online?'), { status: 0 }); }
     if (r.status === 401 && !again) { await sbRefresh(); return sbFetch(path, opts, true); }
@@ -763,10 +763,69 @@
     $('#btnSbLogin').disabled = false;
   }
   async function sbLogout() {
-    const s = sb; sbSave(null); einr = []; renderEinr(); fbs = []; renderFb(); loadRech();
+    const s = sb; sbSave(null); einr = []; renderEinr(); fbs = []; renderFb(); stat = null; statNutzer = null; renderStat(); loadRech();
     if (s) fetch(DB.url + '/auth/v1/logout', { method: 'POST', headers: { apikey: DB.key, Authorization: 'Bearer ' + s.access } }).catch(() => {});
   }
-  async function loadEinr() { await ladeEinr(); await ladeFb(); await loadRech(); }
+  async function loadEinr() { await ladeEinr(); await ladeFb(); await ladeStat(); await loadRech(); }
+  /* ---------- Nutzer und Zahlen (ab 1.51.0) ----------
+     Dieselbe Übersicht wie auf der Konto-Seite des Admins in der App (js/statistik.js): Zahlen aus admin_statistik(),
+     Nutzerliste aus admin_nutzer() (Username, registriert, zuletzt online, keine E-Mail-Adressen). Beide Funktionen prüfen
+     in der Datenbank selbst, ob das angemeldete Konto Admin ist. Usernames kommen von Fremden: nur als Text anzeigen. */
+  const STAT_ZEILEN = [['nutzer', 'Registrierte Nutzer'], ['bestaetigt', 'davon mit bestätigter E-Mail'], ['mit_username', 'davon mit Username'], ['neu_7_tage', 'Neu in den letzten 7 Tagen'],
+    ['aktiv_24h', 'Aktiv in den letzten 24 Stunden'], ['aktiv_7_tage', 'Aktiv in den letzten 7 Tagen'], ['daumen', 'Daumen hoch insgesamt'], ['aufrufe', 'Spiele geöffnet (nur mit Konto)'], ['einreichungen_offen', 'Offene Einreichungen']];
+  let stat = null, statNutzer = null;
+  const statZahl = n => (Number(n) || 0).toLocaleString('de-DE');
+  const statZeit = z => { const d = new Date(z); return z && !isNaN(d) ? d.toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : ''; };
+  function statVorher(z) {
+    const t = z ? new Date(z).getTime() : NaN, min = Math.round((Date.now() - t) / 60e3);
+    if (!isFinite(t)) return 'noch nie';
+    if (min < 60) return min <= 1 ? 'gerade eben' : 'vor ' + min + ' Min.';
+    const h = Math.round(min / 60); if (h < 24) return 'vor ' + h + ' Std.';
+    const tg = Math.round(h / 24); if (tg < 30) return tg === 1 ? 'gestern' : 'vor ' + tg + ' Tagen';
+    return statZeit(z).split(',')[0];
+  }
+  async function ladeStat() {
+    stat = null; statNutzer = null;
+    if (sb) {
+      try {
+        const d = await sbFetch('/rest/v1/rpc/admin_statistik', { method: 'POST', body: {}, antwort: true });
+        if (d && typeof d === 'object' && !Array.isArray(d)) stat = d;
+        const n = await sbFetch('/rest/v1/rpc/admin_nutzer', { method: 'POST', body: {}, antwort: true });
+        if (Array.isArray(n)) statNutzer = n.filter(x => x && typeof x === 'object');
+      } catch (e) { if (e.status !== 401) toast('Zahlen nicht geladen: ' + e.message); }
+    }
+    renderStat();
+  }
+  function renderStat() {
+    const an = !!sb && !!stat, box = $('#statBox');
+    $('#statHead').hidden = !an; box.hidden = !an; box.innerHTML = '';
+    $('#statStand').textContent = an && stat.stand ? 'Stand: ' + statZeit(stat.stand) : '';
+    if (!an) return;
+    const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+    const dl = mk('dl', 'stat-zahlen');
+    STAT_ZEILEN.forEach(([k, t]) => { const d = mk('div'); d.append(mk('dt', '', t), mk('dd', '', statZahl(stat[k]))); dl.appendChild(d); });
+    box.appendChild(dl);
+    const spielName = id => { const g = games.find(x => x.id === id); return g ? g.spiel.name : str(id, 80); };
+    const top = (titel, arr) => {
+      const w = mk('div', 'stat-top'); w.appendChild(mk('h3', '', titel));
+      const z = Array.isArray(arr) ? arr.filter(x => x && typeof x === 'object') : [];
+      if (!z.length) { w.appendChild(mk('p', 'hint', 'Noch keine')); return w; }
+      const ol = mk('ol'); z.forEach(x => { const li = mk('li'); li.append(mk('span', '', spielName(x.spiel_id)), mk('b', '', statZahl(x.anzahl))); ol.appendChild(li); }); w.appendChild(ol); return w;
+    };
+    const tops = mk('div', 'stat-tops'); tops.append(top('Meiste Likes', stat.top_daumen), top('Am häufigsten geöffnet', stat.top_aufrufe)); box.appendChild(tops);
+    if (statNutzer) {
+      box.appendChild(mk('h3', 'stat-h', 'Registrierte Nutzer (' + statZahl(statNutzer.length) + ')'));
+      const tab = mk('table', 'stat-tab'), th = mk('tr'); ['Username', 'Registriert', 'Zuletzt online'].forEach(t => th.appendChild(mk('th', '', t)));
+      const head = mk('thead'); head.appendChild(th); tab.appendChild(head);
+      const tb = mk('tbody');
+      statNutzer.forEach(r => {
+        const tr = mk('tr'), name = str(r.username, 40).trim(), td = mk('td'); if (name) td.textContent = name; else td.appendChild(mk('i', '', '(noch kein Username)'));
+        const zl = mk('td', '', statVorher(r.zuletzt)); zl.title = statZeit(r.zuletzt);
+        tr.append(td, mk('td', '', statZeit(r.registriert).split(',')[0]), zl); tb.appendChild(tr);
+      });
+      tab.appendChild(tb); box.appendChild(tab);
+    }
+  }
   /* ---------- Feedback (ab 1.50.0) ----------
      Anonymes Feedback aus der App (js/feedback.js, Tabelle „feedback“): Text, Seite, App-Version, Datum. Kein Konto, kein Name.
      Lesen und löschen darf nur der Admin-Login. Alles kommt von Fremden: nur als Text anzeigen, Längen begrenzt. */

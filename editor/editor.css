@@ -163,6 +163,21 @@ legend{font-family:var(--strong);font-weight:700;font-size:1.05rem;padding-right
 .einr-item .row{margin-top:auto;padding-top:6px}
 .einr-info p{margin:0;overflow-wrap:anywhere}
 .fb-head{margin-top:22px}
+.stat-stand{font-size:.85rem;opacity:.7}
+.stat{max-width:900px}
+.stat-zahlen{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0}
+.stat-zahlen div{background:var(--paper);color:var(--ink);border-radius:3px;padding:12px 14px;box-shadow:0 4px 12px #0004}
+.stat-zahlen dt{font-size:.82rem;color:var(--ink2)}
+.stat-zahlen dd{margin:2px 0 0;font-family:var(--strong);font-size:1.5rem}
+.stat-tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 26px;margin-top:18px}
+.stat h3{font-family:var(--strong);font-size:1.02rem;margin:0 0 6px}
+.stat .stat-h{margin-top:22px}
+.stat-top ol{margin:0;padding-left:1.4em;display:grid;gap:3px}
+.stat-top li span{overflow-wrap:anywhere}
+.stat-top li b{float:right;margin-left:12px}
+.stat-tab{width:100%;border-collapse:collapse;font-size:.95rem}
+.stat-tab th{text-align:left;font-size:.8rem;opacity:.7;font-weight:600;padding:4px 10px 6px 0;border-bottom:1px solid #ffffff2a}
+.stat-tab td{padding:7px 10px 7px 0;border-bottom:1px solid #ffffff14;overflow-wrap:anywhere}
 .fb-item{background:var(--paper);color:var(--ink);border-radius:3px;padding:16px 18px;box-shadow:0 6px 16px #0005;display:flex;flex-direction:column;gap:6px}
 .fb-item .fb-text{font-size:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .fb-item .von{font-size:.8rem;color:var(--ink2);overflow-wrap:anywhere}

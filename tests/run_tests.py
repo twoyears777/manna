@@ -927,6 +927,7 @@ class FakeSupabase:
     def __init__(self):
         self.rows = []; self.n = 0; self.voll = False; self.offline = False; self.posts = []
         self.rech = {}   # Tabelle recherchen: Spiel-ID -> Recherche, nur mit Admin-Login
+        self.rpc = []   # Aufrufe von admin_statistik und admin_nutzer (nur mit Admin-Login)
         self.fb = []; self.fb_posts = []   # Tabelle feedback: anonym einfügen, nur mit Admin-Login lesen und löschen
         self.nutzer = {'Bearer user-1': {'id': 'u-1', 'username': 'anna_jugend'}, 'Bearer user-noname': {'id': 'u-2', 'username': None}}
     def handle(self, route, request):
@@ -963,6 +964,13 @@ class FakeSupabase:
                 return js(204, None)
             if request.method == 'DELETE': self.rech.pop(sid, None); return js(204, None)
             return js(405, {'message': 'nope'})
+        if path in ('/rest/v1/rpc/admin_statistik', '/rest/v1/rpc/admin_nutzer'):
+            if not admin: return js(403, {'code': '42501', 'message': 'kein_admin'})
+            self.rpc.append((path, h.get('prefer')))
+            if path.endswith('statistik'):
+                return js(200, {'stand': '2026-12-09T15:00:00Z', 'nutzer': 1234, 'bestaetigt': 3, 'mit_username': 2, 'neu_7_tage': 1, 'aktiv_24h': 1, 'aktiv_7_tage': 2, 'daumen': 5, 'aufrufe': 40, 'einreichungen_offen': 1,
+                                'top_daumen': [{'spiel_id': 'simon-says', 'anzahl': 4}, {'spiel_id': '<img src=x onerror=window.__xss=1>', 'anzahl': 1}], 'top_aufrufe': []})
+            return js(200, [{'username': '<img src=x onerror=window.__xss=1>', 'registriert': '2026-11-26T10:00:00Z', 'zuletzt': None}, {'username': None, 'registriert': '2026-11-27T10:00:00Z', 'zuletzt': '2026-11-28T10:00:00Z'}])
         if path == '/rest/v1/feedback':
             if request.method == 'POST':
                 self.fb_posts.append({'headers': dict(h), 'body': body})
@@ -1131,6 +1139,11 @@ def einreichen_checks(p):
     check('Editor-Feedback: Liste nach Anmeldung, alles nur als Text', len(fbt) == 2 and '<img src=x onerror=window.__xss=1>' in fbt and e.inner_text('#fbCount') == '2' and 'Seite: Spiel: <b>x</b>' in e.inner_text('#fbList') and e.evaluate('window.__xss') is None, fbt)
     e.locator('#fbList .fb-item', has_text='<img').locator('.btn').click(); e.wait_for_timeout(400)
     check('Editor-Feedback: Erledigt löscht den Eintrag', [r['id'] for r in sb.fb] == [1] and e.locator('#fbList .fb-item').count() == 1 and e.inner_text('#fbCount') == '1', [r['id'] for r in sb.fb])
+    st = e.inner_text('#statBox')
+    check('Editor-Zahlen: Übersicht nach Anmeldung (Zahlen, Top-Listen, Stand)', e.locator('#statBox:not([hidden])').count() == 1 and 'Registrierte Nutzer' in st and '1.234' in st and 'Simon Says' in st and 'Noch keine' in st and e.inner_text('#statStand').startswith('Stand: 09.12.'), st[:300])
+    zeilen = e.locator('#statBox .stat-tab tbody tr').all_inner_texts()
+    check('Editor-Zahlen: Nutzerliste nur als Text, ohne E-Mail', len(zeilen) == 2 and '<img src=x onerror=window.__xss=1>' in zeilen[0] and 'noch nie' in zeilen[0] and '(noch kein Username)' in zeilen[1] and '@' not in ''.join(zeilen) and e.evaluate('window.__xss') is None, zeilen)
+    check('Editor-Zahlen: Antwort der Datenbank wird angefordert (kein „return=minimal“)', len(sb.rpc) >= 2 and all(p is None for _, p in sb.rpc), sb.rpc)
     opts = e.locator('#inRech option').all_inner_texts()
     check('Recherchen: Auswahl nach Admin-Login', e.locator('#inRech:not([hidden])').count() == 1 and opts == ['Alle Recherchen', 'Recherche A <b>x</b> · fertig', 'Recherche B · fertig', 'Ohne Angabe · fertig'], opts)
     check('Recherchen: Hinweis am Spiel, nur als Text', e.locator('.game', has_text='Simon Says').locator('.rech').inner_text() == 'Recherche: Recherche A <b>x</b>' and e.locator('.game .rech b').count() == 0)
