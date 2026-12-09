@@ -1,5 +1,5 @@
 -- Manna – Feedback aus der App (Migration „feedback“, ab Version 1.50.0)
--- NOCH NICHT EINGESPIELT
+-- Eingespielt am 09.12.2026 (direkt nach dem Veröffentlichen von 1.50.0). NICHT nochmal ausführen.
 --
 -- Reihenfolge: direkt NACH dem Veröffentlichen von 1.50.0 einspielen. Bis dahin scheitert das Abschicken in der App
 -- mit dem Hinweis „zu viele Einsendungen“, sonst läuft alles weiter. Die alte App kennt die Tabelle nicht.
