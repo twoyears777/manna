@@ -1,0 +1,20 @@
+MANNA-SPIEL v1
+Name: Slide-Karaoke
+Kurzbeschreibung: Einen Vortrag halten zu Folien, die man noch nie gesehen hat.
+Alter: Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 6
+Ort: drinnen
+Dauer: 20-40
+Gruppenphasen: Rollenfindungsphase, Vertrautheitsphase, Differenzierungsphase, Ablösungsphase
+Mini-Spiel: ja
+Veröffentlicht: 2026-12-09
+
+Material:
+- Beamer oder großer Bildschirm o.Ä.
+- Fertige Präsentationen (z.B. von alten Schulprojekten oder so)
+
+Ablauf:
+Die Teams sind Gruppen, die eine Präsentation halten müssen. Das Problem: Sie kennen weder Thema noch die genauen Folien vorher. Die beste Präsentation gewinnt!
+
+Gefahren und Risiken:
+- keins
