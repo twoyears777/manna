@@ -2236,7 +2236,7 @@ def spielseiten_checks(p):
         ctx.close()
 
     # Ältere App-Fassung im Offline-Speicher (bis 1.46.0, kennt nur #spiel/<id>): öffnet das Spiel trotzdem
-    alt = subprocess.run(['git', '-C', ROOT, 'show', '291a929:js/teilen.js'], capture_output=True, text=True).stdout
+    alt = subprocess.run(['git', '-C', ROOT, 'show', 'c12f784:js/teilen.js'], capture_output=True, text=True).stdout
     if alt:
         ctx, m = neu()
         m.route('**/js/teilen.js', lambda route, req: route.fulfill(status=200, content_type='text/javascript; charset=utf-8', body=alt))
