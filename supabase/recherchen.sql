@@ -1,5 +1,5 @@
 -- Manna – Recherchen im Editor (Migration „recherchen“, ab Version 1.48.0)
--- NOCH NICHT EINGESPIELT.
+-- Eingespielt am 09.12.2026 (direkt nach dem Veröffentlichen von 1.48.0). NICHT nochmal ausführen.
 --
 -- Reihenfolge: erst App 1.48.0 veröffentlichen, dann dieses SQL. Ohne die Tabelle bleibt die Auswahl im Editor einfach ausgeblendet.
 --
