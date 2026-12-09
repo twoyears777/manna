@@ -20,6 +20,7 @@
 - Texte, die für Nutzer sichtbar eingebaut werden, Lukas vorher schicken. Er formuliert sie in eigenen Worten, seine Fassung wird übernommen. Bei rechtlichen Texten danach prüfen, dass alle Pflichtangaben erhalten bleiben.
 - Wünsche werden gesammelt (ROADMAP.md, Todoist-Projekt „Manna Roadmap“), umgesetzt wird auf Ansage.
 - Neue Funktion = neue Version: `APP_VERSION` in `js/data.js` und `VERSION` in `sw.js` gleich hochzählen, Eintrag in `CHANGELOG` (js/data.js) und `CHANGELOG.md`.
+  Dieselbe Nummer steht als `?v=…` an allen Skripten und Styles in `editor/index.html` (sonst zeigt der Browser im Editor bis zu 10 Minuten die alte Fassung). Ein Test prüft das.
 - Neue Spiele in der Spielesammlung ändern die Version nicht und kommen nicht in den Changelog.
 - **Keine Herkunft von Spielen im Repo (Regel!):** Das Repo ist öffentlich. Woher ein Spiel stammt (Website, Podcast, Buch, Kanal,
   eigene Unterlagen, „Recherche“), steht nirgends im Repo: nicht in Spieldateien, Code, Kommentaren, Commit-Texten oder Zweignamen.

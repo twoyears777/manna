@@ -112,6 +112,10 @@ def static_checks():
     v1 = re.search(r"APP_VERSION='([\d.]+)'", data).group(1)
     v2 = re.search(r"const VERSION = '([\d.]+)'", sw).group(1)
     check('Version in data.js und sw.js gleich', v1 == v2, f'{v1} / {v2}')
+    # Der Editor läuft ohne Service Worker: Ohne Versionskennung zeigt der Browser nach einem Update bis zu 10 Minuten die alte Fassung
+    edh = open(os.path.join(ROOT, 'editor/index.html'), encoding='utf-8').read()
+    edq = re.findall(r'<(?:script src|link rel="stylesheet" href)="([^"]+\.(?:js|css))(\?v=[\d.]+)?"', edh)
+    check('Editor: Skripte und Styles tragen die aktuelle Versionskennung', len(edq) >= 7 and all(q == '?v=' + v1 for _, q in edq), str([f + q for f, q in edq if q != '?v=' + v1]))
     md = open(os.path.join(ROOT, 'CHANGELOG.md'), encoding='utf-8').read()
     check('CHANGELOG.md enthält aktuelle Version', f'## {v1}' in md)
     for f in ['rechtliches.html', 'css/farben.css', 'css/app.css'] + JS:
