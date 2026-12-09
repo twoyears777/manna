@@ -182,6 +182,7 @@
     games = out.sort((a, b) => (a.spiel.name || a.id).localeCompare(b.spiel.name || b.id, 'de'));
   }
   function renderList() {
+    renderRech();
     const q = $('#inSearch').value.trim().toLowerCase();
     // Abgelegte Gelände-/Stadtspiele zählen nicht mit und stehen nur unter ihrem eigenen Filter
     const art = $('#inArt').value, sicht = games.filter(g => !g.gel), nGel = games.length - sicht.length, nRoh = sicht.filter(g => g.roh).length, neu = $('#inSort').value === 'neu';
@@ -218,7 +219,12 @@
     const sel = $('#inRech'), alt = sel.value, namen = Array.from(new Set(Object.keys(rech).map(k => rech[k]))).sort((a, b) => a.localeCompare(b, 'de'));
     sel.innerHTML = '';
     const opt = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); };
-    opt('', 'Alle Recherchen'); namen.forEach(n => opt(n, n)); opt(RECH_OHNE, 'Ohne Angabe');
+    // Stand je Recherche: offen = noch Rohfassung, gesamt = alle Spiele dieser Recherche (auch veröffentlichte und abgelegte)
+    const stand = name => {
+      const alle = games.filter(g => (rech[g.id] || '') === name), offen = alle.filter(g => g.roh).length;
+      return !alle.length ? '' : offen ? ' · ' + offen + ' offen von ' + alle.length : ' · fertig';
+    };
+    opt('', 'Alle Recherchen'); namen.forEach(n => opt(n, n + stand(n))); opt(RECH_OHNE, 'Ohne Angabe' + stand(''));
     sel.value = alt === RECH_OHNE || namen.includes(alt) ? alt : '';
     sel.hidden = !namen.length;
   }
@@ -230,7 +236,7 @@
         (Array.isArray(d) ? d : []).forEach(x => { if (x && typeof x.spiel_id === 'string' && typeof x.recherche === 'string' && x.recherche.trim()) neu[x.spiel_id] = x.recherche.trim().slice(0, 80); });
       } catch (e) { neu = {}; }
     }
-    rech = neu; renderRech(); renderList();
+    rech = neu; renderList();
   }
   // Spiel umbenannt oder gelöscht: Zuordnung mitziehen bzw. entfernen. Klappt das nicht, bleibt nur die Zuordnung liegen.
   async function rechFolgt(altId, neuId) {

@@ -1,5 +1,8 @@
 # Changelog – Manna
 
+## 1.49.0 – 09.12.2026
+- Technische Optimierung
+
 ## 1.48.0 – 09.12.2026
 - Technische Optimierung
 
