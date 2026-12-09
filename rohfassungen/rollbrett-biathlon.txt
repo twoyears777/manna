@@ -1,0 +1,29 @@
+MANNA-SPIEL v1
+Name: Rollbrett-Biathlon
+Kurzbeschreibung: Dreierteams fahren auf dem Rollbrett von Station zu Station und schießen mit Schaumstoffpfeilen Becher ab.
+Alter: Kinder (6–12), Jugendliche (13–17)
+Personen: ab 6
+Ort: drinnen
+Dauer: 15-20
+Gruppenphasen: Rollenfindungsphase, Vertrautheitsphase
+Angelegt: 2026-12-09
+
+Material:
+- Ein Rollbrett pro Team
+- Ein Spielzeug-Blaster mit Schaumstoffpfeilen pro Team, dazu reichlich Ersatzpfeile
+- Tische als Schießstationen
+- Plastikbecher als Ziele
+
+Ablauf:
+Auf einer Runde durch den Raum stehen mehrere Tische, auf jedem ein Becher als Ziel. Jedes Team besteht aus drei Personen: Eine fährt und schießt, eine schiebt, eine sammelt Pfeile ein.
+Die fahrende Person sitzt auf dem Rollbrett und wird von Station zu Station geschoben. An jeder Station hat sie zwei Schüsse, um den Becher vom Tisch zu schießen. Die dritte Person sammelt die Pfeile und reicht sie zum Nachladen.
+Nach einer Runde wird getauscht, bis alle drei einmal geschossen haben. Gewertet wird die Zeit, für jeden stehen gebliebenen Becher gibt es Strafsekunden.
+
+Varianten:
+- Wie beim echten Biathlon: Für jeden Fehlschuss fährt das Team eine kleine Strafrunde.
+- Ohne Rollbrett als Laufstaffel.
+
+Gefahren und Risiken:
+- Nie auf Gesichter zielen, geschossen wird nur an den Stationen in Richtung Wand. Wer hat, setzt Schutzbrillen auf.
+- Niemand steht hinter den Zielen.
+- Nur im Sitzen fahren.

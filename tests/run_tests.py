@@ -288,6 +288,10 @@ def seiten_checks():
     check('robots.txt: Editor ausgeschlossen, Sitemap angegeben', 'Disallow: /editor/' in rb and f'Sitemap: {SITE}/sitemap.xml' in rb and 'Disallow: /\n' not in rb and 'Disallow: /spiele/\n' not in rb)
     ed = open(os.path.join(ROOT, 'editor', 'index.html'), encoding='utf-8').read()
     check('Editor: noindex', '<meta name="robots" content="noindex, nofollow">' in ed)
+    # Aus welcher Recherche ein Spiel stammt, steht nur in der Datenbank (supabase/recherchen.sql), nie in den Spieldateien
+    mit_quelle = [f'{d}/{f}' for d in ('spiele', 'rohfassungen', 'gelaendespiele') if os.path.isdir(os.path.join(ROOT, d)) for f in sorted(os.listdir(os.path.join(ROOT, d)))
+                  if f.endswith('.txt') and re.search(r'^(Recherche|Quelle|Herkunft)\s*:', open(os.path.join(ROOT, d, f), encoding='utf-8').read(), re.M | re.I)]
+    check('Spieldateien: keine Zeile zur Recherche oder Quelle', not mit_quelle, ', '.join(mit_quelle[:5]))
     wf = open(os.path.join(ROOT, '.github/workflows/tests.yml'), encoding='utf-8').read()
     check('GitHub-Lauf baut die Spielseiten vor den Tests', 0 < wf.index('node tools/build-spiele.js') < wf.index('node tools/build-seiten.js') < wf.index('python tests/run_tests.py') and 'fetch-depth: 0' in wf)
     gi = open(os.path.join(ROOT, '.gitignore'), encoding='utf-8').read()
@@ -917,6 +921,7 @@ class FakeSupabase:
     KEY = 'sb_publishable_XVvHrzG_pDKErkF37hsN4A_NYzt-Dc-'
     def __init__(self):
         self.rows = []; self.n = 0; self.voll = False; self.offline = False; self.posts = []
+        self.rech = {}   # Tabelle recherchen: Spiel-ID -> Recherche, nur mit Admin-Login
         self.nutzer = {'Bearer user-1': {'id': 'u-1', 'username': 'anna_jugend'}, 'Bearer user-noname': {'id': 'u-2', 'username': None}}
     def handle(self, route, request):
         u = urlparse(request.url); path = u.path; q = parse_qs(u.query)
@@ -943,6 +948,15 @@ class FakeSupabase:
             if request.method == 'POST' and nutzer:
                 nutzer['username'] = body.get('username'); return js(201, [{'username': nutzer['username']}])
             return js(200, [{'username': nutzer['username']}] if nutzer and nutzer['username'] else [])
+        if path == '/rest/v1/recherchen':
+            if not admin: return js(200, []) if request.method == 'GET' else js(401, {'message': 'JWT invalid'})
+            sid = (q.get('spiel_id', [''])[0]).replace('eq.', '')
+            if request.method == 'GET': return js(200, [{'spiel_id': k, 'recherche': v} for k, v in self.rech.items()])
+            if request.method == 'PATCH':
+                if sid in self.rech: self.rech[body.get('spiel_id')] = self.rech.pop(sid)
+                return js(204, None)
+            if request.method == 'DELETE': self.rech.pop(sid, None); return js(204, None)
+            return js(405, {'message': 'nope'})
         if path != '/rest/v1/einreichungen': return js(404, {'message': 'not found'})
         if request.method == 'POST':
             self.posts.append({'headers': dict(h), 'body': body})
@@ -1059,14 +1073,27 @@ def einreichen_checks(p):
     ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
     ctx.route('https://api.github.com/**', gh.handle); ctx.route('https://atdfiktajxmhjqrhwgbb.supabase.co/**', sb.handle)
     e = ctx.new_page(); e.on('pageerror', lambda x: errs.append(str(x))); e.on('console', (lambda c: errs.append('CSP: ' + c.text) if 'Content Security Policy' in c.text else None))
+    sb.rech = {'simon-says': 'Recherche A <b>x</b>', 'zeitungsschlagen': 'Recherche B'}
     e.goto(EDITOR); e.wait_for_timeout(300); e.fill('#inToken', 'testtoken'); e.click('#btnLogin'); e.wait_for_timeout(700)
     check('Eingereicht: Anmeldung bei Supabase wird angeboten', e.locator('#einrLogin:not([hidden])').count() == 1)
+    check('Recherchen: ohne Admin-Login keine Auswahl und kein Hinweis', e.locator('#inRech[hidden]').count() == 1 and e.locator('.game .rech').count() == 0)
     e.fill('#inSbMail', 'kontakt@manna-games.de'); e.fill('#inSbPass', 'falsch'); e.click('#btnSbLogin'); e.wait_for_timeout(300)
     check('Eingereicht: falsches Passwort abgelehnt', 'stimmt nicht' in e.inner_text('#sbMsg') and e.evaluate("localStorage.getItem('manna-editor-supabase')") is None)
     e.fill('#inSbPass', 'Pw-7xQ!test'); e.click('#btnSbLogin'); e.wait_for_timeout(500)
     titel = e.locator('.einr-item b').all_inner_texts()
     check('Eingereicht: Liste nach Anmeldung', titel[0] == 'Wäscheklammern klauen' and len(titel) == 2 and e.inner_text('#einrCount') == '2', titel)
     check('Eingereicht: Passwort wird nicht gespeichert', 'Pw-7xQ!test' not in (e.evaluate("JSON.stringify(localStorage)") or ''))
+    opts = e.locator('#inRech option').all_inner_texts()
+    check('Recherchen: Auswahl nach Admin-Login', e.locator('#inRech:not([hidden])').count() == 1 and opts == ['Alle Recherchen', 'Recherche A <b>x</b>', 'Recherche B', 'Ohne Angabe'], opts)
+    check('Recherchen: Hinweis am Spiel, nur als Text', e.locator('.game', has_text='Simon Says').locator('.rech').inner_text() == 'Recherche: Recherche A <b>x</b>' and e.locator('.game .rech b').count() == 0)
+    e.select_option('#inRech', 'Recherche B'); e.wait_for_timeout(150)
+    namen = e.locator('#gameList .game b').all_inner_texts()
+    check('Recherchen: Auswahl zeigt nur die Spiele dieser Recherche', len(namen) == 1 and namen[0].startswith('Zeitungsschlagen') and '1 angezeigt' in e.inner_text('#listCount'), namen)
+    e.select_option('#inRech', label='Ohne Angabe'); e.wait_for_timeout(150)
+    namen = e.locator('#gameList .game b').all_inner_texts()
+    check('Recherchen: „Ohne Angabe“ zeigt den Rest', len(namen) == 1 and namen[0].startswith('Nachts in Palermo'), namen)
+    e.select_option('#inRech', label='Alle Recherchen'); e.wait_for_timeout(150)
+    check('Recherchen: „Alle Recherchen“ zeigt wieder alles', e.locator('#gameList .game').count() == 3)
     check('Sicherheit: Einreichungen werden nur als Text angezeigt', e.evaluate('window.__xss') is None and e.locator('.einr-item img, .einr-item script, .einr-item .von b').count() == 0)
     e.locator('.einr-item').nth(1).locator('.primary').click(); e.wait_for_timeout(300)
     check('Sicherheit: fremde Werte begrenzt und gefiltert', e.evaluate('window.__xss') is None and len(e.input_value('#fAblauf')) <= 4000 and e.input_value('#fMin') == '' and
@@ -1092,6 +1119,7 @@ def einreichen_checks(p):
     check('Ablehnen: Einreichung gelöscht', not any(r['id'].endswith('99') for r in sb.rows) and 'Gerade nichts Neues' in e.inner_text('#einrList'))
     e.click('#btnSbLogout'); e.wait_for_timeout(200)
     check('Eingereicht: Abmelden löscht die Anmeldung', e.evaluate("localStorage.getItem('manna-editor-supabase')") is None and e.locator('#einrLogin:not([hidden])').count() == 1)
+    check('Recherchen: nach dem Abmelden wieder ausgeblendet', e.locator('#inRech[hidden]').count() == 1 and e.locator('.game .rech').count() == 0)
     check('Eingereicht: keine JavaScript-Fehler (auch keine CSP-Verstöße)', not errs, '; '.join(errs))
     b.close()
 

@@ -27,6 +27,8 @@ nicht von hier aus.
 - `material.sql` – Material-PDFs zu Spielen (ab Version 1.39.0): öffentlicher Speicherbereich `material` (nur PDF, 20 MB pro Datei),
   Hochladen/Löschen nur für Admins (Editor), Freigaben für Claude (`privat.material_freigaben`, `material_freigabe_pruefen()`).
   Dazu die Funktion `functions/material/` (Claude-Zugang). Eingespielt am 03.12.2026.
+- `recherchen.sql` – Recherchen im Editor (ab Version 1.48.0): Tabelle `recherchen` (Spiel-ID → Name der Recherche),
+  Lesen und Ändern nur für Admins (Editor). Die Inhalte stehen nur in der Datenbank, nicht im Repo. NOCH NICHT EINGESPIELT.
 
 ## Material-PDFs: so lädt Claude hoch
 

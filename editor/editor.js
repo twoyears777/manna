@@ -57,6 +57,7 @@
   const tokenWeg = () => { token = ''; store.del(K_TOKEN); sess.del(K_TOKEN); };
   let token = store.get(K_TOKEN) || sess.get(K_TOKEN) || '';
   let games = [];          // {id, path, roh, gel, sha, text, spiel, fehler}
+  let rech = {};           // Spiel-ID -> Recherche. Kommt nur aus der Datenbank (Admin-Login), steht nie in den Spieldateien.
   let ED = null;           // aktuelles Formular: {orig, sig}
   let arts = [];           // Artikel: {name, id, nr, path, sha, text, werte, artikel, versteckt, fehler}
   let AED = null;          // aktuelles Artikel-Formular: {orig, sig, key}
@@ -184,12 +185,14 @@
     const q = $('#inSearch').value.trim().toLowerCase();
     // Abgelegte Gelände-/Stadtspiele zählen nicht mit und stehen nur unter ihrem eigenen Filter
     const art = $('#inArt').value, sicht = games.filter(g => !g.gel), nGel = games.length - sicht.length, nRoh = sicht.filter(g => g.roh).length, neu = $('#inSort').value === 'neu';
-    const hits = (art === 'gel' ? games.filter(g => g.gel) : sicht).filter(g => (art === 'alle' || art === 'gel' || (art === 'roh') === g.roh) && (!q || (g.spiel.name + ' ' + g.spiel.kurz).toLowerCase().includes(q)));
+    const rw = rechWahl();
+    const hits = (art === 'gel' ? games.filter(g => g.gel) : sicht).filter(g => (art === 'alle' || art === 'gel' || (art === 'roh') === g.roh) && (!q || (g.spiel.name + ' ' + g.spiel.kurz).toLowerCase().includes(q)) &&
+      (rw === null || (rw === '' ? !rech[g.id] : rech[g.id] === rw)));
     // „Neueste zuerst“: Rohfassungen nach „Angelegt“, veröffentlichte nach „Veröffentlicht“. Ohne Datum ganz unten, sonst A–Z (wie geladen).
     if (neu) hits.sort((a, b) => sortDatum(b).localeCompare(sortDatum(a)));
     $('#listCount').textContent = (sicht.length === 1 ? '1 Spiel' : sicht.length + ' Spiele') + (nRoh ? ', davon ' + nRoh + (nRoh === 1 ? ' Rohfassung' : ' Rohfassungen') : '') +
       (nGel ? ', dazu ' + nGel + (nGel === 1 ? ' Gelände-/Stadtspiel' : ' Gelände-/Stadtspiele') + ' abgelegt' : '') +
-      (q || art !== 'alle' ? ', ' + hits.length + ' angezeigt' : '');
+      (q || art !== 'alle' || rw !== null ? ', ' + hits.length + ' angezeigt' : '');
     const ul = $('#gameList'); ul.innerHTML = '';
     if (!hits.length) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = q ? 'Nichts gefunden.' : 'Noch keine Spiele.'; ul.appendChild(li); }
     hits.forEach(g => {
@@ -197,11 +200,46 @@
       b.className = 'game' + (g.gel ? ' gel' : g.roh ? ' roh' : '');
       b.innerHTML = '<b>' + esc(g.spiel.name || g.id) + (g.gel ? ' <em class="tag">Gelände-/Stadtspiel</em>' : g.roh ? ' <em class="tag">Rohfassung</em>' : '') + '</b><span>' + esc(g.spiel.kurz) + '</span>' +
         (neu && !g.gel && sortDatum(g) ? '<span class="datum">' + (g.roh ? 'angelegt am ' : 'veröffentlicht am ') + esc(datumDe(sortDatum(g))) + '</span>' : '') +
+        (rech[g.id] ? '<span class="datum rech">Recherche: ' + esc(rech[g.id]) + '</span>' : '') +
         (g.fehler.length ? '<span class="bad">Datei fehlerhaft: ' + esc(g.fehler[0]) + '</span>' : '');
       b.onclick = () => openEdit(g);
       li.appendChild(b); ul.appendChild(li);
     });
     renderNotices(); renderFortschritt();
+  }
+
+  /* ---------- Recherchen: aus welcher Recherche ein Spiel stammt ----------
+     Die Zuordnung liegt nur in der Datenbank (Tabelle „recherchen“, supabase/recherchen.sql) und ist nur mit dem Admin-Login lesbar.
+     In den Spieldateien und im Repo steht davon nichts. Ohne Anmeldung bleibt die Auswahl ausgeblendet. */
+  const RECH_OHNE = ' ';   // kann kein Name sein: Namen sind nie leer und ohne Leerzeichen am Rand
+  // null = alle, '' = ohne Angabe, sonst der Name der Recherche
+  function rechWahl() { const v = $('#inRech').value; return $('#inRech').hidden || v === '' ? null : v === RECH_OHNE ? '' : v; }
+  function renderRech() {
+    const sel = $('#inRech'), alt = sel.value, namen = Array.from(new Set(Object.keys(rech).map(k => rech[k]))).sort((a, b) => a.localeCompare(b, 'de'));
+    sel.innerHTML = '';
+    const opt = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); };
+    opt('', 'Alle Recherchen'); namen.forEach(n => opt(n, n)); opt(RECH_OHNE, 'Ohne Angabe');
+    sel.value = alt === RECH_OHNE || namen.includes(alt) ? alt : '';
+    sel.hidden = !namen.length;
+  }
+  async function loadRech() {
+    let neu = {};
+    if (sb) {
+      try {
+        const d = await sbFetch('/rest/v1/recherchen?select=spiel_id,recherche');
+        (Array.isArray(d) ? d : []).forEach(x => { if (x && typeof x.spiel_id === 'string' && typeof x.recherche === 'string' && x.recherche.trim()) neu[x.spiel_id] = x.recherche.trim().slice(0, 80); });
+      } catch (e) { neu = {}; }
+    }
+    rech = neu; renderRech(); renderList();
+  }
+  // Spiel umbenannt oder gelöscht: Zuordnung mitziehen bzw. entfernen. Klappt das nicht, bleibt nur die Zuordnung liegen.
+  async function rechFolgt(altId, neuId) {
+    if (!sb || !rech[altId] || altId === neuId) return;
+    try {
+      if (neuId) { await sbFetch('/rest/v1/recherchen?spiel_id=eq.' + encodeURIComponent(altId), { method: 'PATCH', body: { spiel_id: neuId } }); rech[neuId] = rech[altId]; }
+      else await sbFetch('/rest/v1/recherchen?spiel_id=eq.' + encodeURIComponent(altId), { method: 'DELETE' });
+      delete rech[altId]; renderRech();
+    } catch (e) {}
   }
 
   const sortDatum = g => (g.roh ? g.spiel.angelegt : g.spiel.veroeffentlicht || (g.gel && g.spiel.angelegt)) || '';
@@ -532,6 +570,7 @@
       // PDFs, die bei diesem Spiel nicht mehr vorkommen, jetzt wirklich löschen (erst nach dem Speichern, damit nichts ins Leere zeigt)
       if (orig) { const neu = (res.g.downloads || []).map(d => d.datei); dlLoeschen((orig.spiel.downloads || []).map(d => d.datei).filter(x => !neu.includes(x))); }
       if (ED.einreichung) await einrErledigt(ED.einreichung);
+      if (orig) await rechFolgt(orig.id, res.id);
       if (alsGel) {
         // War das Spiel in der App, baut GitHub die Spielesammlung jetzt ohne es neu
         if (warLive) addRun(sha, '„' + res.g.name + '“ abgelegt', 'ist nicht mehr in der App zu sehen.');
@@ -585,6 +624,7 @@
       });
       drafts.del(ED.key);
       dlLoeschen((orig.spiel.downloads || []).map(d => d.datei));
+      await rechFolgt(orig.id, null);
       addRun(sha, '„' + orig.spiel.name + '“ gelöscht');
       toast('Gelöscht. Die Spielesammlung wird jetzt aktualisiert.');
       await refreshAfter(); ED = null; show('vList'); renderList();
@@ -714,10 +754,11 @@
     $('#btnSbLogin').disabled = false;
   }
   async function sbLogout() {
-    const s = sb; sbSave(null); einr = []; renderEinr();
+    const s = sb; sbSave(null); einr = []; renderEinr(); loadRech();
     if (s) fetch(DB.url + '/auth/v1/logout', { method: 'POST', headers: { apikey: DB.key, Authorization: 'Bearer ' + s.access } }).catch(() => {});
   }
-  async function loadEinr() {
+  async function loadEinr() { await ladeEinr(); await loadRech(); }
+  async function ladeEinr() {
     if (!sb) { einr = []; renderEinr(); return; }
     try {
       const d = await sbFetch('/rest/v1/einreichungen?select=*&status=eq.neu&order=erstellt_am.asc');
@@ -1004,6 +1045,7 @@
   $('#btnRoh').onclick = () => publish(true);
   $('#btnGel').onclick = () => publish('gel');
   $('#inArt').addEventListener('change', renderList);
+  $('#inRech').addEventListener('change', renderList);
   if (store.get(K_SORT) === 'neu') $('#inSort').value = 'neu';
   $('#inSort').addEventListener('change', () => { if ($('#inSort').value === 'neu') store.set(K_SORT, 'neu'); else store.del(K_SORT); renderList(); });
   $('#btnDelete').onclick = remove;
