@@ -21,6 +21,12 @@
 - Wünsche werden gesammelt (ROADMAP.md, Todoist-Projekt „Manna Roadmap“), umgesetzt wird auf Ansage.
 - Neue Funktion = neue Version: `APP_VERSION` in `js/data.js` und `VERSION` in `sw.js` gleich hochzählen, Eintrag in `CHANGELOG` (js/data.js) und `CHANGELOG.md`.
 - Neue Spiele in der Spielesammlung ändern die Version nicht und kommen nicht in den Changelog.
+- **Keine Herkunft von Spielen im Repo (Regel!):** Das Repo ist öffentlich. Woher ein Spiel stammt (Website, Podcast, Buch, Kanal,
+  eigene Unterlagen, „Recherche“), steht nirgends im Repo: nicht in Spieldateien, Code, Kommentaren, Commit-Texten oder Zweignamen.
+  Commit-Texte für neue Rohfassungen nennen nur die Anzahl, z. B. „12 neue Rohfassungen“. Die Zuordnung zu Recherchen liegt nur in der
+  Datenbank (Tabelle `recherchen`, nur Admin) und im privaten Drive-Doc „Manna – Recherchen-Zuordnung (privat)“.
+- **Historie nicht umschreiben, ohne die Tests zu prüfen:** `tests/run_tests.py` verweist fest auf die Commit-Kennung der App-Fassung 1.46.0
+  (`git show <kennung>:js/teilen.js`). Ändern sich Kennungen (Umschreiben, Force-Push), diese Zeile im selben Zug anpassen.
 - Artikel für „Pädagogischer Kram“ stehen als Textdateien in `artikel/` (Format: `artikel/LIESMICH.md`). Danach `node tools/build-artikel.js`.
   Neue oder geänderte Artikel ändern die Version nicht und kommen nicht in den Changelog.
 - **Öffentliche Changelogs sehr kurz (Regel!):** `CHANGELOG.md` und `CHANGELOG` in js/data.js sind öffentlich. Dort nur kurze
