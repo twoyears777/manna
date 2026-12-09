@@ -456,10 +456,10 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 
 ## js/data.js
 
-- Z. 95: Stabilität verbessert
-- Z. 99: Überarbeitung Pädagogischer Kram
-- Z. 105: Stabilität verbessert
-- Z. 215: Stabilität verbessert
+- Z. 98: Stabilität verbessert
+- Z. 102: Überarbeitung Pädagogischer Kram
+- Z. 108: Stabilität verbessert
+- Z. 218: Stabilität verbessert
 
 ## js/gameshows/vorlagen.js
 
