@@ -1139,6 +1139,9 @@ def einreichen_checks(p):
     check('Editor-Feedback: Liste nach Anmeldung, alles nur als Text', len(fbt) == 2 and '<img src=x onerror=window.__xss=1>' in fbt and e.inner_text('#fbCount') == '2' and 'Seite: Spiel: <b>x</b>' in e.inner_text('#fbList') and e.evaluate('window.__xss') is None, fbt)
     e.locator('#fbList .fb-item', has_text='<img').locator('.btn').click(); e.wait_for_timeout(400)
     check('Editor-Feedback: Erledigt löscht den Eintrag', [r['id'] for r in sb.fb] == [1] and e.locator('#fbList .fb-item').count() == 1 and e.inner_text('#fbCount') == '1', [r['id'] for r in sb.fb])
+    check('Editor-Zahlen: Bereich ist zuerst eingeklappt', e.locator('#statHead:not([hidden])').count() == 1 and e.locator('#statBox[hidden]').count() == 1 and e.get_attribute('#btnStatKlapp', 'aria-expanded') == 'false')
+    e.click('#btnStatKlapp'); e.wait_for_timeout(150)
+    check('Editor-Zahlen: Tipp auf die Überschrift klappt auf und merkt es sich', e.locator('#statBox:not([hidden])').count() == 1 and e.get_attribute('#btnStatKlapp', 'aria-expanded') == 'true' and e.evaluate("localStorage.getItem('manna-editor-stat-offen')") == '1')
     st = e.inner_text('#statBox')
     check('Editor-Zahlen: Übersicht nach Anmeldung (Zahlen, Top-Listen, Stand)', e.locator('#statBox:not([hidden])').count() == 1 and 'Registrierte Nutzer' in st and '1.234' in st and 'Simon Says' in st and 'Noch keine' in st and e.inner_text('#statStand').startswith('Stand: 09.12.'), st[:300])
     zeilen = e.locator('#statBox .stat-tab tbody tr').all_inner_texts()
@@ -1176,6 +1179,7 @@ def einreichen_checks(p):
     sb.rech['waescheklammern-klauen'] = 'Recherche B'
     e.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('manna-editor-supabase'));s.exp=1;localStorage.setItem('manna-editor-supabase',JSON.stringify(s));})()")
     e.reload(); e.wait_for_timeout(800)
+    check('Editor-Zahlen: nach dem Neuladen noch aufgeklappt, zweiter Tipp klappt zu', e.locator('#statBox:not([hidden])').count() == 1 and (e.click('#btnStatKlapp') or True) and e.locator('#statBox[hidden]').count() == 1 and e.evaluate("localStorage.getItem('manna-editor-stat-offen')") is None)
     opts = e.locator('#inRech option').all_inner_texts()
     check('Recherchen: Stand je Recherche, fertige stehen unten', opts == ['Alle Recherchen', 'Recherche B · 1 offen von 2', 'Recherche A <b>x</b> · fertig', 'Ohne Angabe · fertig'], opts)
     check('Eingereicht: abgelaufene Anmeldung wird erneuert', e.locator('.einr-item').count() == 1 and 'admin-2' in e.evaluate("localStorage.getItem('manna-editor-supabase')"))

@@ -774,6 +774,10 @@
   const STAT_ZEILEN = [['nutzer', 'Registrierte Nutzer'], ['bestaetigt', 'davon mit bestätigter E-Mail'], ['mit_username', 'davon mit Username'], ['neu_7_tage', 'Neu in den letzten 7 Tagen'],
     ['aktiv_24h', 'Aktiv in den letzten 24 Stunden'], ['aktiv_7_tage', 'Aktiv in den letzten 7 Tagen'], ['daumen', 'Daumen hoch insgesamt'], ['aufrufe', 'Spiele geöffnet (nur mit Konto)'], ['einreichungen_offen', 'Offene Einreichungen']];
   let stat = null, statNutzer = null;
+  // Einklappbar (Standard: zu). Der Editor merkt sich den letzten Stand auf diesem Gerät.
+  const K_STAT = 'manna-editor-stat-offen';
+  let statOffen = store.get(K_STAT) === '1';
+  $('#btnStatKlapp').onclick = () => { statOffen = !statOffen; if (statOffen) store.set(K_STAT, '1'); else store.del(K_STAT); renderStat(); };
   const statZahl = n => (Number(n) || 0).toLocaleString('de-DE');
   const statZeit = z => { const d = new Date(z); return z && !isNaN(d) ? d.toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) : ''; };
   function statVorher(z) {
@@ -798,7 +802,8 @@
   }
   function renderStat() {
     const an = !!sb && !!stat, box = $('#statBox');
-    $('#statHead').hidden = !an; box.hidden = !an; box.innerHTML = '';
+    $('#statHead').hidden = !an; box.hidden = !an || !statOffen; box.innerHTML = '';
+    $('#btnStatKlapp').setAttribute('aria-expanded', String(an && statOffen));
     $('#statStand').textContent = an && stat.stand ? 'Stand: ' + statZeit(stat.stand) : '';
     if (!an) return;
     const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };

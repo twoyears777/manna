@@ -985,46 +985,46 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 750: Keine Verbindung zu Supabase. Bist du online?
 - Z. 774: davon mit bestätigter E-Mail
 - Z. 775: Spiele geöffnet (nur mit Konto)
-- Z. 815: Am häufigsten geöffnet
-- Z. 853: Erledigt (löschen)
-- Z. 857: Feedback gelöscht.
-- Z. 858: Nicht gelöscht:
-- Z. 901: ÜbernehmenAblehnen
-- Z. 912: Einreichung übernehmen
-- Z. 916: . Ergänze, was fehlt, und speichere als Rohfassung oder veröffentliche direkt. Danach verschwindet die Einreichung aus der Liste.
-- Z. 924: Gespeichert, aber die Einreichung ist noch nicht gelöscht:
-- Z. 928: Einreichung „
-- Z. 928: “ ablehnen? Sie wird endgültig gelöscht.
-- Z. 929: Einreichung gelöscht.
-- Z. 930: Nicht gelöscht:
-- Z. 957: Dateiname muss „-.txt“ sein
-- Z. 967: Versteckt
-- Z. 968: Datei fehlerhaft:
-- Z. 995: ein anderer Titel – „
-- Z. 995: “ gibt es schon
-- Z. 1007: Die Gruppenphasen können nicht versteckt werden, die Spiele verlinken darauf
-- Z. 1048: Adresse für Links:
-- Z. 1048: (bleibt gleich, auch wenn du den Titel änderst)
-- Z. 1054: Hier gibt es einen nicht veröffentlichten Entwurf vom
-- Z. 1054: .Entwurf weiter bearbeitenVerwerfen
-- Z. 1065: Deine Änderungen sind noch nicht veröffentlicht. Der Entwurf bleibt auf diesem Gerät gespeichert.
-- Z. 1078: Bitte noch ergänzen:
-- Z. 1085: Keine Änderungen zum Speichern.
-- Z. 1085: Keine Änderungen zum Veröffentlichen.
-- Z. 1089: Versteckter Artikel überarbeitet:
-- Z. 1090: Artikel veröffentlicht:
-- Z. 1090: Artikel überarbeitet:
-- Z. 1092: Wird gespeichert …
-- Z. 1092: Wird veröffentlicht …
-- Z. 1101: Ein anderer Artikel wurde inzwischen geändert. Geh zur Liste, lade die Seite neu und versuch es noch einmal.
-- Z. 1105: “ wurde inzwischen auf einem anderen Gerät gelöscht. Trotzdem wieder speichern?
-- Z. 1108: “ wurde inzwischen auf einem anderen Gerät geändert. Wenn du jetzt speicherst, wird diese Änderung überschrieben.
-- Z. 1108: Trotzdem überschreiben
-- Z. 1114: Artikel „
-- Z. 1114: ist online. In der App ist er spätestens beim zweiten Öffnen von Manna zu sehen.
-- Z. 1114: Veröffentlicht. GitHub prüft den Artikel jetzt und stellt ihn online.
-- Z. 1115: Artikel „
-- Z. 1115: “ versteckt
-- Z. 1120: Nicht veröffentlicht
-- Z. 1132: Erlebnispädagogisches Spiel
+- Z. 820: Am häufigsten geöffnet
+- Z. 858: Erledigt (löschen)
+- Z. 862: Feedback gelöscht.
+- Z. 863: Nicht gelöscht:
+- Z. 906: ÜbernehmenAblehnen
+- Z. 917: Einreichung übernehmen
+- Z. 921: . Ergänze, was fehlt, und speichere als Rohfassung oder veröffentliche direkt. Danach verschwindet die Einreichung aus der Liste.
+- Z. 929: Gespeichert, aber die Einreichung ist noch nicht gelöscht:
+- Z. 933: Einreichung „
+- Z. 933: “ ablehnen? Sie wird endgültig gelöscht.
+- Z. 934: Einreichung gelöscht.
+- Z. 935: Nicht gelöscht:
+- Z. 962: Dateiname muss „-.txt“ sein
+- Z. 972: Versteckt
+- Z. 973: Datei fehlerhaft:
+- Z. 1000: ein anderer Titel – „
+- Z. 1000: “ gibt es schon
+- Z. 1012: Die Gruppenphasen können nicht versteckt werden, die Spiele verlinken darauf
+- Z. 1053: Adresse für Links:
+- Z. 1053: (bleibt gleich, auch wenn du den Titel änderst)
+- Z. 1059: Hier gibt es einen nicht veröffentlichten Entwurf vom
+- Z. 1059: .Entwurf weiter bearbeitenVerwerfen
+- Z. 1070: Deine Änderungen sind noch nicht veröffentlicht. Der Entwurf bleibt auf diesem Gerät gespeichert.
+- Z. 1083: Bitte noch ergänzen:
+- Z. 1090: Keine Änderungen zum Speichern.
+- Z. 1090: Keine Änderungen zum Veröffentlichen.
+- Z. 1094: Versteckter Artikel überarbeitet:
+- Z. 1095: Artikel veröffentlicht:
+- Z. 1095: Artikel überarbeitet:
+- Z. 1097: Wird gespeichert …
+- Z. 1097: Wird veröffentlicht …
+- Z. 1106: Ein anderer Artikel wurde inzwischen geändert. Geh zur Liste, lade die Seite neu und versuch es noch einmal.
+- Z. 1110: “ wurde inzwischen auf einem anderen Gerät gelöscht. Trotzdem wieder speichern?
+- Z. 1113: “ wurde inzwischen auf einem anderen Gerät geändert. Wenn du jetzt speicherst, wird diese Änderung überschrieben.
+- Z. 1113: Trotzdem überschreiben
+- Z. 1119: Artikel „
+- Z. 1119: ist online. In der App ist er spätestens beim zweiten Öffnen von Manna zu sehen.
+- Z. 1119: Veröffentlicht. GitHub prüft den Artikel jetzt und stellt ihn online.
+- Z. 1120: Artikel „
+- Z. 1120: “ versteckt
+- Z. 1125: Nicht veröffentlicht
+- Z. 1137: Erlebnispädagogisches Spiel
 

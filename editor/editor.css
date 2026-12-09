@@ -164,6 +164,9 @@ legend{font-family:var(--strong);font-weight:700;font-size:1.05rem;padding-right
 .einr-info p{margin:0;overflow-wrap:anywhere}
 .fb-head{margin-top:22px}
 .stat-stand{font-size:.85rem;opacity:.7}
+.stat-klapp{background:none;border:0;padding:4px 0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.stat-klapp::before{content:"▸";display:inline-block;width:1.1em;transition:transform .15s}
+.stat-klapp[aria-expanded="true"]::before{transform:rotate(90deg)}
 .stat{max-width:900px}
 .stat-zahlen{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0}
 .stat-zahlen div{background:var(--paper);color:var(--ink);border-radius:3px;padding:12px 14px;box-shadow:0 4px 12px #0004}
