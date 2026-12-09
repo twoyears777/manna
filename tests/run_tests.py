@@ -1122,6 +1122,7 @@ def einreichen_checks(p):
     gh = FakeGitHub({'spiele/' + f: open(os.path.join(d, f), encoding='utf-8').read() for f in os.listdir(d) if f.endswith('.txt')})
     ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
     ctx.route('https://api.github.com/**', gh.handle); ctx.route('https://atdfiktajxmhjqrhwgbb.supabase.co/**', sb.handle)
+    ctx.add_init_script("try{if(!localStorage.getItem('test-modus-frei'))localStorage.setItem('manna-editor-modus','alle')}catch(e){}")   # Editor startet sonst im Arbeitsmodus
     e = ctx.new_page(); e.on('pageerror', lambda x: errs.append(str(x))); e.on('console', (lambda c: errs.append('CSP: ' + c.text) if 'Content Security Policy' in c.text else None))
     sb.rech = {'simon-says': 'Recherche A <b>x</b>', 'zeitungsschlagen': 'Recherche B'}
     e.goto(EDITOR); e.wait_for_timeout(300); e.fill('#inToken', 'testtoken'); e.click('#btnLogin'); e.wait_for_timeout(700)
@@ -1182,6 +1183,11 @@ def einreichen_checks(p):
     check('Editor-Zahlen: nach dem Neuladen noch aufgeklappt, zweiter Tipp klappt zu', e.locator('#statBox:not([hidden])').count() == 1 and (e.click('#btnStatKlapp') or True) and e.locator('#statBox[hidden]').count() == 1 and e.evaluate("localStorage.getItem('manna-editor-stat-offen')") is None)
     opts = e.locator('#inRech option').all_inner_texts()
     check('Recherchen: Stand je Recherche, fertige stehen unten', opts == ['Alle Recherchen', 'Recherche B · 1 offen von 2', 'Recherche A <b>x</b> · fertig', 'Ohne Angabe · fertig'], opts)
+    e.click('#btnModus'); e.wait_for_timeout(150)
+    opts = e.locator('#inRech option').all_inner_texts(); namen = e.locator('#gameList .game b').all_inner_texts()
+    check('Arbeitsmodus: nur Recherchen mit offenen Rohfassungen in der Auswahl', opts == ['Alle offenen Recherchen', 'Recherche B · 1 offen von 2'], opts)
+    check('Arbeitsmodus: Liste zeigt nur Rohfassungen', len(namen) == 1 and namen[0].startswith('Wäscheklammern klauen') and e.inner_text('#listCount') == '1 Rohfassung offen', namen)
+    e.click('#btnModus'); e.wait_for_timeout(150)
     check('Eingereicht: abgelaufene Anmeldung wird erneuert', e.locator('.einr-item').count() == 1 and 'admin-2' in e.evaluate("localStorage.getItem('manna-editor-supabase')"))
     e.locator('.einr-item').nth(0).locator('.btn').click(); e.wait_for_timeout(200); e.click('#mBtns .danger'); e.wait_for_timeout(500)
     check('Ablehnen: Einreichung gelöscht', not any(r['id'].endswith('99') for r in sb.rows) and 'Gerade nichts Neues' in e.inner_text('#einrList'))
@@ -1260,6 +1266,7 @@ def editor_checks(p):
     b = p.chromium.launch(**({'executable_path': CHROME} if CHROME else {}), args=['--no-sandbox'])
     ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
     ctx.route('https://api.github.com/**', gh.handle)
+    ctx.add_init_script("try{if(!localStorage.getItem('test-modus-frei'))localStorage.setItem('manna-editor-modus','alle')}catch(e){}")   # Editor startet sonst im Arbeitsmodus
     e = ctx.new_page(); e.on('pageerror', lambda x: errs.append(str(x))); e.on('console', (lambda c: errs.append('CSP: ' + c.text) if 'Content Security Policy' in c.text else None))
     toast = lambda: e.inner_text('#toast')
     e.goto(EDITOR); e.wait_for_timeout(300)
@@ -1272,6 +1279,12 @@ def editor_checks(p):
     names = e.locator('.game b').all_inner_texts()
     check('Editor: Fortschritt ohne neue Spiele heute', 'Wir brauchen Spiiiele' in fs() and 'Diese Woche: 0' in fs() and '3 / 100 Spiele' in fs(), fs())
     check('Editor: Spiele gelistet', names == ['Nachts in Palermo', 'Simon Says', 'Zeitungsschlagen'], names)
+    e.click('#btnModus'); e.wait_for_timeout(150)
+    check('Arbeitsmodus: ohne Rohfassungen steht da, dass nichts zu tun ist', e.locator('#gameList .game').count() == 0 and 'Nichts mehr zu tun' in e.inner_text('#gameList') and e.inner_text('#listCount') == ''
+          and e.inner_text('#listTitel') == 'Zu erledigen' and e.locator('#inArt[hidden]').count() == 1 and e.evaluate("localStorage.getItem('manna-editor-modus')") is None, e.inner_text('#gameList'))
+    e.click('#btnModus'); e.wait_for_timeout(150)
+    check('Arbeitsmodus: Knopf zeigt wieder alle Spiele', e.locator('#gameList .game').count() == 3 and e.inner_text('#listTitel') == 'Spielesammlung' and e.locator('#inArt:not([hidden])').count() == 1
+          and e.evaluate("localStorage.getItem('manna-editor-modus')") == 'alle')
     e.reload(); e.wait_for_timeout(600)
     check('Editor: Schlüssel bleibt gespeichert', e.locator('#vList:not([hidden])').count() == 1)
     check('Editor: lädt beim zweiten Öffnen nichts neu, was sich nicht geändert hat', gh.reads == 3, gh.reads)
@@ -1397,6 +1410,12 @@ def editor_checks(p):
     e.reload(); e.wait_for_timeout(700)
     check('Editor: Rohfassung markiert in der Liste', e.locator('.game.roh b', has_text='Rohes Spiel').count() == 1 and e.locator('.game.roh .tag').count() == 1)
     check('Editor: Zähler nennt Rohfassungen', '1 Rohfassung' in e.inner_text('#listCount'), e.inner_text('#listCount'))
+    e.evaluate("localStorage.setItem('test-modus-frei','1');localStorage.removeItem('manna-editor-modus')"); e.reload(); e.wait_for_timeout(700)
+    namen = e.locator('#gameList .game b').all_inner_texts()
+    check('Arbeitsmodus: Editor startet damit und zeigt nur Rohfassungen', len(namen) == 1 and namen[0].startswith('Rohes Spiel') and e.inner_text('#btnModus') == 'Alle Spiele zeigen' and e.inner_text('#listCount') == '1 Rohfassung offen', namen)
+    e.click('#btnModus'); e.wait_for_timeout(150)
+    check('Arbeitsmodus: alle Spiele bleiben über den Knopf erreichbar', e.locator('#gameList .game').count() >= 3 and e.inner_text('#btnModus') == 'Zum Arbeitsmodus')
+    e.evaluate("localStorage.removeItem('test-modus-frei')")
     e.select_option('#inArt', 'roh'); e.wait_for_timeout(100)
     check('Editor: Filter „Nur Rohfassungen“', e.locator('.game').count() == 1 and e.locator('.game.roh', has_text='Rohes Spiel').count() == 1, e.locator('.game b').all_inner_texts())
     e.select_option('#inArt', 'live'); e.wait_for_timeout(100)
@@ -1514,6 +1533,7 @@ def editor_artikel_checks(p):
     ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
     ctx.route('https://api.github.com/**', gh.handle)
     ctx.add_init_script("try{localStorage.setItem('manna-editor-token','testtoken')}catch(e){}")
+    ctx.add_init_script("try{localStorage.setItem('manna-editor-modus','alle')}catch(e){}")   # Editor startet sonst im Arbeitsmodus
     e = ctx.new_page(); e.on('pageerror', lambda x: errs.append(str(x))); e.on('console', (lambda c: errs.append('CSP: ' + c.text) if 'Content Security Policy' in c.text else None))
     toast = lambda: e.inner_text('#toast')
     art = lambda t: e.locator('#artList .game', has_text=t)
@@ -2390,6 +2410,7 @@ def downloads_checks(p):
     gh = FakeGitHub({'spiele/' + f: open(os.path.join(dd, f), encoding='utf-8').read() for f in os.listdir(dd) if f.endswith('.txt')})
     ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
     ctx.route('https://api.github.com/**', gh.handle); ctx.route('https://atdfiktajxmhjqrhwgbb.supabase.co/**', sb.handle)
+    ctx.add_init_script("try{if(!localStorage.getItem('test-modus-frei'))localStorage.setItem('manna-editor-modus','alle')}catch(e){}")   # Editor startet sonst im Arbeitsmodus
     e = ctx.new_page(); e.on('pageerror', lambda x: errs.append(str(x))); e.on('console', (lambda c: errs.append('CSP: ' + c.text) if 'Content Security Policy' in c.text else None))
     e.goto(EDITOR); e.wait_for_timeout(300); e.fill('#inToken', 'testtoken'); e.click('#btnLogin'); e.wait_for_timeout(700)
     e.locator('.game', has_text='Zeitungsschlagen').first.click(); e.wait_for_timeout(300)

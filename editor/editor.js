@@ -19,7 +19,7 @@
   // Gelände- und Stadtspiele: aus App und Liste genommen, aber aufgehoben (Filter „Gelände-/Stadtspiele“). „Veröffentlichen“ holt sie zurück.
   const GEL = 'gelaendespiele';
   const API = 'https://api.github.com', R = '/repos/' + OWNER + '/' + REPO;
-  const K_TOKEN = 'manna-editor-token', K_EXP = 'manna-editor-ablauf', K_DRAFT = 'manna-editor-entwurf', K_RUNS = 'manna-editor-laeufe', K_CACHE = 'manna-editor-dateien', K_SORT = 'manna-editor-sortierung', K_ACACHE = 'manna-editor-artikel';
+  const K_TOKEN = 'manna-editor-token', K_EXP = 'manna-editor-ablauf', K_DRAFT = 'manna-editor-entwurf', K_RUNS = 'manna-editor-laeufe', K_CACHE = 'manna-editor-dateien', K_SORT = 'manna-editor-sortierung', K_MODUS = 'manna-editor-modus', K_ACACHE = 'manna-editor-artikel';
   const ADIR = 'artikel', AJS = 'js/artikel.js';
 
   const $ = s => document.querySelector(s);
@@ -57,6 +57,7 @@
   const tokenWeg = () => { token = ''; store.del(K_TOKEN); sess.del(K_TOKEN); };
   let token = store.get(K_TOKEN) || sess.get(K_TOKEN) || '';
   let games = [];          // {id, path, roh, gel, sha, text, spiel, fehler}
+  let arbeit = true;       // Arbeitsmodus: nur Rohfassungen, abgearbeitete Recherchen ausgeblendet. Aus = alle Spiele mit allen Filtern.
   let rech = {};           // Spiel-ID -> Recherche. Kommt nur aus der Datenbank (Admin-Login), steht nie in den Spieldateien.
   let ED = null;           // aktuelles Formular: {orig, sig}
   let arts = [];           // Artikel: {name, id, nr, path, sha, text, werte, artikel, versteckt, fehler}
@@ -185,17 +186,19 @@
     renderRech();
     const q = $('#inSearch').value.trim().toLowerCase();
     // Abgelegte Gelände-/Stadtspiele zählen nicht mit und stehen nur unter ihrem eigenen Filter
-    const art = $('#inArt').value, sicht = games.filter(g => !g.gel), nGel = games.length - sicht.length, nRoh = sicht.filter(g => g.roh).length, neu = $('#inSort').value === 'neu';
+    $('#inArt').hidden = arbeit; $('#btnModus').textContent = arbeit ? 'Alle Spiele zeigen' : 'Zum Arbeitsmodus'; $('#listTitel').textContent = arbeit ? 'Zu erledigen' : 'Spielesammlung';
+    const art = arbeit ? 'roh' : $('#inArt').value, sicht = games.filter(g => !g.gel), nGel = games.length - sicht.length, nRoh = sicht.filter(g => g.roh).length, neu = $('#inSort').value === 'neu';
     const rw = rechWahl();
     const hits = (art === 'gel' ? games.filter(g => g.gel) : sicht).filter(g => (art === 'alle' || art === 'gel' || (art === 'roh') === g.roh) && (!q || (g.spiel.name + ' ' + g.spiel.kurz).toLowerCase().includes(q)) &&
       (rw === null || (rw === '' ? !rech[g.id] : rech[g.id] === rw)));
     // „Neueste zuerst“: Rohfassungen nach „Angelegt“, veröffentlichte nach „Veröffentlicht“. Ohne Datum ganz unten, sonst A–Z (wie geladen).
     if (neu) hits.sort((a, b) => sortDatum(b).localeCompare(sortDatum(a)));
-    $('#listCount').textContent = (sicht.length === 1 ? '1 Spiel' : sicht.length + ' Spiele') + (nRoh ? ', davon ' + nRoh + (nRoh === 1 ? ' Rohfassung' : ' Rohfassungen') : '') +
+    if (arbeit) $('#listCount').textContent = !nRoh ? '' : (nRoh === 1 ? '1 Rohfassung offen' : nRoh + ' Rohfassungen offen') + (q || rw !== null ? ', ' + hits.length + ' angezeigt' : '');
+    else $('#listCount').textContent = (sicht.length === 1 ? '1 Spiel' : sicht.length + ' Spiele') + (nRoh ? ', davon ' + nRoh + (nRoh === 1 ? ' Rohfassung' : ' Rohfassungen') : '') +
       (nGel ? ', dazu ' + nGel + (nGel === 1 ? ' Gelände-/Stadtspiel' : ' Gelände-/Stadtspiele') + ' abgelegt' : '') +
       (q || art !== 'alle' || rw !== null ? ', ' + hits.length + ' angezeigt' : '');
     const ul = $('#gameList'); ul.innerHTML = '';
-    if (!hits.length) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = q ? 'Nichts gefunden.' : 'Noch keine Spiele.'; ul.appendChild(li); }
+    if (!hits.length) { const li = document.createElement('li'); li.className = 'empty'; li.textContent = arbeit && !nRoh ? 'Nichts mehr zu tun. Alle Rohfassungen sind abgearbeitet.' : q ? 'Nichts gefunden.' : 'Noch keine Spiele.'; ul.appendChild(li); }
     hits.forEach(g => {
       const li = document.createElement('li'), b = document.createElement('button');
       b.className = 'game' + (g.gel ? ' gel' : g.roh ? ' roh' : '');
@@ -227,9 +230,11 @@
     // Reihenfolge: erst alles mit offenen Rohfassungen (A–Z, „Ohne Angabe“ am Ende), darunter das Fertige
     const zeilen = namen.map(n => ({ v: n, t: n + stand(n) })).concat([{ v: RECH_OHNE, t: 'Ohne Angabe' + stand('') }]);
     const fertig = z => !z.t.includes(' offen von ');
-    opt('', 'Alle Recherchen'); zeilen.filter(z => !fertig(z)).concat(zeilen.filter(fertig)).forEach(z => opt(z.v, z.t));
-    sel.value = alt === RECH_OHNE || namen.includes(alt) ? alt : '';
-    sel.hidden = !namen.length;
+    // Arbeitsmodus: Abgearbeitete Recherchen stehen nicht mehr in der Auswahl
+    const offen = zeilen.filter(z => !fertig(z)), wahl = arbeit ? offen : offen.concat(zeilen.filter(fertig));
+    opt('', arbeit ? 'Alle offenen Recherchen' : 'Alle Recherchen'); wahl.forEach(z => opt(z.v, z.t));
+    sel.value = wahl.some(z => z.v === alt) ? alt : '';
+    sel.hidden = !namen.length || !wahl.length;
   }
   async function loadRech() {
     let neu = {};
@@ -1153,6 +1158,8 @@
   $('#btnGel').onclick = () => publish('gel');
   $('#inArt').addEventListener('change', renderList);
   $('#inRech').addEventListener('change', renderList);
+  arbeit = store.get(K_MODUS) !== 'alle';
+  $('#btnModus').onclick = () => { arbeit = !arbeit; if (arbeit) store.del(K_MODUS); else store.set(K_MODUS, 'alle'); renderList(); };
   if (store.get(K_SORT) === 'neu') $('#inSort').value = 'neu';
   $('#inSort').addEventListener('change', () => { if ($('#inSort').value === 'neu') store.set(K_SORT, 'neu'); else store.del(K_SORT); renderList(); });
   $('#btnDelete').onclick = remove;
