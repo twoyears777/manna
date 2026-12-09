@@ -1,0 +1,24 @@
+MANNA-SPIEL v1
+Name: 10-Sekunden-Verstecken
+Kurzbeschreibung: Verstecken für kleine Räume: Die suchende Person hat nur zehn Sekunden.
+Alter: Kinder (6–12), Jugendliche (13–17)
+Personen: 5 bis 20
+Ort: drinnen
+Dauer: 5-10
+Gruppenphasen: Anfangsphase
+Angelegt: 2026-12-09
+
+Material:
+- keins
+
+Ablauf:
+Eine Person schließt die Augen und zählt laut bis zwanzig. Alle anderen verstecken sich im Raum, auch wenn es kaum Verstecke gibt.
+Dann öffnet die Person die Augen und hat genau zehn Sekunden, um möglichst viele zu entdecken. Sie ruft die Namen und zeigt auf das Versteck. Die Gruppe zählt die zehn Sekunden laut mit.
+Wer nicht gefunden wurde, bekommt einen Punkt. Danach sucht jemand anderes.
+
+Varianten:
+- Die suchende Person darf sich nicht von der Stelle bewegen.
+- Die Zeit an den Raum anpassen.
+
+Gefahren und Risiken:
+- keins

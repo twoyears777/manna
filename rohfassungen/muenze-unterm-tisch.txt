@@ -1,0 +1,26 @@
+MANNA-SPIEL v1
+Name: Münze unterm Tisch
+Kurzbeschreibung: Ein Team reicht unter dem Tisch eine Münze weiter. Das andere Team muss erraten, in welcher Hand sie liegt.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: 6 bis 16
+Ort: drinnen
+Dauer: 10-15
+Gruppenphasen: Anfangsphase, Rollenfindungsphase
+Angelegt: 2026-12-09
+
+Material:
+- Ein langer Tisch
+- Eine Münze
+
+Ablauf:
+Zwei Teams sitzen sich an einem langen Tisch gegenüber. Ein Team hat die Münze und reicht sie unter dem Tisch von Hand zu Hand, hin und her, mit möglichst viel Antäuschen.
+Das andere Team ruft irgendwann „Hoch!“ Alle Hände des ersten Teams gehen als Fäuste nach oben. Auf „Runter!“ schlagen alle gleichzeitig die flachen Hände auf den Tisch. Dabei darf die Münze nicht klimpern.
+Jetzt berät das ratende Team und lässt nach und nach die Hände wegnehmen, unter denen es die Münze nicht vermutet. Liegt die Münze unter der letzten Hand, gibt es einen Punkt, und die Münze wechselt die Seite. Wird sie vorher aufgedeckt, bleibt sie beim ersten Team, und dieses bekommt den Punkt.
+
+Varianten:
+- Mit zwei Münzen gleichzeitig.
+
+Gefahren und Risiken:
+- keins
+
+Tipp: Ein dickes Tischtuch dämpft das Geräusch und macht es schwerer.

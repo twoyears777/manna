@@ -1,0 +1,23 @@
+MANNA-SPIEL v1
+Name: Wellengang
+Kurzbeschreibung: Der ganze Stuhlkreis rutscht auf Kommando nach links oder rechts. Die Person in der Mitte versucht, einen freien Platz zu erwischen.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: 10 bis 40
+Ort: drinnen
+Dauer: 10
+Gruppenphasen: Anfangsphase, Rollenfindungsphase
+Angelegt: 2026-12-09
+
+Material:
+- Ein Stuhl pro Person
+
+Ablauf:
+Alle sitzen eng im Stuhlkreis, eine Person steht in der Mitte, ihr Stuhl bleibt frei. Sie ruft „Rechts!“ oder „Links!“, und alle rutschen in diese Richtung einen Stuhl weiter, sodass der freie Platz wie eine Welle durch den Kreis wandert.
+Die Person in der Mitte versucht, sich auf den freien Stuhl zu setzen. Sie darf die Richtung jederzeit wechseln.
+Schafft sie es, muss die Person in die Mitte, die den Platz hätte besetzen müssen und zu langsam war.
+
+Varianten:
+- Mit zwei freien Stühlen und zwei Personen in der Mitte.
+
+Gefahren und Risiken:
+- Stabile Stühle ohne Rollen nehmen. Nicht auf den Stuhl springen.

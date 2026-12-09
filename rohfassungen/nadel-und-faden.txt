@@ -1,0 +1,23 @@
+MANNA-SPIEL v1
+Name: Nadel und Faden
+Kurzbeschreibung: Die Nadel läuft im Zickzack durch den Kreis und näht die Lücken zu. Der Knoten jagt hinterher.
+Alter: Kinder (6–12), Jugendliche (13–17)
+Personen: 10 bis 30
+Ort: drinnen, draußen
+Dauer: 5-10
+Gruppenphasen: Anfangsphase
+Angelegt: 2026-12-09
+
+Material:
+- keins
+
+Ablauf:
+Alle stehen mit etwas Abstand im Kreis, ohne sich anzufassen. Eine Person ist die Nadel, eine zweite der Knoten.
+Die Nadel läuft im Zickzack zwischen den Personen hindurch. Jede Lücke, durch die sie läuft, ist zugenäht: Die beiden Personen fassen sich an den Händen, dort kommt niemand mehr durch. Der Knoten läuft der Nadel hinterher, muss aber genau denselben Weg nehmen.
+Die Nadel gewinnt, wenn der ganze Kreis zugenäht ist, bevor der Knoten sie fängt. Danach kommen zwei andere dran.
+
+Varianten:
+- Der Knoten bekommt drei Sekunden Rückstand.
+
+Gefahren und Risiken:
+- keins

@@ -1,0 +1,24 @@
+MANNA-SPIEL v1
+Name: Geheimer Satz
+Kurzbeschreibung: Paare verstecken einen vorgegebenen Satz in einer erfundenen Geschichte. Die anderen müssen ihn heraushören.
+Alter: Jugendliche (13–17), Erwachsene (18+)
+Personen: 6 bis 30
+Ort: drinnen, draußen
+Dauer: 15-20
+Gruppenphasen: Rollenfindungsphase, Vertrautheitsphase
+Angelegt: 2026-12-09
+
+Material:
+- Vorbereitete Sätze auf Zetteln
+
+Ablauf:
+Immer zwei bilden ein Paar und ziehen einen Zettel mit einem ungewöhnlichen Satz, zum Beispiel „Seitdem esse ich keine Gurken mehr“ oder „Der Hausmeister wusste von nichts“.
+Jedes Paar hat drei Minuten, um sich eine kurze Geschichte auszudenken, in der dieser Satz wörtlich vorkommt, aber möglichst wenig auffällt.
+Dann erzählen die Paare ihre Geschichten. Die anderen tippen danach, welcher Satz der vorgegebene war. Für jeden falschen Tipp bekommt das Paar einen Punkt, für jeden richtigen Tipp die Person, die getippt hat.
+
+Varianten:
+- Statt eines Satzes drei vorgegebene Wörter.
+- Jedes Paar baut zusätzlich einen selbst erfundenen, auffälligen Satz als Ablenkung ein.
+
+Gefahren und Risiken:
+- keins

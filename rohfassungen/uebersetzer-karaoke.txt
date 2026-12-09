@@ -1,0 +1,27 @@
+MANNA-SPIEL v1
+Name: Übersetzer-Karaoke
+Kurzbeschreibung: Bekannte Songtexte wurden durch den Übersetzer gejagt und kommen verdreht zurück. Welches Lied ist das?
+Alter: Jugendliche (13–17), Erwachsene (18+)
+Personen: ab 4
+Ort: drinnen
+Dauer: 15-30
+Gruppenphasen: Anfangsphase, Rollenfindungsphase
+Angelegt: 2026-12-09
+
+Material:
+- Beamer oder vorbereitete Blätter
+- Vorher verdrehte Songtexte
+
+Ablauf:
+Die Leitung bereitet zehn bis fünfzehn Liedzeilen vor: Sie gibt eine bekannte Textstelle in ein Übersetzungsprogramm ein, lässt sie in eine andere Sprache übersetzen, zum Beispiel Latein oder Japanisch, und dann wieder zurück ins Deutsche. Heraus kommt ein seltsam verdrehter Text.
+Im Spiel wird jeweils ein verdrehter Text gezeigt oder vorgelesen. Die Teams notieren Titel und Interpret. Für jede richtige Angabe gibt es einen Punkt.
+Nach jeder Runde wird aufgelöst, am besten mit einem kurzen Ausschnitt des echten Lieds.
+
+Varianten:
+- Mit Lobpreisliedern, Kinderliedern oder Filmzitaten.
+- Teams bereiten selbst Texte füreinander vor.
+
+Gefahren und Risiken:
+- keins
+
+Tipp: Strophen und Bridges nehmen, der Refrain ist meist zu leicht. Am Laptop vorbereiten und das Ergebnis vorher prüfen.

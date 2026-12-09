@@ -1,0 +1,24 @@
+MANNA-SPIEL v1
+Name: Endzonen-Ball
+Kurzbeschreibung: Passspiel ohne Laufen mit Ball. Gepunktet wird erst nach einem Fang in der Endzone und einem zweiten in der Punktezone.
+Alter: Kinder (6–12), Jugendliche (13–17)
+Personen: 8 bis 24
+Ort: drinnen, draußen
+Dauer: 15-20
+Gruppenphasen: Rollenfindungsphase
+Angelegt: 2026-12-09
+
+Material:
+- Ein weicher Ball
+- Kreppband oder Hütchen für die Zonen
+
+Ablauf:
+An beiden Enden des Felds ist eine Endzone markiert, darin noch einmal eine kleine Punktezone. Zwei Teams spielen sich den Ball zu. Wer den Ball hat, bleibt stehen.
+Um zu punkten, muss ein Team den Ball erst in der gegnerischen Endzone fangen und ihn dann mit höchstens einem weiteren Pass in die Punktezone bringen, wo ihn jemand aus dem eigenen Team fängt.
+In der Punktezone darf aus jedem Team nur eine Person stehen. Fällt der Ball auf den Boden, bekommt ihn das andere Team.
+
+Varianten:
+- Mit einer Frisbee statt Ball.
+
+Gefahren und Risiken:
+- Kein Körperkontakt, der Ball wird nur aus der Luft abgefangen.
