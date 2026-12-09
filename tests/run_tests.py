@@ -1116,7 +1116,7 @@ def einreichen_checks(p):
     e.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('manna-editor-supabase'));s.exp=1;localStorage.setItem('manna-editor-supabase',JSON.stringify(s));})()")
     e.reload(); e.wait_for_timeout(800)
     opts = e.locator('#inRech option').all_inner_texts()
-    check('Recherchen: Stand je Recherche (offen von gesamt, fertig)', opts == ['Alle Recherchen', 'Recherche A <b>x</b> · fertig', 'Recherche B · 1 offen von 2', 'Ohne Angabe · fertig'], opts)
+    check('Recherchen: Stand je Recherche, fertige stehen unten', opts == ['Alle Recherchen', 'Recherche B · 1 offen von 2', 'Recherche A <b>x</b> · fertig', 'Ohne Angabe · fertig'], opts)
     check('Eingereicht: abgelaufene Anmeldung wird erneuert', e.locator('.einr-item').count() == 1 and 'admin-2' in e.evaluate("localStorage.getItem('manna-editor-supabase')"))
     e.locator('.einr-item').nth(0).locator('.btn').click(); e.wait_for_timeout(200); e.click('#mBtns .danger'); e.wait_for_timeout(500)
     check('Ablehnen: Einreichung gelöscht', not any(r['id'].endswith('99') for r in sb.rows) and 'Gerade nichts Neues' in e.inner_text('#einrList'))

@@ -224,7 +224,10 @@
       const alle = games.filter(g => (rech[g.id] || '') === name), offen = alle.filter(g => g.roh).length;
       return !alle.length ? '' : offen ? ' · ' + offen + ' offen von ' + alle.length : ' · fertig';
     };
-    opt('', 'Alle Recherchen'); namen.forEach(n => opt(n, n + stand(n))); opt(RECH_OHNE, 'Ohne Angabe' + stand(''));
+    // Reihenfolge: erst alles mit offenen Rohfassungen (A–Z, „Ohne Angabe“ am Ende), darunter das Fertige
+    const zeilen = namen.map(n => ({ v: n, t: n + stand(n) })).concat([{ v: RECH_OHNE, t: 'Ohne Angabe' + stand('') }]);
+    const fertig = z => !z.t.includes(' offen von ');
+    opt('', 'Alle Recherchen'); zeilen.filter(z => !fertig(z)).concat(zeilen.filter(fertig)).forEach(z => opt(z.v, z.t));
     sel.value = alt === RECH_OHNE || namen.includes(alt) ? alt : '';
     sel.hidden = !namen.length;
   }
