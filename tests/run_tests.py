@@ -927,6 +927,7 @@ class FakeSupabase:
     def __init__(self):
         self.rows = []; self.n = 0; self.voll = False; self.offline = False; self.posts = []
         self.rech = {}   # Tabelle recherchen: Spiel-ID -> Recherche, nur mit Admin-Login
+        self.zeiten = []   # Tabelle arbeitszeit: nur mit Admin-Login anlegen und lesen
         self.rpc = []   # Aufrufe von admin_statistik und admin_nutzer (nur mit Admin-Login)
         self.fb = []; self.fb_posts = []   # Tabelle feedback: anonym einfügen, nur mit Admin-Login lesen und löschen
         self.nutzer = {'Bearer user-1': {'id': 'u-1', 'username': 'anna_jugend'}, 'Bearer user-noname': {'id': 'u-2', 'username': None}}
@@ -955,6 +956,10 @@ class FakeSupabase:
             if request.method == 'POST' and nutzer:
                 nutzer['username'] = body.get('username'); return js(201, [{'username': nutzer['username']}])
             return js(200, [{'username': nutzer['username']}] if nutzer and nutzer['username'] else [])
+        if path == '/rest/v1/arbeitszeit':
+            if not admin: return js(200, []) if request.method == 'GET' else js(401, {'message': 'JWT invalid'})
+            if request.method == 'POST': self.zeiten += body if isinstance(body, list) else [body]; return js(201, None)
+            return js(200, self.zeiten)
         if path == '/rest/v1/recherchen':
             if not admin: return js(200, []) if request.method == 'GET' else js(401, {'message': 'JWT invalid'})
             sid = (q.get('spiel_id', [''])[0]).replace('eq.', '')
@@ -1131,6 +1136,11 @@ def einreichen_checks(p):
     e.fill('#inSbMail', 'kontakt@manna-games.de'); e.fill('#inSbPass', 'falsch'); e.click('#btnSbLogin'); e.wait_for_timeout(300)
     check('Eingereicht: falsches Passwort abgelehnt', 'stimmt nicht' in e.inner_text('#sbMsg') and e.evaluate("localStorage.getItem('manna-editor-supabase')") is None)
     e.fill('#inSbPass', 'Pw-7xQ!test'); e.click('#btnSbLogin'); e.wait_for_timeout(500)
+    check('Arbeitszeit: ohne wartende Einträge geht nichts an die Datenbank', sb.zeiten == [])
+    e.evaluate("localStorage.setItem('manna-editor-zeiten', JSON.stringify([{spiel_id:'simon-says', name:'Simon Says', art:'ueberarbeitet', sekunden:95, begonnen_am:'2026-12-10T08:00:00.000Z', beendet_am:'2026-12-10T08:02:00.000Z'}]))")
+    e.click('#btnEinrReload'); e.wait_for_timeout(500)
+    check('Arbeitszeit: mit Admin-Login gehen wartende Einträge an die Datenbank und sind dann vom Gerät weg', len(sb.zeiten) == 1 and sb.zeiten[0]['spiel_id'] == 'simon-says' and sb.zeiten[0]['sekunden'] == 95
+          and e.evaluate("localStorage.getItem('manna-editor-zeiten')") == '[]', sb.zeiten)
     titel = e.locator('.einr-item b').all_inner_texts()
     check('Eingereicht: Liste nach Anmeldung', titel[0] == 'Wäscheklammern klauen' and len(titel) == 2 and e.inner_text('#einrCount') == '2', titel)
     check('Eingereicht: Passwort wird nicht gespeichert', 'Pw-7xQ!test' not in (e.evaluate("JSON.stringify(localStorage)") or ''))
@@ -1202,11 +1212,23 @@ class FakeGitHub:
     TOKEN = 'testtoken'
     def __init__(self, files):
         self.files = dict(files); self.commits = {}; self.trees = {}; self.n = 0
+        self.laeufe = {}; self.keine_actions = False   # Läufe: ohne Eintrag ist der Lauf eines Commits grün. None = noch kein Lauf.
         self.head = self.new_commit(dict(self.files), None, 'Start')
         self.log = []; self.reads = 0
+    @staticmethod
+    def iso(plus=0): return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() + plus))
     def new_commit(self, files, parent, msg):
         self.n += 1; sha = hashlib.sha1(f'commit{self.n}'.encode()).hexdigest()
-        self.commits[sha] = {'files': files, 'parent': parent, 'msg': msg}; return sha
+        # Jede Änderung liegt mindestens eine Sekunde nach der vorigen (GitHub-Zeiten haben nur Sekunden)
+        self.uhr = max(time.time(), getattr(self, 'uhr', 0) + 1)
+        self.commits[sha] = {'files': files, 'parent': parent, 'msg': msg, 'zeit': self.iso(self.uhr - time.time())}; return sha
+    def kette(self):
+        sha, l = self.head, []
+        while sha: l.append(sha); sha = self.commits[sha]['parent']
+        return l
+    def extern(self, msg):
+        """Eine Änderung von einem anderen Gerät: neuer Commit auf main, Dateien unverändert."""
+        self.head = self.new_commit(dict(self.files), self.head, msg); return self.head
     @staticmethod
     def blob(txt): return hashlib.sha1(txt.encode()).hexdigest()
     def handle(self, route, request):
@@ -1247,13 +1269,16 @@ class FakeGitHub:
             c = self.commits[body['sha']]
             if c['parent'] != self.head: return js(422, {'message': 'Update is not a fast forward'})
             self.head = body['sha']; self.files = c['files']; self.log.append(c['msg']); return js(200, {})
-        if rest == '/actions/runs' and getattr(self, 'warteschlange', None) is not None:
-            if 'head_sha' in q:
-                if getattr(self, 'eigener', None): return js(200, {'workflow_runs': [self.eigener]})
-                return js(200, {'workflow_runs': [{'status': 'completed', 'conclusion': 'cancelled', 'created_at': '2026-12-03T10:00:00Z', 'html_url': 'https://example.org/abgebrochen', 'path': '.github/workflows/tests.yml'}]})
-            return js(200, {'workflow_runs': self.warteschlange})
+        if rest == '/commits':
+            return js(200, [{'sha': x, 'commit': {'message': self.commits[x]['msg'], 'committer': {'date': self.commits[x]['zeit']}}} for x in self.kette()[:40]])
         if rest == '/actions/runs':
-            return js(200, {'workflow_runs': [{'status': 'in_progress', 'path': 'dynamic/pages/pages-build-deployment'}, {'status': 'completed', 'conclusion': 'success', 'html_url': 'https://example.org/run', 'path': '.github/workflows/tests.yml'}]})
+            if self.keine_actions: return js(404, {'message': 'Not Found'})
+            l = [{'status': 'in_progress', 'path': 'dynamic/pages/pages-build-deployment', 'head_sha': self.head}]
+            for x in self.kette():
+                z = self.commits[x]['zeit']
+                r = self.laeufe.get(x, {'status': 'completed', 'conclusion': 'success'})
+                if r is not None: l.append(dict({'head_sha': x, 'created_at': z, 'updated_at': z, 'html_url': 'https://example.org/lauf/' + x[:7], 'path': '.github/workflows/tests.yml'}, **r))
+            return js(200, {'workflow_runs': l})
         return js(404, {'message': 'Not Found: ' + rest})
     def change_elsewhere(self, k, txt):
         f = dict(self.files); f[k] = txt; self.head = self.new_commit(f, self.head, 'anderes Gerät'); self.files = f
@@ -1267,6 +1292,7 @@ def editor_checks(p):
     ctx = b.new_context(viewport={'width': 1280, 'height': 900}, service_workers='block')
     ctx.route('https://api.github.com/**', gh.handle)
     ctx.add_init_script("try{if(!localStorage.getItem('test-modus-frei'))localStorage.setItem('manna-editor-modus','alle')}catch(e){}")   # Editor startet sonst im Arbeitsmodus
+    ctx.add_init_script("try{const p=+localStorage.getItem('test-zeit-plus');if(p){const o=Date.now.bind(Date);Date.now=()=>o()+p}}catch(e){}")   # Tage später nachsehen
     e = ctx.new_page(); e.on('pageerror', lambda x: errs.append(str(x))); e.on('console', (lambda c: errs.append('CSP: ' + c.text) if 'Content Security Policy' in c.text else None))
     toast = lambda: e.inner_text('#toast')
     e.goto(EDITOR); e.wait_for_timeout(300)
@@ -1321,7 +1347,12 @@ def editor_checks(p):
     check('Editor: Vorschau setzt nur eigene Zeichen', e.locator('#prevCard ul li', has_text='Eine Person steht').count() == 1 and e.locator('#prevCard ol li', has_text='schleichen').count() == 1 and e.locator('#prevCard p', has_text='wer sich bewegt').count() == 1)
     e.click('#tabTxt'); check('Editor: Textdatei-Ansicht', e.inner_text('#prevTxt').startswith('MANNA-SPIEL v1')); e.click('#tabPrev')
     check('Editor: Entwurf gespeichert', 'Ochs am Berg' in (e.evaluate("localStorage.getItem('manna-editor-entwurf')") or ''))
+    e.wait_for_timeout(1100); e.keyboard.press('Shift')
     e.click('#btnPublish'); e.wait_for_timeout(800)
+    zt = json.loads(e.evaluate("localStorage.getItem('manna-editor-zeiten')") or '[]')
+    check('Arbeitszeit: Veröffentlichen merkt die aktive Zeit am Spiel (wartet ohne Admin-Login auf dem Gerät)', len(zt) == 1 and zt[0]['spiel_id'] == 'ochs-am-berg' and zt[0]['name'] == 'Ochs am Berg'
+          and zt[0]['art'] == 'neu' and 1 <= zt[0]['sekunden'] < 120 and zt[0]['begonnen_am'] < zt[0]['beendet_am'], zt)
+    e.evaluate("localStorage.removeItem('manna-editor-zeiten')")
     txt = gh.files.get('spiele/ochs-am-berg.txt', '')
     check('Editor: neues Spiel als Textdatei veröffentlicht', gh.log == ['Neues Spiel: Ochs am Berg'] and txt == (
         'MANNA-SPIEL v1\nName: Ochs am Berg\nKurzbeschreibung: Anschleichen,solange niemand hinschaut .\nAlter: Jugendliche (13–17)\n'
@@ -1341,49 +1372,55 @@ def editor_checks(p):
     r = build_text(txt)
     check('Editor: Datei besteht den Bau-Schritt', r.returncode == 0, r.stderr)
 
-    # Warteschlange: der eigene Lauf wurde von einem neueren abgelöst
-    gh.warteschlange = [{'status': 'completed', 'conclusion': 'success', 'created_at': '2026-12-03T09:50:00Z', 'html_url': 'https://example.org/alt', 'path': '.github/workflows/tests.yml'},
-                        {'status': 'in_progress', 'created_at': '2026-12-03T10:01:00Z', 'path': '.github/workflows/tests.yml'}]
-    e.evaluate("localStorage.setItem('manna-editor-laeufe', JSON.stringify([{sha:'abc123', text:'Spiel „Testlauf“', t:Date.now(), state:'run'}]))")
+    # Der Stand kommt aus GitHub, nicht vom Gerät: Eine Änderung von einem anderen Gerät steht genauso da
+    kopf = lambda: e.inner_text('#notices .pub-kopf')
+    zeile = lambda art, name: e.locator('#notices .pub-z.' + art, has=e.locator('b', has_text=re.compile('^' + re.escape(name) + '$')))
+    s1 = gh.extern('Neues Spiel: Testlauf'); gh.laeufe[s1] = {'status': 'in_progress'}
     e.reload(); e.wait_for_timeout(900)
-    check('Editor: abgelöster Lauf zeigt „In der Warteschlange ...“', e.locator('#notices .pub-z.wait', has_text='Spiel „Testlauf“').locator('.pub-t', has_text='In der Warteschlange ...').count() == 1 and e.locator('#notices .pub-z.err').count() == 0
-          and e.locator('#pubListe').is_visible() and '1 wird veröffentlicht' in e.inner_text('#notices .pub-kopf'), e.inner_text('#notices'))
-    gh.warteschlange[1].update({'status': 'completed', 'conclusion': 'success', 'html_url': 'https://example.org/neu'})
+    check('Veröffentlichungen: Änderung von einem anderen Gerät steht da und läuft', zeile('run', '„Testlauf“').count() == 1 and '1 wird veröffentlicht' in kopf() and e.locator('#pubListe').is_visible(), e.inner_text('#notices'))
+    # Kommt eine neuere Änderung, bevor der Lauf durch ist, veröffentlicht erst deren Lauf: bis dahin „In der Warteschlange ...“
+    s2 = gh.extern('Neues Spiel aus Rohfassung: Testlauf 2')
+    gh.laeufe[s1] = {'status': 'completed', 'conclusion': 'success', 'updated_at': gh.iso(60)}; gh.laeufe[s2] = {'status': 'in_progress'}
     e.wait_for_timeout(6800)
-    check('Editor: nach der Warteschlange grüne Meldung „ist online“', e.locator('#notices .pub-z.ok', has_text='Testlauf').locator('.pub-t', has_text='ist online').count() == 1 and 'Alles online' in e.inner_text('#notices .pub-kopf'), e.inner_text('#notices'))
-    check('Editor: Zeile „online“ hat einen grünen Punkt', e.evaluate("getComputedStyle(document.querySelector('#notices .pub-z.ok .pub-punkt')).backgroundColor") == 'rgb(60, 140, 90)')
-    gh.warteschlange = [{'status': 'completed', 'conclusion': 'failure', 'created_at': '2026-12-03T10:01:00Z', 'html_url': 'https://example.org/kaputt', 'path': '.github/workflows/tests.yml'}]
-    e.evaluate("localStorage.setItem('manna-editor-laeufe', JSON.stringify([{sha:'abc124', text:'Spiel „Testlauf 2“', t:Date.now(), state:'run'}]))")
-    e.reload(); e.wait_for_timeout(7200)
-    check('Editor: scheitert der neuere Lauf, kommt die rote Meldung', e.locator('#notices .pub-z.err', has_text='Testlauf 2').count() == 1 and '1 fehlgeschlagen' in e.inner_text('#notices .pub-kopf'), e.inner_text('#notices'))
-    check('Editor: rote Zeile sagt, wie es weitergeht', 'Mit der nächsten Veröffentlichung' in e.inner_text('#notices .pub-z.err'), e.inner_text('#notices'))
-    # Kommt danach noch ein Lauf (z. B. das nächste Spiel), nimmt er den Stand mit: erst „neuer Versuch läuft“, dann grün
-    gh.warteschlange.append({'status': 'in_progress', 'created_at': '2026-12-03T10:05:00Z', 'path': '.github/workflows/tests.yml'})
+    check('Veröffentlichungen: eigener Lauf grün, neuerer läuft noch: „In der Warteschlange ...“ statt „online“', zeile('wait', '„Testlauf“').locator('.pub-t', has_text='In der Warteschlange ...').count() == 1
+          and zeile('run', '„Testlauf 2“').count() == 1 and '2 werden veröffentlicht' in kopf(), e.inner_text('#notices'))
+    del gh.laeufe[s2]
     e.wait_for_timeout(6800)
-    check('Editor: läuft nach dem Fehler ein neuer Lauf, steht „Neuer Versuch läuft“', e.locator('#notices .pub-z.neu', has_text='Testlauf 2').locator('.pub-t', has_text='Neuer Versuch läuft').count() == 1
-          and e.locator('#notices .pub-z.err').count() == 0 and '1 wird veröffentlicht' in e.inner_text('#notices .pub-kopf'), e.inner_text('#notices'))
-    gh.warteschlange[-1].update({'status': 'completed', 'conclusion': 'success', 'html_url': 'https://example.org/spaeter'})
-    e.wait_for_timeout(6800)
-    check('Editor: späterer erfolgreicher Lauf macht die rote Meldung grün', e.locator('#notices .pub-z.ok', has_text='Testlauf 2').count() == 1 and e.locator('#notices .pub-z.err').count() == 0, e.inner_text('#notices'))
-    # Eigener Lauf scheitert (kein Abbruch), ein späterer klappt: ebenfalls grün
-    gh.warteschlange = [{'status': 'completed', 'conclusion': 'success', 'created_at': '2026-12-03T10:05:00Z', 'html_url': 'https://example.org/spaeter', 'path': '.github/workflows/tests.yml'}]
-    gh.eigener = {'status': 'completed', 'conclusion': 'failure', 'created_at': '2026-12-03T10:00:00Z', 'html_url': 'https://example.org/eigen', 'path': '.github/workflows/tests.yml'}
-    e.evaluate("localStorage.setItem('manna-editor-laeufe', JSON.stringify([{sha:'abc125', text:'Spiel „Testlauf 3“', t:Date.now(), state:'run'}]))")
-    e.reload(); e.wait_for_timeout(7200)
-    check('Editor: eigener Lauf gescheitert, späterer erfolgreich: grün', e.locator('#notices .pub-z.ok', has_text='Testlauf 3').count() == 1, e.inner_text('#notices'))
-    # Eigener Lauf grün, aber inzwischen kam ein neuerer Push: Veröffentlicht wird erst mit dessen Lauf
-    gh.eigener = {'status': 'completed', 'conclusion': 'success', 'created_at': '2026-12-03T10:00:00Z', 'html_url': 'https://example.org/eigen', 'path': '.github/workflows/tests.yml'}
-    gh.warteschlange = [{'status': 'in_progress', 'created_at': '2026-12-03T10:01:00Z', 'path': '.github/workflows/tests.yml'}, dict(gh.eigener)]
-    e.evaluate("localStorage.setItem('manna-editor-laeufe', JSON.stringify([{sha:'abc126', text:'Spiel „Testlauf 4“', t:Date.now(), state:'run'}]))")
+    check('Veröffentlichungen: ist der neueste Lauf durch, sind beide online', zeile('ok', '„Testlauf“').locator('.pub-t', has_text='ist online').count() == 1 and zeile('ok', '„Testlauf 2“').count() == 1
+          and 'Alles online · zuletzt' in kopf(), e.inner_text('#notices'))
+    check('Veröffentlichungen: Zeile „online“ hat einen grünen Punkt', e.evaluate("getComputedStyle(document.querySelector('#notices .pub-z.ok .pub-punkt')).backgroundColor") == 'rgb(60, 140, 90)')
+    n = e.locator('#notices .pub-z').count()
+    e.locator('#notices .pub-z.ok .x').first.click(); e.reload(); e.wait_for_timeout(900); e.click('#notices .pub-kopf')
+    check('Veröffentlichungen: Erledigtes lässt sich einzeln ausblenden und bleibt weg', e.locator('#notices .pub-z').count() == n - 1 and zeile('ok', '„Testlauf 2“').count() == 0, e.inner_text('#notices'))
+    # Fehlgeschlagen: rot, nicht ausblendbar, bleibt auch Tage später stehen
+    s3 = gh.extern('Spiel überarbeitet: Alter Name → Testlauf 3'); gh.laeufe[s3] = {'status': 'completed', 'conclusion': 'failure'}
     e.reload(); e.wait_for_timeout(900)
-    check('Editor: eigener Lauf grün, neuerer läuft noch: noch nicht „online“', e.locator('#notices .pub-z.wait', has_text='Testlauf 4').count() == 1 and e.locator('#notices .pub-z.ok').count() == 0, e.inner_text('#notices'))
-    gh.warteschlange[0].update({'status': 'completed', 'conclusion': 'success', 'html_url': 'https://example.org/neu'})
-    e.wait_for_timeout(6800)
-    check('Editor: ist der neuere Lauf durch, steht „online“', e.locator('#notices .pub-z.ok', has_text='Testlauf 4').count() == 1, e.inner_text('#notices'))
+    rot = zeile('err', '„Testlauf 3“')
+    check('Veröffentlichungen: gescheiterter Lauf steht rot da und sagt, wie es weitergeht', rot.count() == 1 and 'Mit der nächsten Veröffentlichung' in rot.inner_text() and rot.locator('a', has_text='Details').count() == 1
+          and '1 fehlgeschlagen' in kopf() and e.locator('#pubListe').is_visible(), e.inner_text('#notices'))
+    check('Veröffentlichungen: Rot hat kein Kreuz zum Ausblenden', rot.locator('button.x').count() == 0 and e.locator('#notices .pub-z.ok button.x').count() >= 1)
     e.click('#notices .pub-leeren')
-    check('Editor: „Erledigte ausblenden“ räumt das Feld weg', e.locator('#notices .pub').count() == 0)
-    gh.eigener = None
-    gh.warteschlange = None
+    check('Veröffentlichungen: „Erledigte ausblenden“ lässt Rot stehen', e.locator('#notices .pub-z').count() == 1 and rot.count() == 1 and e.locator('#notices .pub-leeren').count() == 0, e.inner_text('#notices'))
+    e.evaluate("localStorage.removeItem('manna-editor-ausgeblendet'); localStorage.setItem('test-zeit-plus', String(10 * 864e5))"); e.reload(); e.wait_for_timeout(900)
+    check('Veröffentlichungen: Rot steht auch zehn Tage später noch da, Erledigtes ist dann weg', e.locator('#notices .pub-z').count() == 1 and rot.count() == 1
+          and re.fullmatch(r'\d\d\.\d\d\. \d\d:\d\d', rot.locator('time').inner_text()) is not None, e.inner_text('#notices'))
+    e.evaluate("localStorage.removeItem('test-zeit-plus')")
+    # Der nächste Lauf nimmt den Stand mit: „Neuer Versuch läuft“, danach online. Eine Rohfassung selbst steht nicht in der Liste.
+    s4 = gh.extern('Neue Rohfassung: Egal'); gh.laeufe[s4] = {'status': 'in_progress'}
+    e.reload(); e.wait_for_timeout(900)
+    check('Veröffentlichungen: läuft nach dem Fehler ein neuer Lauf, steht „Neuer Versuch läuft“', zeile('neu', '„Testlauf 3“').locator('.pub-t', has_text='Neuer Versuch läuft').count() == 1
+          and e.locator('#notices .pub-z.err').count() == 0 and '1 wird veröffentlicht' in kopf() and 'Egal' not in e.text_content('#notices'), e.inner_text('#notices'))
+    del gh.laeufe[s4]
+    e.wait_for_timeout(6800)
+    check('Veröffentlichungen: klappt der neue Lauf, wird aus Rot „online“', zeile('ok', '„Testlauf 3“').count() == 1 and e.locator('#notices .pub-z.err').count() == 0 and 'Alles online' in kopf(), e.inner_text('#notices'))
+    # Scheitert eine Änderung, die nicht in der Liste steht (z. B. eine Rohfassung), steht sie trotzdem rot da
+    s5 = gh.extern('Rohfassung überarbeitet: Egal'); gh.laeufe[s5] = {'status': 'completed', 'conclusion': 'failure'}
+    e.reload(); e.wait_for_timeout(900)
+    check('Veröffentlichungen: auch eine gescheiterte Rohfassung steht rot da', zeile('err', 'Rohfassung überarbeitet: Egal').count() == 1 and '1 fehlgeschlagen' in kopf(), e.inner_text('#notices'))
+    del gh.laeufe[s5]
+    gh.keine_actions = True; e.reload(); e.wait_for_timeout(900)
+    check('Veröffentlichungen: ohne „Actions: Read-only“ steht „Stand unbekannt“', 'Stand unbekannt' in kopf() and e.locator('#notices .pub-z.unklar').count() >= 1 and e.locator('#notices .pub-z.ok').count() == 0, e.inner_text('#notices'))
+    gh.keine_actions = False
     e.evaluate("localStorage.removeItem('manna-editor-laeufe')"); e.reload(); e.wait_for_timeout(600)
 
     e.click('#btnNew'); e.fill('#fName', 'simon says'); e.fill('#fKurz', 'x'); e.fill('#fAblauf', 'x'); e.click('#btnPublish'); e.wait_for_timeout(300)

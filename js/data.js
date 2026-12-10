@@ -12,9 +12,10 @@
 const GAMESHOWS_AN=false;
 const GAMESHOWS=GAMESHOWS_AN||(()=>{try{return localStorage.getItem('manna_gameshows')==='1';}catch(e){return false;}})();
 
-const APP_VERSION='1.52.1';
+const APP_VERSION='1.53.0';
 const CHANGELOG=[
-  {v:'1.52.1',d:'10.12.2026',items:[
+  {v:'1.53.0',d:'10.12.2026',items:[
+    'Neues Feature implementiert',
     'Design angepasst',
     'Bug-Fix'
   ]},

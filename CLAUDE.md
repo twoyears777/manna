@@ -56,5 +56,8 @@
   Im selben Doc die Arbeitszeit mitpflegen: in der Zählzeile des Tages „ca. X h Arbeit“ und in der Tabelle „Arbeitszeit (geschätzt)“
   die Zeile der Kalenderwoche (fehlt sie, oben anlegen): Spalte „Manna“, „Arbeitszeit“, „Releases“ und die Zeile „Summe“.
   Lukas' Zeit aus den Prompts dieser Sitzung (Aktivitäten mit unter 30 Minuten Abstand = ein Block, je Block 15 Minuten Vorlauf
-  und 5 Minuten Nachlauf; Spiele, die Lukas im Editor schreibt oder überarbeitet, zählen pauschal 5 Minuten pro Spiel
-  (je Spiel und Tag einmal, auch Rohfassungen; ihre Commits bilden keine eigenen Blöcke, Löschen und Ablegen zählen nicht); parallele Arbeit an mehreren Projekten nur einmal).
+  und 5 Minuten Nachlauf; parallele Arbeit an mehreren Projekten nur einmal).
+  Spiele im Editor: Ab dem 10.12.2026 zählt die gemessene Zeit aus der Supabase-Tabelle `arbeitszeit` (Summe `sekunden` des Tages,
+  Tag ab 5 Uhr nach `beendet_am`; der Editor misst die aktive Zeit im Formular vom Öffnen bis zum Abschicken). Für Tage davor und
+  für Spiele ohne Eintrag (z. B. ohne Admin-Login im Editor gespeichert und noch nicht nachgereicht) gilt die Pauschale von 5 Minuten
+  pro Spiel (je Spiel und Tag einmal, auch Rohfassungen). Editor-Commits bilden keine eigenen Blöcke, Löschen und Ablegen zählen nicht.

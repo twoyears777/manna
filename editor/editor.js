@@ -64,7 +64,7 @@
   let AED = null;          // aktuelles Artikel-Formular: {orig, sig, key}
 
   /* ---------- Anzeige ---------- */
-  function show(id) { document.querySelectorAll('.view').forEach(v => { v.hidden = v.id !== id; }); window.scrollTo(0, 0); }
+  function show(id) { if (id !== 'vEdit') uhrStop(); document.querySelectorAll('.view').forEach(v => { v.hidden = v.id !== id; }); window.scrollTo(0, 0); }
   let toastT = 0;
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 4200); }
   function dialog(msg, buttons) {
@@ -296,25 +296,63 @@
     if (artFehler) toast('Artikel nicht geladen: ' + explain(artFehler));
   }
 
-  /* ---------- Hinweise: Ablauf des Schlüssels, Veröffentlichungen ---------- */
-  function runs() { return store.json(K_RUNS, []).filter(r => Date.now() - r.t < 3 * 864e5); }
-  function saveRuns(a) { store.set(K_RUNS, JSON.stringify(a.slice(0, 12))); }
-  function addRun(sha, text, okText) { const a = runs(); a.unshift(Object.assign({ sha, text, t: Date.now(), state: 'run' }, okText ? { okText } : {})); saveRuns(a); renderNotices(); pollRuns(); }
+  /* ---------- Hinweise: Ablauf des Schlüssels, Veröffentlichungen ----------
+     Der Stand der Veröffentlichungen kommt aus GitHub (Änderungen auf main und ihre Läufe), nicht vom Gerät (ab 1.53.0):
+     Jedes Gerät zeigt dasselbe. Auf dem Gerät liegt nur, was dort ausgeblendet wurde, und was eben erst abgeschickt ist. */
+  const K_HIDE = 'manna-editor-ausgeblendet';
+  const OK_SPIEL = 'ist online. In der App erscheint es beim nächsten Öffnen der Spielesammlung.', OK_WEG = 'ist nicht mehr in der App zu sehen.';
+  // Eben auf diesem Gerät abgeschickt: steht hier, bis GitHub die Änderung selbst meldet
+  function runs() { return store.json(K_RUNS, []).filter(r => r && r.sha && Date.now() - r.t < 10 * 60e3); }
+  function addRun(sha, text, okText) { const a = runs(); a.unshift({ sha, text, okText: okText || '', t: Date.now() }); store.set(K_RUNS, JSON.stringify(a.slice(0, 12))); renderNotices(); pollRuns(); }
+  // Aus dem Commit-Text des Editors wird die Zeile. „zeigen“: Änderungen, die in der App ankommen. Alles andere steht nur da, wenn es fehlschlägt.
+  function pubName(msg) {
+    const z = String(msg || '').split('\n')[0].trim(), m = z.match(/^([^:]+): (.+)$/), art = m ? m[1] : '', name = m ? m[2].split(' → ').pop() : '';
+    if (/^(Neues Spiel|Neues Spiel aus Rohfassung|Spiel überarbeitet|Gelände-\/Stadtspiel veröffentlicht)$/.test(art)) return { text: '„' + name + '“', okText: OK_SPIEL, zeigen: true };
+    if (art === 'Spiel gelöscht') return { text: '„' + name + '“ gelöscht', okText: OK_WEG, zeigen: true };
+    if (art === 'Zu den Gelände-/Stadtspielen gelegt') return { text: '„' + name + '“ abgelegt', okText: OK_WEG, zeigen: true };
+    if (/^(Neuer Artikel|Artikel überarbeitet|Artikel veröffentlicht)$/.test(art)) return { text: 'Artikel „' + name + '“', okText: 'ist online. In der App ist er spätestens beim zweiten Öffnen von Manna zu sehen.', zeigen: true };
+    if (art === 'Artikel versteckt') return { text: 'Artikel „' + name + '“ versteckt', okText: 'ist nicht mehr in der App.', zeigen: true };
+    return { text: z.slice(0, 80) || 'Änderung', okText: 'ist online.', zeigen: false };
+  }
+  /* Stand je Änderung. commits: neueste zuerst [{sha, msg, t}], laeufe: Läufe von tests.yml auf main.
+     Online ist eine Änderung, sobald ihr Lauf oder der einer neueren veröffentlicht hat (jeder Lauf baut den ganzen Stand).
+     Veröffentlicht hat ein grüner Lauf nur, wenn bis zu seinem Ende keine neuere Änderung da war. Sonst übernimmt deren Lauf. */
+  function pubStand(commits, laeufe, jetzt) {
+    const lauf = {};
+    laeufe.forEach(x => { if (x.head_sha && (!lauf[x.head_sha] || (x.created_at || '') > (lauf[x.head_sha].created_at || ''))) lauf[x.head_sha] = x; });
+    const fertig = x => !!x && x.status === 'completed', gut = x => fertig(x) && x.conclusion === 'success', schlecht = x => fertig(x) && x.conclusion !== 'success' && x.conclusion !== 'cancelled';
+    const offen = (c, x) => x ? !fertig(x) : jetzt - c.t < 10 * 60e3;   // läuft noch oder ist noch nicht angelegt
+    let online = null, laeuft = false, kaputt = null;
+    return commits.map((c, i) => {
+      const x = lauf[c.sha];
+      if (gut(x) && (i === 0 || commits[i - 1].t > (Date.parse(x.updated_at || x.created_at) || 0))) online = x;
+      if (!online) { if (offen(c, x)) laeuft = true; else if (schlecht(x) && !kaputt) kaputt = x; }
+      const art = online ? 'ok' : offen(c, x) ? 'run' : laeuft ? (schlecht(x) ? 'neu' : 'wait') : 'err';
+      return Object.assign(pubName(c.msg), { sha: c.sha, t: c.t, art, fertig: online ? Date.parse(online.updated_at || online.created_at) || c.t : 0,
+        url: art === 'err' ? ((schlecht(x) ? x : kaputt) || {}).html_url || '' : '' });
+    });
+  }
+  let pub = null;   // { liste, unklar } vom letzten Abruf
+  const pubWeg = a => a === 'ok' || a === 'unklar';   // nur Erledigtes lässt sich ausblenden. Rot bleibt stehen, bis es online ist.
+  function pubZeilen() {
+    const h = store.json(K_HIDE, {}), weg = new Set(h.shas || []), bis = h.bis || 0, fern = pub ? pub.liste : [], da = new Set(fern.map(z => z.sha));
+    const lokal = runs().filter(r => !da.has(r.sha)).map(r => ({ sha: r.sha, text: r.text, okText: r.okText, t: r.t, art: pub && pub.unklar ? 'unklar' : 'run', zeigen: true }));
+    const z = lokal.concat(fern.filter(r => r.art === 'err' || (r.zeigen && (!pubWeg(r.art) || (Date.now() - r.t < 3 * 864e5 && r.t > bis && !weg.has(r.sha))))));
+    let frei = Math.max(0, 12 - z.filter(r => !pubWeg(r.art)).length);
+    return z.filter(r => !pubWeg(r.art) || frei-- > 0);
+  }
   // Uhrzeit für die Liste: heute nur die Uhrzeit, sonst mit Datum
   function pubZeit(ms) {
     const d = new Date(ms), z = n => String(n).padStart(2, '0'), uhr = z(d.getHours()) + ':' + z(d.getMinutes());
-    return d.toDateString() === new Date().toDateString() ? uhr : z(d.getDate()) + '.' + z(d.getMonth() + 1) + '. ' + uhr;
+    return d.toDateString() === new Date(Date.now()).toDateString() ? uhr : z(d.getDate()) + '.' + z(d.getMonth() + 1) + '. ' + uhr;
   }
   const PUB_TEXT = {
     run: 'wird geprüft und veröffentlicht …',
     wait: 'In der Warteschlange ...',
-    ok: 'ist online. In der App erscheint es beim nächsten Öffnen der Spielesammlung.',
     unklar: 'ob es online ist, kann der Editor nicht abfragen (dem Schlüssel fehlt „Actions: Read-only“). Bitte in der App nachsehen.',
     err: 'Veröffentlichung fehlgeschlagen. Online bleibt die vorherige Fassung. Mit der nächsten Veröffentlichung wird es automatisch erneut versucht.',
     neu: 'Neuer Versuch läuft …'
   };
-  // Nach einem Fehler nimmt der nächste Lauf den Stand mit: Solange der läuft, gilt die Zeile als „neuer Versuch“
-  const pubArt = r => r.state === 'err' && r.neu ? 'neu' : r.state;
   let pubOffen = null; // null = noch nicht entschieden: zu, solange alles online ist
   function renderNotices() {
     const box = $('#notices'); if (!box) return; box.innerHTML = '';
@@ -325,10 +363,10 @@
         (days < 0 ? 'Dein Zugangsschlüssel ist abgelaufen. Leg bei GitHub einen neuen an, melde dich ab und wieder an.'
           : 'Dein Zugangsschlüssel läuft in ' + (days === 1 ? 'einem Tag' : days + ' Tagen') + ' ab. Leg rechtzeitig einen neuen an.') + '</p></div>');
     }
-    const a = runs(); if (!a.length) return;
-    const laeuft = a.filter(r => ['run', 'wait', 'neu'].includes(pubArt(r))).length, kaputt = a.filter(r => pubArt(r) === 'err').length;
-    const fertig = a.filter(r => r.state === 'ok').map(r => r.fertig || r.t).sort((x, y) => y - x)[0];
-    const art = kaputt ? 'err' : laeuft ? 'run' : a.some(r => r.state === 'unklar') ? 'unklar' : 'ok';
+    const a = pubZeilen(); if (!a.length) return;
+    const laeuft = a.filter(r => ['run', 'wait', 'neu'].includes(r.art)).length, kaputt = a.filter(r => r.art === 'err').length;
+    const fertig = a.filter(r => r.art === 'ok').map(r => r.fertig || r.t).sort((x, y) => y - x)[0];
+    const art = kaputt ? 'err' : laeuft ? 'run' : a.some(r => r.art === 'unklar') ? 'unklar' : 'ok';
     const stand = [kaputt ? kaputt + ' fehlgeschlagen' : '', laeuft ? (laeuft === 1 ? '1 wird veröffentlicht …' : laeuft + ' werden veröffentlicht …') : '',
       !kaputt && !laeuft ? (art === 'ok' ? 'Alles online' : 'Stand unbekannt') : '', !laeuft && fertig ? 'zuletzt ' + pubZeit(fertig) + ' Uhr' : ''].filter(Boolean).join(' · ');
     if (pubOffen === null && art !== 'ok') pubOffen = true;
@@ -337,59 +375,90 @@
     el.className = 'pub ' + art;
     el.innerHTML = '<button type="button" class="pub-kopf" aria-expanded="' + offen + '" aria-controls="pubListe"><span class="pub-punkt"></span><b>Veröffentlichungen</b>' +
       '<span class="pub-stand">' + esc(stand) + '</span><span class="pub-n">' + a.length + '</span><span class="pub-pfeil" aria-hidden="true">▾</span></button>' +
-      '<div id="pubListe"' + (offen ? '' : ' hidden') + '><ul class="pub-liste">' + a.map((r, i) =>
-        '<li class="pub-z ' + pubArt(r) + '"><span class="pub-punkt"></span><b>' + esc(r.text) + '</b><span class="pub-t">' + esc(r.state === 'ok' && r.okText ? r.okText : PUB_TEXT[pubArt(r)] || PUB_TEXT.err) +
-        (pubArt(r) === 'err' && r.url ? ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener">Details</a>' : '') + '</span>' +
-        '<time>' + pubZeit(r.state === 'ok' && r.fertig ? r.fertig : r.t) + '</time>' +
-        (r.state !== 'run' && r.state !== 'wait' ? '<button type="button" class="x" data-i="' + i + '" aria-label="Ausblenden">✕</button>' : '<span class="x"></span>') + '</li>').join('') + '</ul>' +
-      (a.some(r => r.state !== 'run' && r.state !== 'wait') ? '<button type="button" class="link pub-leeren">Erledigte ausblenden</button>' : '') + '</div>';
+      '<div id="pubListe"' + (offen ? '' : ' hidden') + '><ul class="pub-liste">' + a.map(r =>
+        '<li class="pub-z ' + r.art + '"><span class="pub-punkt"></span><b>' + esc(r.text) + '</b><span class="pub-t">' + esc(r.art === 'ok' ? r.okText || OK_SPIEL : PUB_TEXT[r.art] || PUB_TEXT.err) +
+        (r.art === 'err' && r.url ? ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener">Details</a>' : '') + '</span>' +
+        '<time>' + pubZeit(r.art === 'ok' && r.fertig ? r.fertig : r.t) + '</time>' +
+        (pubWeg(r.art) ? '<button type="button" class="x" data-sha="' + esc(r.sha) + '" aria-label="Ausblenden">✕</button>' : '<span class="x"></span>') + '</li>').join('') + '</ul>' +
+      (a.some(r => pubWeg(r.art)) ? '<button type="button" class="link pub-leeren">Erledigte ausblenden</button>' : '') + '</div>';
     el.querySelector('.pub-kopf').onclick = () => { pubOffen = !offen; renderNotices(); };
-    el.querySelectorAll('.pub-z .x[data-i]').forEach(x => x.onclick = () => { const l = runs(); l.splice(+x.dataset.i, 1); saveRuns(l); renderNotices(); });
-    const leer = el.querySelector('.pub-leeren'); if (leer) leer.onclick = () => { saveRuns(runs().filter(r => ['run', 'wait', 'neu'].includes(pubArt(r)))); renderNotices(); };
+    const hide = f => { const h = store.json(K_HIDE, {}); f(h); store.set(K_HIDE, JSON.stringify(h)); renderNotices(); };
+    el.querySelectorAll('.pub-z .x[data-sha]').forEach(x => x.onclick = () => hide(h => { h.shas = [x.dataset.sha].concat(h.shas || []).slice(0, 200); }));
+    const leer = el.querySelector('.pub-leeren'); if (leer) leer.onclick = () => hide(h => { h.bis = Date.now(); });
     box.appendChild(el);
   }
-  let pollT = 0;
+  let pollT = 0, pollAktiv = false;
   async function pollRuns() {
     clearTimeout(pollT);
-    // Rote Meldung mit „seit“: noch 45 Minuten nachsehen, ob ein späterer Lauf den Stand doch veröffentlicht hat
-    const nachsehen = r => r.state === 'err' && r.seit && Date.now() - r.t < 45 * 60e3;
-    const a = runs(), open = a.filter(r => r.state === 'run' || r.state === 'wait' || nachsehen(r));
-    if (!open.length || !token) return;
-    const tests = l => (l || []).filter(x => /tests\.yml$/.test(x.path || ''));
-    for (const r of open) {
-      try {
-        if (r.state === 'run') {
-          const d = await gh(R + '/actions/runs?head_sha=' + r.sha + '&per_page=10');
-          const run = tests(d.workflow_runs)[0] || null;
-          // Abgebrochen heißt hier: ein neuerer Lauf hat übernommen (Warteschlange). Der baut den ganzen Stand, also auch diese Änderung.
-          if (run && run.status === 'completed' && run.conclusion === 'cancelled') { r.state = 'wait'; r.seit = run.created_at || new Date(r.t).toISOString(); }
-          else if (run && run.status === 'completed' && run.conclusion === 'success') {
-            // Grün heißt nur „geprüft“: Veröffentlicht wird immer der neueste Stand von main. Kam inzwischen ein neuerer Push, stellt erst dessen Lauf auch diese Änderung online.
-            const d2 = run.created_at ? await gh(R + '/actions/runs?branch=main&event=push&per_page=20') : null;
-            if (d2 && tests(d2.workflow_runs).some(x => (x.created_at || '') > run.created_at)) { r.state = 'wait'; r.seit = run.created_at; }
-            else { r.state = 'ok'; r.url = run.html_url; r.fertig = Date.now(); }
-          }
-          else if (run && run.status === 'completed') { r.state = 'err'; r.url = run.html_url; r.seit = run.created_at || new Date(r.t).toISOString(); }
-          else if (!run && Date.now() - r.t > 10 * 60e3) { r.state = 'err'; }
-        } else {
-          const d = await gh(R + '/actions/runs?branch=main&event=push&per_page=20');
-          const spaeter = tests(d.workflow_runs).filter(x => (x.created_at || '') > r.seit);
-          // Online ist der Stand erst, wenn der neueste spätere Lauf durch ist: Nur der veröffentlicht.
-          const neuester = spaeter.slice().sort((x, y) => (y.created_at || '').localeCompare(x.created_at || ''))[0];
-          const gut = neuester && neuester.status === 'completed' && neuester.conclusion === 'success' ? neuester : null;
-          const laeuft = spaeter.some(x => x.status !== 'completed');
-          const kaputt = spaeter.find(x => x.status === 'completed' && x.conclusion !== 'success' && x.conclusion !== 'cancelled');
-          if (gut) { r.state = 'ok'; r.url = gut.html_url; r.fertig = Date.now(); }
-          else if (r.state === 'wait' && !laeuft && kaputt) { r.state = 'err'; r.url = kaputt.html_url; }
-          r.neu = r.state === 'err' && laeuft;
-        }
-      } catch (e) { if (e.status === 403 || e.status === 404) r.state = 'unklar'; }
-      if (r.state === 'run' && Date.now() - r.t > 20 * 60e3) r.state = 'err';
-      if (r.state === 'wait' && Date.now() - r.t > 45 * 60e3) r.state = 'err';
-    }
-    saveRuns(a); renderNotices();
-    if (a.some(r => r.state === 'run' || r.state === 'wait' || nachsehen(r))) pollT = setTimeout(pollRuns, 6000);
+    if (!token || pollAktiv) return;
+    pollAktiv = true;
+    try {
+      const cs = await gh(R + '/commits?sha=main&per_page=40');
+      const commits = (Array.isArray(cs) ? cs : []).map(c => ({ sha: c.sha, msg: (c.commit || {}).message || '', t: Date.parse(((c.commit || {}).committer || {}).date) || 0 }));
+      let laeufe = null;
+      try { const d = await gh(R + '/actions/runs?branch=main&event=push&per_page=60'); laeufe = (d.workflow_runs || []).filter(x => /tests\.yml$/.test(x.path || '')); }
+      catch (e) { if ((e.status !== 403 && e.status !== 404) || /rate limit/i.test(e.message)) throw e; }   // dem Schlüssel fehlt „Actions: Read-only“
+      pub = laeufe ? { liste: pubStand(commits, laeufe, Date.now()) } : { unklar: true, liste: commits.map(c => Object.assign(pubName(c.msg), { sha: c.sha, t: c.t, art: 'unklar' })) };
+    } catch (e) {}
+    pollAktiv = false;
+    renderNotices();
+    const z = pubZeilen();
+    // Solange etwas läuft, alle 6 Sekunden nachsehen. Steht etwas auf Rot, jede Minute (der nächste Lauf nimmt es mit).
+    if (z.some(r => ['run', 'wait', 'neu'].includes(r.art))) pollT = setTimeout(pollRuns, 6000);
+    else if (z.some(r => r.art === 'err')) pollT = setTimeout(pollRuns, 60000);
   }
+
+  /* ---------- Arbeitszeit (ab 1.53.0) ----------
+     Misst die aktive Zeit im Spiel-Formular vom Öffnen bis zum Speichern oder Veröffentlichen. Gezählt wird nur, solange der Tab
+     vorn ist und in den letzten 3 Minuten etwas getan wurde (tippen, klicken, scrollen). Die Zeit bleibt am Spiel hängen, auch wenn
+     das Formular zwischendurch geschlossen wird. Beim Speichern geht ein Eintrag in die Supabase-Tabelle „arbeitszeit“ (nur Admin).
+     Ohne Admin-Login wartet der Eintrag auf diesem Gerät bis zur nächsten Anmeldung. */
+  const K_ZEIT = 'manna-editor-zeit', K_ZEITEN = 'manna-editor-zeiten', ZEIT_PAUSE = 3 * 60e3;
+  let uhr = null, uhrGemerkt = 0;   // uhr: { key, ms, start, letzte, ruht }
+  function uhrMerken() {
+    if (!uhr) return;
+    const m = store.json(K_ZEIT, {}); m[uhr.key] = { ms: uhr.ms, start: uhr.start, t: Date.now() };
+    Object.keys(m).forEach(k => { if (Date.now() - m[k].t > 7 * 864e5) delete m[k]; });
+    store.set(K_ZEIT, JSON.stringify(m)); uhrGemerkt = Date.now();
+  }
+  function uhrTick() {
+    if (!uhr) return;
+    const j = Date.now(), d = j - uhr.letzte;
+    if (!uhr.ruht && d > 0 && d <= ZEIT_PAUSE) uhr.ms += d;
+    uhr.letzte = j; uhr.ruht = document.hidden;
+    if (j - uhrGemerkt > 5000) uhrMerken();
+  }
+  function uhrStart(key) {
+    const alt = store.json(K_ZEIT, {})[key], j = Date.now();
+    uhr = { key, ms: alt ? alt.ms : 0, start: alt ? alt.start : j, letzte: j, ruht: document.hidden };
+  }
+  function uhrStop() { if (!uhr) return; uhrTick(); uhrMerken(); uhr = null; }
+  function uhrWeg(key) { const m = store.json(K_ZEIT, {}); delete m[key]; store.set(K_ZEIT, JSON.stringify(m)); if (uhr && uhr.key === key) uhr = null; }
+  function zeitBuchen(id, name, art) {
+    if (!uhr) return;
+    uhrTick();
+    const sek = Math.min(86400, Math.round(uhr.ms / 1000)), key = uhr.key, start = uhr.start;
+    uhrWeg(key);
+    if (sek < 1) return;
+    const q = store.json(K_ZEITEN, []);
+    q.push({ spiel_id: String(id).slice(0, 120), name: String(name).slice(0, 200), art, sekunden: sek, begonnen_am: new Date(start).toISOString(), beendet_am: new Date().toISOString() });
+    store.set(K_ZEITEN, JSON.stringify(q.slice(-500)));
+    zeitenSenden();
+  }
+  let zeitenAktiv = false;
+  async function zeitenSenden() {
+    const q = store.json(K_ZEITEN, []);
+    if (!sb || !q.length || zeitenAktiv) return;
+    zeitenAktiv = true;
+    try {
+      await sbFetch('/rest/v1/arbeitszeit', { method: 'POST', body: q });
+      // Nur entfernen, was wirklich gesendet wurde (inzwischen kann Neues dazugekommen sein)
+      store.set(K_ZEITEN, JSON.stringify(store.json(K_ZEITEN, []).slice(q.length)));
+    } catch (e) {}
+    zeitenAktiv = false;
+  }
+  ['keydown', 'pointerdown', 'input', 'scroll', 'visibilitychange'].forEach(ev => document.addEventListener(ev, uhrTick, { capture: true, passive: true }));
+  window.addEventListener('pagehide', () => { uhrTick(); uhrMerken(); });
 
   /* ---------- Formular ---------- */
   const lines = t => String(t || '').split('\n').map(s => s.trim()).filter(Boolean);
@@ -546,6 +615,7 @@
   function openEdit(orig, einreichung) {
     const base = orig ? valuesFromGame(orig.spiel) : einreichung ? werteAus(einreichung) : { alter: ['jugend'], ort: ['drinnen'], min: '6', max: '' };
     ED = { orig, sig: '', key: orig ? orig.id : einreichung ? 'einr:' + einreichung.id : '', einreichung: einreichung || null };
+    uhrStart(ED.key || 'neu');
     $('#einrInfo').hidden = true;
     setForm(base); ED.sig = JSON.stringify(formValues());
     $('#editTitle').textContent = orig ? (orig.gel ? 'Gelände-/Stadtspiel bearbeiten' : orig.roh ? 'Rohfassung bearbeiten' : 'Spiel bearbeiten') : 'Neues Spiel';
@@ -574,7 +644,7 @@
       const a = await dialog('Deine Änderungen sind noch nicht veröffentlicht. Der Entwurf bleibt auf diesem Gerät gespeichert.', [
         { label: 'Weiter bearbeiten', value: 'stay' }, { label: 'Entwurf verwerfen', value: 'drop' }, { label: 'Zur Liste', value: 'keep', cls: 'primary' }]);
       if (a === 'stay') return;
-      if (a === 'drop') drafts.del(ED.key);
+      if (a === 'drop') { drafts.del(ED.key); uhrWeg(ED.key || 'neu'); }
     }
     ED = null; show('vList'); renderList();
   }
@@ -618,6 +688,7 @@
       drafts.del(ED.key);
       // PDFs, die bei diesem Spiel nicht mehr vorkommen, jetzt wirklich löschen (erst nach dem Speichern, damit nichts ins Leere zeigt)
       if (orig) { const neu = (res.g.downloads || []).map(d => d.datei); dlLoeschen((orig.spiel.downloads || []).map(d => d.datei).filter(x => !neu.includes(x))); }
+      zeitBuchen(res.id, res.g.name, alsGel ? 'abgelegt' : alsRoh ? 'rohfassung' : orig && orig.roh ? 'aus_rohfassung' : orig ? 'ueberarbeitet' : 'neu');
       if (ED.einreichung) await einrErledigt(ED.einreichung);
       if (orig) await rechFolgt(orig.id, res.id);
       if (alsGel) {
@@ -671,7 +742,7 @@
         if (now !== orig.sha && !(await confirmBox('„' + orig.spiel.name + '“ wurde inzwischen auf einem anderen Gerät geändert. Trotzdem löschen?', 'Löschen', 'danger')))
           throw Object.assign(new Error(''), { abgebrochen: true });
       });
-      drafts.del(ED.key);
+      drafts.del(ED.key); uhrWeg(ED.key);
       dlLoeschen((orig.spiel.downloads || []).map(d => d.datei));
       await rechFolgt(orig.id, null);
       addRun(sha, '„' + orig.spiel.name + '“ gelöscht', 'ist nicht mehr in der App zu sehen.');
@@ -806,7 +877,7 @@
     const s = sb; sbSave(null); einr = []; renderEinr(); fbs = []; renderFb(); stat = null; statNutzer = null; renderStat(); loadRech();
     if (s) fetch(DB.url + '/auth/v1/logout', { method: 'POST', headers: { apikey: DB.key, Authorization: 'Bearer ' + s.access } }).catch(() => {});
   }
-  async function loadEinr() { await ladeEinr(); await ladeFb(); await ladeStat(); await loadRech(); }
+  async function loadEinr() { zeitenSenden(); await ladeEinr(); await ladeFb(); await ladeStat(); await loadRech(); }
   /* ---------- Nutzer und Zahlen (ab 1.51.0) ----------
      Dieselbe Übersicht wie auf der Konto-Seite des Admins in der App (js/statistik.js): Zahlen aus admin_statistik(),
      Nutzerliste aus admin_nutzer() (Username, registriert, zuletzt online, keine E-Mail-Adressen). Beide Funktionen prüfen
