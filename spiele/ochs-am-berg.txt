@@ -1,0 +1,18 @@
+MANNA-SPIEL v1
+Name: Ochs am Berg
+Kurzbeschreibung: Oder: "Lehrer, Lehrer, liest die Zeitung"; in Korea auch "Rotes Licht - Grünes Licht"
+Alter: Kinder (6–12)
+Personen: ab 6
+Ort: draußen
+Dauer: 15
+Gruppenphasen: Anfangsphase, Rollenfindungsphase, Vertrautheitsphase
+Veröffentlicht: 2026-12-10
+
+Material:
+- keins
+
+Ablauf:
+Alle Teilnehmenden stehen auf einer Startlinie. Eine Person ist der "Lehrer" und steht, gegenüber den anderen Teilnehmenden, auf der ganz anderen Seite des Spielfeldes. Er dreht sich um (schaut weg) und ruft laut, für alle hörbar und nicht zu schnell: "Lehrer, Lehrer liest die Zeitung". Sobald er mit dem Satz fertig ist dreht er sich sofort wieder um. Die anderen haben die Aufgabe sich über das Feld fortzubewegen und den "Lehrer" zu berühren. Wenn der Lehrer aber eine Bewegung bemerkt, müssen sie zurück zum Start. Fortbewegen ist so nur möglich, während der Lehrer wegschaut und seinen Satz sagt. Wer zuerst beim Lehrer ankommt hat gewonnen (oder ist sicher und die letzte ankommende Person ist neuer Lehrer).
+
+Gefahren und Risiken:
+- keins
