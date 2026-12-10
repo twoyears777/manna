@@ -203,6 +203,17 @@ def spiele_checks():
     wf = open(os.path.join(ROOT, '.github/workflows/tests.yml'), encoding='utf-8').read()
     check('Rohfassungen kommen nicht auf die Website', "--exclude 'rohfassungen'" in wf)
     check('Gelände-/Stadtspiele kommen nicht auf die Website', "--exclude 'gelaendespiele'" in wf)
+    # Schnelltest im GitHub-Lauf: nur wenn sich gegenüber einem grün geprüften Stand allein Inhalte geändert haben (tools/lauf-umfang.sh)
+    check('GitHub-Lauf: entscheidet per tools/lauf-umfang.sh zwischen komplett und Schnelltest',
+          'bash tools/lauf-umfang.sh' in wf and "if: steps.umfang.outputs.umfang != 'schnell'\n        run: python tests/run_tests.py\n" in wf
+          and "if: steps.umfang.outputs.umfang == 'schnell'\n        run: python tests/run_tests.py --schnell\n" in wf)
+    lu = open(os.path.join(ROOT, 'tools', 'lauf-umfang.sh'), encoding='utf-8').read()
+    muster = re.search(r"^INHALT=.*$", lu, re.M)
+    pfade = ['spiele/a.txt', 'rohfassungen/b.txt', 'gelaendespiele/c.txt', 'artikel/d.txt', 'spiele/alle.json', 'spiele/a/index.html', 'artikel/LIESMICH.md',
+             'js/data.js', 'tests/testspiele/x.txt', 'tools/lauf-umfang.sh', '.github/workflows/tests.yml', 'editor/editor.js', 'sw.js']
+    r = subprocess.run(['bash', '-c', (muster.group(0) if muster else 'INHALT=x') + '\nprintf "m\\t%s\\n" "$@" | grep -vE "$INHALT" | cut -f2', '_'] + pfade, capture_output=True, text=True)
+    check('GitHub-Lauf: als Inhalt zählen nur Spiele, Rohfassungen, abgelegte Spiele und Artikel-Texte', r.stdout.split() == pfade[4:], r.stdout + r.stderr)
+    check('GitHub-Lauf: im Zweifel komplett (ohne Antwort von GitHub, bei Start von Hand)', lu.rstrip().endswith('echo voll') and 'workflow_dispatch' in lu and '|| gruen=""' in lu)
 
 def seiten(alle, ziel):
     return subprocess.run(['node', os.path.join(ROOT, 'tools', 'build-seiten.js'), alle, ziel], capture_output=True, text=True)
@@ -2790,7 +2801,7 @@ if __name__ == '__main__':
         sw_install_check()
         # --schnell: nur Dateien, Spiele und Artikel (wenige Sekunden). Reicht, wenn sich nur artikel/*.txt oder spiele/*.txt geändert haben.
         if '--schnell' in sys.argv:
-            print('\nSchnelltest: Browser-Prüfungen übersprungen (die macht der GitHub-Lauf vor dem Veröffentlichen).')
+            print('\nSchnelltest: Browser-Prüfungen übersprungen (nur für Stände, deren Code schon komplett geprüft ist).')
         else:
           with sync_playwright() as p:
               browser_checks(p)

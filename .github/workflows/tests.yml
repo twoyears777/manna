@@ -1,7 +1,8 @@
 name: Tests und Veröffentlichen
 
 # Bei jedem Push: Spiele bauen (spiele/*.txt -> spiele/alle.json), Artikel bauen (artikel/*.txt -> js/artikel.js),
-# Spielseiten bauen (spiele/<id>/index.html, 404.html, sitemap.xml), alle Tests ausführen.
+# Spielseiten bauen (spiele/<id>/index.html, 404.html, sitemap.xml), Tests ausführen (komplett, oder der Schnelltest,
+# wenn sich nur Inhalte geändert haben: tools/lauf-umfang.sh).
 # Nur wenn alles grün ist und der Push auf main ging, wird die Seite auf GitHub Pages veröffentlicht.
 # Voraussetzung: Settings -> Pages -> Source: „GitHub Actions“.
 
@@ -13,6 +14,7 @@ on:
 # Standard: nur lesen. Der Veröffentlichungsschritt bekommt unten eigene Rechte.
 permissions:
   contents: read
+  actions: read   # für „Nur Inhalte geändert?“: die letzten grünen Läufe nachsehen
 
 # Keine Warteschlange für den ganzen Lauf: Kommen mehrere Pushes kurz hintereinander (z. B. Spiele aus dem Editor),
 # hat GitHub sonst die wartenden Läufe abgebrochen und für jeden eine Mail geschickt. Jetzt prüft jeder Lauf für sich,
@@ -42,12 +44,27 @@ jobs:
         run: node tools/build-artikel.js
       - name: Spielseiten bauen
         run: node tools/build-seiten.js
-      - name: Playwright installieren
+      # Haben sich gegenüber einem schon grün geprüften Stand nur Inhalte geändert (Spiele, Rohfassungen, Artikel), reicht der
+      # Schnelltest von wenigen Sekunden. Sobald Code, Tests, Werkzeuge oder dieser Lauf anders sind, wird komplett geprüft.
+      - name: Nur Inhalte geändert?
+        id: umfang
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          pip install playwright==1.63.0
-          python -m playwright install --with-deps chromium
+          umfang=$(bash tools/lauf-umfang.sh)
+          echo "umfang=$umfang" >> "$GITHUB_OUTPUT"
+          echo "Prüfung: $umfang"
+      - name: Playwright installieren
+        run: pip install playwright==1.63.0
+      - name: Browser für die Tests installieren
+        if: steps.umfang.outputs.umfang != 'schnell'
+        run: python -m playwright install --with-deps chromium
       - name: Tests ausführen
+        if: steps.umfang.outputs.umfang != 'schnell'
         run: python tests/run_tests.py
+      - name: Schnelltest (nur Inhalte geändert)
+        if: steps.umfang.outputs.umfang == 'schnell'
+        run: python tests/run_tests.py --schnell
       - name: Noch der neueste Stand?
         id: stand
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
