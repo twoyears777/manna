@@ -1,0 +1,22 @@
+MANNA-SPIEL v1
+Name: Schreiduell
+Kurzbeschreibung: Zwei Teams brüllen gleichzeitig ihr Wort
+Alter: Kinder (6–12), Jugendliche (13–17)
+Personen: ab 12
+Ort: drinnen, draußen
+Dauer: 5-10
+Gruppenphasen: Anfangsphase, Rollenfindungsphase
+Mini-Spiel: ja
+Veröffentlicht: 2026-12-10
+
+Material:
+- keins
+
+Ablauf:
+Zwei Teams stehen sich mit einigen Metern Abstand gegenüber. Von jedem Team steht eine Person hinter dem gegnerischen Team. Beide Teams bekommen ein Wort gezeigt (bis auf die hörende Person). Auf Los schreien beide Teams gleichzeitig ihr Wort. Die hörende Person, die zuerst das Wort richtig nennt holt den Punkt für ihr Team.
+
+Varianten:
+- Ganze Sätze
+
+Gefahren und Risiken:
+Wenns gut läuft sehr laut. Niemandem direkt ins Ohr schreien. Auf lärmempfindliche Teilnehmende achten
