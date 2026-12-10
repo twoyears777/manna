@@ -298,8 +298,24 @@
 
   /* ---------- Hinweise: Ablauf des Schlüssels, Veröffentlichungen ---------- */
   function runs() { return store.json(K_RUNS, []).filter(r => Date.now() - r.t < 3 * 864e5); }
-  function saveRuns(a) { store.set(K_RUNS, JSON.stringify(a.slice(0, 6))); }
+  function saveRuns(a) { store.set(K_RUNS, JSON.stringify(a.slice(0, 12))); }
   function addRun(sha, text, okText) { const a = runs(); a.unshift(Object.assign({ sha, text, t: Date.now(), state: 'run' }, okText ? { okText } : {})); saveRuns(a); renderNotices(); pollRuns(); }
+  // Uhrzeit für die Liste: heute nur die Uhrzeit, sonst mit Datum
+  function pubZeit(ms) {
+    const d = new Date(ms), z = n => String(n).padStart(2, '0'), uhr = z(d.getHours()) + ':' + z(d.getMinutes());
+    return d.toDateString() === new Date().toDateString() ? uhr : z(d.getDate()) + '.' + z(d.getMonth() + 1) + '. ' + uhr;
+  }
+  const PUB_TEXT = {
+    run: 'wird geprüft und veröffentlicht …',
+    wait: 'In der Warteschlange ...',
+    ok: 'ist online. In der App erscheint es beim nächsten Öffnen der Spielesammlung.',
+    unklar: 'ob es online ist, kann der Editor nicht abfragen (dem Schlüssel fehlt „Actions: Read-only“). Bitte in der App nachsehen.',
+    err: 'Veröffentlichung fehlgeschlagen. Online bleibt die vorherige Fassung. Mit der nächsten Veröffentlichung wird es automatisch erneut versucht.',
+    neu: 'Neuer Versuch läuft …'
+  };
+  // Nach einem Fehler nimmt der nächste Lauf den Stand mit: Solange der läuft, gilt die Zeile als „neuer Versuch“
+  const pubArt = r => r.state === 'err' && r.neu ? 'neu' : r.state;
+  let pubOffen = null; // null = noch nicht entschieden: zu, solange alles online ist
   function renderNotices() {
     const box = $('#notices'); if (!box) return; box.innerHTML = '';
     const exp = store.get(K_EXP);
@@ -309,18 +325,28 @@
         (days < 0 ? 'Dein Zugangsschlüssel ist abgelaufen. Leg bei GitHub einen neuen an, melde dich ab und wieder an.'
           : 'Dein Zugangsschlüssel läuft in ' + (days === 1 ? 'einem Tag' : days + ' Tagen') + ' ab. Leg rechtzeitig einen neuen an.') + '</p></div>');
     }
-    runs().forEach((r, i) => {
-      const txt = r.state === 'run' ? esc(r.text) + ' – wird geprüft und veröffentlicht …'
-        : r.state === 'wait' ? esc(r.text) + ' – In der Warteschlange ...'
-        : r.state === 'ok' ? esc(r.text) + ' – ' + esc(r.okText || 'ist online. In der App erscheint es beim nächsten Öffnen der Spielesammlung.')
-        : r.state === 'unklar' ? esc(r.text) + ' – ob es online ist, kann der Editor nicht abfragen (dem Schlüssel fehlt „Actions: Read-only“). Bitte in der App nachsehen.'
-        : esc(r.text) + ' – Veröffentlichung fehlgeschlagen. Online bleibt die vorherige Fassung.' + (r.url ? ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener">Details</a>' : '');
-      const el = document.createElement('div');
-      el.className = 'notice ' + r.state;
-      el.innerHTML = '<p>' + txt + '</p>' + (r.state !== 'run' && r.state !== 'wait' ? '<button class="x" aria-label="Ausblenden">✕</button>' : '');
-      const x = el.querySelector('.x'); if (x) x.onclick = () => { const a = runs(); a.splice(i, 1); saveRuns(a); renderNotices(); };
-      box.appendChild(el);
-    });
+    const a = runs(); if (!a.length) return;
+    const laeuft = a.filter(r => ['run', 'wait', 'neu'].includes(pubArt(r))).length, kaputt = a.filter(r => pubArt(r) === 'err').length;
+    const fertig = a.filter(r => r.state === 'ok').map(r => r.fertig || r.t).sort((x, y) => y - x)[0];
+    const art = kaputt ? 'err' : laeuft ? 'run' : a.some(r => r.state === 'unklar') ? 'unklar' : 'ok';
+    const stand = [kaputt ? kaputt + ' fehlgeschlagen' : '', laeuft ? (laeuft === 1 ? '1 wird veröffentlicht …' : laeuft + ' werden veröffentlicht …') : '',
+      !kaputt && !laeuft ? (art === 'ok' ? 'Alles online' : 'Stand unbekannt') : '', !laeuft && fertig ? 'zuletzt ' + pubZeit(fertig) + ' Uhr' : ''].filter(Boolean).join(' · ');
+    if (pubOffen === null && art !== 'ok') pubOffen = true;
+    const offen = !!pubOffen;
+    const el = document.createElement('section');
+    el.className = 'pub ' + art;
+    el.innerHTML = '<button type="button" class="pub-kopf" aria-expanded="' + offen + '" aria-controls="pubListe"><span class="pub-punkt"></span><b>Veröffentlichungen</b>' +
+      '<span class="pub-stand">' + esc(stand) + '</span><span class="pub-n">' + a.length + '</span><span class="pub-pfeil" aria-hidden="true">▾</span></button>' +
+      '<div id="pubListe"' + (offen ? '' : ' hidden') + '><ul class="pub-liste">' + a.map((r, i) =>
+        '<li class="pub-z ' + pubArt(r) + '"><span class="pub-punkt"></span><b>' + esc(r.text) + '</b><span class="pub-t">' + esc(r.state === 'ok' && r.okText ? r.okText : PUB_TEXT[pubArt(r)] || PUB_TEXT.err) +
+        (pubArt(r) === 'err' && r.url ? ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener">Details</a>' : '') + '</span>' +
+        '<time>' + pubZeit(r.state === 'ok' && r.fertig ? r.fertig : r.t) + '</time>' +
+        (r.state !== 'run' && r.state !== 'wait' ? '<button type="button" class="x" data-i="' + i + '" aria-label="Ausblenden">✕</button>' : '<span class="x"></span>') + '</li>').join('') + '</ul>' +
+      (a.some(r => r.state !== 'run' && r.state !== 'wait') ? '<button type="button" class="link pub-leeren">Erledigte ausblenden</button>' : '') + '</div>';
+    el.querySelector('.pub-kopf').onclick = () => { pubOffen = !offen; renderNotices(); };
+    el.querySelectorAll('.pub-z .x[data-i]').forEach(x => x.onclick = () => { const l = runs(); l.splice(+x.dataset.i, 1); saveRuns(l); renderNotices(); });
+    const leer = el.querySelector('.pub-leeren'); if (leer) leer.onclick = () => { saveRuns(runs().filter(r => ['run', 'wait', 'neu'].includes(pubArt(r)))); renderNotices(); };
+    box.appendChild(el);
   }
   let pollT = 0;
   async function pollRuns() {
@@ -337,16 +363,25 @@
           const run = tests(d.workflow_runs)[0] || null;
           // Abgebrochen heißt hier: ein neuerer Lauf hat übernommen (Warteschlange). Der baut den ganzen Stand, also auch diese Änderung.
           if (run && run.status === 'completed' && run.conclusion === 'cancelled') { r.state = 'wait'; r.seit = run.created_at || new Date(r.t).toISOString(); }
-          else if (run && run.status === 'completed') { r.state = run.conclusion === 'success' ? 'ok' : 'err'; r.url = run.html_url; if (r.state === 'err') r.seit = run.created_at || new Date(r.t).toISOString(); }
+          else if (run && run.status === 'completed' && run.conclusion === 'success') {
+            // Grün heißt nur „geprüft“: Veröffentlicht wird immer der neueste Stand von main. Kam inzwischen ein neuerer Push, stellt erst dessen Lauf auch diese Änderung online.
+            const d2 = run.created_at ? await gh(R + '/actions/runs?branch=main&event=push&per_page=20') : null;
+            if (d2 && tests(d2.workflow_runs).some(x => (x.created_at || '') > run.created_at)) { r.state = 'wait'; r.seit = run.created_at; }
+            else { r.state = 'ok'; r.url = run.html_url; r.fertig = Date.now(); }
+          }
+          else if (run && run.status === 'completed') { r.state = 'err'; r.url = run.html_url; r.seit = run.created_at || new Date(r.t).toISOString(); }
           else if (!run && Date.now() - r.t > 10 * 60e3) { r.state = 'err'; }
         } else {
           const d = await gh(R + '/actions/runs?branch=main&event=push&per_page=20');
           const spaeter = tests(d.workflow_runs).filter(x => (x.created_at || '') > r.seit);
-          const gut = spaeter.find(x => x.status === 'completed' && x.conclusion === 'success');
+          // Online ist der Stand erst, wenn der neueste spätere Lauf durch ist: Nur der veröffentlicht.
+          const neuester = spaeter.slice().sort((x, y) => (y.created_at || '').localeCompare(x.created_at || ''))[0];
+          const gut = neuester && neuester.status === 'completed' && neuester.conclusion === 'success' ? neuester : null;
           const laeuft = spaeter.some(x => x.status !== 'completed');
           const kaputt = spaeter.find(x => x.status === 'completed' && x.conclusion !== 'success' && x.conclusion !== 'cancelled');
-          if (gut) { r.state = 'ok'; r.url = gut.html_url; }
+          if (gut) { r.state = 'ok'; r.url = gut.html_url; r.fertig = Date.now(); }
           else if (r.state === 'wait' && !laeuft && kaputt) { r.state = 'err'; r.url = kaputt.html_url; }
+          r.neu = r.state === 'err' && laeuft;
         }
       } catch (e) { if (e.status === 403 || e.status === 404) r.state = 'unklar'; }
       if (r.state === 'run' && Date.now() - r.t > 20 * 60e3) r.state = 'err';
@@ -639,7 +674,7 @@
       drafts.del(ED.key);
       dlLoeschen((orig.spiel.downloads || []).map(d => d.datei));
       await rechFolgt(orig.id, null);
-      addRun(sha, '„' + orig.spiel.name + '“ gelöscht');
+      addRun(sha, '„' + orig.spiel.name + '“ gelöscht', 'ist nicht mehr in der App zu sehen.');
       toast('Gelöscht. Die Spielesammlung wird jetzt aktualisiert.');
       await refreshAfter(); ED = null; show('vList'); renderList();
     } catch (e) {

@@ -1329,7 +1329,13 @@ def editor_checks(p):
         '2. Die anderen schleichen sich an.\nwer sich bewegt muss zurück\n\nGefahren und Risiken:\nNicht rennen, wenn der Boden rutschig ist.\n'), txt)
     check('Editor: keine automatischen Aufzählungszeichen bei Gefahren', '\n- Nicht rennen' not in txt)
     check('Editor: Wortlaut unverändert (keine Korrekturen)', 'wer sich bewegt muss zurück' in txt and 'Anschleichen,solange' in txt)
-    check('Editor: zurück in der Liste, Spiel ist online', e.locator('.game b', has_text='Ochs am Berg').count() == 1 and 'ist online' in e.inner_text('#notices'))
+    check('Editor: zurück in der Liste, Spiel ist online', e.locator('.game b', has_text='Ochs am Berg').count() == 1 and 'ist online' in e.text_content('#notices'))
+    check('Editor: Veröffentlichungen in einem Feld mit Statuszeile, Name, Stand und Uhrzeit', e.locator('#notices .pub.ok').count() == 1 and e.locator('#notices .pub-z').count() == 1
+          and 'Alles online · zuletzt' in e.inner_text('#notices .pub-kopf') and e.locator('#pubListe').is_visible() and e.locator('.pub-z.ok b', has_text='Ochs am Berg').count() == 1
+          and re.fullmatch(r'\d\d:\d\d', e.inner_text('.pub-z.ok time')) is not None, e.inner_text('#notices'))
+    e.click('#notices .pub-kopf')
+    check('Editor: Feld lässt sich zuklappen, die Statuszeile bleibt', not e.locator('#pubListe').is_visible() and 'Alles online' in e.inner_text('#notices .pub-kopf'))
+    e.click('#notices .pub-kopf')
     check('Editor: Fortschritt zeigt das neue Spiel', 'Heute neue Spiele auf Manna: Ochs am Berg' in fs() and 'Diese Woche: 1' in fs() and '4 / 100 Spiele' in fs(), fs())
     check('Editor: Entwurf nach Veröffentlichen gelöscht', e.evaluate("localStorage.getItem('manna-editor-entwurf')") is None)
     r = build_text(txt)
@@ -1340,25 +1346,42 @@ def editor_checks(p):
                         {'status': 'in_progress', 'created_at': '2026-12-03T10:01:00Z', 'path': '.github/workflows/tests.yml'}]
     e.evaluate("localStorage.setItem('manna-editor-laeufe', JSON.stringify([{sha:'abc123', text:'Spiel „Testlauf“', t:Date.now(), state:'run'}]))")
     e.reload(); e.wait_for_timeout(900)
-    check('Editor: abgelöster Lauf zeigt „In der Warteschlange ...“', 'Spiel „Testlauf“ – In der Warteschlange ...' in e.inner_text('#notices') and e.locator('#notices .notice.wait').count() == 1 and e.locator('#notices .notice.err').count() == 0, e.inner_text('#notices'))
+    check('Editor: abgelöster Lauf zeigt „In der Warteschlange ...“', e.locator('#notices .pub-z.wait', has_text='Spiel „Testlauf“').locator('.pub-t', has_text='In der Warteschlange ...').count() == 1 and e.locator('#notices .pub-z.err').count() == 0
+          and e.locator('#pubListe').is_visible() and '1 wird veröffentlicht' in e.inner_text('#notices .pub-kopf'), e.inner_text('#notices'))
     gh.warteschlange[1].update({'status': 'completed', 'conclusion': 'success', 'html_url': 'https://example.org/neu'})
     e.wait_for_timeout(6800)
-    check('Editor: nach der Warteschlange grüne Meldung „ist online“', e.locator('#notices .notice.ok', has_text='Testlauf').count() == 1 and 'Testlauf“ – ist online' in e.inner_text('#notices'), e.inner_text('#notices'))
-    check('Editor: grüne Meldung hat grünen Hintergrund', e.evaluate("getComputedStyle(document.querySelector('#notices .notice.ok')).backgroundColor") == 'rgb(230, 242, 234)')
+    check('Editor: nach der Warteschlange grüne Meldung „ist online“', e.locator('#notices .pub-z.ok', has_text='Testlauf').locator('.pub-t', has_text='ist online').count() == 1 and 'Alles online' in e.inner_text('#notices .pub-kopf'), e.inner_text('#notices'))
+    check('Editor: Zeile „online“ hat einen grünen Punkt', e.evaluate("getComputedStyle(document.querySelector('#notices .pub-z.ok .pub-punkt')).backgroundColor") == 'rgb(60, 140, 90)')
     gh.warteschlange = [{'status': 'completed', 'conclusion': 'failure', 'created_at': '2026-12-03T10:01:00Z', 'html_url': 'https://example.org/kaputt', 'path': '.github/workflows/tests.yml'}]
     e.evaluate("localStorage.setItem('manna-editor-laeufe', JSON.stringify([{sha:'abc124', text:'Spiel „Testlauf 2“', t:Date.now(), state:'run'}]))")
     e.reload(); e.wait_for_timeout(7200)
-    check('Editor: scheitert der neuere Lauf, kommt die rote Meldung', e.locator('#notices .notice.err', has_text='Testlauf 2').count() == 1, e.inner_text('#notices'))
-    # Kommt danach noch ein erfolgreicher Lauf (z. B. das nächste Spiel), ist der Stand doch online: Meldung wird grün
-    gh.warteschlange.append({'status': 'completed', 'conclusion': 'success', 'created_at': '2026-12-03T10:05:00Z', 'html_url': 'https://example.org/spaeter', 'path': '.github/workflows/tests.yml'})
+    check('Editor: scheitert der neuere Lauf, kommt die rote Meldung', e.locator('#notices .pub-z.err', has_text='Testlauf 2').count() == 1 and '1 fehlgeschlagen' in e.inner_text('#notices .pub-kopf'), e.inner_text('#notices'))
+    check('Editor: rote Zeile sagt, wie es weitergeht', 'Mit der nächsten Veröffentlichung' in e.inner_text('#notices .pub-z.err'), e.inner_text('#notices'))
+    # Kommt danach noch ein Lauf (z. B. das nächste Spiel), nimmt er den Stand mit: erst „neuer Versuch läuft“, dann grün
+    gh.warteschlange.append({'status': 'in_progress', 'created_at': '2026-12-03T10:05:00Z', 'path': '.github/workflows/tests.yml'})
     e.wait_for_timeout(6800)
-    check('Editor: späterer erfolgreicher Lauf macht die rote Meldung grün', e.locator('#notices .notice.ok', has_text='Testlauf 2').count() == 1 and e.locator('#notices .notice.err').count() == 0, e.inner_text('#notices'))
+    check('Editor: läuft nach dem Fehler ein neuer Lauf, steht „Neuer Versuch läuft“', e.locator('#notices .pub-z.neu', has_text='Testlauf 2').locator('.pub-t', has_text='Neuer Versuch läuft').count() == 1
+          and e.locator('#notices .pub-z.err').count() == 0 and '1 wird veröffentlicht' in e.inner_text('#notices .pub-kopf'), e.inner_text('#notices'))
+    gh.warteschlange[-1].update({'status': 'completed', 'conclusion': 'success', 'html_url': 'https://example.org/spaeter'})
+    e.wait_for_timeout(6800)
+    check('Editor: späterer erfolgreicher Lauf macht die rote Meldung grün', e.locator('#notices .pub-z.ok', has_text='Testlauf 2').count() == 1 and e.locator('#notices .pub-z.err').count() == 0, e.inner_text('#notices'))
     # Eigener Lauf scheitert (kein Abbruch), ein späterer klappt: ebenfalls grün
     gh.warteschlange = [{'status': 'completed', 'conclusion': 'success', 'created_at': '2026-12-03T10:05:00Z', 'html_url': 'https://example.org/spaeter', 'path': '.github/workflows/tests.yml'}]
     gh.eigener = {'status': 'completed', 'conclusion': 'failure', 'created_at': '2026-12-03T10:00:00Z', 'html_url': 'https://example.org/eigen', 'path': '.github/workflows/tests.yml'}
     e.evaluate("localStorage.setItem('manna-editor-laeufe', JSON.stringify([{sha:'abc125', text:'Spiel „Testlauf 3“', t:Date.now(), state:'run'}]))")
     e.reload(); e.wait_for_timeout(7200)
-    check('Editor: eigener Lauf gescheitert, späterer erfolgreich: grün', e.locator('#notices .notice.ok', has_text='Testlauf 3').count() == 1, e.inner_text('#notices'))
+    check('Editor: eigener Lauf gescheitert, späterer erfolgreich: grün', e.locator('#notices .pub-z.ok', has_text='Testlauf 3').count() == 1, e.inner_text('#notices'))
+    # Eigener Lauf grün, aber inzwischen kam ein neuerer Push: Veröffentlicht wird erst mit dessen Lauf
+    gh.eigener = {'status': 'completed', 'conclusion': 'success', 'created_at': '2026-12-03T10:00:00Z', 'html_url': 'https://example.org/eigen', 'path': '.github/workflows/tests.yml'}
+    gh.warteschlange = [{'status': 'in_progress', 'created_at': '2026-12-03T10:01:00Z', 'path': '.github/workflows/tests.yml'}, dict(gh.eigener)]
+    e.evaluate("localStorage.setItem('manna-editor-laeufe', JSON.stringify([{sha:'abc126', text:'Spiel „Testlauf 4“', t:Date.now(), state:'run'}]))")
+    e.reload(); e.wait_for_timeout(900)
+    check('Editor: eigener Lauf grün, neuerer läuft noch: noch nicht „online“', e.locator('#notices .pub-z.wait', has_text='Testlauf 4').count() == 1 and e.locator('#notices .pub-z.ok').count() == 0, e.inner_text('#notices'))
+    gh.warteschlange[0].update({'status': 'completed', 'conclusion': 'success', 'html_url': 'https://example.org/neu'})
+    e.wait_for_timeout(6800)
+    check('Editor: ist der neuere Lauf durch, steht „online“', e.locator('#notices .pub-z.ok', has_text='Testlauf 4').count() == 1, e.inner_text('#notices'))
+    e.click('#notices .pub-leeren')
+    check('Editor: „Erledigte ausblenden“ räumt das Feld weg', e.locator('#notices .pub').count() == 0)
     gh.eigener = None
     gh.warteschlange = None
     e.evaluate("localStorage.removeItem('manna-editor-laeufe')"); e.reload(); e.wait_for_timeout(600)
@@ -1429,7 +1452,7 @@ def editor_checks(p):
           and 'Geht auch zu zweit.' in gh.files['rohfassungen/rohes-spiel.txt'] and 'spiele/rohes-spiel.txt' not in gh.files, gh.log)
     check('Editor: Rohfassung bekommt kein Veröffentlicht-Datum', 'Veröffentlicht:' not in gh.files['rohfassungen/rohes-spiel.txt'])
     check('Editor: Rohfassung bekommt ein Angelegt-Datum', 'Angelegt: ' + heute + '\n' in gh.files['rohfassungen/rohes-spiel.txt'])
-    check('Editor: Rohfassung speichern meldet nichts als veröffentlicht', 'Rohfassung' in toast() and 'Rohes Spiel' not in e.inner_text('#notices'), toast())
+    check('Editor: Rohfassung speichern meldet nichts als veröffentlicht', 'Rohfassung' in toast() and 'Rohes Spiel' not in e.text_content('#notices'), toast())
     e.locator('.game', has_text='Rohes Spiel').click(); e.wait_for_timeout(200)
     e.click('#btnPublish'); e.wait_for_timeout(800)
     check('Editor: Rohfassung veröffentlichen verschiebt nach spiele/ in einem Commit', len(gh.log) == n + 2 and gh.log[-1] == 'Neues Spiel aus Rohfassung: Rohes Spiel'
@@ -1461,7 +1484,7 @@ def editor_checks(p):
     check('Editor: abgelegtes Spiel behält sein Veröffentlicht-Datum', 'Veröffentlicht: ' + heute + '\n' in gh.files.get('gelaendespiele/rohes-spiel.txt', ''))
     check('Editor: abgelegtes Spiel fehlt in Liste und Fortschritt', e.locator('.game b', has_text='Rohes Spiel').count() == 0 and '3 / 100 Spiele' in fs(), fs())
     check('Editor: Zähler nennt abgelegte Gelände-/Stadtspiele', 'dazu 1 Gelände-/Stadtspiel abgelegt' in e.inner_text('#listCount'), e.inner_text('#listCount'))
-    check('Editor: Ablegen meldet, dass das Spiel aus der App geht', 'Rohes Spiel“ abgelegt' in e.inner_text('#notices'), e.inner_text('#notices'))
+    check('Editor: Ablegen meldet, dass das Spiel aus der App geht', 'Rohes Spiel“ abgelegt' in e.text_content('#notices'), e.text_content('#notices'))
     e.select_option('#inArt', 'gel'); e.wait_for_timeout(100)
     check('Editor: Filter „Gelände-/Stadtspiele“', e.locator('.game').count() == 1 and e.locator('.game.gel .tag', has_text='Gelände-/Stadtspiel').count() == 1, e.locator('.game b').all_inner_texts())
     e.locator('.game', has_text='Rohes Spiel').click(); e.wait_for_timeout(200)
@@ -1562,7 +1585,7 @@ def editor_artikel_checks(p):
     k = gh.files.get('artikel/30-kleingruppen.txt', '')
     check('Artikel: bearbeitet, Datei und Platz bleiben', gh.log == ['Artikel überarbeitet: Kleingruppen leiten → Kleingruppen gut leiten'] and k.startswith('# Kleingruppen gut leiten\nKachel: Tipps für deine Kleingruppe.\n'), gh.log)
     check('Artikel: js/artikel.js im selben Commit neu gebaut (wie der Bau-Schritt)', gebaut() and '"Tipps für deine Kleingruppe."' in gh.files['js/artikel.js'])
-    check('Artikel: zurück in der Liste, Hinweis „ist online“', art('Kleingruppen gut leiten').count() == 1 and 'Artikel „Kleingruppen gut leiten“ – ist online' in e.inner_text('#notices'), e.inner_text('#notices'))
+    check('Artikel: zurück in der Liste, Hinweis „ist online“', art('Kleingruppen gut leiten').count() == 1 and e.locator('#notices .pub-z.ok', has_text='Artikel „Kleingruppen gut leiten“').locator('.pub-t', has_text='ist online').count() == 1, e.text_content('#notices'))
 
     e.click('#btnArtNew'); e.wait_for_timeout(200)
     e.fill('#aTitel', 'Andachten vorbereiten'); e.click('#btnArtPublish'); e.wait_for_timeout(300)

@@ -74,6 +74,39 @@ legend{font-family:var(--strong);font-weight:700;font-size:1.05rem;padding-right
 .notice.err{border-color:var(--stamp)}
 .notice .x{font-size:1.2rem;padding:4px 8px;color:var(--ink2)}
 
+/* Veröffentlichungen: ein Feld mit Statuszeile, darunter eine Zeile pro Änderung */
+.pub{background:var(--paper);color:var(--ink);border-radius:3px;box-shadow:0 6px 16px #0005;--pf:#3c8c5a}
+.pub.run,.pub-z.run,.pub-z.wait,.pub-z.neu{--pf:#d9a400}
+.pub.err,.pub-z.err{--pf:var(--stamp)}
+.pub.unklar,.pub-z.unklar{--pf:var(--ink2)}
+.pub-z.ok{--pf:#3c8c5a}
+.pub-punkt{flex:none;width:10px;height:10px;border-radius:50%;background:var(--pf)}
+.pub-z.run .pub-punkt,.pub-z.wait .pub-punkt,.pub-z.neu .pub-punkt,.pub.run>.pub-kopf .pub-punkt{animation:pubpuls 1.2s ease-in-out infinite}
+@keyframes pubpuls{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.pub-punkt{animation:none!important}}
+.pub-kopf{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 16px;flex-wrap:wrap}
+.pub-kopf b{font-family:var(--strong)}
+.pub-stand{flex:1;min-width:150px;color:var(--ink2);font-size:.92rem}
+.pub.err .pub-stand{color:var(--stamp);font-weight:700}
+.pub-n{font-size:.8rem;color:var(--ink2);border:1px solid var(--line);border-radius:99px;padding:0 8px}
+.pub-pfeil{color:var(--ink2);transition:transform .15s}
+.pub-kopf[aria-expanded=true] .pub-pfeil{transform:rotate(180deg)}
+.pub-liste{list-style:none;border-top:1px solid var(--line)}
+.pub-z{display:grid;grid-template-columns:10px minmax(0,2fr) minmax(0,3fr) auto 30px;gap:2px 12px;align-items:baseline;min-height:42px;padding:7px 10px 7px 16px;border-bottom:1px solid var(--line);font-size:.94rem}
+.pub-z .pub-punkt{align-self:center}
+.pub-z b{font-weight:700}
+.pub-t{color:var(--ink2)}
+.pub-z.err .pub-t{color:var(--stamp)}
+.pub-z time{color:var(--ink2);font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pub-z .x{color:var(--ink2);padding:0 6px;align-self:center;line-height:1}
+.pub-liste li:last-child{border-bottom:none}
+.notices:not(:empty){margin-bottom:16px}
+.pub-leeren{display:block;margin:0 0 0 auto;padding:8px 16px;border-top:1px solid var(--line);width:100%;text-align:right;font-size:.88rem;color:var(--ink2)}
+@media (max-width:640px){
+  .pub-z{grid-template-columns:10px minmax(0,1fr) auto 30px}
+  .pub-t{grid-column:2/4;grid-row:2}
+}
+
 /* Bearbeiten */
 .edit-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:10px}
 .preview{position:sticky;top:14px}
