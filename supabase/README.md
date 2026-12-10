@@ -35,6 +35,8 @@ nicht von hier aus.
   Anlegen, Lesen und Löschen nur für Admins (Editor). Eingespielt am 10.12.2026.
 - `functions/besucher/` – Besucherzahlen im Editor (ab Version 1.55.0): holt die Zahlen bei GoatCounter ab und gibt sie nur dem
   Admin-Login zurück. Der Lese-Schlüssel liegt nur als Geheimnis `GOATCOUNTER_TOKEN` in Supabase. Eingespielt am 10.12.2026.
+  Fassung 1.55.1 (liefert zusätzlich die fünf meistgeöffneten Spiele der letzten 30 Tage): NOCH NICHT EINGESPIELT.
+  Reihenfolge egal: Der Editor zeigt die Liste erst, wenn die Funktion sie liefert.
 
 ## Material-PDFs: so lädt Claude hoch
 

@@ -182,55 +182,55 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 383: Username
 - Z. 384: Mit einem Username kannst du Spiele mit Daumen hoch bewerten. Andere sehen nur, wie viele Daumen ein Spiel hat, nicht von wem.
 - Z. 385: Username speichern
-- Z. 390: Abmelden
-- Z. 391: Abmelden und Daten von diesem Gerät entfernen Sinnvoll an fremden oder geteilten Geräten
-- Z. 392: Konto löschen
-- Z. 396: Neues Passwort (mindestens 8 Zeichen)
-- Z. 397: Passwort speichern
-- Z. 400: ← Zurück
-- Z. 405: Der große Preis Gleich geht's los
-- Z. 405: (Attribut) Manna
-- Z. 406: (Attribut) Vollbild
-- Z. 406: (Attribut) Vollbild
-- Z. 414: (Attribut) Schließen – Feld bleibt offen
-- Z. 414: (Attribut) Schließen
-- Z. 423: Lösung zeigen
-- Z. 428: Geschafft
-- Z. 429: Nicht geschafft
-- Z. 438: ACTION! SONDERFELD
-- Z. 443: (Attribut) Antippen zeigt sofort alles
-- Z. 444: Spiel beendet
-- Z. 449: Zurück zum Startmenü
-- Z. 457: Einstellungen
-- Z. 458: ▶ Zum Spiel
-- Z. 462: Allgemein
-- Z. 464: Titel der Show
-- Z. 469: Punktwerte der Zeilen
-- Z. 473: Soundeffekte
-- Z. 478: Gruppen
-- Z. 479: Farbe antippen zum Ändern. Den Punktestand kannst du hier auch von Hand korrigieren.
-- Z. 481: + Gruppe hinzufügen
-- Z. 485: Kategorien, Fragen &amp; Aufgaben
-- Z. 486: Klassisch: Die Lösung bleibt verdeckt, bis du auf „Lösung zeigen“ tippst. Multiple Choice: Antwort antippen zum Einloggen, dann auflösen. Bei beiden kann eine andere Gruppe die halbe Punktzahl bekommen. Schätzfrage: Jede Gruppe gibt eine Zahl ab, wer am nächsten dran ist, gewinnt. Aufgabe: Nur die Gruppe am Zug spielt. ACTION: Alle Gruppen spielen mit, du wählst den Gewinner. Auf dem Spielbrett sieht das Feld normal aus, erst beim Antippen gibt es die Überraschung.
-- Z. 492: Spiel &amp; Daten
-- Z. 493: Alles wird automatisch auf diesem Gerät gespeichert. Zum Sichern oder Übertragen auf ein anderes Gerät: Export kopieren und z. B. in eine Notiz einfügen.
-- Z. 495: Neue Runde (Punkte &amp; Felder zurücksetzen)
-- Z. 499: Export erzeugen &amp; kopieren
-- Z. 500: Text unten importieren
-- Z. 501: Datei importieren (.json)
-- Z. 503: (Attribut) Hier erscheint der Export – oder füge einen Export zum Importieren ein.
-- Z. 509: Version &amp; Updates
-- Z. 510: Ist das iPad im WLAN, lädt die App neue Versionen automatisch im Hintergrund. Ohne Internet läuft sie einfach mit der zuletzt geladenen Version weiter.
-- Z. 512: Changelog anzeigen
-- Z. 513: Jetzt nach Updates suchen
-- Z. 520: Manna Abbrechen OK
-- Z. 521: Username festlegen Abmelden Speichern
-- Z. 521: (Attribut) Username
-- Z. 522: Changelog ✕ Alles klar
-- Z. 522: (Attribut) Schließen
-- Z. 522: (Attribut) Schließen
-- Z. 523: Neue Version geladen! Jetzt aktualisieren ✕
-- Z. 523: (Attribut) Später
+- Z. 389: Abmelden
+- Z. 390: Abmelden und Daten von diesem Gerät entfernen Sinnvoll an fremden oder geteilten Geräten
+- Z. 391: Konto löschen
+- Z. 395: Neues Passwort (mindestens 8 Zeichen)
+- Z. 396: Passwort speichern
+- Z. 399: ← Zurück
+- Z. 404: Der große Preis Gleich geht's los
+- Z. 404: (Attribut) Manna
+- Z. 405: (Attribut) Vollbild
+- Z. 405: (Attribut) Vollbild
+- Z. 413: (Attribut) Schließen – Feld bleibt offen
+- Z. 413: (Attribut) Schließen
+- Z. 422: Lösung zeigen
+- Z. 427: Geschafft
+- Z. 428: Nicht geschafft
+- Z. 437: ACTION! SONDERFELD
+- Z. 442: (Attribut) Antippen zeigt sofort alles
+- Z. 443: Spiel beendet
+- Z. 448: Zurück zum Startmenü
+- Z. 456: Einstellungen
+- Z. 457: ▶ Zum Spiel
+- Z. 461: Allgemein
+- Z. 463: Titel der Show
+- Z. 468: Punktwerte der Zeilen
+- Z. 472: Soundeffekte
+- Z. 477: Gruppen
+- Z. 478: Farbe antippen zum Ändern. Den Punktestand kannst du hier auch von Hand korrigieren.
+- Z. 480: + Gruppe hinzufügen
+- Z. 484: Kategorien, Fragen &amp; Aufgaben
+- Z. 485: Klassisch: Die Lösung bleibt verdeckt, bis du auf „Lösung zeigen“ tippst. Multiple Choice: Antwort antippen zum Einloggen, dann auflösen. Bei beiden kann eine andere Gruppe die halbe Punktzahl bekommen. Schätzfrage: Jede Gruppe gibt eine Zahl ab, wer am nächsten dran ist, gewinnt. Aufgabe: Nur die Gruppe am Zug spielt. ACTION: Alle Gruppen spielen mit, du wählst den Gewinner. Auf dem Spielbrett sieht das Feld normal aus, erst beim Antippen gibt es die Überraschung.
+- Z. 491: Spiel &amp; Daten
+- Z. 492: Alles wird automatisch auf diesem Gerät gespeichert. Zum Sichern oder Übertragen auf ein anderes Gerät: Export kopieren und z. B. in eine Notiz einfügen.
+- Z. 494: Neue Runde (Punkte &amp; Felder zurücksetzen)
+- Z. 498: Export erzeugen &amp; kopieren
+- Z. 499: Text unten importieren
+- Z. 500: Datei importieren (.json)
+- Z. 502: (Attribut) Hier erscheint der Export – oder füge einen Export zum Importieren ein.
+- Z. 508: Version &amp; Updates
+- Z. 509: Ist das iPad im WLAN, lädt die App neue Versionen automatisch im Hintergrund. Ohne Internet läuft sie einfach mit der zuletzt geladenen Version weiter.
+- Z. 511: Changelog anzeigen
+- Z. 512: Jetzt nach Updates suchen
+- Z. 519: Manna Abbrechen OK
+- Z. 520: Username festlegen Abmelden Speichern
+- Z. 520: (Attribut) Username
+- Z. 521: Changelog ✕ Alles klar
+- Z. 521: (Attribut) Schließen
+- Z. 521: (Attribut) Schließen
+- Z. 522: Neue Version geladen! Jetzt aktualisieren ✕
+- Z. 522: (Attribut) Später
 
 ## rechtliches.html
 
@@ -458,10 +458,10 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 
 ## js/data.js
 
-- Z. 112: Stabilität verbessert
-- Z. 116: Überarbeitung Pädagogischer Kram
-- Z. 122: Stabilität verbessert
-- Z. 232: Stabilität verbessert
+- Z. 116: Stabilität verbessert
+- Z. 120: Überarbeitung Pädagogischer Kram
+- Z. 126: Stabilität verbessert
+- Z. 236: Stabilität verbessert
 
 ## js/gameshows/vorlagen.js
 
@@ -844,23 +844,6 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 26: Dein gewünschter Username „{name}“ ist inzwischen leider vergeben. Such dir im Konto bitte einen anderen aus.
 - Z. 150: ……
 
-## js/statistik.js
-
-- Z. 14: Zahlen werden geladen …
-- Z. 20: davon mit bestätigter E-Mail
-- Z. 26: Spiele geöffnet (nur mit Konto)
-- Z. 31: Liste wird geladen …
-- Z. 38: Am häufigsten geöffnet
-- Z. 61: …
-- Z. 61: ${z.map(x=>
-- Z. 61: …
-- Z. 68: … ›…
-- Z. 100: …
-- Z. 109: ………
-- Z. 113: …
-- Z. 122: ……
-- Z. 132: ………
-
 ## js/teilen.js
 
 - Z. 10: Teile dieses Spiel mit deinem Team!
@@ -1011,46 +994,46 @@ Automatisch erzeugt mit `node tools/texte-liste.js`. Nicht von Hand bearbeiten.
 - Z. 995: Geöffnete Seiten
 - Z. 1000: gezählt. Wer an mehreren Tagen kommt, zählt an jedem Tag einmal.
 - Z. 1000: Besucher werden ab jetzt gezählt. Die erste Zahl kommt mit dem nächsten Besuch.
-- Z. 1009: Am häufigsten geöffnet
-- Z. 1047: Erledigt (löschen)
-- Z. 1051: Feedback gelöscht.
-- Z. 1052: Nicht gelöscht:
-- Z. 1095: ÜbernehmenAblehnen
-- Z. 1106: Einreichung übernehmen
-- Z. 1110: . Ergänze, was fehlt, und speichere als Rohfassung oder veröffentliche direkt. Danach verschwindet die Einreichung aus der Liste.
-- Z. 1118: Gespeichert, aber die Einreichung ist noch nicht gelöscht:
-- Z. 1122: Einreichung „
-- Z. 1122: “ ablehnen? Sie wird endgültig gelöscht.
-- Z. 1123: Einreichung gelöscht.
-- Z. 1124: Nicht gelöscht:
-- Z. 1151: Dateiname muss „-.txt“ sein
-- Z. 1161: Versteckt
-- Z. 1162: Datei fehlerhaft:
-- Z. 1189: ein anderer Titel – „
-- Z. 1189: “ gibt es schon
-- Z. 1201: Die Gruppenphasen können nicht versteckt werden, die Spiele verlinken darauf
-- Z. 1242: Adresse für Links:
-- Z. 1242: (bleibt gleich, auch wenn du den Titel änderst)
-- Z. 1248: Hier gibt es einen nicht veröffentlichten Entwurf vom
-- Z. 1248: .Entwurf weiter bearbeitenVerwerfen
-- Z. 1259: Deine Änderungen sind noch nicht veröffentlicht. Der Entwurf bleibt auf diesem Gerät gespeichert.
-- Z. 1272: Bitte noch ergänzen:
-- Z. 1279: Keine Änderungen zum Speichern.
-- Z. 1279: Keine Änderungen zum Veröffentlichen.
-- Z. 1283: Versteckter Artikel überarbeitet:
-- Z. 1284: Artikel veröffentlicht:
-- Z. 1284: Artikel überarbeitet:
-- Z. 1286: Wird gespeichert …
-- Z. 1286: Wird veröffentlicht …
-- Z. 1295: Ein anderer Artikel wurde inzwischen geändert. Geh zur Liste, lade die Seite neu und versuch es noch einmal.
-- Z. 1299: “ wurde inzwischen auf einem anderen Gerät gelöscht. Trotzdem wieder speichern?
-- Z. 1302: “ wurde inzwischen auf einem anderen Gerät geändert. Wenn du jetzt speicherst, wird diese Änderung überschrieben.
-- Z. 1302: Trotzdem überschreiben
-- Z. 1308: Artikel „
-- Z. 1308: ist online. In der App ist er spätestens beim zweiten Öffnen von Manna zu sehen.
-- Z. 1308: Veröffentlicht. GitHub prüft den Artikel jetzt und stellt ihn online.
+- Z. 1010: Am häufigsten geöffnet (30 Tage)
+- Z. 1048: Erledigt (löschen)
+- Z. 1052: Feedback gelöscht.
+- Z. 1053: Nicht gelöscht:
+- Z. 1096: ÜbernehmenAblehnen
+- Z. 1107: Einreichung übernehmen
+- Z. 1111: . Ergänze, was fehlt, und speichere als Rohfassung oder veröffentliche direkt. Danach verschwindet die Einreichung aus der Liste.
+- Z. 1119: Gespeichert, aber die Einreichung ist noch nicht gelöscht:
+- Z. 1123: Einreichung „
+- Z. 1123: “ ablehnen? Sie wird endgültig gelöscht.
+- Z. 1124: Einreichung gelöscht.
+- Z. 1125: Nicht gelöscht:
+- Z. 1152: Dateiname muss „-.txt“ sein
+- Z. 1162: Versteckt
+- Z. 1163: Datei fehlerhaft:
+- Z. 1190: ein anderer Titel – „
+- Z. 1190: “ gibt es schon
+- Z. 1202: Die Gruppenphasen können nicht versteckt werden, die Spiele verlinken darauf
+- Z. 1243: Adresse für Links:
+- Z. 1243: (bleibt gleich, auch wenn du den Titel änderst)
+- Z. 1249: Hier gibt es einen nicht veröffentlichten Entwurf vom
+- Z. 1249: .Entwurf weiter bearbeitenVerwerfen
+- Z. 1260: Deine Änderungen sind noch nicht veröffentlicht. Der Entwurf bleibt auf diesem Gerät gespeichert.
+- Z. 1273: Bitte noch ergänzen:
+- Z. 1280: Keine Änderungen zum Speichern.
+- Z. 1280: Keine Änderungen zum Veröffentlichen.
+- Z. 1284: Versteckter Artikel überarbeitet:
+- Z. 1285: Artikel veröffentlicht:
+- Z. 1285: Artikel überarbeitet:
+- Z. 1287: Wird gespeichert …
+- Z. 1287: Wird veröffentlicht …
+- Z. 1296: Ein anderer Artikel wurde inzwischen geändert. Geh zur Liste, lade die Seite neu und versuch es noch einmal.
+- Z. 1300: “ wurde inzwischen auf einem anderen Gerät gelöscht. Trotzdem wieder speichern?
+- Z. 1303: “ wurde inzwischen auf einem anderen Gerät geändert. Wenn du jetzt speicherst, wird diese Änderung überschrieben.
+- Z. 1303: Trotzdem überschreiben
 - Z. 1309: Artikel „
-- Z. 1309: “ versteckt
-- Z. 1314: Nicht veröffentlicht
-- Z. 1326: Erlebnispädagogisches Spiel
+- Z. 1309: ist online. In der App ist er spätestens beim zweiten Öffnen von Manna zu sehen.
+- Z. 1309: Veröffentlicht. GitHub prüft den Artikel jetzt und stellt ihn online.
+- Z. 1310: Artikel „
+- Z. 1310: “ versteckt
+- Z. 1315: Nicht veröffentlicht
+- Z. 1327: Erlebnispädagogisches Spiel
 

@@ -208,6 +208,7 @@ legend{font-family:var(--strong);font-weight:700;font-size:1.05rem;padding-right
 .stat-tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px 26px;margin-top:18px}
 .stat h3{font-family:var(--strong);font-size:1.02rem;margin:0 0 6px}
 .stat .stat-h{margin-top:22px}
+.stat-top{max-width:520px}
 .stat-top ol{margin:0;padding-left:1.4em;display:grid;gap:3px}
 .stat-top li span{overflow-wrap:anywhere}
 .stat-top li b{float:right;margin-left:12px}

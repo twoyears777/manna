@@ -72,7 +72,7 @@ Leitgedanke (siehe „Unsere Vision“ auf der Startseite): Ehrenamtliche sollen
 - ✔ Username und Daumen hoch (Version 1.30.0)
 - ✔ Registrierung für alle (Version 1.31.0)
 - ✔ Einreichen nur mit Konto, Klicks pro Spiel und Konto (Version 1.32.0)
-- ✔ Zuletzt aktiv und Statistik für den Admin (Version 1.33.0), Liste der Nutzer (Version 1.34.0)
+- ✔ Zuletzt aktiv und Statistik für den Admin (Version 1.33.0), Liste der Nutzer (Version 1.34.0) – Statistik und Liste ab 1.55.1 nur noch im Editor
 - ✔ Schutz und Grenzen: Speichergrenzen pro Konto und für alle zusammen, Notbremse beim Einreichen (Version 1.36.0)
 - ✔ Konto löschen löscht auch alle Daten (DSGVO)
 - Ohne Konto bleibt alles wie bisher nutzbar

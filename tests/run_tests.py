@@ -991,7 +991,8 @@ class FakeSupabase:
             self.besuch_fragen = getattr(self, 'besuch_fragen', 0) + 1
             if not admin: return js(403, {'message': 'kein_admin'})
             if getattr(self, 'besuch_aus', False): return js(502, {'message': 'GoatCounter nicht erreichbar'})
-            return js(200, {'stand': '2026-12-10T12:00:00Z', 'seit': '2026-12-10', 'besucher': {'heute': 7, 'tage7': 7, 'tage30': 7}, 'seiten': {'heute': 12, 'tage7': 1041, 'tage30': 2300}})
+            return js(200, {'stand': '2026-12-10T12:00:00Z', 'seit': '2026-12-10', 'besucher': {'heute': 7, 'tage7': 7, 'tage30': 7}, 'seiten': {'heute': 12, 'tage7': 1041, 'tage30': 2300},
+                            'top': [{'spiel_id': 'simon-says', 'anzahl': 1234}, {'spiel_id': '<img src=x onerror=window.__xss=1>', 'anzahl': 1}]})
         if path == '/rest/v1/feedback':
             if request.method == 'POST':
                 self.fb_posts.append({'headers': dict(h), 'body': body})
@@ -1180,7 +1181,9 @@ def einreichen_checks(p):
     e.click('#btnStatKlapp'); e.wait_for_timeout(150)
     check('Editor-Zahlen: Tipp auf die Überschrift klappt auf und merkt es sich', e.locator('#statBox:not([hidden])').count() == 1 and e.get_attribute('#btnStatKlapp', 'aria-expanded') == 'true' and e.evaluate("localStorage.getItem('manna-editor-stat-offen')") == '1')
     st = e.inner_text('#statBox')
-    check('Editor-Zahlen: Übersicht nach Anmeldung (Zahlen, Top-Listen, Stand)', e.locator('#statBox:not([hidden])').count() == 1 and 'Registrierte Nutzer' in st and '1.234' in st and 'Simon Says' in st and 'Noch keine' in st and e.inner_text('#statStand').startswith('Stand: 09.12.'), st[:300])
+    check('Editor-Zahlen: Übersicht nach Anmeldung (Zahlen, Stand)', e.locator('#statBox:not([hidden])').count() == 1 and 'Registrierte Nutzer' in st and '1.234' in st and e.inner_text('#statStand').startswith('Stand: 09.12.'), st[:300])
+    tl = e.locator('#statBox .stat-top').all_inner_texts()
+    check('Editor-Zahlen: „Am häufigsten geöffnet“ kommt aus der Besucherzählung, „Meiste Likes“ gibt es nicht mehr', len(tl) == 1 and tl[0].startswith('Am häufigsten geöffnet (30 Tage)') and 'Simon Says' in tl[0] and '1.234' in tl[0] and '<img src=x onerror=window.__xss=1>' in tl[0] and 'Meiste Likes' not in st and e.evaluate('window.__xss') is None, tl)
     bz = e.locator('#statBox .stat-besuch tbody tr').all_inner_texts()
     check('Editor-Zahlen: Besucher und geöffnete Seiten für heute, 7 und 30 Tage', len(bz) == 2 and bz[0].split() == ['Besucher', '7', '7', '7'] and bz[1].split() == ['Geöffnete', 'Seiten', '12', '1.041', '2.300'] and 'seit dem 10.12.2026 gezählt' in st, bz)
     zeilen = e.locator('#statBox .stat-tab:not(.stat-besuch) tbody tr').all_inner_texts()
@@ -1220,7 +1223,7 @@ def einreichen_checks(p):
     sb.besuch_aus = True
     e.reload(); e.wait_for_timeout(800)
     sb.besuch_aus = False
-    check('Editor-Zahlen: antwortet die Besucherzählung nicht, steht der Rest trotzdem da', e.locator('#statBox .stat-besuch').count() == 0 and 'Registrierte Nutzer' in e.inner_text('#statBox') and e.locator('#statBox .stat-tab tbody tr').count() == 2)
+    check('Editor-Zahlen: antwortet die Besucherzählung nicht, steht der Rest trotzdem da', e.locator('#statBox .stat-besuch').count() == 0 and e.locator('#statBox .stat-top').count() == 0 and 'Registrierte Nutzer' in e.inner_text('#statBox') and e.locator('#statBox .stat-tab tbody tr').count() == 2)
     check('Editor-Zahlen: nach dem Neuladen noch aufgeklappt, zweiter Tipp klappt zu', e.locator('#statBox:not([hidden])').count() == 1 and (e.click('#btnStatKlapp') or True) and e.locator('#statBox[hidden]').count() == 1 and e.evaluate("localStorage.getItem('manna-editor-stat-offen')") is None)
     opts = e.locator('#inRech option').all_inner_texts()
     check('Recherchen: Stand je Recherche, fertige stehen unten', opts == ['Alle Recherchen', 'Recherche B · 1 offen von 2', 'Recherche A <b>x</b> · fertig', 'Ohne Angabe · fertig'], opts)
@@ -2249,27 +2252,18 @@ def konto_checks(p):
     check('Aktiv: Seitenwechsel melden nicht jedes Mal', sb.aktiv.get(ben_id) == vorher)
     B.evaluate("lsSet(ST_AKTIV_KEY,JSON.stringify({user:konto.id,zeit:Date.now()-2*3600e3}))"); B.evaluate("showScreen('home')"); B.wait_for_timeout(200)
     check('Aktiv: nach einer Stunde wieder gemeldet', sb.aktiv.get(ben_id) == vorher + 1)
+    # Ab 1.55.1 zeigt die App keine Statistik mehr (steht nur noch im Editor). Geprüft wird nur noch still, ob der Admin angemeldet ist.
     n_vorher = len(sb.log)
     B.evaluate("showScreen('konto')"); B.wait_for_timeout(300); B.evaluate("showScreen('home')"); B.evaluate("showScreen('konto')"); B.wait_for_timeout(300)
-    stat_anfragen = [x for x in sb.log[n_vorher:] if x[1] == '/rest/v1/rpc/admin_statistik']
-    check('Statistik: kein Admin sieht nichts und fragt nur einmal', not B.locator('#kStat').is_visible() and B.inner_html('#kStat') == '' and len(stat_anfragen) <= 1 and any(x[1] == '/rest/v1/rpc/admin_statistik' for x in sb.log), str(len(stat_anfragen)))
+    check('Statistik: Konto-Seite fragt keine Zahlen mehr ab', B.locator('#kStat').count() == 0 and not [x for x in sb.log[n_vorher:] if x[1] in ('/rest/v1/rpc/admin_statistik', '/rest/v1/rpc/admin_nutzer')])
     sb.admins.add(a_id)
-    A.reload(); A.wait_for_timeout(500)   # neu geladen: die App fragt die Datenbank wieder
+    A.evaluate("localStorage.removeItem('manna_gc_geprueft')"); A.reload(); A.wait_for_timeout(500)   # neu geladen: die App fragt die Datenbank wieder
     if A.locator('#clDialog.show').count(): A.click('#clX')
+    n_vorher = len(sb.log)
     A.evaluate("showScreen('konto')"); A.wait_for_timeout(400)
-    st = A.inner_text('#kStat') if A.locator('#kStat').is_visible() else ''
-    check('Statistik: Admin sieht die Zahlen auf der Konto-Seite', 'Statistik' in st and 'Registrierte Nutzer' in st and 'Aktiv in den letzten 24 Stunden' in st and 'Meiste Likes' in st, st[:200])
-    n_vorher = len(sb.log); A.click('#btnStatNeu'); A.wait_for_timeout(300)
-    check('Statistik: „Neu laden“ fragt frisch ab', [x for x in sb.log[n_vorher:] if x[1] == '/rest/v1/rpc/admin_statistik'])
-    check('Nutzerliste: zu Beginn zugeklappt, nichts geladen', A.locator('#statNutzer').is_hidden() and not [x for x in sb.log if x[1] == '/rest/v1/rpc/admin_nutzer'])
-    sb.nutzer('still@example.org', 'Lang-genug-9')   # nie angemeldet
-    A.click('#btnStatNutzer'); A.wait_for_timeout(300)
-    nl = A.inner_text('#statNutzer') if A.locator('#statNutzer').is_visible() else ''
-    check('Nutzerliste: Klick auf „Registrierte Nutzer“ zeigt Usernames und zuletzt online', 'Ben_77' in nl and 'Anna' in nl and 'Zuletzt online' in nl and 'noch kein Username' in nl and A.get_attribute('#btnStatNutzer', 'aria-expanded') == 'true', nl[:200])
-    check('Nutzerliste: keine E-Mail-Adressen', '@' not in nl)
-    check('Nutzerliste: wer nie aktiv war, steht als „noch nie“', 'noch nie' in nl)
-    A.click('#btnStatNutzer'); A.wait_for_timeout(100)
-    check('Nutzerliste: zweiter Klick klappt wieder zu', A.locator('#statNutzer').is_hidden())
+    kt = A.inner_text('#kontoScreen')
+    check('Statistik: auch der Admin sieht in der App keine Zahlen', A.locator('#kStat, .stat-zahlen, .stat-top, #btnStatNutzer').count() == 0 and 'Statistik' not in kt and 'Registrierte Nutzer' not in kt and not [x for x in sb.log[n_vorher:] if x[1] in ('/rest/v1/rpc/admin_statistik', '/rest/v1/rpc/admin_nutzer')], kt[:200])
+    check('Statistik: Admin-Gerät wird weiter von der Besucherzählung ausgenommen', A.evaluate("localStorage.getItem('skipgc')") == 't')
     check('Nutzerliste: kein Admin bekommt nichts', B.evaluate("kRest('/rest/v1/rpc/admin_nutzer',{method:'POST',body:{}}).then(()=>'ok',e=>e.code||e.status)") in ('42501', 403))
     A.evaluate("showScreen('home')")
 

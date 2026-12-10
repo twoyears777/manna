@@ -3,13 +3,15 @@
 // nie im Repo und nie im Browser. Antwort gibt es nur für ein angemeldetes Admin-Konto.
 // Eingespielt mit verify_jwt = false, weil die Funktion die Anmeldung selbst prüft (sonst scheitert die Vorabfrage des Browsers).
 //
-//   GET  →  { stand, seit, besucher: { heute, tage7, tage30 }, seiten: { heute, tage7, tage30 } }
+//   GET  →  { stand, seit, besucher: { heute, tage7, tage30 }, seiten: { heute, tage7, tage30 }, top: [{ spiel_id, anzahl }] }
 //
 // GoatCounter zählt einen Besucher je Adresse einmal in 8 Stunden. Wer drei Spiele öffnet, steht dort also dreimal ("seiten").
 // Für die Besucher der ganzen Seite meldet js/zaehler.js je Laden zusätzlich die feste Adresse /_besuch ("besucher").
 // "seit" ist der erste Tag der letzten 30, an dem /_besuch gezählt wurde (null = noch nie).
+// Ab 1.55.1: "top" sind die fünf Spiele, die in den letzten 30 Tagen am häufigsten geöffnet wurden (Adressen /spiele/<id>/).
 const GC = "https://twoyears.goatcounter.com";
 const BESUCH = "/_besuch";
+const SPIEL = /^\/spiele\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?(?:index\.html)?$/;
 const ERLAUBT = ["https://manna-games.de", "https://www.manna-games.de"];
 
 function kopf(req: Request): Record<string, string> {
@@ -55,11 +57,18 @@ Deno.serve(async (req) => {
     return m;
   };
   let alle: Map<string, number>, besuch: Map<string, number>;
+  const spiele = new Map<string, number>();
   try {
     const [t, h] = await Promise.all([hol("stats/total?" + zeit), hol("stats/hits?limit=100&" + zeit)]);
     alle = proTag(t?.stats);
     const zeile = (Array.isArray(h?.hits) ? h.hits : []).find((x: { path?: unknown; event?: unknown }) => x?.path === BESUCH && !x?.event);
     besuch = proTag(zeile?.stats);
+    for (const x of (Array.isArray(h?.hits) ? h.hits : []) as { path?: unknown; event?: unknown; stats?: unknown }[]) {
+      const m = typeof x?.path === "string" && !x?.event ? SPIEL.exec(x.path) : null;
+      if (!m) continue;
+      let n = 0; for (const v of proTag(x.stats).values()) n += v;
+      if (n > 0) spiele.set(m[1], (spiele.get(m[1]) || 0) + n);
+    }
   } catch (e) { return antwort(502, { message: e instanceof Error && e.message.startsWith("GoatCounter antwortet") ? e.message : "GoatCounter nicht erreichbar" }); }
   const tage = [...alle.keys()].sort().slice(-30);
   const summe = (m: Map<string, number>, n: number) => tage.slice(-n).reduce((s, t) => s + (m.get(t) || 0), 0);
@@ -69,5 +78,6 @@ Deno.serve(async (req) => {
     seit: tage.find((t) => (besuch.get(t) || 0) > 0) || null,
     besucher: drei((n) => summe(besuch, n)),
     seiten: drei((n) => Math.max(0, summe(alle, n) - summe(besuch, n))),
+    top: [...spiele].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5).map(([spiel_id, anzahl]) => ({ spiel_id, anzahl })),
   });
 });

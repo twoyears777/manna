@@ -1006,7 +1006,8 @@
       if (!z.length) { w.appendChild(mk('p', 'hint', 'Noch keine')); return w; }
       const ol = mk('ol'); z.forEach(x => { const li = mk('li'); li.append(mk('span', '', spielName(x.spiel_id)), mk('b', '', statZahl(x.anzahl))); ol.appendChild(li); }); w.appendChild(ol); return w;
     };
-    const tops = mk('div', 'stat-tops'); tops.append(top('Meiste Likes', stat.top_daumen), top('Am häufigsten geöffnet', stat.top_aufrufe)); box.appendChild(tops);
+    // Ab 1.55.1: die meistgeöffneten Spiele kommen aus GoatCounter (zählt auch ohne Konto), „Meiste Likes“ ist entfallen.
+    if (statBesuch && Array.isArray(statBesuch.top)) { const tops = mk('div', 'stat-tops'); tops.appendChild(top('Am häufigsten geöffnet (30 Tage)', statBesuch.top)); box.appendChild(tops); }
     if (statNutzer) {
       box.appendChild(mk('h3', 'stat-h', 'Registrierte Nutzer (' + statZahl(statNutzer.length) + ')'));
       const tab = mk('table', 'stat-tab'), th = mk('tr'); ['Username', 'Registriert', 'Zuletzt online'].forEach(t => th.appendChild(mk('th', '', t)));
