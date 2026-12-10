@@ -1,6 +1,6 @@
 MANNA-SPIEL v1
 Name: Namenssalat
-Kurzbeschreibung: Wer gerufen wird, bleibt stehen, aber die Partnerin muss rennen. Ein Namensspiel für Fortgeschrittene.
+Kurzbeschreibung: Vertauschte Namen, vertauschte Partner - ein chaotisches Spiel für die Kennenlernzeit
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 9 bis 25
 Ort: drinnen, draußen
