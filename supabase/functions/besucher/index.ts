@@ -1,6 +1,6 @@
 // Manna – Funktion „besucher“ (ab Version 1.55.0): Besucherzahlen aus GoatCounter für die Übersicht im Editor.
 // Der Lese-Schlüssel von GoatCounter liegt nur hier als Geheimnis GOATCOUNTER_TOKEN (Supabase → Edge Functions → Secrets),
-// nie im Repo und nie im Browser. Antwort gibt es nur für ein angemeldetes Konto aus der Tabelle admins.
+// nie im Repo und nie im Browser. Antwort gibt es nur für ein angemeldetes Admin-Konto.
 // Eingespielt mit verify_jwt = false, weil die Funktion die Anmeldung selbst prüft (sonst scheitert die Vorabfrage des Browsers).
 //
 //   GET  →  { stand, seit, besucher: { heute, tage7, tage30 }, seiten: { heute, tage7, tage30 } }
@@ -8,9 +8,6 @@
 // GoatCounter zählt einen Besucher je Adresse einmal in 8 Stunden. Wer drei Spiele öffnet, steht dort also dreimal ("seiten").
 // Für die Besucher der ganzen Seite meldet js/zaehler.js je Laden zusätzlich die feste Adresse /_besuch ("besucher").
 // "seit" ist der erste Tag der letzten 30, an dem /_besuch gezählt wurde (null = noch nie).
-import { createClient } from "npm:@supabase/supabase-js@2.45.4";
-
-const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const GC = "https://twoyears.goatcounter.com";
 const BESUCH = "/_besuch";
 const ERLAUBT = ["https://manna-games.de", "https://www.manna-games.de"];
@@ -31,10 +28,16 @@ Deno.serve(async (req) => {
 
   const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   if (!jwt) return antwort(401, { message: "Nicht angemeldet." });
-  const { data: wer, error: e1 } = await sb.auth.getUser(jwt);
-  if (e1 || !wer?.user) return antwort(401, { message: "Nicht angemeldet." });
-  const { data: adm, error: e2 } = await sb.from("admins").select("user_id").eq("user_id", wer.user.id).limit(1);
-  if (e2 || !adm || !adm.length) return antwort(403, { message: "kein_admin" });
+  // Admin? Das entscheidet die Datenbank selbst: admin_statistik() antwortet nur einem angemeldeten Konto aus der Tabelle admins.
+  // (Die Tabelle admins direkt zu lesen geht hier nicht, sie ist auch für den Dienstschlüssel gesperrt.)
+  let pr: Response;
+  try {
+    pr = await fetch(Deno.env.get("SUPABASE_URL") + "/rest/v1/rpc/admin_statistik", { method: "POST", body: "{}",
+      headers: { apikey: Deno.env.get("SUPABASE_ANON_KEY") || "", Authorization: "Bearer " + jwt, "Content-Type": "application/json" } });
+    await pr.body?.cancel();
+  } catch (_) { return antwort(502, { message: "Datenbank nicht erreichbar" }); }
+  if (pr.status === 401) return antwort(401, { message: "Nicht angemeldet." });
+  if (!pr.ok) return antwort(403, { message: "kein_admin" });
 
   const token = Deno.env.get("GOATCOUNTER_TOKEN") || "";
   if (!token) return antwort(503, { message: "GOATCOUNTER_TOKEN fehlt" });
