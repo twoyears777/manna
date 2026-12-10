@@ -1,0 +1,28 @@
+MANNA-SPIEL v1
+Name: Wikingerschach
+Kurzbeschreibung: Zwei Teams werfen mit Holzstäben auf die Klötze der Gegenseite. Wer zuletzt den König in der Mitte umwirft, gewinnt.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: 2 bis 12, in zwei Teams
+Ort: draußen
+Dauer: 30-60
+Gruppenphasen: Rollenfindungsphase
+Angelegt: 2026-12-10
+
+Material:
+- Ein Wikingerschach-Set: 1 König, 10 Klötze, 6 Wurfstäbe, 4 Eckpfosten
+- Ebene Wiese, etwa 5 mal 8 Meter
+
+Ablauf:
+Das Feld ist etwa fünf Meter breit und acht Meter lang. Auf jeder Grundlinie stehen fünf Klötze, der König steht genau in der Mitte.
+Ein Team beginnt und wirft die sechs Stäbe von der eigenen Grundlinie aus. Geworfen wird von unten, der Stab dreht sich senkrecht und nicht seitlich.
+Umgeworfene Klötze wirft das andere Team in die gegnerische Spielfeldhälfte und stellt sie dort auf. Diese Feldklötze müssen zuerst umgeworfen werden, bevor wieder auf die Grundlinie geworfen werden darf.
+Bleiben Feldklötze stehen, darf das andere Team in seinem nächsten Zug von der Höhe des vordersten stehenden Feldklotzes aus werfen.
+Sind alle gegnerischen Klötze gefallen, darf das Team auf den König werfen. Wer ihn umwirft, gewinnt. Fällt der König vorher, verliert das werfende Team sofort.
+
+Varianten:
+- Für Kinder kleineres Feld und weniger Klötze.
+- Als Turnier mit mehreren Sets.
+
+Gefahren und Risiken:
+- Niemand steht im Feld oder hinter den Klötzen, solange geworfen wird.
+- Klötze erst einsammeln, wenn das werfende Team fertig ist.

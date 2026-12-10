@@ -1,0 +1,29 @@
+MANNA-SPIEL v1
+Name: Tischtennis-Rundlauf
+Kurzbeschreibung: Alle laufen um die Tischtennisplatte und spielen je einen Ball zurück. Wer patzt, verliert ein Leben.
+Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
+Personen: 6 bis 20
+Ort: drinnen, draußen
+Dauer: 15-30
+Gruppenphasen: Rollenfindungsphase
+Angelegt: 2026-12-10
+
+Material:
+- Eine Tischtennisplatte mit Netz
+- Tischtennisschläger für alle
+- Mehrere Tischtennisbälle
+
+Ablauf:
+Die Gruppe teilt sich auf die beiden Enden der Platte auf und stellt sich dort hintereinander an.
+Die erste Person schlägt auf, läuft dann im Uhrzeigersinn um die Platte und stellt sich auf der anderen Seite hinten an.
+Die erste Person auf der anderen Seite spielt den Ball zurück und läuft ebenfalls los. So geht es immer weiter.
+Wer den Ball nicht trifft, ins Netz oder ins Aus spielt, verliert ein Leben. Wer drei Leben verloren hat, scheidet aus.
+Sind nur noch zwei übrig, spielen sie ein kurzes Finale, zum Beispiel bis drei Punkte, und drehen sich nach jedem Schlag einmal um sich selbst.
+
+Varianten:
+- Ohne Ausscheiden: Wer einen Fehler macht, bekommt einen Strich, wer am Ende am wenigsten hat, gewinnt.
+- Nur mit der schwächeren Hand spielen.
+
+Gefahren und Risiken:
+- Rund um die Platte genug Platz lassen, Taschen und Stühle wegräumen.
+- Beim Laufen nicht drängeln, besonders an den Ecken.
