@@ -1,5 +1,5 @@
 -- Manna – Arbeitszeit im Editor (Migration „arbeitszeit“, ab Version 1.53.0)
--- NOCH NICHT EINGESPIELT
+-- Eingespielt am 10.12.2026 (direkt nach dem Veröffentlichen von 1.53.0). NICHT nochmal ausführen.
 --
 -- Reihenfolge: erst App 1.53.0 veröffentlichen, dann dieses SQL. Ohne die Tabelle bleiben die Einträge auf dem Gerät liegen
 -- und werden nachgereicht, sobald es sie gibt.

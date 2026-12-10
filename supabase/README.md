@@ -32,7 +32,7 @@ nicht von hier aus.
 - `feedback.sql` – Feedback aus der App (ab Version 1.50.0): Tabelle `feedback` (Text, Seite, Version, Datum, anonym), Einfügen für alle,
   Lesen und Löschen nur für Admins (Editor), Grenzen gegen Spam, Löschung nach 6 Monaten. Eingespielt am 09.12.2026.
 - `arbeitszeit.sql` – Arbeitszeit im Editor (ab Version 1.53.0): Tabelle `arbeitszeit` (Spiel, Art, aktive Sekunden, Beginn, Ende),
-  Anlegen, Lesen und Löschen nur für Admins (Editor). NOCH NICHT EINGESPIELT.
+  Anlegen, Lesen und Löschen nur für Admins (Editor). Eingespielt am 10.12.2026.
 
 ## Material-PDFs: so lädt Claude hoch
 
