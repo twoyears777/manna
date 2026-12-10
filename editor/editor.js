@@ -945,7 +945,7 @@
      in der Datenbank selbst, ob das angemeldete Konto Admin ist. Usernames kommen von Fremden: nur als Text anzeigen. */
   const STAT_ZEILEN = [['nutzer', 'Registrierte Nutzer'], ['bestaetigt', 'davon mit bestätigter E-Mail'], ['mit_username', 'davon mit Username'], ['neu_7_tage', 'Neu in den letzten 7 Tagen'],
     ['aktiv_24h', 'Aktiv in den letzten 24 Stunden'], ['aktiv_7_tage', 'Aktiv in den letzten 7 Tagen'], ['daumen', 'Daumen hoch insgesamt'], ['aufrufe', 'Spiele geöffnet (nur mit Konto)'], ['einreichungen_offen', 'Offene Einreichungen']];
-  let stat = null, statNutzer = null;
+  let stat = null, statNutzer = null, statBesuch = null;
   // Einklappbar (Standard: zu). Der Editor merkt sich den letzten Stand auf diesem Gerät.
   const K_STAT = 'manna-editor-stat-offen';
   let statOffen = store.get(K_STAT) === '1';
@@ -961,7 +961,7 @@
     return statZeit(z).split(',')[0];
   }
   async function ladeStat() {
-    stat = null; statNutzer = null;
+    stat = null; statNutzer = null; statBesuch = null;
     if (sb) {
       try {
         const d = await sbFetch('/rest/v1/rpc/admin_statistik', { method: 'POST', body: {}, antwort: true });
@@ -969,6 +969,11 @@
         const n = await sbFetch('/rest/v1/rpc/admin_nutzer', { method: 'POST', body: {}, antwort: true });
         if (Array.isArray(n)) statNutzer = n.filter(x => x && typeof x === 'object');
       } catch (e) { if (e.status !== 401) toast('Zahlen nicht geladen: ' + e.message); }
+      // Ab 1.55.0: Besucher aus GoatCounter über die Funktion „besucher“ (nur Admin). Fehlt sie oder antwortet sie nicht, bleibt der Rest stehen.
+      if (stat) try {
+        const b = await sbFetch('/functions/v1/besucher');
+        if (b && typeof b === 'object' && b.besucher && typeof b.besucher === 'object' && b.seiten && typeof b.seiten === 'object') statBesuch = b;
+      } catch (e) { /* Besucherzahlen sind eine Zugabe */ }
     }
     renderStat();
   }
@@ -982,6 +987,18 @@
     const dl = mk('dl', 'stat-zahlen');
     STAT_ZEILEN.forEach(([k, t]) => { const d = mk('div'); d.append(mk('dt', '', t), mk('dd', '', statZahl(stat[k]))); dl.appendChild(d); });
     box.appendChild(dl);
+    if (statBesuch) {
+      box.appendChild(mk('h3', 'stat-h', 'Besucher'));
+      const tab = mk('table', 'stat-tab stat-besuch'), th = mk('tr'); ['', 'Heute', '7 Tage', '30 Tage'].forEach(t => th.appendChild(mk('th', '', t)));
+      const head = mk('thead'); head.appendChild(th); tab.appendChild(head);
+      const tb = mk('tbody');
+      [['Besucher', statBesuch.besucher], ['Geöffnete Seiten', statBesuch.seiten]].forEach(([t, o]) => {
+        const tr = mk('tr'); tr.append(mk('td', '', t), mk('td', '', statZahl(o.heute)), mk('td', '', statZahl(o.tage7)), mk('td', '', statZahl(o.tage30))); tb.appendChild(tr);
+      });
+      tab.appendChild(tb); box.appendChild(tab);
+      const seit = /^\d{4}-\d{2}-\d{2}$/.test(statBesuch.seit || '') ? statBesuch.seit.split('-').reverse().join('.') : '';
+      box.appendChild(mk('p', 'az-hinweis', seit ? 'Besucher werden seit dem ' + seit + ' gezählt. Wer an mehreren Tagen kommt, zählt an jedem Tag einmal.' : 'Besucher werden ab jetzt gezählt. Die erste Zahl kommt mit dem nächsten Besuch.'));
+    }
     const spielName = id => { const g = games.find(x => x.id === id); return g ? g.spiel.name : str(id, 80); };
     const top = (titel, arr) => {
       const w = mk('div', 'stat-top'); w.appendChild(mk('h3', '', titel));

@@ -213,6 +213,9 @@ legend{font-family:var(--strong);font-weight:700;font-size:1.05rem;padding-right
 .stat-top li b{float:right;margin-left:12px}
 .stat-tab{width:100%;border-collapse:collapse;font-size:.95rem}
 .stat-tab th{text-align:left;font-size:.8rem;opacity:.7;font-weight:600;padding:4px 10px 6px 0;border-bottom:1px solid #ffffff2a}
+.stat-besuch td:not(:first-child),.stat-besuch th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.stat-besuch{max-width:520px}
+.stat-besuch + p{margin-top:10px}
 .stat-tab td{padding:7px 10px 7px 0;border-bottom:1px solid #ffffff14;overflow-wrap:anywhere}
 .fb-item{background:var(--paper);color:var(--ink);border-radius:3px;padding:16px 18px;box-shadow:0 6px 16px #0005;display:flex;flex-direction:column;gap:6px}
 .fb-item .fb-text{font-size:1rem;white-space:pre-wrap;overflow-wrap:anywhere}

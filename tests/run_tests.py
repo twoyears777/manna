@@ -987,6 +987,11 @@ class FakeSupabase:
                 return js(200, {'stand': '2026-12-09T15:00:00Z', 'nutzer': 1234, 'bestaetigt': 3, 'mit_username': 2, 'neu_7_tage': 1, 'aktiv_24h': 1, 'aktiv_7_tage': 2, 'daumen': 5, 'aufrufe': 40, 'einreichungen_offen': 1,
                                 'top_daumen': [{'spiel_id': 'simon-says', 'anzahl': 4}, {'spiel_id': '<img src=x onerror=window.__xss=1>', 'anzahl': 1}], 'top_aufrufe': []})
             return js(200, [{'username': '<img src=x onerror=window.__xss=1>', 'registriert': '2026-11-26T10:00:00Z', 'zuletzt': None}, {'username': None, 'registriert': '2026-11-27T10:00:00Z', 'zuletzt': '2026-11-28T10:00:00Z'}])
+        if path == '/functions/v1/besucher':
+            self.besuch_fragen = getattr(self, 'besuch_fragen', 0) + 1
+            if not admin: return js(403, {'message': 'kein_admin'})
+            if getattr(self, 'besuch_aus', False): return js(502, {'message': 'GoatCounter nicht erreichbar'})
+            return js(200, {'stand': '2026-12-10T12:00:00Z', 'seit': '2026-12-10', 'besucher': {'heute': 7, 'tage7': 7, 'tage30': 7}, 'seiten': {'heute': 12, 'tage7': 1041, 'tage30': 2300}})
         if path == '/rest/v1/feedback':
             if request.method == 'POST':
                 self.fb_posts.append({'headers': dict(h), 'body': body})
@@ -1176,7 +1181,9 @@ def einreichen_checks(p):
     check('Editor-Zahlen: Tipp auf die Überschrift klappt auf und merkt es sich', e.locator('#statBox:not([hidden])').count() == 1 and e.get_attribute('#btnStatKlapp', 'aria-expanded') == 'true' and e.evaluate("localStorage.getItem('manna-editor-stat-offen')") == '1')
     st = e.inner_text('#statBox')
     check('Editor-Zahlen: Übersicht nach Anmeldung (Zahlen, Top-Listen, Stand)', e.locator('#statBox:not([hidden])').count() == 1 and 'Registrierte Nutzer' in st and '1.234' in st and 'Simon Says' in st and 'Noch keine' in st and e.inner_text('#statStand').startswith('Stand: 09.12.'), st[:300])
-    zeilen = e.locator('#statBox .stat-tab tbody tr').all_inner_texts()
+    bz = e.locator('#statBox .stat-besuch tbody tr').all_inner_texts()
+    check('Editor-Zahlen: Besucher und geöffnete Seiten für heute, 7 und 30 Tage', len(bz) == 2 and bz[0].split() == ['Besucher', '7', '7', '7'] and bz[1].split() == ['Geöffnete', 'Seiten', '12', '1.041', '2.300'] and 'seit dem 10.12.2026 gezählt' in st, bz)
+    zeilen = e.locator('#statBox .stat-tab:not(.stat-besuch) tbody tr').all_inner_texts()
     check('Editor-Zahlen: Nutzerliste nur als Text, ohne E-Mail', len(zeilen) == 2 and '<img src=x onerror=window.__xss=1>' in zeilen[0] and 'noch nie' in zeilen[0] and '(noch kein Username)' in zeilen[1] and '@' not in ''.join(zeilen) and e.evaluate('window.__xss') is None, zeilen)
     check('Editor-Zahlen: Antwort der Datenbank wird angefordert (kein „return=minimal“)', len(sb.rpc) >= 2 and all(p is None for _, p in sb.rpc), sb.rpc)
     opts = e.locator('#inRech option').all_inner_texts()
@@ -1210,7 +1217,10 @@ def einreichen_checks(p):
     check('Übernehmen: Entwurf der Einreichung danach weg', 'Klammern vorher' not in (e.evaluate("localStorage.getItem('manna-editor-entwurf')") or ''))
     sb.rech['waescheklammern-klauen'] = 'Recherche B'
     e.evaluate("(()=>{const s=JSON.parse(localStorage.getItem('manna-editor-supabase'));s.exp=1;localStorage.setItem('manna-editor-supabase',JSON.stringify(s));})()")
+    sb.besuch_aus = True
     e.reload(); e.wait_for_timeout(800)
+    sb.besuch_aus = False
+    check('Editor-Zahlen: antwortet die Besucherzählung nicht, steht der Rest trotzdem da', e.locator('#statBox .stat-besuch').count() == 0 and 'Registrierte Nutzer' in e.inner_text('#statBox') and e.locator('#statBox .stat-tab tbody tr').count() == 2)
     check('Editor-Zahlen: nach dem Neuladen noch aufgeklappt, zweiter Tipp klappt zu', e.locator('#statBox:not([hidden])').count() == 1 and (e.click('#btnStatKlapp') or True) and e.locator('#statBox[hidden]').count() == 1 and e.evaluate("localStorage.getItem('manna-editor-stat-offen')") is None)
     opts = e.locator('#inRech option').all_inner_texts()
     check('Recherchen: Stand je Recherche, fertige stehen unten', opts == ['Alle Recherchen', 'Recherche B · 1 offen von 2', 'Recherche A <b>x</b> · fertig', 'Ohne Angabe · fertig'], opts)
@@ -2539,12 +2549,13 @@ def gc_checks(p):
     b = p.chromium.launch(**({'executable_path': CHROME} if CHROME else {}), args=['--no-sandbox'])
     errs = []
     BASIS = URL.rsplit('/', 1)[0]
+    gezaehlt_besuche = [[]]   # Aufrufe der festen Adresse /_besuch im jeweils letzten Lauf (ab 1.55.0)
     def lauf(konto_id, admin, verzoegerung=0, speicher=None):
         ctx = b.new_context(viewport={'width': 390, 'height': 760}, service_workers='block')
         ctx.add_init_script("Object.defineProperty(Navigator.prototype,'webdriver',{get:()=>false});")
         if konto_id:
             ctx.add_init_script("try{if(!sessionStorage.getItem('gcTestStart')){sessionStorage.setItem('gcTestStart','1');localStorage.setItem('manna_konto',JSON.stringify({access:'a1',refresh:'r1',exp:Math.floor(Date.now()/1000)+3600,id:'" + konto_id + "',email:'test@example.org'}))}}catch(e){}")
-        gezaehlt, gefragt = [], []
+        gezaehlt, gefragt, besuche = [], [], []
         def seite(route, request):
             pfad = urlparse(request.url).path or '/'
             if pfad == '/': pfad = '/index.html'
@@ -2560,17 +2571,19 @@ def gc_checks(p):
                 return route.fulfill(status=200, content_type='application/json', body='{"stand":"2026-12-03T18:00:00+00:00","nutzer":1}', headers=cors)
             return route.fulfill(status=200, content_type='application/json', body='[]', headers=cors)
         def gc(route, request):
-            gezaehlt.append(request.url); route.fulfill(status=200, content_type='image/gif', body=b'GIF89a')
+            (besuche if 'p=%2F_besuch' in request.url else gezaehlt).append(request.url); route.fulfill(status=200, content_type='image/gif', body=b'GIF89a')
         ctx.route('https://manna-games.de/**', seite)
         ctx.route('https://atdfiktajxmhjqrhwgbb.supabase.co/**', sb)
         ctx.route('https://twoyears.goatcounter.com/**', gc)
         m = ctx.new_page(); m.on('pageerror', lambda e: errs.append(str(e)))
+        gezaehlt_besuche[:] = [besuche]
         return ctx, m, gezaehlt, gefragt
     # Admin angemeldet: schon der erste Aufruf wird nicht gezählt, auch wenn die Datenbank etwas braucht
     ctx, m, gez, gef = lauf('00000000-0000-4000-8000-0000000000ad', True, verzoegerung=1.5)
     m.goto('https://manna-games.de/'); m.wait_for_timeout(6000)
     check('Zählung: Admin angemeldet, schon der erste Aufruf zählt nicht', not gez and len(gef) == 1 and m.evaluate("localStorage.getItem('skipgc')") == 't', (len(gez), len(gef)))
     m.evaluate("localStorage.removeItem('manna_konto')"); m.reload(); m.wait_for_timeout(1500)
+    check('Zählung: Admin meldet auch keinen Besuch der ganzen Seite', not gezaehlt_besuche[0], gezaehlt_besuche[0])
     check('Zählung: nach dem Abmelden zählt das Gerät weiter nicht', not gez and m.evaluate("localStorage.getItem('manna_konto')") is None, len(gez))
     ctx.close()
     # Anderes Konto: wird gezählt, die Datenbank wird nur einmal gefragt
@@ -2586,6 +2599,9 @@ def gc_checks(p):
     check('Zählung: ohne Konto wird gezählt, ohne Anfrage an die Datenbank', len(gez) == 1 and not gef and 'p=%2F' in gez[0], (len(gez), len(gef)))
     # Ab 1.51.1: Jedes in der App geöffnete Spiel zählt mit seiner Adresse
     m.click('#gcColl'); m.wait_for_timeout(400)
+    bes = gezaehlt_besuche[0]
+    check('Zählung: je Laden ein Besuch der ganzen Seite, ohne Herkunft und ohne Adresse der Unterseite', len(bes) == 1 and 'p=%2F_besuch&t=Besuch&rnd=' in bes[0] and 'r=' not in bes[0].split('?')[1].replace('rnd=', ''), bes)
+    check('Zählung: für den Besuch wird nichts auf dem Gerät gespeichert', m.evaluate("Object.keys(localStorage).concat(Object.keys(sessionStorage)).filter(k => /besuch|gc/i.test(k)).length") == 0 and m.evaluate('document.cookie') == '')
     check('Zählung: die Spielesammlung selbst zählt nicht extra', len(gez) == 1, len(gez))
     m.locator('#gameList .game-row').first.click(); m.wait_for_timeout(500)
     pfad1 = m.evaluate('location.pathname')
@@ -2596,11 +2612,13 @@ def gc_checks(p):
     check('Zählung: dasselbe Spiel erneut geöffnet zählt wieder', len(gez) == 4, len(gez))
     m.evaluate("localStorage.setItem('skipgc','t')"); m.click('#btnGameBack'); m.wait_for_timeout(300); m.locator('#gameList .game-row').first.click(); m.wait_for_timeout(500)
     check('Zählung: mit „nicht zählen“ zählen auch geöffnete Spiele nicht', len(gez) == 4, len(gez))
+    check('Zählung: geöffnete Spiele melden keinen weiteren Besuch', len(bes) == 1, len(bes))
     ctx.close()
     # Direkt auf einer Spielseite gelandet: genau ein Aufruf, nicht doppelt
     ctx, m, gez, gef = lauf(None, False)
     m.goto('https://manna-games.de' + pfad1); m.wait_for_timeout(1200)
     check('Zählung: Landung auf einer Spielseite zählt genau einmal', len(gez) == 1 and pfad1.replace('/', '%2F') in gez[0], gez)
+    check('Zählung: auch dort genau ein Besuch der ganzen Seite', len(gezaehlt_besuche[0]) == 1, gezaehlt_besuche[0])
     ctx.close()
     check('Zählung: keine JavaScript-Fehler', not errs, '; '.join(errs[:3]))
     b.close()
