@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Waschmaschine
 Kurzbeschreibung: Alle stehen im Kreis, einer gibt Kommandos, werden die falsch ausgeführt muss die Person in die Mitte
+Auch bekannt als: Kotzendes Känguru, Elefant-Palme-Toaster
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 8 bis 16
 Ort: drinnen, draußen

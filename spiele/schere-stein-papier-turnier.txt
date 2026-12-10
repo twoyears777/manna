@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Schere-Stein-Papier-Turnier
 Kurzbeschreibung: Alle spielen Schere, Stein, Papier. Wer verliert, wird Fan.
+Auch bekannt als: Schnick Schnack Schnuck
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: ab 20
 Ort: drinnen, draußen

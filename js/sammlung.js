@@ -107,6 +107,7 @@ const normTxt=t=>String(t||'').toLowerCase().replace(/ß/g,'ss').normalize('NFD'
   .replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u').replace(/[^a-z0-9]+/g,' ').trim();
 const SUCH_FELDER=[
   {key:'name',label:'Name',w:100,get:g=>[g.name]},
+  {key:'aka',label:'Auch bekannt als',w:90,get:g=>g.aka||[]},
   {key:'kurz',label:'Kurzbeschreibung',w:40,get:g=>[g.kurz]},
   {key:'material',label:'Material',w:12,get:g=>g.material},
   {key:'rollen',label:'Rollen',w:12,get:g=>g.rollen&&Array.isArray(g.rollen.liste)?g.rollen.liste.map(r=>`${r.name}: ${r.text}`):[]},
@@ -328,13 +329,15 @@ function downloadsHtml(g){
   if(!ok.length)return '';
   return `<section class="note downloads"><h3>${esc(TXT_DL.titel)}</h3><div class="dl-knoepfe">${ok.map(d=>`<a class="dl-btn" href="${esc(MannaSpiel.downloadUrl(MannaDB.url,d.datei))}" target="_blank" rel="noopener">${esc(d.titel)}<span class="dl-typ">${esc(TXT_DL.typ)}</span></a>`).join('')}</div></section>`;
 }
+/* Andere Namen des Spiels (Feld „Auch bekannt als“), kleine Zeile unter dem Titel */
+function akaHtml(g){return Array.isArray(g.aka)&&g.aka.length?`<p class="game-aka">Auch bekannt als: ${esc(g.aka.join(', '))}</p>`:'';}
 function openGame(id){
   const g=GAMES.find(x=>x.id===id);if(!g)return;
   if(typeof klickZaehlen==='function')klickZaehlen(g.id);   // js/klicks.js
   const ages=g.alter.map(a=>(AGE_GROUPS.find(x=>x.id===a)||{}).label).filter(Boolean).join(', ');
   const sec=(title,html)=>html?`<section class="note"><h3>${title}</h3>${html}</section>`:'';
   $('#gameSheet').innerHTML=`
-    <h1 class="menu-title" id="gameTitle"></h1>
+    <h1 class="menu-title" id="gameTitle"></h1>${akaHtml(g)}
     <p class="game-lead">${esc(g.kurz)}</p>
     <div class="game-actions"><button class="btn fav-btn ico-btn" id="btnFav" aria-label="Favorit" title="Favorit">${HERZ_SVG}</button><button class="btn daumen-btn" id="btnDaumen" data-id="${esc(g.id)}"></button>${typeof teilenKnoepfe==='function'?teilenKnoepfe('btn',true):''}</div>
     <ul class="game-facts">

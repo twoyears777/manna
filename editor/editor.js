@@ -7,7 +7,7 @@
 (function () {
   'use strict';
   const F = window.MannaSpiel, A = window.MannaArtikel;
-  F.grenzenSetzen({ fName: 'name', fKurz: 'kurz', fDauer: 'dauer' });   // Höchstlängen stehen zentral in js/spielformat.js
+  F.grenzenSetzen({ fName: 'name', fKurz: 'kurz', fAka: 'aka', fDauer: 'dauer' });   // Höchstlängen stehen zentral in js/spielformat.js
   // Repo aus der Adresse ablesen (<owner>.github.io/<repo>/editor/), so übersteht der Editor ein Umbenennen.
   // Bei einer eigenen Domain oder lokal gelten die festen Werte.
   const GH_PAGES = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
@@ -189,7 +189,7 @@
     $('#inArt').hidden = arbeit; $('#btnModus').textContent = arbeit ? 'Alle Spiele zeigen' : 'Zum Arbeitsmodus'; $('#listTitel').textContent = arbeit ? 'Zu erledigen' : 'Spielesammlung';
     const art = arbeit ? 'roh' : $('#inArt').value, sicht = games.filter(g => !g.gel), nGel = games.length - sicht.length, nRoh = sicht.filter(g => g.roh).length, neu = $('#inSort').value === 'neu';
     const rw = rechWahl();
-    const hits = (art === 'gel' ? games.filter(g => g.gel) : sicht).filter(g => (art === 'alle' || art === 'gel' || (art === 'roh') === g.roh) && (!q || (g.spiel.name + ' ' + g.spiel.kurz).toLowerCase().includes(q)) &&
+    const hits = (art === 'gel' ? games.filter(g => g.gel) : sicht).filter(g => (art === 'alle' || art === 'gel' || (art === 'roh') === g.roh) && (!q || (g.spiel.name + ' ' + (g.spiel.aka || []).join(' ') + ' ' + g.spiel.kurz).toLowerCase().includes(q)) &&
       (rw === null || (rw === '' ? !rech[g.id] : rech[g.id] === rw)));
     // „Neueste zuerst“: Rohfassungen nach „Angelegt“, veröffentlichte nach „Veröffentlicht“. Ohne Datum ganz unten, sonst A–Z (wie geladen).
     if (neu) hits.sort((a, b) => sortDatum(b).localeCompare(sortDatum(a)));
@@ -541,7 +541,7 @@
 
   function formValues() {
     return {
-      name: $('#fName').value, kurz: $('#fKurz').value, alter: chipVals('fAlter'), min: $('#fMin').value, max: $('#fMax').value,
+      name: $('#fName').value, kurz: $('#fKurz').value, aka: $('#fAka').value, alter: chipVals('fAlter'), min: $('#fMin').value, max: $('#fMax').value,
       ort: chipVals('fOrt'), phasen: chipVals('fPhasen'), erlebnis: chipVals('fErlebnis').length > 0, methode: chipVals('fMethode').length > 0, mini: chipVals('fMini').length > 0, ice: chipVals('fIce').length > 0, dauer: $('#fDauer').value, ablauf: $('#fAblauf').value, material: $('#fMaterial').value,
       varianten: $('#fVarianten').value, paedagogik: $('#fPaed').value, nachgespraech: $('#fNach').value, rollen: $('#fRollen').value, tabelle: $('#fTabelle').value,
       rollenHinweis: $('#fRollenHinweis').value, risiken: $('#fRisiken').value, tipp: $('#fTipp').value,
@@ -549,7 +549,7 @@
     };
   }
   function setForm(v) {
-    $('#fName').value = v.name || ''; $('#fKurz').value = v.kurz || ''; setChips('fAlter', v.alter || []);
+    $('#fName').value = v.name || ''; $('#fKurz').value = v.kurz || ''; $('#fAka').value = v.aka || ''; setChips('fAlter', v.alter || []);
     $('#fMin').value = v.min || ''; $('#fMax').value = v.max || ''; setChips('fOrt', v.ort || []); setChips('fPhasen', v.phasen || []); setChips('fErlebnis', v.erlebnis ? ['ja'] : []); setChips('fMethode', v.methode ? ['ja'] : []); setChips('fMini', v.mini ? ['ja'] : []); setChips('fIce', v.ice ? ['ja'] : []); $('#fDauer').value = v.dauer || '';
     $('#fAblauf').value = v.ablauf || ''; $('#fMaterial').value = v.material || ''; $('#fVarianten').value = v.varianten || ''; $('#fPaed').value = v.paedagogik || ''; $('#fNach').value = v.nachgespraech || '';
     $('#fRollen').value = v.rollen || ''; $('#fTabelle').value = v.tabelle || ''; $('#fRollenHinweis').value = v.rollenHinweis || '';
@@ -560,7 +560,7 @@
   function valuesFromGame(g) {
     const r = g.rollen || {};
     return {
-      name: g.name, kurz: g.kurz, alter: g.alter.slice(), min: String(g.spieler.min), max: g.spieler.max >= F.OHNE_MAX ? '' : String(g.spieler.max),
+      name: g.name, kurz: g.kurz, aka: (g.aka || []).join(', '), alter: g.alter.slice(), min: String(g.spieler.min), max: g.spieler.max >= F.OHNE_MAX ? '' : String(g.spieler.max),
       ort: g.ort.slice(), phasen: (g.phasen || []).slice(), erlebnis: !!g.erlebnis, methode: !!g.methode, mini: !!g.mini, ice: !!g.ice, dauer: g.dauer || '', ablauf: F.ablaufZeilen(g).join('\n'), material: F.zeilenVon(g, 'material').join('\n'),
       varianten: F.zeilenVon(g, 'varianten').join('\n'), paedagogik: F.zeilenVon(g, 'paedagogik').join('\n'), nachgespraech: F.zeilenVon(g, 'nachgespraech').join('\n'), rollen: (r.liste || []).map(x => x.name + (x.text ? ': ' + x.text : '')).join('\n'),
       tabelle: r.tabelle ? [r.tabelle.kopf].concat(r.tabelle.zeilen).map(z => z.join(' | ')).join('\n') : '',
@@ -588,6 +588,7 @@
     const pg = items(v.paedagogik || ''); if (pg.length) { g.paedagogik = pg; g.paedagogikZeilen = frei(v.paedagogik); }
     const ng = items(v.nachgespraech || ''); if (ng.length) { g.nachgespraech = ng; g.nachgespraechZeilen = frei(v.nachgespraech); }
     const tipp = v.tipp.replace(/\s+/g, ' ').trim(); if (tipp) g.hinweis = tipp;
+    const aka = F.akaListe(v.aka, g.name); if (aka.length) g.aka = aka;
     if (v.erlebnis) g.erlebnis = true;
     if (v.methode) g.methode = true;
     if (v.mini) g.mini = true;
@@ -641,7 +642,7 @@
     const age = F.ALTER.filter(a => g.alter.includes(a.id)).map(a => a.label).join(', ');
     const pers = g.spieler ? (g.spieler.max >= F.OHNE_MAX ? 'ab ' + g.spieler.min + ' Personen' : g.spieler.min + '–' + g.spieler.max + ' Personen') : '';
     const ort = g.ort.length === 2 ? 'drinnen und draußen' : g.ort[0] === 'draussen' ? 'draußen' : g.ort[0] ? 'drinnen' : '';
-    let h = '<h2>' + (g.name ? esc(g.name) : ph('Name')) + '</h2><p class="lead">' + (g.kurz ? esc(g.kurz) : ph('Kurzbeschreibung')) + '</p>' +
+    let h = '<h2>' + (g.name ? esc(g.name) : ph('Name')) + '</h2>' + (g.aka && g.aka.length ? '<p class="aka">Auch bekannt als: ' + esc(g.aka.join(', ')) + '</p>' : '') + '<p class="lead">' + (g.kurz ? esc(g.kurz) : ph('Kurzbeschreibung')) + '</p>' +
       '<ul class="facts"><li><b>Personen</b>' + (pers || ph('fehlt')) + '</li><li><b>Alter</b>' + (age ? esc(age) : ph('fehlt')) + '</li>' +
       '<li><b>Ort</b>' + (ort || ph('fehlt')) + '</li><li><b>Dauer</b>' + esc(g.dauer || 'keine Angabe') + '</li></ul>' +
       (g.phasen.length ? '<p class="phasen"><b>Gruppenphasen:</b> ' + F.PHASEN.filter(x => g.phasen.includes(x.id)).map(x => esc(x.label)).join(', ') + '</p>' : '') +

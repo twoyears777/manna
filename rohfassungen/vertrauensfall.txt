@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Vertrauensfall
 Kurzbeschreibung: Rückwärts fallen lassen und darauf vertrauen, dass die Gruppe auffängt.
+Auch bekannt als: Fallen lassen
 Alter: Jugendliche (13–17), Erwachsene (18+)
 Personen: 8 bis 16
 Ort: drinnen, draußen

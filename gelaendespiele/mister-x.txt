@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Mister X
 Kurzbeschreibung: Mister X ist im Ort unterwegs und meldet regelmäßig seinen Standort. Mehrere Gruppen versuchen, ihn zu stellen.
+Auch bekannt als: Scotland Yard live
 Alter: Jugendliche (13–17), Erwachsene (18+)
 Personen: 10 bis 100
 Ort: draußen

@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Zeitungsschlagen
 Kurzbeschreibung: Mit einer zusammengerollten Zeitung wird um einen Platz im Stuhlkreis gekämpft.
+Auch bekannt als: Zeitungsklatschen, Zeitung klatschen
 Alter: Jugendliche (13–17)
 Personen: 8 bis 15
 Ort: drinnen

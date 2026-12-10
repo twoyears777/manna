@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Wikingerschach
 Kurzbeschreibung: Zwei Teams werfen mit Holzstäben auf die Klötze der Gegenseite. Wer zuletzt den König in der Mitte umwirft, gewinnt.
+Auch bekannt als: Kubb
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: 2 bis 12, in zwei Teams
 Ort: draußen

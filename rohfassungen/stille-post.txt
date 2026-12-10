@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Stille Post
 Kurzbeschreibung: Ein Satz wird reihum ins Ohr geflüstert. Was am Ende ankommt, hat mit dem Anfang oft nur noch wenig zu tun.
+Auch bekannt als: Flüsterpost, Telefon
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: 6 bis 30
 Ort: drinnen, draußen

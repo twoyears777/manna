@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Kimspiel
 Kurzbeschreibung: Gegenstände liegen kurz offen auf dem Tisch. Danach wird abgedeckt, und alle schreiben auf, was sie sich gemerkt haben.
+Auch bekannt als: Kim
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: 2 bis 30
 Ort: drinnen, draußen

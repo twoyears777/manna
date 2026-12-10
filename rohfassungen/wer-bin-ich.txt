@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Wer bin ich?
 Kurzbeschreibung: Jeder hat einen Namen auf der Stirn und muss mit Ja-Nein-Fragen herausfinden, wer er ist.
+Auch bekannt als: Stirnraten, Heads Up, Promi raten
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: 3 bis 30
 Ort: drinnen, draußen

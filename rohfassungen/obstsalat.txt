@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Obstsalat
 Kurzbeschreibung: Ein Stuhlkreis-Klassiker: Jede Person ist ein Obst, und beim Obstsalat wechseln alle.
+Auch bekannt als: Fruchtsalat, Früchtekorb
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 10 bis 40
 Ort: drinnen

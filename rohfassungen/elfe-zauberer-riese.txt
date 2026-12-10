@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Elfe, Zauberer, Riese
 Kurzbeschreibung: Schere-Stein-Papier für die ganze Gruppe, mit vollem Körpereinsatz.
+Auch bekannt als: Riesen, Zwerge, Zauberer
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: ab 10
 Ort: drinnen, draußen

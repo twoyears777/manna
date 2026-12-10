@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Marshmallow-Challenge
 Kurzbeschreibung: Kleine Teams bauen in 18 Minuten aus Spaghetti, Klebeband und Schnur einen Turm, auf dem ganz oben ein Marshmallow sitzt.
+Auch bekannt als: Spaghetti-Turm
 Alter: Jugendliche (13–17), Erwachsene (18+)
 Personen: ab 6, in Teams zu 3 bis 4
 Ort: drinnen

@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Heiße Kartoffel
 Kurzbeschreibung: Ein Gegenstand (Heiße Kartoffel) wandert schnell im Kreis herum. Wer ihn hält, wenn die Musik stoppt, ist raus.
+Auch bekannt als: Hot Potato, Bombe weitergeben
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 6 bis 15
 Ort: drinnen, draußen

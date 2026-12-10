@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Wer hat Angst vorm Hai?
 Kurzbeschreibung: Alle müssen ans andere Ufer, aber der Hai in der Mitte fängt immer mehr.
+Auch bekannt als: Wer hat Angst vorm schwarzen Mann?
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 10 bis 40
 Ort: drinnen, draußen

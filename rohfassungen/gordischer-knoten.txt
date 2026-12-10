@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Gordischer Knoten
 Kurzbeschreibung: Alle greifen sich blind die Hände, und dann muss der Knoten gelöst werden, ohne loszulassen.
+Auch bekannt als: Menschenknoten, Human Knot
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: 8 bis 16
 Ort: drinnen, draußen

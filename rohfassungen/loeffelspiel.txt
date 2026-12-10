@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Löffelspiel
 Kurzbeschreibung: Karten wandern schnell im Kreis. Wer vier gleiche hat, schnappt sich heimlich einen Löffel, und dann wird es hektisch.
+Auch bekannt als: Spoons, Löffel klauen
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: 4 bis 12
 Ort: drinnen

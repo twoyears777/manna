@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Kontakt
 Kurzbeschreibung: Eine Person verteidigt ein geheimes Wort, die anderen knacken es Buchstabe für Buchstabe mit versteckten Hinweisen.
+Auch bekannt als: Contact
 Alter: Jugendliche (13–17), Erwachsene (18+)
 Personen: 4 bis 15
 Ort: drinnen, draußen

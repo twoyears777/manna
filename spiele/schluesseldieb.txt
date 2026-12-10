@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Schlüsseldieb
 Kurzbeschreibung: Ein Schlüsselbund liegt unter einer blinden Person, wer schafft es ihn lautlos zu klauen?
+Auch bekannt als: Schlüsselwächter, Der schlafende Wächter
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: ab 8
 Ort: drinnen

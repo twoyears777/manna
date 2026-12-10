@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Wer ist der Dirigent?
 Kurzbeschreibung: Alle machen die Bewegungen des Dirigenten nach, und eine Person in der Mitte muss ihn finden.
+Auch bekannt als: Wer ist der Anführer?
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: 8 bis 30
 Ort: drinnen, draußen

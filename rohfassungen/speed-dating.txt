@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Speed-Dating
 Kurzbeschreibung: Kurze Zweiergespräche zu Fragen, immer wieder mit neuen Leuten.
+Auch bekannt als: Kugellager, Zwiebel, Innen- und Außenkreis
 Alter: Jugendliche (13–17), Erwachsene (18+)
 Personen: ab 8
 Ort: drinnen, draußen

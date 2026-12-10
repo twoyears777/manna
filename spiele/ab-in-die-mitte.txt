@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Ab in die Mitte
 Kurzbeschreibung: Alle halten sich an den Händen und versuchen sich gegenseitig in die Mitte zu ziehen
+Auch bekannt als: Gift, Giftkreis, Poison
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 8 bis 20
 Ort: drinnen, draußen

@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Ballon Zertreten
 Kurzbeschreibung: Luftballons bei jedem an Fuß gebunden
+Auch bekannt als: Luftballontreten, Ballonkampf
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: ab 10
 Ort: drinnen, draußen

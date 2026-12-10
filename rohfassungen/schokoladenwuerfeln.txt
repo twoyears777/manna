@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Schokoladenwürfeln
 Kurzbeschreibung: Wer eine Sechs würfelt, zieht Mütze und Handschuhe an und isst Schokolade mit Messer und Gabel.
+Auch bekannt als: Schokoladenessen, Schokolade mit Messer und Gabel
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 4 bis 10
 Ort: drinnen

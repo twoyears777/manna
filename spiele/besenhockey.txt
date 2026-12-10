@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Besenhockey
 Kurzbeschreibung: Ein witziges Spiel in Teams!
+Auch bekannt als: Hockey, Klobürsten-Hockey
 Alter: Jugendliche (13–17)
 Personen: 12 bis 40
 Ort: drinnen, draußen

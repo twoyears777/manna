@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Eierfall
 Kurzbeschreibung: Die Teams bauen eine Hülle für ein rohes Ei
+Auch bekannt als: Egg Drop, Eier-Schutz
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: ab 6
 Ort: drinnen, draußen

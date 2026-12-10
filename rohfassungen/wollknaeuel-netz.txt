@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Wollknäuel-Netz
 Kurzbeschreibung: Ein Wollknäuel wird durch den Kreis geworfen und am Ende hängen alle in einem Netz.
+Auch bekannt als: Wollknäuel-Spiel
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: 6 bis 25
 Ort: drinnen, draußen

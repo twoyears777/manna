@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Liebst du deinen Nachbarn?
 Kurzbeschreibung: Ein Stuhlkreis-Klassiker mit Platzwechsel und viel Gerenne.
+Auch bekannt als: Do you love your neighbour, Plätze tauschen
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 10 bis 30
 Ort: drinnen

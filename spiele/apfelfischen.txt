@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Apfelfischen
 Kurzbeschreibung: Äpfel ohne Hände herausfischen
+Auch bekannt als: Apfeltauchen
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: ab 2
 Ort: drinnen, draußen

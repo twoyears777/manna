@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Der Detektiv
 Kurzbeschreibung: Alle im Kreis haben eine Eigenart, der Detektiv muss sie herausfinden
+Auch bekannt als: Psychiater, Psychologe
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 7 bis 16
 Ort: drinnen, draußen

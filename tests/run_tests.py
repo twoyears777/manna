@@ -177,6 +177,9 @@ def spiele_checks():
     shutil.rmtree(SEITEN['dir'], ignore_errors=True)
     r = subprocess.run(['node', os.path.join(ROOT, 'tools', 'build-seiten.js'), out, SEITEN['dir']], capture_output=True, text=True)
     check('Spielseiten der Testspiele bauen', r.returncode == 0, r.stderr)
+    if r.returncode == 0:
+        pal = open(os.path.join(SEITEN['dir'], 'spiele', 'nachts-in-palermo', 'index.html'), encoding='utf-8').read()
+        check('Spielseite: „Auch bekannt als“ unter dem Titel und als alternateName', '<p class="game-aka">Auch bekannt als: Werwolf, Mafia</p>' in pal and '"alternateName":["Werwolf","Mafia"]' in pal)
     with tempfile.TemporaryDirectory() as t:
         open(os.path.join(t, 'kaputt.txt'), 'w', encoding='utf-8').write('MANNA-SPIEL v1\nName: Kaputt\nAlter: Senioren\n')
         r = build(t, os.path.join(t, 'alle.json'))
@@ -362,7 +365,9 @@ def format_checks(m):
     res = m.evaluate(r"""(()=>{const F=MannaSpiel;
       const t='MANNA-SPIEL v1\nName: Ochs am Berg\nKurzbeschreibung: Anschleichen , solange keiner schaut.\nAlter: Kinder, Jugendliche\nPersonen: ab 5\nOrt: draußen\nDauer: -\n\nMaterial:\n- keins\n\nAblauf:\n1. Eine Person steht an der Wand.\n- Die anderen schleichen.\nWer sich bewegt, muss zurück.\n\nGefahren und Risiken:\n- Nicht rennen.\n';
       const p=F.parse(t);
-      return {fehler:p.fehler,g:p.spiel,again:F.serialize(p.spiel),slug:F.slug('Ächz Übung – Groß!'),
+      return {aka:(()=>{const q=F.parse(t.replace('\nAlter:','\nAuch bekannt als: Ochs vorm Berg,  Red Light Green Light , ochs vorm berg, Ochs am Berg\nAlter:'));const z=F.parse(t.replace('\nAlter:','\nAuch bekannt als: '+'x'.repeat(201)+'\nAlter:'));
+          return {f:q.fehler,aka:q.spiel.aka,txt:F.serialize(q.spiel),ohne:'aka' in p.spiel||F.serialize(p.spiel).includes('Auch bekannt'),lang:z.fehler.length};})(),
+        fehler:p.fehler,g:p.spiel,again:F.serialize(p.spiel),slug:F.slug('Ächz Übung – Groß!'),
         bad:F.parse('Name: X').fehler.length,pers:F.parse(t.replace('ab 5','8 bis 15')).spiel.spieler,
         palermo:F.parse(F.serialize(F.parse(t+'\nRollen-Tabelle:\nA | B\n1 | 2\n').spiel)).spiel.rollen,
         html:F.ablaufHtml(p.spiel,x=>x),alt:F.ablaufHtml({ablauf:['A','B']},x=>x),
@@ -391,6 +396,9 @@ def format_checks(m):
     check('Format: Angaben übernommen', g['alter'] == ['kinder', 'jugend'] and g['spieler'] == {'min': 5, 'max': 9999} and g['ort'] == ['draussen'] and g['dauer'] == '' and g['material'] == [], g)
     check('Format: Wortlaut bleibt, nur Aufzählungszeichen weg', g['ablauf'] == ['Eine Person steht an der Wand.', 'Die anderen schleichen.', 'Wer sich bewegt, muss zurück.'] and g['kurz'] == 'Anschleichen , solange keiner schaut.', g['ablauf'])
     check('Format: Ablauf-Zeilen behalten ihr eigenes Zeichen', g['ablaufZeilen'] == ['1. Eine Person steht an der Wand.', '- Die anderen schleichen.', 'Wer sich bewegt, muss zurück.'], g.get('ablaufZeilen'))
+    a = res['aka']
+    check('Format: „Auch bekannt als“ lesen (ohne Doppelte und ohne eigenen Namen) und schreiben', a['f'] == [] and a['aka'] == ['Ochs vorm Berg', 'Red Light Green Light']
+          and 'Kurzbeschreibung: Anschleichen , solange keiner schaut.\nAuch bekannt als: Ochs vorm Berg, Red Light Green Light\nAlter:' in a['txt'] and not a['ohne'] and a['lang'] == 1, a)
     check('Format: schreiben ohne automatische Nummern', 'Ablauf:\n1. Eine Person steht an der Wand.\n- Die anderen schleichen.\nWer sich bewegt, muss zurück.\n' in res['again'], res['again'])
     check('Format: Ablauf als Absatz, Punkt und Nummer', res['html'] == '<ol><li value="1">Eine Person steht an der Wand.</li></ol><ul><li>Die anderen schleichen.</li></ul><p>Wer sich bewegt, muss zurück.</p>', res['html'])
     check('Format: Material und Gefahren ohne automatische Punkte', res['frei'] == 'Material:\nEin Ball\n' and res['freiRisk'], res['frei'])
@@ -596,6 +604,7 @@ def browser_checks(p):
         m.click('#btnArtBack'); m.wait_for_timeout(200)
     else:
         check('Artikel Erlebnispädagogik versteckt: Schild ist kein Link', m.locator('#gameSheet #btnEp').count() == 0 and m.locator('#gameScreen.show').count() == 1)
+    check('Spiel zeigt „Auch bekannt als“ unter dem Titel', m.evaluate("(()=>{openGame('nachts-in-palermo');const a=document.querySelector('#gameSheet .game-aka');return a&&a.textContent})()") == 'Auch bekannt als: Werwolf, Mafia')
     check('Vom Artikel zurück zu Palermo', m.locator('#gameScreen.show').count() == 1 and 'Kommissar' in m.inner_text('#gameSheet'))
     check('Ohne Erlebnispädagogik kein Schild', m.evaluate("(()=>{openGame('simon-says');return document.querySelectorAll('#gameSheet .ep-chip').length})()") == 0)
     m.click('#btnGameBack'); m.wait_for_timeout(200)
@@ -613,6 +622,8 @@ def browser_checks(p):
     check('Suche: im Material gefunden, Fundstelle angezeigt und markiert', r == ['Zeitungsschlagen'] and 'Gefunden in Material' in m.inner_text('.gfund') and m.locator('.gfund mark').count() >= 1, m.locator('.gfund').all_inner_texts())
     r = suche('Nachts')
     check('Suche: Treffer im Namen stehen oben', r and r[0] == 'Nachts in Palermo' and m.locator('.game-row').first.locator('mark').count() >= 1, r)
+    r = suche('Werwolf')
+    check('Suche: findet Spiele unter anderen Namen („Auch bekannt als“)', r == ['Nachts in Palermo'] and 'Auch bekannt als' in m.inner_text('.gfund'), (r, m.locator('.gfund').all_inner_texts()))
     check('Suche: mehrere Wörter müssen alle passen', suche('Zeitung Mafia') == [])
     check('Suche: kein Treffer mit Hinweis', suche('xyzzy') == [] and 'Kein Spiel gefunden' in m.inner_text('#gameList'))
     m.keyboard.press('Escape'); m.wait_for_timeout(80)

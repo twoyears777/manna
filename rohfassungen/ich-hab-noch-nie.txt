@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Ich hab noch nie …
 Kurzbeschreibung: Wer es schon gemacht hat, steht auf. Man erfährt überraschende Dinge voneinander.
+Auch bekannt als: Never have I ever, Ich habe noch nie
 Alter: Jugendliche (13–17), Erwachsene (18+)
 Personen: 6 bis 40
 Ort: drinnen, draußen

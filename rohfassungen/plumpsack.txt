@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Plumpsack
 Kurzbeschreibung: Ein Tuch wird heimlich hinter jemandem im Kreis abgelegt, und dann beginnt die Jagd um den Kreis.
+Auch bekannt als: Der Plumpsack geht um, Faules Ei
 Alter: Kinder (6–12)
 Personen: 8 bis 25
 Ort: drinnen, draußen

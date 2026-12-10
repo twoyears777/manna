@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Jägerball
 Kurzbeschreibung: Jeder getroffene Hase wird zum Jäger, bis niemand mehr übrig ist.
+Auch bekannt als: Abwerfen, Jeder gegen jeden
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 10 bis 40
 Ort: drinnen, draußen

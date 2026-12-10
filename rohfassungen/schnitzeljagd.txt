@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Schnitzeljagd
 Kurzbeschreibung: Eine Gruppe legt mit Wegzeichen eine Spur durch den Wald, die zweite Gruppe folgt mit Abstand und versucht, sie einzuholen.
+Auch bekannt als: Schatzsuche
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 8 bis 40
 Ort: draußen

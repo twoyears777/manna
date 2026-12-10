@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Klatschkreis
 Kurzbeschreibung: Ein Klatschen läuft durch den Kreis
+Auch bekannt als: Klatschwelle
 Alter: Kinder (6–12)
 Personen: ab 8
 Ort: drinnen, draußen

@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Mehlschneiden
 Kurzbeschreibung: Reihum wird vom Mehlberg ein Stück abgeschnitten. Bei wem das Gummibärchen obendrauf herunterfällt, muss es herausholen.
+Auch bekannt als: Mehlkuchen
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 3 bis 10
 Ort: drinnen

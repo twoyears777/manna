@@ -25,7 +25,7 @@
   const OHNE_MAX = 9999;
   // Höchstlängen der Textfelder beim Einreichen (App) und im Editor. NUR HIER ändern: App und Editor setzen
   // die Grenzen ihrer Eingabefelder daraus. Die Datenbank hat eigene, großzügigere Grenzen (supabase/).
-  const MAX = { name: 60, kurz: 300, dauer: 40, ablauf: 3500, material: 800, varianten: 1200, paedagogik: 1200, nachgespraech: 800, risiken: 1200, tipp: 400 };
+  const MAX = { name: 60, kurz: 300, aka: 200, dauer: 40, ablauf: 3500, material: 800, varianten: 1200, paedagogik: 1200, nachgespraech: 800, risiken: 1200, tipp: 400 };
   // Feld-Kennungen → Grenze setzen, z. B. grenzenSetzen({ sName: 'name' })
   function grenzenSetzen(felder) {
     Object.keys(felder).forEach(id => { const el = document.getElementById(id); if (el) el.maxLength = MAX[felder[id]]; });
@@ -42,7 +42,7 @@
     return false;
   }
   // einzeilige Angaben „Schlüssel: Wert“
-  const FELDER = { 'Name': 'name', 'Kurzbeschreibung': 'kurz', 'Alter': 'alter', 'Personen': 'personen',
+  const FELDER = { 'Name': 'name', 'Kurzbeschreibung': 'kurz', 'Auch bekannt als': 'aka', 'Alter': 'alter', 'Personen': 'personen',
     'Ort': 'ort', 'Dauer': 'dauer', 'Gruppenphasen': 'phasen', 'Erlebnispädagogik': 'erlebnis', 'Methode': 'methode', 'Mini-Spiel': 'mini', 'Icebreaker': 'ice', 'Veröffentlicht': 'veroeffentlicht', 'Angelegt': 'angelegt', 'Rollen-Hinweis': 'rollenHinweis', 'Tipp': 'hinweis' };
   // Listen „Überschrift:“ und darunter eine Zeile pro Eintrag
   const LISTEN = { 'Material': 'material', 'Ablauf': 'ablauf', 'Rollen': 'rollen', 'Rollen-Tabelle': 'tabelle',
@@ -212,6 +212,12 @@
     const pg = list('paedagogik'); if (pg.length) { g.paedagogik = pg; g.paedagogikZeilen = frei('paedagogik'); }
     const ng = list('nachgespraech'); if (ng.length) { g.nachgespraech = ng; g.nachgespraechZeilen = frei('nachgespraech'); }
     if (clean(raw.hinweis)) g.hinweis = clean(raw.hinweis);
+    // Auch bekannt als (optional): andere Namen desselben Spiels, mit Komma getrennt. Die Suche findet das Spiel auch darunter.
+    const aka = akaListe(raw.aka, g.name);
+    if (aka.length) {
+      if (aka.join(', ').length > MAX.aka) err('Auch bekannt als: zu lang (höchstens ' + MAX.aka + ' Zeichen)');
+      g.aka = aka;
+    }
     // Veröffentlicht (optional): Tag, an dem das Spiel in die Spielesammlung kam, z. B. „2026-11-27“.
     // Setzt der Editor beim ersten Veröffentlichen. Nur für die Auswertung, die App zeigt es nicht an.
     if (clean(raw.veroeffentlicht)) {
@@ -245,6 +251,15 @@
     return { spiel: g, fehler };
   }
 
+  /* „A, B, a“ -> ['A', 'B']: ohne Doppelte und ohne den eigenen Namen */
+  function akaListe(text, name) {
+    const out = [], seen = new Set([clean(name).toLowerCase()]);
+    String(text || '').split(',').map(clean).filter(x => x && !/^(-|–)$/.test(x)).forEach(x => {
+      const k = x.toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(x); }
+    });
+    return out;
+  }
+
   /* Welche Pflichtangaben fehlen? */
   function pflicht(g) {
     const miss = [];
@@ -263,6 +278,8 @@
     const one = s => clean(s);
     L.push('Name: ' + one(g.name));
     L.push('Kurzbeschreibung: ' + one(g.kurz));
+    const aka = akaListe((g.aka || []).join(', '), g.name);
+    if (aka.length) L.push('Auch bekannt als: ' + aka.join(', '));
     L.push('Alter: ' + ALTER.filter(a => (g.alter || []).includes(a.id)).map(a => a.label).join(', '));
     const sp = g.spieler || { min: 1, max: OHNE_MAX };
     L.push('Personen: ' + (sp.max >= OHNE_MAX ? 'ab ' + sp.min : sp.min + ' bis ' + sp.max));
@@ -312,7 +329,7 @@
     return L.join('\n') + '\n';
   }
 
-  const api = { DL, DL_PFAD, downloadUrl, HEADER, ALTER, ORTE, PHASEN, OHNE_MAX, MAX, grenzenSetzen, slug, parse, serialize, pflicht, FREI, zeile, zeilenVon, ablaufZeilen, ablaufBloecke, zeilenHtml, listeHtml, ablaufHtml };
+  const api = { DL, DL_PFAD, downloadUrl, HEADER, ALTER, ORTE, PHASEN, OHNE_MAX, MAX, grenzenSetzen, slug, akaListe, parse, serialize, pflicht, FREI, zeile, zeilenVon, ablaufZeilen, ablaufBloecke, zeilenHtml, listeHtml, ablaufHtml };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.MannaSpiel = api;
 })(typeof self !== 'undefined' ? self : this);

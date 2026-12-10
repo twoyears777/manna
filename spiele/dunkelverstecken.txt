@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Dunkelverstecken
 Kurzbeschreibung: Dunkelverstecken im Gemeindehaus
+Auch bekannt als: Verstecken im Dunkeln
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 8 bis 40
 Ort: drinnen

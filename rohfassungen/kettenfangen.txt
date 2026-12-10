@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Kettenfangen
 Kurzbeschreibung: Wer gefangen wird, wird Teil der Kette, die immer länger wird.
+Auch bekannt als: Kettenfangis
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 10 bis 40
 Ort: draußen

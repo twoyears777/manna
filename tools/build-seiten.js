@@ -58,7 +58,8 @@ function spielHtml(g) {
       r.tabelle.zeilen.map(z => '<tr>' + z.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('') + '</tr>').join('') + '</tbody></table>';
     if (r.hinweis) rollen += `<p>${esc(r.hinweis)}</p>`;
   }
-  return `<h1 class="menu-title">${esc(g.name)}</h1>
+  const aka = Array.isArray(g.aka) && g.aka.length ? `\n    <p class="game-aka">Auch bekannt als: ${esc(g.aka.join(', '))}</p>` : '';
+  return `<h1 class="menu-title">${esc(g.name)}</h1>${aka}
     <p class="game-lead">${esc(g.kurz)}</p>
     <ul class="game-facts">
       <li><b>Personen</b>${esc(personText(g))}</li>
@@ -82,6 +83,7 @@ function kopf(g) {
   const url = adresse(g.id), d = beschreibung(g), bild = SITE + '/icon-512.png';
   const spiel = { '@type': 'Game', '@id': url + '#spiel', name: ein(g.name), description: ein(g.kurz), url, inLanguage: 'de',
     isPartOf: { '@type': 'WebSite', name: 'Manna', url: SITE + '/' } };
+  if (Array.isArray(g.aka) && g.aka.length) spiel.alternateName = g.aka.map(ein);
   if (g.spieler && g.spieler.min) {
     spiel.numberOfPlayers = { '@type': 'QuantitativeValue', minValue: g.spieler.min };
     if (g.spieler.max < F.OHNE_MAX) spiel.numberOfPlayers.maxValue = g.spieler.max;

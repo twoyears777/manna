@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Was hat sich verändert?
 Kurzbeschreibung: Gut hinschauen: An einer Person hat sich etwas geändert. Was ist es?
+Auch bekannt als: Veränderungen, Fehlersuche
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: ab 4
 Ort: drinnen, draußen

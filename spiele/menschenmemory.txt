@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Menschenmemory
 Kurzbeschreibung: Immer zwei Personen bilden ein Pärchen mit Bewegungen
+Auch bekannt als: Personenmemory, Lebendes Memory
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 14 bis 30
 Ort: drinnen

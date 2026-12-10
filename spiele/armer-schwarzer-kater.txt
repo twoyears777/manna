@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Armer schwarzer Kater
 Kurzbeschreibung: Ein Person ist Kater, schleicht miauend durch den Kreis und versucht, die anderen zum Lachen zu bringen.
+Auch bekannt als: Armes Kätzchen
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 6 bis 15
 Ort: drinnen

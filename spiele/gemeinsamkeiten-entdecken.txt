@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Gemeinsamkeiten entdecken
 Kurzbeschreibung: Auf ein Signal bilden sich Gruppen und suchen in einer Minute so viele Gemeinsamkeiten wie möglich.
+Auch bekannt als: Gemeinsamkeiten finden
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: ab 9
 Ort: drinnen, draußen

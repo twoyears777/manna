@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Völkerball
 Kurzbeschreibung: Zwei Teams werfen sich gegenseitig ab. Wer getroffen wird, muss ins Außenfeld.
+Auch bekannt als: Zweifelderball, Dodgeball
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: 12 bis 30
 Ort: drinnen, draußen

@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Evolution
 Kurzbeschreibung: Von der Amöbe zum Dinosaurier. Oder so.
+Auch bekannt als: Ei-Huhn-Dino, Schnick-Schnack-Evolution
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: ab 16
 Ort: drinnen, draußen

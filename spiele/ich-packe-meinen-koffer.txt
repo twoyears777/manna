@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Ich packe meinen Koffer
 Kurzbeschreibung: Reihum wird ein Koffer gepackt
+Auch bekannt als: Kofferpacken
 Alter: Kinder (6–12)
 Personen: 4 bis 20
 Ort: drinnen, draußen

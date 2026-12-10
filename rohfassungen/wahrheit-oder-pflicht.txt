@@ -1,6 +1,7 @@
 MANNA-SPIEL v1
 Name: Wahrheit oder Pflicht
 Kurzbeschreibung: Wer an der Reihe ist, wählt: eine Frage ehrlich beantworten oder eine kleine Aufgabe erledigen.
+Auch bekannt als: Truth or Dare, Flaschendrehen
 Alter: Jugendliche (13–17), Erwachsene (18+)
 Personen: 5 bis 15
 Ort: drinnen
