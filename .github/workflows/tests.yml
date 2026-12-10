@@ -14,14 +14,18 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: false
+# Keine Warteschlange für den ganzen Lauf: Kommen mehrere Pushes kurz hintereinander (z. B. Spiele aus dem Editor),
+# hat GitHub sonst die wartenden Läufe abgebrochen und für jeden eine Mail geschickt. Jetzt prüft jeder Lauf für sich,
+# und veröffentlicht wird nur der neueste Stand von main (Schritt „Noch der neueste Stand?“). Ältere Läufe enden grün ohne Veröffentlichung.
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Feste Ubuntu-Fassung: Mit „ubuntu-latest“ wechselt GitHub die Fassung von selbst, und Playwright kann dann
+    # seine Systempakete nicht mehr installieren. Beim Anheben zusammen mit der Playwright-Fassung prüfen.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      neuester: ${{ steps.stand.outputs.neuester }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -44,21 +48,36 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Tests ausführen
         run: python tests/run_tests.py
-      - name: Seite zusammenstellen
+      - name: Noch der neueste Stand?
+        id: stand
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          kopf=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$kopf" = "$GITHUB_SHA" ]; then
+            echo "neuester=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "neuester=false" >> "$GITHUB_OUTPUT"
+            echo "Auf main liegt schon ein neuerer Stand ($kopf). Dessen Lauf veröffentlicht, dieser hier nicht."
+          fi
+      - name: Seite zusammenstellen
+        if: steps.stand.outputs.neuester == 'true'
         run: |
           mkdir _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'tests' --exclude 'tools' --exclude 'rohfassungen' --exclude 'gelaendespiele' --exclude '/artikel' --exclude 'supabase' --exclude '*.md' ./ _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: steps.stand.outputs.neuester == 'true'
         with:
           path: _site
 
   deploy:
     needs: test
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    if: needs.test.outputs.neuester == 'true'
+    runs-on: ubuntu-24.04
+    # Veröffentlichungen nacheinander, nie zwei gleichzeitig.
+    concurrency:
+      group: pages-veroeffentlichen
+      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write
