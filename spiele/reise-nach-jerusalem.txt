@@ -1,7 +1,7 @@
 MANNA-SPIEL v1
 Name: Reise nach Jerusalem
 Kurzbeschreibung: Klassiker. Es werden weniger Stühle. Gibt aber coole Sonderregeln!
-Auch bekannt als: Stuhltanz, Musical Chairs
+Auch bekannt als: Stuhltanz
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: 6 bis 30
 Ort: drinnen

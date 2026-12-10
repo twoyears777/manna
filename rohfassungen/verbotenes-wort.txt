@@ -1,7 +1,6 @@
 MANNA-SPIEL v1
 Name: Verbotenes Wort
 Kurzbeschreibung: Bestimmte Wörter dürfen nicht fallen, und alle versuchen, die anderen dazu zu bringen.
-Auch bekannt als: Tabu
 Alter: Jugendliche (13–17), Erwachsene (18+)
 Personen: ab 4
 Ort: drinnen, draußen

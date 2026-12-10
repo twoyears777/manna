@@ -1,7 +1,7 @@
 MANNA-SPIEL v1
 Name: Zublinzeln
 Kurzbeschreibung: Paare mit Stuhl: Wer angezwinkert wird, will weg, aber der Hintermann hält fest.
-Auch bekannt als: Blinzeln, Stuhl frei, Augenzwinkern
+Auch bekannt als: Blinzeln, Augenzwinkern
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 11 bis 31
 Ort: drinnen

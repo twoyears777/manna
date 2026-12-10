@@ -1,7 +1,6 @@
 MANNA-SPIEL v1
 Name: Geländestratego
 Kurzbeschreibung: Zwei Teams mit geheimen Rangkarten treten im Wald gegeneinander an; wer jemanden fängt, vergleicht die Karten, und der höhere Rang gewinnt.
-Auch bekannt als: Stratego
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: 20 bis 80
 Ort: draußen

@@ -1,7 +1,7 @@
 MANNA-SPIEL v1
 Name: Atom-Spiel
 Kurzbeschreibung: Alle laufen durcheinander und müssen Gruppen entsprechend einer von der Spielleitung vorgegeben Größe bilden
-Auch bekannt als: Atom, Atome, Moleküle, Gruppen bilden
+Auch bekannt als: Atom, Atome, Moleküle
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: 12 bis 60
 Ort: drinnen, draußen

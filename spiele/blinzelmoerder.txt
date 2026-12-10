@@ -1,7 +1,6 @@
 MANNA-SPIEL v1
 Name: Blinzelmörder
 Kurzbeschreibung: Kreisspiel, Mörder mordet durch Blinzeln.
-Auch bekannt als: Mörderspiel, Wink Murder
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 8 bis 30
 Ort: drinnen, draußen

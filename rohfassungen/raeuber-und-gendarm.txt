@@ -1,7 +1,7 @@
 MANNA-SPIEL v1
 Name: Räuber und Gendarm
 Kurzbeschreibung: Die Räuber verstecken sich im Gelände, die Gendarmen fangen sie und bringen sie ins Gefängnis, aus dem sie befreit werden können.
-Auch bekannt als: Räuber und Polizei, Cops and Robbers
+Auch bekannt als: Räuber und Polizei
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 10 bis 50
 Ort: draußen

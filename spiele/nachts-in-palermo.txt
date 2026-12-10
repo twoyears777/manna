@@ -1,7 +1,7 @@
 MANNA-SPIEL v1
 Name: Nachts in Palermo
 Kurzbeschreibung: Das bekannte Gruppenspiel fürs Lagerfeuer und eigentlich auch überall und immer
-Auch bekannt als: Werwolf, Mafia, Mord in Palermo, Mafiosi, Werwölfe vom Düsterwald
+Auch bekannt als: Werwolf, Mafia, Mord in Palermo, Mafiosi
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: 8 bis 25
 Ort: drinnen, draußen

@@ -1,7 +1,6 @@
 MANNA-SPIEL v1
 Name: Zipp-Zapp
 Kurzbeschreibung: Ein klassisches Namensspiel!
-Auch bekannt als: Zip Zap Zop
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 10 bis 15
 Ort: drinnen, draußen

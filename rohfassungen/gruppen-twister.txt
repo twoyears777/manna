@@ -1,7 +1,6 @@
 MANNA-SPIEL v1
 Name: Gruppen-Twister
 Kurzbeschreibung: Die Gruppe darf nur noch mit wenigen Füßen und Händen den Boden berühren.
-Auch bekannt als: Twister
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: 6 bis 20
 Ort: drinnen, draußen

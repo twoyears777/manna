@@ -1,7 +1,7 @@
 MANNA-SPIEL v1
 Name: Kennenlern-Bingo
 Kurzbeschreibung: Bingo mit Eigenschaften: Wer findet zuerst für jedes Feld die passende Person?
-Auch bekannt als: Menschen-Bingo, People Bingo, Unterschriftenjagd
+Auch bekannt als: Menschen-Bingo, Unterschriftenjagd
 Alter: Kinder (6–12), Jugendliche (13–17), Erwachsene (18+)
 Personen: 10 bis 60
 Ort: drinnen, draußen

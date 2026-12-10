@@ -1,7 +1,7 @@
 MANNA-SPIEL v1
 Name: Bizz
 Kurzbeschreibung: Gemeinsam hochzählen, aber statt 7 muss man „Bizz“ sagen
-Auch bekannt als: Buzz, Fizz Buzz, Sieben-Spiel
+Auch bekannt als: Sieben-Spiel
 Alter: Kinder (6–12), Jugendliche (13–17)
 Personen: 5 bis 25
 Ort: drinnen, draußen
