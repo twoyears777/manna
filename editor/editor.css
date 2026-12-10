@@ -247,3 +247,13 @@ legend{font-family:var(--strong);font-weight:700;font-size:1.05rem;padding-right
 .dl-item .field{margin-bottom:6px}
 .dl-item a.btn{text-decoration:none;color:inherit}
 .bad .dl-titel{outline:3px solid var(--stamp)}
+
+/* Arbeitszeit (ab 1.54.0) */
+.uhr{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.uhr.ruht{opacity:.6}
+.az-tag ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.az-tag li{display:flex;gap:12px;justify-content:space-between}
+.az-tag li span{overflow-wrap:anywhere}
+.az-tag li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.az-hinweis{font-size:.9rem;opacity:.7;margin:0 0 14px}
+#azHead h2,#azStand{white-space:nowrap}

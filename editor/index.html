@@ -14,14 +14,15 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="../img/manna-mark.svg">
 <title>Manna Editor</title>
-<script src="../js/schutz.js?v=1.53.0"></script>
-<link rel="stylesheet" href="../css/farben.css?v=1.53.0">
-<link rel="stylesheet" href="editor.css?v=1.53.0">
+<script src="../js/schutz.js?v=1.54.0"></script>
+<link rel="stylesheet" href="../css/farben.css?v=1.54.0">
+<link rel="stylesheet" href="editor.css?v=1.54.0">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="./" aria-label="Manna Editor"><img src="../img/manna-mark.svg" alt=""><span>Manna <b>Editor</b></span></a>
   <span class="top-gap"></span>
+  <span class="uhr" id="uhrZeile" hidden></span>
   <span class="who" id="who"></span>
   <button class="link" id="btnLogout" hidden>Abmelden</button>
 </header>
@@ -63,6 +64,8 @@
       <ul class="games einr-list" id="fbList" hidden></ul>
       <div class="list-head fb-head" id="statHead" hidden><h2><button type="button" class="stat-klapp" id="btnStatKlapp" aria-expanded="false" aria-controls="statBox">Nutzer und Zahlen</button></h2><span class="top-gap"></span><span class="stat-stand" id="statStand"></span></div>
       <div class="stat" id="statBox" hidden></div>
+      <div class="list-head fb-head" id="azHead" hidden><h2><button type="button" class="stat-klapp" id="btnAzKlapp" aria-expanded="false" aria-controls="azBox">Arbeitszeit</button></h2><span class="top-gap"></span><span class="stat-stand" id="azStand"></span></div>
+      <div class="stat" id="azBox" hidden></div>
     </section>
     <div class="list-head">
       <h1 id="listTitel">Spielesammlung</h1>
@@ -227,9 +230,9 @@
   <p id="mMsg"></p><div class="row end" id="mBtns"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="../js/spielformat.js?v=1.53.0"></script>
-<script src="../js/artikelformat.js?v=1.53.0"></script>
-<script src="../js/supabase.js?v=1.53.0"></script>
-<script src="editor.js?v=1.53.0"></script>
+<script src="../js/spielformat.js?v=1.54.0"></script>
+<script src="../js/artikelformat.js?v=1.54.0"></script>
+<script src="../js/supabase.js?v=1.54.0"></script>
+<script src="editor.js?v=1.54.0"></script>
 </body>
 </html>

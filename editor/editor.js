@@ -431,8 +431,9 @@
   function uhrStart(key) {
     const alt = store.json(K_ZEIT, {})[key], j = Date.now();
     uhr = { key, ms: alt ? alt.ms : 0, start: alt ? alt.start : j, letzte: j, ruht: document.hidden };
+    uhrZeigen();
   }
-  function uhrStop() { if (!uhr) return; uhrTick(); uhrMerken(); uhr = null; }
+  function uhrStop() { if (!uhr) return; uhrTick(); uhrMerken(); uhr = null; uhrZeigen(); }
   function uhrWeg(key) { const m = store.json(K_ZEIT, {}); delete m[key]; store.set(K_ZEIT, JSON.stringify(m)); if (uhr && uhr.key === key) uhr = null; }
   function zeitBuchen(id, name, art) {
     if (!uhr) return;
@@ -443,7 +444,7 @@
     const q = store.json(K_ZEITEN, []);
     q.push({ spiel_id: String(id).slice(0, 120), name: String(name).slice(0, 200), art, sekunden: sek, begonnen_am: new Date(start).toISOString(), beendet_am: new Date().toISOString() });
     store.set(K_ZEITEN, JSON.stringify(q.slice(-500)));
-    zeitenSenden();
+    uhrZeigen(); ladeZeit();
   }
   let zeitenAktiv = false;
   async function zeitenSenden() {
@@ -458,6 +459,66 @@
     zeitenAktiv = false;
   }
   ['keydown', 'pointerdown', 'input', 'scroll', 'visibilitychange'].forEach(ev => document.addEventListener(ev, uhrTick, { capture: true, passive: true }));
+
+  /* ---------- Arbeitszeit anzeigen (ab 1.54.0) ----------
+     Oben im Formular läuft die Zeit am offenen Spiel mit. In der Liste steht mit Admin-Login die gemessene Zeit der letzten
+     14 Tage aus der Tabelle „arbeitszeit“. Ein Tag beginnt um 5 Uhr (wie im Release-Log), die Woche am Montag. */
+  function uhrZeigen() {
+    const el = $('#uhrZeile'); if (!el) return;
+    el.hidden = !uhr; if (!uhr) return;
+    const j = Date.now(), d = j - uhr.letzte, an = !document.hidden && !uhr.ruht && d <= ZEIT_PAUSE;
+    const sek = Math.floor((uhr.ms + (an && d > 0 ? d : 0)) / 1000), pad = n => String(n).padStart(2, '0');
+    el.textContent = (matchMedia('(max-width:560px)').matches ? 'Zeit: ' : 'Zeit am Spiel: ') + (sek >= 3600 ? Math.floor(sek / 3600) + ':' + pad(Math.floor(sek / 60) % 60) : Math.floor(sek / 60)) + ':' + pad(sek % 60) + (an ? '' : ' · pausiert');
+    el.classList.toggle('ruht', !an);
+  }
+  setInterval(uhrZeigen, 1000);
+  const K_AZ = 'manna-editor-az-offen';
+  let zeiten = null, azOffen = store.get(K_AZ) === '1';
+  const azTag = ms => { const d = new Date(ms - 5 * 36e5); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+  const azDauer = sek => { const m = Math.round(sek / 60); return m < 60 ? m + ' Min' : Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ' h'; };
+  async function ladeZeit() {
+    let neu = null;
+    if (sb) {
+      await zeitenSenden();
+      try {
+        const ab = new Date(azTag(Date.now()) - 13 * 864e5).toISOString();
+        const d = await sbFetch('/rest/v1/arbeitszeit?select=spiel_id,name,sekunden,beendet_am&beendet_am=gte.' + encodeURIComponent(ab) + '&order=beendet_am.desc&limit=2000');
+        neu = (Array.isArray(d) ? d : []).filter(x => x && typeof x.spiel_id === 'string' && x.sekunden > 0 && !isNaN(Date.parse(x.beendet_am)));
+      } catch (e) { neu = null; }
+    }
+    zeiten = neu; renderZeit();
+  }
+  function renderZeit() {
+    const an = !!sb && !!zeiten, box = $('#azBox');
+    $('#azHead').hidden = !an; box.hidden = !an || !azOffen; box.innerHTML = '';
+    $('#btnAzKlapp').setAttribute('aria-expanded', String(an && azOffen));
+    $('#azStand').textContent = '';
+    if (!an) return;
+    const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+    const heute = azTag(Date.now()), h = new Date(heute), woche = new Date(h.getFullYear(), h.getMonth(), h.getDate() - (h.getDay() + 6) % 7).getTime();
+    const tage = new Map(); let sumHeute = 0, sumWoche = 0;
+    zeiten.forEach(x => {
+      const t = azTag(Date.parse(x.beendet_am)), sek = Math.min(86400, Number(x.sekunden) || 0);
+      if (t < heute - 13 * 864e5 - 36e5) return;
+      if (t === heute) sumHeute += sek;
+      if (t >= woche) sumWoche += sek;
+      if (!tage.has(t)) tage.set(t, new Map());
+      const sp = tage.get(t), alt = sp.get(x.spiel_id);
+      if (alt) alt.sek += sek; else sp.set(x.spiel_id, { name: str(x.name, 200) || x.spiel_id, sek });
+    });
+    $('#azStand').textContent = 'Heute ' + azDauer(sumHeute) + ' · Woche ' + azDauer(sumWoche);
+    box.appendChild(mk('p', 'az-hinweis', 'Gemessen wird die aktive Zeit im Spiel-Formular, vom Öffnen bis zum Speichern. Ein Tag beginnt um 5 Uhr.'));
+    if (!tage.size) { box.appendChild(mk('p', 'az-hinweis', 'In den letzten 14 Tagen ist noch nichts gemessen.')); return; }
+    const w = mk('div', 'stat-tops');
+    Array.from(tage.keys()).sort((a, b) => b - a).forEach(t => {
+      const sp = Array.from(tage.get(t).values()), sum = sp.reduce((n, z) => n + z.sek, 0), d = mk('div', 'stat-top az-tag');
+      d.appendChild(mk('h3', '', new Date(t).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' }) + ' · ' + (sp.length === 1 ? '1 Spiel' : sp.length + ' Spiele') + ' · ' + azDauer(sum)));
+      const ol = mk('ul'); sp.forEach(z => { const li = mk('li'); li.append(mk('span', '', z.name), mk('b', '', azDauer(z.sek))); ol.appendChild(li); });
+      d.appendChild(ol); w.appendChild(d);
+    });
+    box.appendChild(w);
+  }
+  $('#btnAzKlapp').onclick = () => { azOffen = !azOffen; if (azOffen) store.set(K_AZ, '1'); else store.del(K_AZ); renderZeit(); };
   window.addEventListener('pagehide', () => { uhrTick(); uhrMerken(); });
 
   /* ---------- Formular ---------- */
@@ -874,10 +935,10 @@
     $('#btnSbLogin').disabled = false;
   }
   async function sbLogout() {
-    const s = sb; sbSave(null); einr = []; renderEinr(); fbs = []; renderFb(); stat = null; statNutzer = null; renderStat(); loadRech();
+    const s = sb; sbSave(null); einr = []; renderEinr(); fbs = []; renderFb(); stat = null; statNutzer = null; renderStat(); zeiten = null; renderZeit(); loadRech();
     if (s) fetch(DB.url + '/auth/v1/logout', { method: 'POST', headers: { apikey: DB.key, Authorization: 'Bearer ' + s.access } }).catch(() => {});
   }
-  async function loadEinr() { zeitenSenden(); await ladeEinr(); await ladeFb(); await ladeStat(); await loadRech(); }
+  async function loadEinr() { zeitenSenden(); await ladeEinr(); await ladeFb(); await ladeStat(); await loadRech(); await ladeZeit(); }
   /* ---------- Nutzer und Zahlen (ab 1.51.0) ----------
      Dieselbe Übersicht wie auf der Konto-Seite des Admins in der App (js/statistik.js): Zahlen aus admin_statistik(),
      Nutzerliste aus admin_nutzer() (Username, registriert, zuletzt online, keine E-Mail-Adressen). Beide Funktionen prüfen

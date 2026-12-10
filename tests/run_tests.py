@@ -1141,6 +1141,16 @@ def einreichen_checks(p):
     e.click('#btnEinrReload'); e.wait_for_timeout(500)
     check('Arbeitszeit: mit Admin-Login gehen wartende Einträge an die Datenbank und sind dann vom Gerät weg', len(sb.zeiten) == 1 and sb.zeiten[0]['spiel_id'] == 'simon-says' and sb.zeiten[0]['sekunden'] == 95
           and e.evaluate("localStorage.getItem('manna-editor-zeiten')") == '[]', sb.zeiten)
+    check('Arbeitszeit: mit Admin-Login steht die Zeile „Arbeitszeit“ in der Liste, zugeklappt mit Summen', e.locator('#azHead').is_visible() and not e.locator('#azBox').is_visible()
+          and 'Heute' in e.inner_text('#azStand') and 'Woche' in e.inner_text('#azStand'), e.inner_text('#azStand'))
+    sb.zeiten += [{'spiel_id': 'simon-says', 'name': 'Simon Says', 'sekunden': 265, 'beendet_am': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())},
+                  {'spiel_id': 'ochs', 'name': 'Ochs am Berg', 'sekunden': 3900, 'beendet_am': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}]
+    e.click('#btnEinrReload'); e.wait_for_timeout(500); e.click('#btnAzKlapp'); e.wait_for_timeout(100)
+    az = e.inner_text('#azBox')
+    check('Arbeitszeit: aufgeklappt stehen die Tage mit Spielen, gleiche Spiele eines Tages zusammengezählt', e.locator('#azBox .az-tag').count() >= 1 and 'Ochs am Berg' in az and '1:05 h' in az
+          and e.locator('#azBox .az-tag li', has_text='Simon Says').count() <= 2, az)
+    check('Arbeitszeit: Summe heute zählt alles seit 5 Uhr', ('Heute 1:09 h' in e.inner_text('#azStand') or 'Heute 1:11 h' in e.inner_text('#azStand')), e.inner_text('#azStand'))
+    e.click('#btnAzKlapp'); e.wait_for_timeout(100)
     titel = e.locator('.einr-item b').all_inner_texts()
     check('Eingereicht: Liste nach Anmeldung', titel[0] == 'Wäscheklammern klauen' and len(titel) == 2 and e.inner_text('#einrCount') == '2', titel)
     check('Eingereicht: Passwort wird nicht gespeichert', 'Pw-7xQ!test' not in (e.evaluate("JSON.stringify(localStorage)") or ''))
@@ -1347,8 +1357,10 @@ def editor_checks(p):
     check('Editor: Vorschau setzt nur eigene Zeichen', e.locator('#prevCard ul li', has_text='Eine Person steht').count() == 1 and e.locator('#prevCard ol li', has_text='schleichen').count() == 1 and e.locator('#prevCard p', has_text='wer sich bewegt').count() == 1)
     e.click('#tabTxt'); check('Editor: Textdatei-Ansicht', e.inner_text('#prevTxt').startswith('MANNA-SPIEL v1')); e.click('#tabPrev')
     check('Editor: Entwurf gespeichert', 'Ochs am Berg' in (e.evaluate("localStorage.getItem('manna-editor-entwurf')") or ''))
-    e.wait_for_timeout(1100); e.keyboard.press('Shift')
+    e.wait_for_timeout(1100); e.keyboard.press('Shift'); e.wait_for_timeout(1100)
+    check('Arbeitszeit: im Formular läuft oben die Zeit am Spiel mit', e.locator('#uhrZeile').is_visible() and re.search(r'Zeit am Spiel: 0:0[1-9]', e.inner_text('#uhrZeile')), e.inner_text('#uhrZeile'))
     e.click('#btnPublish'); e.wait_for_timeout(800)
+    check('Arbeitszeit: nach dem Veröffentlichen ist die Uhr weg', not e.locator('#uhrZeile').is_visible())
     zt = json.loads(e.evaluate("localStorage.getItem('manna-editor-zeiten')") or '[]')
     check('Arbeitszeit: Veröffentlichen merkt die aktive Zeit am Spiel (wartet ohne Admin-Login auf dem Gerät)', len(zt) == 1 and zt[0]['spiel_id'] == 'ochs-am-berg' and zt[0]['name'] == 'Ochs am Berg'
           and zt[0]['art'] == 'neu' and 1 <= zt[0]['sekunden'] < 120 and zt[0]['begonnen_am'] < zt[0]['beendet_am'], zt)
