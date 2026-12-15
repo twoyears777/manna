@@ -27,6 +27,18 @@
   .legal ul{padding-left:1.3em}
   .legal section a{color:#8a2a1c}
   .legal .ph{background:#ffe27a;padding:0 4px;font-family:var(--type);font-size:.95em}
+  .legal .blick{width:100%;border-collapse:collapse;margin:14px 0 6px;font-family:var(--sans);font-size:.9rem;line-height:1.4}
+  .legal .blick th,.legal .blick td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--kraft)}
+  .legal .blick th{font-family:var(--type);font-weight:400;font-size:.8rem;border-bottom:2px solid var(--ink)}
+  @media (max-width:640px){
+    .legal .blick thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .legal .blick,.legal .blick tbody,.legal .blick tr,.legal .blick td{display:block}
+    .legal .blick tr{padding:10px 0;border-bottom:1px solid var(--kraft)}
+    .legal .blick td{border:none;padding:2px 0}
+    .legal .blick td::before{content:attr(data-l) ": ";font-family:var(--type);font-size:.8rem;color:var(--ink2)}
+    .legal .blick td:first-child{font-weight:700}
+    .legal .blick td:first-child::before{content:none}
+  }
 </style>
 <script src="js/zaehler.js" defer></script>
 </head>
@@ -34,7 +46,7 @@
 <main class="legal">
   <a class="back" href="./">← Zurück zu Manna</a>
   <h1>Rechtliches</h1>
-  <p class="stand">Stand: 09.12.2026</p>
+  <p class="stand">Stand: 15.12.2026</p>
   <nav aria-label="Inhalt">
     <a href="#impressum">Impressum</a>
     <a href="#datenschutz">Datenschutz</a>
@@ -63,6 +75,22 @@
     <h3>Kurz gesagt</h3>
     <p>Für Manna brauchst du kein Konto, und Manna setzt keine Cookies. Damit wir sehen, wie viele Leute Manna nutzen, zählen wir Besuche mit dem Dienst GoatCounter. Dabei werden keine Cookies gesetzt und keine persönlichen Daten gespeichert. Erfasst werden nur anonyme Angaben, zum Beispiel welche Seite aufgerufen wurde, Browser und von welcher Seite jemand kam. Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Besucherstatistik (Art. 6 Abs. 1 lit. f DSGVO). Was du in Manna eingibst, also Spielbretter, Vorlagen, eigene Spiele und Spielstände, bleibt in deinem Browser auf deinem Gerät. Nur wenn du freiwillig ein Konto anlegst, speichern wir deine E-Mail-Adresse, deinen Username und deine Inhalte, damit du sie auf mehreren Geräten nutzen kannst. Dazu merken wir uns deine Daumen und welche Spiele du am liebsten öffnest (siehe „Konto“). Und wenn du ein Spiel einreichst, speichern wir, was du dort einträgst (siehe „Spiele einreichen“). Schickst du uns Feedback, speichern wir deinen Text, ohne dass wir wissen, von wem er kommt (siehe „Feedback“).</p>
 
+    <p>Alles auf einen Blick. Die Einzelheiten stehen in den Abschnitten darunter.</p>
+    <table class="blick">
+      <thead><tr><th scope="col">Was</th><th scope="col">Wann</th><th scope="col">Wer bekommt es</th><th scope="col">Wie lange</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Was">IP-Adresse, Browser, aufgerufene Adresse</td><td data-l="Wann">Immer, wenn du Manna öffnest</td><td data-l="Wer bekommt es">GitHub (USA), liefert die Seite aus</td><td data-l="Wie lange">Legt GitHub fest, wir sehen die Protokolle nicht</td></tr>
+        <tr><td data-l="Was">Aufgerufene Seite und ihr Titel, Herkunft, Browser, Land</td><td data-l="Wann">Immer, wenn du Manna oder ein Spiel öffnest</td><td data-l="Wer bekommt es">GoatCounter (Server in Deutschland und Finnland)</td><td data-l="Wie lange">Nur zusammengezählt, ohne Bezug zu dir</td></tr>
+        <tr><td data-l="Was">IP-Adresse</td><td data-l="Wann">Wenn du die Spielesammlung oder eine PDF öffnest</td><td data-l="Wer bekommt es">Supabase (Server in Frankfurt)</td><td data-l="Wie lange">Nur in den Server-Protokollen von Supabase</td></tr>
+        <tr><td data-l="Was">Dein Feedback-Text, die Seite, die Version von Manna</td><td data-l="Wann">Wenn du Feedback abschickst</td><td data-l="Wer bekommt es">Supabase</td><td data-l="Wie lange">Bis es erledigt ist, höchstens 6 Monate</td></tr>
+        <tr><td data-l="Was">E-Mail-Adresse, Passwort (nicht lesbar), Username, deine Inhalte, Daumen, geöffnete Spiele, zuletzt aktiv</td><td data-l="Wann">Nur mit Konto</td><td data-l="Wer bekommt es">Supabase, E-Mails verschicken wir über Strato (Berlin)</td><td data-l="Wie lange">Bis du dein Konto löschst</td></tr>
+        <tr><td data-l="Was">Dein eingereichtes Spiel mit Konto und Username</td><td data-l="Wann">Wenn du ein Spiel einreichst</td><td data-l="Wer bekommt es">Supabase</td><td data-l="Wie lange">Bis wir entschieden haben, höchstens 6 Monate</td></tr>
+        <tr><td data-l="Was">Spielbretter, Vorlagen, eigene Spiele, Spielstände, Einstellungen</td><td data-l="Wann">Immer</td><td data-l="Wer bekommt es">Niemand, das bleibt auf deinem Gerät</td><td data-l="Wie lange">Bis du die Websitedaten löschst</td></tr>
+        <tr><td data-l="Was">Titel und Link</td><td data-l="Wann">Nur wenn du auf den WhatsApp-Knopf tippst</td><td data-l="Wer bekommt es">WhatsApp</td><td data-l="Wie lange">Legt WhatsApp fest</td></tr>
+        <tr><td data-l="Was">Deine E-Mail an uns</td><td data-l="Wann">Wenn du uns schreibst</td><td data-l="Wer bekommt es">Wir</td><td data-l="Wie lange">Bis deine Anfrage erledigt ist</td></tr>
+      </tbody>
+    </table>
+
     <h3>Verantwortlich</h3>
     <p>Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist die im <a href="#impressum">Impressum</a> genannte Person.</p>
 
@@ -70,11 +98,14 @@
     <p>Manna wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten, die dein Browser automatisch mitschickt: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, Browser und Betriebssystem sowie die zuvor besuchte Seite. GitHub nutzt diese Daten, um die Seite auszuliefern und den Dienst abzusichern. Wir selbst haben keinen Zugriff auf diese Protokolle.</p>
     <p>Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden. GitHub ist unter dem EU-US Data Privacy Framework zertifiziert, für das die EU-Kommission ein angemessenes Datenschutzniveau festgestellt hat (Art. 45 DSGVO). Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
 
+    <h3>Spielesammlung</h3>
+    <p>Öffnest du die Spielesammlung, lädt Manna von Supabase, wie viele Daumen jedes Spiel gesammelt hat. Das passiert auch ohne Konto. Über dich wird dabei nichts gespeichert. Supabase verarbeitet aber technisch bedingt deine IP-Adresse und die übrigen Angaben, die dein Browser bei jedem Abruf mitschickt, in Server-Protokollen. Rechtsgrundlage ist unser berechtigtes Interesse, dir zu zeigen, welche Spiele gut ankommen (Art. 6 Abs. 1 lit. f DSGVO). Für Supabase gilt, was unter „Material zum Herunterladen“ steht.</p>
+
     <h3>Material zum Herunterladen</h3>
     <p>Bei manchen Spielen kannst du fertiges Material als PDF herunterladen. Die Dateien liegen bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt am Main. Öffnest du eine PDF, lädt dein Browser sie direkt von dort. Dabei verarbeitet Supabase technisch bedingt deine IP-Adresse und die übrigen Angaben, die dein Browser bei jedem Abruf mitschickt, in Server-Protokollen. Ein Konto brauchst du dafür nicht, und wir werten nicht aus, wer welche Datei herunterlädt. Rechtsgrundlage ist unser berechtigtes Interesse, dir das Material bereitzustellen (Art. 6 Abs. 1 lit. f DSGVO). Mit Supabase haben wir einen Vertrag zur Auftragsverarbeitung. Supabase arbeitet auch von den USA und von Singapur aus. Ein Zugriff von dort lässt sich deshalb nicht ganz ausschließen. Dafür gelten die EU-Standardvertragsklauseln (Art. 46 DSGVO), die Teil des Vertrags mit Supabase sind.</p>
 
     <h3>Besucherstatistik (GoatCounter)</h3>
-    <p>Wir zählen Besuche mit GoatCounter, einem Dienst von Martin Tournoij (Irland). Die Server stehen bei der Hetzner Online GmbH in Deutschland und Finnland. Beim Aufruf einer Seite werden die aufgerufene Adresse, die zuvor besuchte Seite, Browser, Betriebssystem, Sprache und das Land (aus der IP-Adresse ermittelt) übermittelt und nur zusammengefasst gespeichert. IP-Adressen werden nicht gespeichert. Damit ein Besuch nicht doppelt gezählt wird, ordnet GoatCounter die Kombination aus IP-Adresse und Browser für höchstens 8 Stunden einer zufälligen Kennung zu, die nur im Arbeitsspeicher liegt. Es werden keine Cookies gesetzt und keine Daten auf deinem Gerät gespeichert.</p>
+    <p>Wir zählen Besuche mit GoatCounter, einem Dienst von Martin Tournoij (Irland). Die Server stehen bei der Hetzner Online GmbH in Deutschland und Finnland. Beim Aufruf einer Seite werden die aufgerufene Adresse, der Titel der Seite (bei einem Spiel sein Name), die zuvor besuchte Seite, Browser, Betriebssystem, Sprache und das Land (aus der IP-Adresse ermittelt) übermittelt und nur zusammengefasst gespeichert. IP-Adressen werden nicht gespeichert. Damit ein Besuch nicht doppelt gezählt wird, ordnet GoatCounter die Kombination aus IP-Adresse und Browser für höchstens 8 Stunden einer zufälligen Kennung zu, die nur im Arbeitsspeicher liegt. Es werden keine Cookies gesetzt und keine Daten auf deinem Gerät gespeichert.</p>
     <p>Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Besucherstatistik (Art. 6 Abs. 1 lit. f DSGVO). Mehr dazu in der <a href="https://www.goatcounter.com/help/privacy" rel="noopener">Datenschutzerklärung von GoatCounter</a>.</p>
 
     <h3>Spiele einreichen</h3>
@@ -89,7 +120,7 @@
     <h3>Konto</h3>
     <p>Ein Konto ist freiwillig. Legst du eines an, speichern wir deine E-Mail-Adresse, dein Passwort (nur als nicht lesbarer Prüfwert, niemand kann es im Klartext sehen), wann du dich registriert, zuletzt angemeldet hast und zuletzt in Manna aktiv warst und die Inhalte, die zwischen deinen Geräten abgeglichen werden: dein Spielbrett (ohne Spielstand), deine eigenen Vorlagen, deine eigenen Spiele mit Bildern, deine Favoriten und welche Standard-Vorlagen du ausgeblendet hast, jeweils mit dem Zeitpunkt der letzten Änderung. Wir nutzen das, damit du dich anmelden kannst und deine Inhalte auf allen deinen Geräten hast. Wann sich Konten registriert haben und zuletzt aktiv waren, sehen wir außerdem in einer Übersicht, damit wir wissen, wie viele Konten Manna nutzen. Für die Bestätigung deiner E-Mail-Adresse und zum Zurücksetzen des Passworts bekommst du von uns E-Mails. Die verschicken wir über unser Postfach bei der Strato GmbH (Berlin).</p>
     <p>Zum Konto gehört ein Username, den du dir selbst aussuchst. Gibst du einem Spiel einen Daumen hoch, merken wir uns das. Alle anderen sehen nur, wie viele Daumen ein Spiel gesammelt hat, nicht von wem. Außerdem zählen wir mit, welches Spiel du wie oft öffnest und wann zuletzt. So sehen wir, welche Spiele gut ankommen. Einsehen können das nur du und wir, sonst niemand. Werbung machen wir damit nicht.</p>
-    <p>Gespeichert wird bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt am Main. Mit Supabase haben wir einen Vertrag zur Auftragsverarbeitung. Bei der Anmeldung und beim Abgleich verarbeitet Supabase technisch bedingt auch deine IP-Adresse in Server-Protokollen. Supabase arbeitet auch von den USA und von Singapur aus. Ein Zugriff von dort lässt sich deshalb nicht ganz ausschließen. Dafür gelten die EU-Standardvertragsklauseln (Art. 46 DSGVO), die Teil des Vertrags mit Supabase sind. Jedes Konto sieht nur seine eigenen Inhalte.</p>
+    <p>Gespeichert wird bei Supabase (Supabase Inc., USA) auf Servern in Frankfurt am Main. Mit Supabase haben wir einen Vertrag zur Auftragsverarbeitung. Bei der Anmeldung und beim Abgleich verarbeitet Supabase technisch bedingt auch deine IP-Adresse in Server-Protokollen. Zu jeder Anmeldung speichert Supabase außerdem deine IP-Adresse und die Kennung deines Browsers, solange die Anmeldung auf dem Gerät besteht. Meldest du dich ab oder löschst du dein Konto, wird das gelöscht. Supabase arbeitet auch von den USA und von Singapur aus. Ein Zugriff von dort lässt sich deshalb nicht ganz ausschließen. Dafür gelten die EU-Standardvertragsklauseln (Art. 46 DSGVO), die Teil des Vertrags mit Supabase sind. Jedes Konto sieht nur seine eigenen Inhalte.</p>
     <p>Rechtsgrundlage ist die Bereitstellung des Kontos, das du anlegst (Art. 6 Abs. 1 lit. b DSGVO). Für die Klickzahlen und die Übersicht über aktive Konten ist es unser berechtigtes Interesse, Manna zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Wir speichern die Daten, solange du dein Konto hast. Du kannst es jederzeit in Manna unter „Konto“ selbst löschen. Dann werden deine E-Mail-Adresse, dein Username, deine Daumen, deine Klickzahlen und alle Inhalte im Konto sofort gelöscht. Auf deinem Gerät bleiben deine Inhalte erhalten, bis du sie dort löschst.</p>
 
     <h3>Speicherung auf deinem Gerät</h3>
@@ -97,7 +128,7 @@
     <p>Diese Speicherung ist unbedingt erforderlich, damit wir dir die von dir gewünschten Funktionen bereitstellen können. Eine Einwilligung ist dafür nicht nötig (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst alles jederzeit löschen, indem du die Websitedaten für manna-games.de in deinem Browser löschst. Damit sind deine Inhalte aber unwiderruflich weg. Sichere sie vorher über den Export in Manna.</p>
 
     <h3>Export, Sicherung und Teilen</h3>
-    <p>Wenn du Inhalte exportierst, sicherst oder teilst, erzeugt Manna eine Datei oder kopiert den Inhalt in deine Zwischenablage. Das passiert nur, wenn du es selbst auslöst, und vollständig auf deinem Gerät. Wohin du die Datei danach schickst, entscheidest du.</p>
+    <p>Wenn du Inhalte exportierst, sicherst oder teilst, erzeugt Manna eine Datei oder kopiert den Inhalt in deine Zwischenablage. Das passiert nur, wenn du es selbst auslöst, und vollständig auf deinem Gerät. Wohin du die Datei danach schickst, entscheidest du. Eine Ausnahme ist der Knopf für WhatsApp: Tippst du darauf, öffnet sich WhatsApp mit dem Titel und dem Link. Ab dann gilt die Datenschutzerklärung von WhatsApp. Ohne deinen Klick wird nichts an WhatsApp übertragen.</p>
 
     <h3>Kontakt per E-Mail</h3>
     <p>Wenn du uns schreibst, verwenden wir deine Angaben nur, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen sie, sobald sie dafür nicht mehr gebraucht werden und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>

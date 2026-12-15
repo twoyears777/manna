@@ -1,5 +1,8 @@
 # Changelog – Manna
 
+## 1.56.1 – 15.12.2026
+- Rechtliches aktualisiert
+
 ## 1.56.0 – 10.12.2026
 - Neues Feature implementiert
 
