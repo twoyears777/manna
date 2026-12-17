@@ -14,7 +14,7 @@ const GAMESHOWS=GAMESHOWS_AN||(()=>{try{return localStorage.getItem('manna_games
 
 const APP_VERSION='1.56.1';
 const CHANGELOG=[
-  {v:'1.56.1',d:'15.12.2026',items:[
+  {v:'1.56.1',d:'17.12.2026',items:[
     'Rechtliches aktualisiert'
   ]},
   {v:'1.56.0',d:'10.12.2026',items:[
